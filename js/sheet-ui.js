@@ -1,0 +1,1207 @@
+/**
+ * sheet-ui.js — Phase 3 Interactive Freeform Character Sheet, Live Chargen Budget Bar,
+ * Charm/Spell/Evocation Picker Modal, and Character Persistence (IndexedDB + JSON Export/Import).
+ */
+
+import {
+  ATTRIBUTE_GROUPS,
+  STANDARD_ABILITIES,
+  makeId,
+  createBlankCharacter,
+  normalizeCharacter,
+  computeChargenBudget,
+  computeDerivedStats,
+  checkCharmMinimums,
+} from "./sheet-logic.js";
+import { saveCharacter, getAllCharacters, deleteCharacter } from "./db.js";
+import { CATEGORY_LABELS } from "./data-manager.js";
+
+function escapeHtml(str) {
+  if (str === null || str === undefined) return "";
+  return String(str)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
+export class SheetController {
+  constructor(dataManager, { showToast, onCharacterChange }) {
+    this.dm = dataManager;
+    this.showToast = showToast;
+    this.onCharacterChange = onCharacterChange || (() => {});
+
+    this.characters = [];
+    this.character = null;
+    this.splatData = null;
+    this.saveTimer = null;
+
+    // Picker modal state
+    this.pickerSource = null;
+    this.pickerEntries = [];
+    this.pickerFiltered = [];
+    this.pickerVisible = 50;
+
+    this.root = document.getElementById("tab-sheet");
+  }
+
+  async init() {
+    this.characters = (await getAllCharacters()).map(normalizeCharacter);
+    if (this.characters.length > 0) {
+      this.characters.sort((a, b) => (b.updatedAt || "").localeCompare(a.updatedAt || ""));
+      await this.loadCharacter(this.characters[0]);
+    } else {
+      await this.createNewCharacter();
+    }
+  }
+
+  getAllExaltSources() {
+    const builtIn = this.dm.getBuiltInExalts();
+    const custom = this.dm.getCustomSources().filter((s) => s.category === "exaltType");
+    return [...builtIn, ...custom];
+  }
+
+  getAllPickerSources() {
+    const builtInExalts = this.dm.getBuiltInExalts();
+    const builtInPacks = this.dm.getBuiltInPacks();
+    const custom = this.dm.getCustomSources();
+    return [...builtInExalts, ...builtInPacks, ...custom];
+  }
+
+  async resolveSplatData(splatKey, splatId) {
+    const sources = this.getAllExaltSources();
+    const src =
+      sources.find((s) => s.sourceKey === splatKey) ||
+      sources.find((s) => s.id === splatId) ||
+      sources[0];
+    if (!src) return { src: null, data: null };
+    try {
+      const data = await this.dm.loadSource(src);
+      return { src, data };
+    } catch (err) {
+      console.warn("Could not load splat data:", err);
+      return { src, data: null };
+    }
+  }
+
+  async createNewCharacter(preferredSplatKey = null) {
+    const sources = this.getAllExaltSources();
+    const src = sources.find((s) => s.sourceKey === preferredSplatKey) || sources[0] || null;
+    let data = null;
+    if (src) {
+      try {
+        data = await this.dm.loadSource(src);
+      } catch (e) {
+        console.warn(e);
+      }
+    }
+    const char = createBlankCharacter(src, data);
+    this.character = char;
+    this.splatData = data;
+    await saveCharacter(char);
+    this.characters = [char, ...this.characters.filter((c) => c.id !== char.id)];
+    this.render();
+    this.onCharacterChange(this.character, this.splatData);
+  }
+
+  async loadCharacter(char) {
+    this.character = normalizeCharacter(char);
+    const { src, data } = await this.resolveSplatData(this.character.splatKey, this.character.splatId);
+    if (src && !this.character.splatKey) {
+      this.character.splatKey = src.sourceKey;
+    }
+    this.splatData = data;
+    this.render();
+    this.onCharacterChange(this.character, this.splatData);
+  }
+
+  scheduleSave() {
+    if (!this.character) return;
+    this.character.updatedAt = new Date().toISOString();
+    clearTimeout(this.saveTimer);
+    this.saveTimer = setTimeout(async () => {
+      await saveCharacter(this.character);
+      const idx = this.characters.findIndex((c) => c.id === this.character.id);
+      if (idx >= 0) this.characters[idx] = this.character;
+      else this.characters.unshift(this.character);
+      const statusEl = this.root.querySelector("#sheet-save-status");
+      if (statusEl) statusEl.textContent = "Saved locally";
+    }, 250);
+    this.onCharacterChange(this.character, this.splatData);
+  }
+
+  /**
+   * Called by app.js when custom JSON packs are added/removed in Data Manager.
+   */
+  refreshAvailableSources() {
+    if (this.character) {
+      this.render();
+    }
+  }
+
+  // ---- Main Render ----
+  render() {
+    if (!this.character) return;
+    const c = this.character;
+    const info = this.splatData?.exaltTypeInfo || {};
+    const presets = this.splatData?.chargenPresets || [];
+    const castes = info.castes || {};
+    const exaltSources = this.getAllExaltSources();
+
+    const budget = computeChargenBudget(c, this.splatData);
+    const derived = computeDerivedStats(c, this.splatData);
+
+    this.root.innerHTML = `
+      <!-- Character Toolbar -->
+      <div class="sheet-topbar card">
+        <div class="sheet-char-switcher">
+          <label class="small muted" for="char-select">Character:</label>
+          <select id="char-select" class="select">
+            ${this.characters
+              .map(
+                (ch) =>
+                  `<option value="${escapeHtml(ch.id)}" ${ch.id === c.id ? "selected" : ""}>${escapeHtml(ch.name || "Unnamed")} (${escapeHtml(ch.splatName || ch.splatId)})</option>`
+              )
+              .join("")}
+          </select>
+          <button id="btn-new-char" class="btn btn-primary btn-sm">+ New</button>
+          <button id="btn-export-char" class="btn btn-secondary btn-sm">Export JSON</button>
+          <button id="btn-import-char" class="btn btn-secondary btn-sm">Import JSON</button>
+          <input type="file" id="char-import-input" accept=".json,application/json" hidden />
+          <button id="btn-delete-char" class="btn btn-danger btn-sm">Delete</button>
+        </div>
+        <span id="sheet-save-status" class="muted small">Saved locally</span>
+      </div>
+
+      <!-- Sticky Freeform Chargen Budget Bar -->
+      <div id="chargen-budget-bar" class="budget-bar">
+        ${this.renderBudgetBarInner(budget)}
+      </div>
+
+      <!-- Identity & Core Stats -->
+      <div class="card sheet-section">
+        <div class="identity-grid">
+          <div class="field">
+            <label>Character Name</label>
+            <input type="text" class="input" data-field="name" value="${escapeHtml(c.name)}" />
+          </div>
+          <div class="field">
+            <label>Concept</label>
+            <input type="text" class="input" data-field="concept" value="${escapeHtml(c.concept)}" placeholder="e.g., Wandering Sword-Saint" />
+          </div>
+          <div class="field">
+            <label>Player</label>
+            <input type="text" class="input" data-field="player" value="${escapeHtml(c.player)}" />
+          </div>
+          <div class="field">
+            <label>Exalt Type</label>
+            <select id="sheet-splat-select" class="select">
+              ${exaltSources
+                .map(
+                  (s) =>
+                    `<option value="${escapeHtml(s.sourceKey)}" ${s.sourceKey === c.splatKey ? "selected" : ""}>${escapeHtml(s.name)}${s.isCustom ? " (Custom)" : ""}</option>`
+                )
+                .join("")}
+            </select>
+          </div>
+          <div class="field">
+            <label>Chargen Preset</label>
+            <select id="sheet-preset-select" class="select">
+              ${
+                presets.length
+                  ? presets
+                      .map(
+                        (p) =>
+                          `<option value="${escapeHtml(p.id)}" ${p.id === c.presetId ? "selected" : ""}>${escapeHtml(p.name)}</option>`
+                      )
+                      .join("")
+                  : `<option value="default">Default</option>`
+              }
+            </select>
+          </div>
+          <div class="field">
+            <label>${escapeHtml(info.casteLabel || "Caste")}</label>
+            <select id="sheet-caste-select" class="select">
+              <option value="">— None —</option>
+              ${Object.keys(castes)
+                .map(
+                  (cn) =>
+                    `<option value="${escapeHtml(cn)}" ${cn === c.caste ? "selected" : ""}>${escapeHtml(cn)}</option>`
+                )
+                .join("")}
+            </select>
+          </div>
+          ${
+            info.supernalType
+              ? `<div class="field">
+                  <label>Supernal Ability</label>
+                  <select id="sheet-supernal-select" class="select">
+                    <option value="">— Choose Supernal —</option>
+                    ${STANDARD_ABILITIES.map(
+                      (ab) =>
+                        `<option value="${escapeHtml(ab)}" ${ab === c.supernalAbility ? "selected" : ""}>${escapeHtml(ab)}</option>`
+                    ).join("")}
+                  </select>
+                </div>`
+              : ""
+          }
+          <div class="field field-compact">
+            <label>Essence</label>
+            <div class="stepper">
+              <button class="btn btn-sm" data-step="essence" data-delta="-1">−</button>
+              <span class="stepper-val" id="val-essence">${c.essence}</span>
+              <button class="btn btn-sm" data-step="essence" data-delta="1">+</button>
+            </div>
+          </div>
+          <div class="field field-compact">
+            <label>Willpower</label>
+            <div class="stepper">
+              <button class="btn btn-sm" data-step="willpower" data-delta="-1">−</button>
+              <span class="stepper-val" id="val-willpower">${c.willpower}</span>
+              <button class="btn btn-sm" data-step="willpower" data-delta="1">+</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick Derived Readout -->
+        <div id="derived-strip" class="derived-strip">
+          ${this.renderDerivedStripInner(derived)}
+        </div>
+      </div>
+
+      <!-- Attributes -->
+      <div class="card sheet-section">
+        <div class="card-title-row">
+          <h2>Attributes</h2>
+          <span class="muted small">
+            ${
+              info.charmType === "attribute"
+                ? "Click C / F to toggle Caste / Favored Attributes (freeform)"
+                : "Primary / Secondary / Tertiary automatically track your highest-spent groups"
+            }
+          </span>
+        </div>
+        <div class="attr-columns">
+          ${Object.entries(ATTRIBUTE_GROUPS)
+            .map(([groupName, attrs]) => {
+              const spent = attrs.reduce((s, a) => s + Math.max(0, (c.attributes[a] || 1) - 1), 0);
+              return `
+                <div class="attr-group-box">
+                  <div class="attr-group-header">
+                    <strong>${groupName}</strong>
+                    <span class="muted small" data-attr-group-spent="${groupName}">+${spent} dots</span>
+                  </div>
+                  ${attrs.map((a) => this.renderTraitRow("attribute", a, c.attributes[a] || 1, c.attributeTags[a] || "", info.charmType === "attribute", 1, 5)).join("")}
+                </div>
+              `;
+            })
+            .join("")}
+        </div>
+      </div>
+
+      <!-- Abilities -->
+      <div class="card sheet-section">
+        <div class="card-title-row">
+          <h2>Abilities</h2>
+          <div class="ability-legend muted small">
+            <span><strong>C</strong> = ${escapeHtml(info.casteLabel || "Caste")}</span> ·
+            <span><strong>F</strong> = Favored</span>
+            ${info.supernalType ? ` · <span class="supernal-legend">★ = Supernal</span>` : ""}
+          </div>
+        </div>
+        <div class="abilities-grid">
+          ${STANDARD_ABILITIES.map((ab) => {
+            const isCasteOption = c.caste && (castes[c.caste] || []).includes(ab);
+            const isSupernal = info.supernalType && c.supernalAbility === ab;
+            return this.renderTraitRow(
+              "ability",
+              ab,
+              c.abilities[ab] || 0,
+              c.abilityTags[ab] || "",
+              info.charmType !== "attribute",
+              0,
+              5,
+              isCasteOption,
+              isSupernal
+            );
+          }).join("")}
+        </div>
+
+        <!-- Custom / Sub-Abilities (Crafts, Martial Arts Styles, etc.) -->
+        <div class="sub-section">
+          <div class="card-title-row">
+            <h3>Sub-Abilities (Craft Specialties, Martial Arts Styles, etc.)</h3>
+            <button id="btn-add-custom-ability" class="btn btn-secondary btn-sm">+ Add Sub-Ability</button>
+          </div>
+          <div id="custom-abilities-list" class="mini-list">
+            ${this.renderCustomAbilitiesList()}
+          </div>
+        </div>
+      </div>
+
+      <!-- Merits, Specialties & Intimacies -->
+      <div class="sheet-three-col">
+        <div class="card sheet-section">
+          <div class="card-title-row">
+            <h2>Merits</h2>
+            <button id="btn-add-merit" class="btn btn-secondary btn-sm">+ Add Merit</button>
+          </div>
+          <div id="merits-list" class="mini-list">
+            ${this.renderMeritsList()}
+          </div>
+        </div>
+
+        <div class="card sheet-section">
+          <div class="card-title-row">
+            <h2>Specialties</h2>
+            <button id="btn-add-specialty" class="btn btn-secondary btn-sm">+ Add Specialty</button>
+          </div>
+          <div id="specialties-list" class="mini-list">
+            ${this.renderSpecialtiesList()}
+          </div>
+        </div>
+
+        <div class="card sheet-section">
+          <div class="card-title-row">
+            <h2>Intimacies</h2>
+            <button id="btn-add-intimacy" class="btn btn-secondary btn-sm">+ Add Intimacy</button>
+          </div>
+          <div id="intimacies-list" class="mini-list">
+            ${this.renderIntimaciesList()}
+          </div>
+        </div>
+      </div>
+
+      <!-- Charms, Spells & Evocations -->
+      <div class="card sheet-section">
+        <div class="card-title-row">
+          <h2>Charms, Spells &amp; Evocations (<span id="sheet-charm-count">${c.charms.length}</span>)</h2>
+          <div style="display:flex; gap:0.45rem; flex-wrap:wrap;">
+            <button id="btn-open-picker" class="btn btn-primary btn-sm">+ Pick from Database</button>
+            <button id="btn-add-custom-charm" class="btn btn-secondary btn-sm">+ Add Ad-Hoc Entry</button>
+          </div>
+        </div>
+        <div id="sheet-charms-list" class="entry-list">
+          ${this.renderSheetCharmsList()}
+        </div>
+      </div>
+
+      <!-- Notes -->
+      <div class="card sheet-section">
+        <h2>Character Notes</h2>
+        <textarea id="sheet-notes" class="input notes-area" rows="4" placeholder="Backstory, Limit Trigger, Anima Power, Equipment notes...">${escapeHtml(c.notes || "")}</textarea>
+      </div>
+
+      <!-- Charm Picker Modal -->
+      <div id="picker-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="picker-title">
+        <div class="modal-backdrop" data-close-modal></div>
+        <div class="modal-dialog card">
+          <div class="card-title-row">
+            <h2 id="picker-title">Add Charm, Spell, or Evocation</h2>
+            <button class="btn btn-secondary btn-sm" data-close-modal>Close ✕</button>
+          </div>
+          <div class="picker-filters">
+            <select id="picker-source-select" class="select"></select>
+            <select id="picker-group-select" class="select">
+              <option value="ALL">All Groups</option>
+            </select>
+            <select id="picker-essence-select" class="select">
+              <option value="ALL">Any Essence</option>
+              <option value="1">Essence 1</option>
+              <option value="2">Essence 2</option>
+              <option value="3">Essence 3</option>
+              <option value="4">Essence 4</option>
+              <option value="5">Essence 5+</option>
+            </select>
+            <input type="search" id="picker-search" class="input" placeholder="Search name, keyword, or text..." />
+          </div>
+          <div id="picker-count" class="muted small" style="margin-bottom:0.5rem;"></div>
+          <div id="picker-results" class="picker-results"></div>
+        </div>
+      </div>
+    `;
+
+    this.bindEvents();
+  }
+
+  renderBudgetBarInner(b) {
+    const pill = (label, spent, target, extra = "") => {
+      let cls = "budget-pill";
+      if (target > 0) {
+        if (spent === target) cls += " ok";
+        else if (spent > target) cls += " over";
+      }
+      return `<div class="${cls}">
+        <span class="bp-label">${label}</span>
+        <span class="bp-val">${spent} / ${target}${extra}</span>
+      </div>`;
+    };
+
+    const attrText = b.attributes
+      .map((a) => `${a.groupName.slice(0, 4)} ${a.spent}/${a.target}`)
+      .join(" · ");
+    const attrOver = b.attributes.some((a) => a.over > 0);
+    const attrExact = b.attributes.every((a) => a.spent === a.target);
+
+    return `
+      <div class="budget-preset-tag">
+        <strong>${escapeHtml(b.presetName)}</strong>
+        <span class="muted small">Freeform Tracker</span>
+      </div>
+      <div class="budget-pills">
+        <div class="budget-pill ${attrOver ? "over" : attrExact ? "ok" : ""}">
+          <span class="bp-label">Attributes (P/S/T)</span>
+          <span class="bp-val">${attrText}</span>
+        </div>
+        ${pill("Abilities", b.abilities.spent, b.abilities.target)}
+        ${pill(b.isAttrSplat ? "Caste Attr" : "Caste", b.caste.spent, b.caste.target)}
+        ${pill(b.isAttrSplat ? "Fav Attr" : "Favored", b.favored.spent, b.favored.target)}
+        ${pill("Merits", b.merits.spent, b.merits.target)}
+        ${pill("Specialties", b.specialties.spent, b.specialties.target)}
+        ${pill("Charms", b.charms.spent, b.charms.target)}
+        ${b.excellencies.target > 0 ? pill("Excellencies", b.excellencies.spent, b.excellencies.target) : ""}
+        ${pill("Est. BP", b.bonusPoints.spent, b.bonusPoints.target)}
+      </div>
+    `;
+  }
+
+  renderDerivedStripInner(d) {
+    return `
+      <div class="derived-item"><span>Personal Motes</span><strong>${d.personalMax}</strong></div>
+      <div class="derived-item"><span>Peripheral Motes</span><strong>${d.peripheralMax}</strong></div>
+      <div class="derived-item"><span>Parry</span><strong>${d.parry}</strong></div>
+      <div class="derived-item"><span>Evasion</span><strong>${d.evasion}</strong></div>
+      <div class="derived-item"><span>Resolve</span><strong>${d.resolve}</strong></div>
+      <div class="derived-item"><span>Guile</span><strong>${d.guile}</strong></div>
+      <div class="derived-item"><span>Nat. Soak</span><strong>${d.naturalSoak}</strong></div>
+      <div class="derived-item"><span>Health Levels</span><strong>${d.healthLevels.length}</strong></div>
+    `;
+  }
+
+  renderTraitRow(kind, name, rating, tag, showCF, minDots, maxDots, isCasteHint = false, isSupernal = false) {
+    const dotsHtml = [];
+    for (let i = 1; i <= maxDots; i++) {
+      const filled = i <= rating;
+      dotsHtml.push(
+        `<button type="button" class="dot-btn ${filled ? "filled" : ""}" data-dot-kind="${kind}" data-dot-name="${escapeHtml(name)}" data-dot-val="${i}" title="Set ${escapeHtml(name)} to ${i}" aria-label="${escapeHtml(name)} ${i}"></button>`
+      );
+    }
+
+    const cfHtml = showCF
+      ? `<div class="cf-group">
+          <button type="button" class="cf-btn ${tag === "caste" ? "active-caste" : ""} ${isCasteHint && tag !== "caste" ? "hint-caste" : ""}" data-tag-kind="${kind}" data-tag-name="${escapeHtml(name)}" data-tag-val="caste" title="Toggle Caste">C</button>
+          <button type="button" class="cf-btn ${tag === "favored" ? "active-favored" : ""}" data-tag-kind="${kind}" data-tag-name="${escapeHtml(name)}" data-tag-val="favored" title="Toggle Favored">F</button>
+        </div>`
+      : "";
+
+    return `
+      <div class="trait-row ${isSupernal ? "is-supernal" : ""}">
+        <div class="trait-label">
+          ${cfHtml}
+          <span class="trait-name">${escapeHtml(name)}${isSupernal ? ' <span class="supernal-star" title="Supernal Ability">★</span>' : ""}</span>
+        </div>
+        <div class="dot-track" data-min="${minDots}">
+          ${dotsHtml.join("")}
+        </div>
+      </div>
+    `;
+  }
+
+  renderCustomAbilitiesList() {
+    const list = this.character.customAbilities || [];
+    if (!list.length) {
+      return `<div class="muted small">None added (use for Craft disciplines, specific Martial Arts styles, etc.).</div>`;
+    }
+    return list
+      .map((ca) => {
+        const dots = [1, 2, 3, 4, 5]
+          .map(
+            (i) =>
+              `<button type="button" class="dot-btn ${i <= ca.rating ? "filled" : ""}" data-ca-dot="${escapeHtml(ca.id)}" data-val="${i}"></button>`
+          )
+          .join("");
+        return `
+          <div class="mini-row">
+            <div class="cf-group">
+              <button type="button" class="cf-btn ${ca.tag === "caste" ? "active-caste" : ""}" data-ca-tag="${escapeHtml(ca.id)}" data-val="caste">C</button>
+              <button type="button" class="cf-btn ${ca.tag === "favored" ? "active-favored" : ""}" data-ca-tag="${escapeHtml(ca.id)}" data-val="favored">F</button>
+            </div>
+            <input type="text" class="input input-sm" data-ca-name="${escapeHtml(ca.id)}" value="${escapeHtml(ca.name)}" placeholder="e.g., Craft (Weaponsmithing)" />
+            <div class="dot-track">${dots}</div>
+            <button type="button" class="btn btn-danger btn-sm" data-ca-del="${escapeHtml(ca.id)}">✕</button>
+          </div>
+        `;
+      })
+      .join("");
+  }
+
+  renderMeritsList() {
+    const list = this.character.merits || [];
+    if (!list.length) return `<div class="muted small">No Merits added yet.</div>`;
+    return list
+      .map((m) => {
+        const dots = [1, 2, 3, 4, 5]
+          .map(
+            (i) =>
+              `<button type="button" class="dot-btn ${i <= m.rating ? "filled" : ""}" data-merit-dot="${escapeHtml(m.id)}" data-val="${i}"></button>`
+          )
+          .join("");
+        return `
+          <div class="mini-row mini-row-stack">
+            <div class="mini-row-top">
+              <input type="text" class="input input-sm" data-merit-name="${escapeHtml(m.id)}" value="${escapeHtml(m.name)}" placeholder="Merit name (e.g., Artifact)" />
+              <div class="dot-track">${dots}</div>
+              <button type="button" class="btn btn-danger btn-sm" data-merit-del="${escapeHtml(m.id)}">✕</button>
+            </div>
+            <input type="text" class="input input-sm" data-merit-notes="${escapeHtml(m.id)}" value="${escapeHtml(m.notes || "")}" placeholder="Details / notes (optional)" />
+          </div>
+        `;
+      })
+      .join("");
+  }
+
+  renderSpecialtiesList() {
+    const list = this.character.specialties || [];
+    if (!list.length) return `<div class="muted small">No Specialties added yet.</div>`;
+    return list
+      .map(
+        (sp) => `
+        <div class="mini-row">
+          <select class="select input-sm" data-spec-ability="${escapeHtml(sp.id)}">
+            ${STANDARD_ABILITIES.map(
+              (ab) => `<option value="${escapeHtml(ab)}" ${ab === sp.ability ? "selected" : ""}>${escapeHtml(ab)}</option>`
+            ).join("")}
+          </select>
+          <input type="text" class="input input-sm" data-spec-name="${escapeHtml(sp.id)}" value="${escapeHtml(sp.name)}" placeholder="Specialty (e.g., Daiklaves)" />
+          <button type="button" class="btn btn-danger btn-sm" data-spec-del="${escapeHtml(sp.id)}">✕</button>
+        </div>
+      `
+      )
+      .join("");
+  }
+
+  renderIntimaciesList() {
+    const list = this.character.intimacies || [];
+    if (!list.length) return `<div class="muted small">No Intimacies added yet.</div>`;
+    return list
+      .map(
+        (it) => `
+        <div class="mini-row mini-row-stack">
+          <div class="mini-row-top">
+            <select class="select input-sm" data-int-intensity="${escapeHtml(it.id)}">
+              ${["Defining", "Major", "Minor"]
+                .map((lvl) => `<option value="${lvl}" ${lvl === it.intensity ? "selected" : ""}>${lvl}</option>`)
+                .join("")}
+            </select>
+            <select class="select input-sm" data-int-type="${escapeHtml(it.id)}">
+              ${["Tie", "Principle"]
+                .map((t) => `<option value="${t}" ${t === it.type ? "selected" : ""}>${t}</option>`)
+                .join("")}
+            </select>
+            <button type="button" class="btn btn-danger btn-sm" data-int-del="${escapeHtml(it.id)}">✕</button>
+          </div>
+          <input type="text" class="input input-sm" data-int-text="${escapeHtml(it.id)}" value="${escapeHtml(it.text)}" placeholder="e.g., My Circle (Fierce Loyalty)" />
+        </div>
+      `
+      )
+      .join("");
+  }
+
+  renderSheetCharmsList() {
+    const list = this.character.charms || [];
+    if (!list.length) {
+      return `<div class="empty-state">No Charms, Spells, or Evocations added yet. Click <strong>+ Pick from Database</strong> above.</div>`;
+    }
+
+    return list
+      .map((ch) => {
+        const minsParts = [];
+        if (ch.mins?.trait !== null && ch.mins?.trait !== undefined) minsParts.push(`${ch.group} ${ch.mins.trait}`);
+        if (ch.mins?.essence !== null && ch.mins?.essence !== undefined) minsParts.push(`Ess ${ch.mins.essence}`);
+        const check = checkCharmMinimums(ch, this.character, this.splatData);
+
+        const kwHtml = (ch.keywords || [])
+          .map((k) => `<span class="keyword-pill">${escapeHtml(k)}</span>`)
+          .join("");
+
+        return `
+          <article class="entry-card">
+            <div class="entry-head">
+              <div style="display:flex; align-items:center; gap:0.5rem; flex-wrap:wrap;">
+                <h3 class="entry-title">${escapeHtml(ch.name)}</h3>
+                <span class="entry-group-pill">${escapeHtml(ch.group)}</span>
+                <span class="min-badge ${check.met ? "met" : "unmet"}">${escapeHtml(check.reason)}</span>
+              </div>
+              <button type="button" class="btn btn-danger btn-sm" data-remove-charm="${escapeHtml(ch.uid)}">Remove</button>
+            </div>
+            <div class="entry-meta">
+              ${ch.cost ? `<span><strong>Cost:</strong> ${escapeHtml(ch.cost)}</span>` : ""}
+              ${ch.type ? `<span><strong>Type:</strong> ${escapeHtml(ch.type)}</span>` : ""}
+              ${ch.duration ? `<span><strong>Duration:</strong> ${escapeHtml(ch.duration)}</span>` : ""}
+              ${minsParts.length ? `<span><strong>Mins:</strong> ${escapeHtml(minsParts.join(", "))}</span>` : ""}
+              ${ch.prerequisites?.length ? `<span><strong>Prereqs:</strong> ${escapeHtml(ch.prerequisites.join(", "))}</span>` : ""}
+              ${ch.page ? `<span><strong>Ref:</strong> ${escapeHtml(ch.page)}</span>` : ""}
+            </div>
+            ${kwHtml ? `<div class="keyword-row">${kwHtml}</div>` : ""}
+            ${ch.description ? `<p class="entry-desc">${escapeHtml(ch.description)}</p>` : ""}
+          </article>
+        `;
+      })
+      .join("");
+  }
+
+  // ---- Lightweight partial update for budget bar & derived stats ----
+  updateLiveCounters() {
+    const budget = computeChargenBudget(this.character, this.splatData);
+    const derived = computeDerivedStats(this.character, this.splatData);
+    const bar = this.root.querySelector("#chargen-budget-bar");
+    if (bar) bar.innerHTML = this.renderBudgetBarInner(budget);
+    const strip = this.root.querySelector("#derived-strip");
+    if (strip) strip.innerHTML = this.renderDerivedStripInner(derived);
+
+    for (const [groupName, attrs] of Object.entries(ATTRIBUTE_GROUPS)) {
+      const spent = attrs.reduce((s, a) => s + Math.max(0, (this.character.attributes[a] || 1) - 1), 0);
+      const el = this.root.querySelector(`[data-attr-group-spent="${groupName}"]`);
+      if (el) el.textContent = `+${spent} dots`;
+    }
+  }
+
+  // ---- Event Wiring ----
+  bindEvents() {
+    const c = this.character;
+
+    // Character Switcher & Persistence
+    this.root.querySelector("#char-select")?.addEventListener("change", async (e) => {
+      const found = this.characters.find((ch) => ch.id === e.target.value);
+      if (found) await this.loadCharacter(found);
+    });
+
+    this.root.querySelector("#btn-new-char")?.addEventListener("click", async () => {
+      await this.createNewCharacter(c.splatKey);
+      this.showToast("Created new character.");
+    });
+
+    this.root.querySelector("#btn-export-char")?.addEventListener("click", () => {
+      const blob = new Blob([JSON.stringify(this.character, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      const safeName = (this.character.name || "character").toLowerCase().replace(/[^a-z0-9]+/g, "-");
+      a.href = url;
+      a.download = `${safeName}.exalted3e.json`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      this.showToast("Exported character JSON.");
+    });
+
+    const importInput = this.root.querySelector("#char-import-input");
+    this.root.querySelector("#btn-import-char")?.addEventListener("click", () => importInput?.click());
+    importInput?.addEventListener("change", async () => {
+      const file = importInput.files?.[0];
+      if (!file) return;
+      try {
+        const parsed = JSON.parse(await file.text());
+        const imported = normalizeCharacter(parsed);
+        imported.id = makeId("char"); // avoid clobbering existing
+        await saveCharacter(imported);
+        this.characters.unshift(imported);
+        await this.loadCharacter(imported);
+        this.showToast(`Imported "${imported.name}".`);
+      } catch (err) {
+        this.showToast(`Import failed: ${err.message}`, true);
+      }
+      importInput.value = "";
+    });
+
+    this.root.querySelector("#btn-delete-char")?.addEventListener("click", async () => {
+      if (!confirm(`Delete "${this.character.name}" from browser storage?`)) return;
+      await deleteCharacter(this.character.id);
+      this.characters = this.characters.filter((ch) => ch.id !== this.character.id);
+      if (this.characters.length > 0) {
+        await this.loadCharacter(this.characters[0]);
+      } else {
+        await this.createNewCharacter();
+      }
+      this.showToast("Character deleted.");
+    });
+
+    // Identity fields
+    this.root.querySelectorAll("[data-field]").forEach((input) => {
+      input.addEventListener("input", () => {
+        this.character[input.dataset.field] = input.value;
+        if (input.dataset.field === "name") {
+          const opt = this.root.querySelector(`#char-select option[value="${this.character.id}"]`);
+          if (opt) opt.textContent = `${input.value || "Unnamed"} (${this.character.splatName || this.character.splatId})`;
+        }
+        this.scheduleSave();
+      });
+    });
+
+    // Splat change
+    this.root.querySelector("#sheet-splat-select")?.addEventListener("change", async (e) => {
+      const { src, data } = await this.resolveSplatData(e.target.value, "");
+      if (!src) return;
+      this.character.splatKey = src.sourceKey;
+      this.character.splatId = data?.id || src.id;
+      this.character.splatName = data?.name || src.name;
+      this.splatData = data;
+      const firstPreset = data?.chargenPresets?.[0];
+      this.character.presetId = firstPreset?.id || "default";
+      const firstCaste = Object.keys(data?.exaltTypeInfo?.castes || {})[0] || "";
+      this.character.caste = firstCaste;
+      if (data?.exaltTypeInfo?.startingEssence && this.character.essence < data.exaltTypeInfo.startingEssence) {
+        this.character.essence = data.exaltTypeInfo.startingEssence;
+      }
+      this.scheduleSave();
+      this.render();
+    });
+
+    // Preset change
+    this.root.querySelector("#sheet-preset-select")?.addEventListener("change", (e) => {
+      this.character.presetId = e.target.value;
+      this.updateLiveCounters();
+      this.scheduleSave();
+    });
+
+    // Caste change
+    this.root.querySelector("#sheet-caste-select")?.addEventListener("change", (e) => {
+      this.character.caste = e.target.value;
+      this.scheduleSave();
+      this.render();
+    });
+
+    // Supernal change
+    this.root.querySelector("#sheet-supernal-select")?.addEventListener("change", (e) => {
+      this.character.supernalAbility = e.target.value;
+      this.scheduleSave();
+      this.render();
+    });
+
+    // Essence / Willpower steppers
+    this.root.querySelectorAll("[data-step]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const field = btn.dataset.step;
+        const delta = Number(btn.dataset.delta);
+        const min = field === "essence" ? 1 : 1;
+        const max = field === "essence" ? 5 : 10;
+        const next = Math.max(min, Math.min(max, (Number(this.character[field]) || min) + delta));
+        this.character[field] = next;
+        this.scheduleSave();
+        this.render();
+      });
+    });
+
+    // Attribute & Ability dots (click active dot to toggle down by 1 if at current rating)
+    this.root.querySelectorAll("[data-dot-kind]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const kind = btn.dataset.dotKind;
+        const name = btn.dataset.dotName;
+        const val = Number(btn.dataset.dotVal);
+        const min = kind === "attribute" ? 1 : 0;
+        const map = kind === "attribute" ? this.character.attributes : this.character.abilities;
+        const current = map[name] ?? min;
+        map[name] = current === val ? Math.max(min, val - 1) : val;
+
+        // Update dots in this row without full re-render
+        const track = btn.closest(".dot-track");
+        track.querySelectorAll(".dot-btn").forEach((d) => {
+          d.classList.toggle("filled", Number(d.dataset.dotVal) <= map[name]);
+        });
+        this.updateLiveCounters();
+        this.scheduleSave();
+      });
+    });
+
+    // Caste / Favored tags
+    this.root.querySelectorAll("[data-tag-kind]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const kind = btn.dataset.tagKind;
+        const name = btn.dataset.tagName;
+        const val = btn.dataset.tagVal;
+        const tagMap = kind === "attribute" ? this.character.attributeTags : this.character.abilityTags;
+        tagMap[name] = tagMap[name] === val ? "" : val;
+        this.scheduleSave();
+        this.render();
+      });
+    });
+
+    // Sub-abilities
+    this.root.querySelector("#btn-add-custom-ability")?.addEventListener("click", () => {
+      this.character.customAbilities.push({ id: makeId("ca"), name: "", rating: 1, tag: "" });
+      this.scheduleSave();
+      this.render();
+    });
+    this.root.querySelectorAll("[data-ca-name]").forEach((el) => {
+      el.addEventListener("input", () => {
+        const item = this.character.customAbilities.find((x) => x.id === el.dataset.caName);
+        if (item) {
+          item.name = el.value;
+          this.scheduleSave();
+        }
+      });
+    });
+    this.root.querySelectorAll("[data-ca-dot]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const item = this.character.customAbilities.find((x) => x.id === btn.dataset.caDot);
+        if (!item) return;
+        const val = Number(btn.dataset.val);
+        item.rating = item.rating === val ? val - 1 : val;
+        this.scheduleSave();
+        this.render();
+      });
+    });
+    this.root.querySelectorAll("[data-ca-tag]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const item = this.character.customAbilities.find((x) => x.id === btn.dataset.caTag);
+        if (!item) return;
+        const val = btn.dataset.val;
+        item.tag = item.tag === val ? "" : val;
+        this.scheduleSave();
+        this.render();
+      });
+    });
+    this.root.querySelectorAll("[data-ca-del]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        this.character.customAbilities = this.character.customAbilities.filter((x) => x.id !== btn.dataset.caDel);
+        this.scheduleSave();
+        this.render();
+      });
+    });
+
+    // Merits
+    this.root.querySelector("#btn-add-merit")?.addEventListener("click", () => {
+      this.character.merits.push({ id: makeId("merit"), name: "", rating: 1, notes: "" });
+      this.scheduleSave();
+      this.render();
+    });
+    this.root.querySelectorAll("[data-merit-name]").forEach((el) => {
+      el.addEventListener("input", () => {
+        const m = this.character.merits.find((x) => x.id === el.dataset.meritName);
+        if (m) { m.name = el.value; this.scheduleSave(); }
+      });
+    });
+    this.root.querySelectorAll("[data-merit-notes]").forEach((el) => {
+      el.addEventListener("input", () => {
+        const m = this.character.merits.find((x) => x.id === el.dataset.meritNotes);
+        if (m) { m.notes = el.value; this.scheduleSave(); }
+      });
+    });
+    this.root.querySelectorAll("[data-merit-dot]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const m = this.character.merits.find((x) => x.id === btn.dataset.meritDot);
+        if (!m) return;
+        const val = Number(btn.dataset.val);
+        m.rating = m.rating === val ? Math.max(1, val - 1) : val;
+        this.scheduleSave();
+        this.render();
+      });
+    });
+    this.root.querySelectorAll("[data-merit-del]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        this.character.merits = this.character.merits.filter((x) => x.id !== btn.dataset.meritDel);
+        this.scheduleSave();
+        this.render();
+      });
+    });
+
+    // Specialties
+    this.root.querySelector("#btn-add-specialty")?.addEventListener("click", () => {
+      this.character.specialties.push({ id: makeId("spec"), ability: "Melee", name: "" });
+      this.scheduleSave();
+      this.render();
+    });
+    this.root.querySelectorAll("[data-spec-ability]").forEach((el) => {
+      el.addEventListener("change", () => {
+        const s = this.character.specialties.find((x) => x.id === el.dataset.specAbility);
+        if (s) { s.ability = el.value; this.scheduleSave(); }
+      });
+    });
+    this.root.querySelectorAll("[data-spec-name]").forEach((el) => {
+      el.addEventListener("input", () => {
+        const s = this.character.specialties.find((x) => x.id === el.dataset.specName);
+        if (s) { s.name = el.value; this.scheduleSave(); }
+      });
+    });
+    this.root.querySelectorAll("[data-spec-del]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        this.character.specialties = this.character.specialties.filter((x) => x.id !== btn.dataset.specDel);
+        this.scheduleSave();
+        this.render();
+      });
+    });
+
+    // Intimacies
+    this.root.querySelector("#btn-add-intimacy")?.addEventListener("click", () => {
+      this.character.intimacies.push({ id: makeId("int"), intensity: "Major", type: "Tie", text: "" });
+      this.scheduleSave();
+      this.render();
+    });
+    this.root.querySelectorAll("[data-int-intensity]").forEach((el) => {
+      el.addEventListener("change", () => {
+        const it = this.character.intimacies.find((x) => x.id === el.dataset.intIntensity);
+        if (it) { it.intensity = el.value; this.scheduleSave(); }
+      });
+    });
+    this.root.querySelectorAll("[data-int-type]").forEach((el) => {
+      el.addEventListener("change", () => {
+        const it = this.character.intimacies.find((x) => x.id === el.dataset.intType);
+        if (it) { it.type = el.value; this.scheduleSave(); }
+      });
+    });
+    this.root.querySelectorAll("[data-int-text]").forEach((el) => {
+      el.addEventListener("input", () => {
+        const it = this.character.intimacies.find((x) => x.id === el.dataset.intText);
+        if (it) { it.text = el.value; this.scheduleSave(); }
+      });
+    });
+    this.root.querySelectorAll("[data-int-del]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        this.character.intimacies = this.character.intimacies.filter((x) => x.id !== btn.dataset.intDel);
+        this.scheduleSave();
+        this.render();
+      });
+    });
+
+    // Remove charm from sheet
+    this.root.querySelectorAll("[data-remove-charm]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        this.character.charms = this.character.charms.filter((ch) => ch.uid !== btn.dataset.removeCharm);
+        this.scheduleSave();
+        this.render();
+      });
+    });
+
+    // Ad-hoc custom charm entry
+    this.root.querySelector("#btn-add-custom-charm")?.addEventListener("click", () => {
+      const name = prompt("Charm / Spell / Evocation name:");
+      if (!name || !name.trim()) return;
+      const group = prompt("Ability / Style / Artifact / Circle:", "Universal") || "Universal";
+      const cost = prompt("Cost (e.g., 3m, 1wp):", "—") || "—";
+      const desc = prompt("Short description (optional):", "") || "";
+      this.character.charms.push({
+        uid: makeId("ch"),
+        id: makeId("custom"),
+        name: name.trim(),
+        group: group.trim(),
+        sourceName: "Ad-Hoc",
+        category: "custom",
+        cost: cost.trim(),
+        type: "",
+        keywords: [],
+        duration: "",
+        mins: { trait: null, essence: null },
+        prerequisites: [],
+        page: "",
+        description: desc.trim(),
+        formsOrAlternates: [],
+        isExcellency: false,
+      });
+      this.scheduleSave();
+      this.render();
+      this.showToast(`Added "${name.trim()}".`);
+    });
+
+    // Notes
+    this.root.querySelector("#sheet-notes")?.addEventListener("input", (e) => {
+      this.character.notes = e.target.value;
+      this.scheduleSave();
+    });
+
+    // Picker Modal
+    this.root.querySelector("#btn-open-picker")?.addEventListener("click", () => this.openPickerModal());
+    this.root.querySelectorAll("[data-close-modal]").forEach((el) => {
+      el.addEventListener("click", () => {
+        this.root.querySelector("#picker-modal")?.classList.add("hidden");
+      });
+    });
+
+    this.root.querySelector("#picker-source-select")?.addEventListener("change", (e) => {
+      const src = this.getAllPickerSources().find((s) => s.sourceKey === e.target.value);
+      if (src) this.loadPickerSource(src);
+    });
+    this.root.querySelector("#picker-group-select")?.addEventListener("change", () => this.filterPicker());
+    this.root.querySelector("#picker-essence-select")?.addEventListener("change", () => this.filterPicker());
+    this.root.querySelector("#picker-search")?.addEventListener("input", () => this.filterPicker());
+  }
+
+  // ---- Charm Picker Modal ----
+  async openPickerModal() {
+    const modal = this.root.querySelector("#picker-modal");
+    const srcSelect = this.root.querySelector("#picker-source-select");
+    const sources = this.getAllPickerSources();
+
+    srcSelect.innerHTML = sources
+      .map(
+        (s) =>
+          `<option value="${escapeHtml(s.sourceKey)}">${escapeHtml(s.name)} (${escapeHtml(CATEGORY_LABELS[s.category] || s.category)})${s.isCustom ? " ★" : ""}</option>`
+      )
+      .join("");
+
+    // Default to character's current splat
+    const defaultSrc =
+      sources.find((s) => s.sourceKey === this.character.splatKey) || sources[0];
+    if (defaultSrc) {
+      srcSelect.value = defaultSrc.sourceKey;
+      modal.classList.remove("hidden");
+      await this.loadPickerSource(defaultSrc);
+    } else {
+      modal.classList.remove("hidden");
+      this.root.querySelector("#picker-results").innerHTML =
+        `<div class="empty-state">No data sources available.</div>`;
+    }
+  }
+
+  async loadPickerSource(src) {
+    this.pickerSource = src;
+    const resultsEl = this.root.querySelector("#picker-results");
+    resultsEl.innerHTML = `<div class="empty-state">Loading ${escapeHtml(src.name)}...</div>`;
+
+    try {
+      const data = await this.dm.loadSource(src);
+      const { entries, groups } = this.dm.extractEntries(data);
+      this.pickerEntries = entries.map((e) => ({
+        ...e,
+        sourceName: src.name,
+        category: data.category,
+      }));
+
+      const groupSelect = this.root.querySelector("#picker-group-select");
+      groupSelect.innerHTML = `<option value="ALL">All Groups (${groups.length})</option>`;
+      for (const g of groups) {
+        const opt = document.createElement("option");
+        opt.value = g;
+        opt.textContent = g;
+        groupSelect.appendChild(opt);
+      }
+
+      this.root.querySelector("#picker-search").value = "";
+      this.root.querySelector("#picker-essence-select").value = "ALL";
+      this.filterPicker();
+    } catch (err) {
+      resultsEl.innerHTML = `<div class="empty-state">Error: ${escapeHtml(err.message)}</div>`;
+    }
+  }
+
+  filterPicker() {
+    const q = (this.root.querySelector("#picker-search")?.value || "").trim().toLowerCase();
+    const grp = this.root.querySelector("#picker-group-select")?.value || "ALL";
+    const ess = this.root.querySelector("#picker-essence-select")?.value || "ALL";
+
+    this.pickerFiltered = this.pickerEntries.filter((entry) => {
+      if (grp !== "ALL" && entry.group !== grp) return false;
+      if (ess !== "ALL") {
+        const eMin = entry.mins?.essence;
+        const target = Number(ess);
+        if (target === 5) {
+          if (!eMin || eMin < 5) return false;
+        } else if (eMin !== target) {
+          return false;
+        }
+      }
+      if (q) {
+        const hay = [
+          entry.name,
+          entry.group,
+          entry.description,
+          (entry.keywords || []).join(" "),
+          (entry.prerequisites || []).join(" "),
+        ]
+          .join(" ")
+          .toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+
+    this.pickerVisible = 50;
+    this.renderPickerResults();
+  }
+
+  renderPickerResults() {
+    const resultsEl = this.root.querySelector("#picker-results");
+    const countEl = this.root.querySelector("#picker-count");
+    const total = this.pickerFiltered.length;
+    countEl.textContent = `Showing ${Math.min(this.pickerVisible, total)} of ${total} entries`;
+
+    if (!total) {
+      resultsEl.innerHTML = `<div class="empty-state">No matching entries.</div>`;
+      return;
+    }
+
+    const slice = this.pickerFiltered.slice(0, this.pickerVisible);
+    const frag = document.createDocumentFragment();
+
+    for (const item of slice) {
+      const existingCount = this.character.charms.filter(
+        (ch) => ch.id === item.id && ch.group === item.group
+      ).length;
+      const check = checkCharmMinimums(item, this.character, this.splatData);
+
+      const row = document.createElement("div");
+      row.className = "picker-item";
+      row.innerHTML = `
+        <div class="picker-item-main">
+          <div class="picker-item-head">
+            <strong>${escapeHtml(item.name)}</strong>
+            <span class="entry-group-pill">${escapeHtml(item.group)}</span>
+            <span class="min-badge ${check.met ? "met" : "unmet"}">${escapeHtml(check.reason)}</span>
+          </div>
+          <div class="muted small">
+            ${item.cost ? `Cost: ${escapeHtml(item.cost)} · ` : ""}
+            ${item.type ? `${escapeHtml(item.type)} · ` : ""}
+            ${item.duration ? `${escapeHtml(item.duration)}` : ""}
+            ${item.prerequisites?.length ? ` · Prereqs: ${escapeHtml(item.prerequisites.join(", "))}` : ""}
+          </div>
+          ${item.description ? `<div class="picker-desc">${escapeHtml(item.description.slice(0, 220))}${item.description.length > 220 ? "…" : ""}</div>` : ""}
+        </div>
+        <button type="button" class="btn btn-primary btn-sm picker-add-btn">
+          ${existingCount > 0 ? `Add Another (${existingCount})` : "+ Add"}
+        </button>
+      `;
+
+      row.querySelector(".picker-add-btn").addEventListener("click", () => {
+        this.character.charms.push({
+          ...item,
+          uid: makeId("ch"),
+          isExcellency: (item.keywords || []).includes("Excellency"),
+        });
+        this.scheduleSave();
+        // Refresh sheet charm list & live counters without closing modal
+        const listEl = this.root.querySelector("#sheet-charms-list");
+        if (listEl) listEl.innerHTML = this.renderSheetCharmsList();
+        const cntEl = this.root.querySelector("#sheet-charm-count");
+        if (cntEl) cntEl.textContent = String(this.character.charms.length);
+        this.root.querySelectorAll("[data-remove-charm]").forEach((b) => {
+          b.addEventListener("click", () => {
+            this.character.charms = this.character.charms.filter((ch) => ch.uid !== b.dataset.removeCharm);
+            this.scheduleSave();
+            this.render();
+          });
+        });
+        this.updateLiveCounters();
+        this.renderPickerResults();
+        this.showToast(`Added "${item.name}".`);
+      });
+
+      frag.appendChild(row);
+    }
+
+    resultsEl.innerHTML = "";
+    resultsEl.appendChild(frag);
+
+    if (this.pickerVisible < total) {
+      const btn = document.createElement("button");
+      btn.className = "btn btn-secondary btn-sm";
+      btn.style.margin = "0.5rem auto";
+      btn.style.display = "block";
+      btn.textContent = `Load More (${total - this.pickerVisible} remaining)`;
+      btn.addEventListener("click", () => {
+        this.pickerVisible += 50;
+        this.renderPickerResults();
+      });
+      resultsEl.appendChild(btn);
+    }
+  }
+}

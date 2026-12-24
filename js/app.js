@@ -3,12 +3,14 @@
  */
 
 import { DataManager, CATEGORY_LABELS } from "./data-manager.js";
+import { SheetController } from "./sheet-ui.js";
 
 const dm = new DataManager();
+let sheetController = null;
 
 const PAGE_SIZE = 60;
 const state = {
-  activeTab: "database",
+  activeTab: "sheet",
   activeSource: null,
   activePackData: null,
   allEntries: [],
@@ -179,6 +181,7 @@ function renderDataManagerLists() {
         }
         renderSourceLists();
         renderDataManagerLists();
+        sheetController?.refreshAvailableSources();
         showToast(`Deleted "${src.name}".`);
       });
 
@@ -455,6 +458,7 @@ async function handleFiles(files) {
 
   renderSourceLists();
   renderDataManagerLists();
+  sheetController?.refreshAvailableSources();
 
   uploadStatus.classList.remove("hidden", "success", "error");
   if (errors.length) {
@@ -525,6 +529,7 @@ btnClearCustom.addEventListener("click", async () => {
   await dm.wipeCustomPacks();
   renderSourceLists();
   renderDataManagerLists();
+  sheetController?.refreshAvailableSources();
   showToast("Cleared all custom packs.");
 });
 
@@ -545,6 +550,13 @@ document.querySelectorAll("[data-template]").forEach((btn) => {
   }
   renderSourceLists();
   renderDataManagerLists();
+
+  // Initialize Phase 3 Character Sheet
+  sheetController = new SheetController(dm, {
+    showToast,
+    onCharacterChange: () => {},
+  });
+  await sheetController.init();
 
   // Auto-select first available source
   const first =

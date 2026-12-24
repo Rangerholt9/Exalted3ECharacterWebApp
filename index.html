@@ -17,13 +17,13 @@
     </div>
 
     <nav class="main-nav" role="tablist" aria-label="Primary sections">
-      <button class="nav-tab" data-tab="sheet" role="tab" aria-selected="false">
+      <button class="nav-tab active" data-tab="sheet" role="tab" aria-selected="true">
         Character Sheet
       </button>
       <button class="nav-tab" data-tab="combat" role="tab" aria-selected="false">
         Combat &amp; Motes
       </button>
-      <button class="nav-tab active" data-tab="database" role="tab" aria-selected="true">
+      <button class="nav-tab" data-tab="database" role="tab" aria-selected="false">
         Database
       </button>
       <button class="nav-tab" data-tab="data-manager" role="tab" aria-selected="false">
@@ -40,7 +40,7 @@
 
   <main class="app-main">
     <!-- TAB 1: CHARACTER SHEET (Phase 3) -->
-    <section id="tab-sheet" class="tab-panel" role="tabpanel">
+    <section id="tab-sheet" class="tab-panel active" role="tabpanel">
       <div class="placeholder-card">
         <h2>Character Sheet (Phase 3)</h2>
         <p>Freeform character creation with live chargen budget tracking, Attributes, Abilities, Merits, Specialties, and Charm picker will plug in here.</p>
@@ -57,7 +57,7 @@
     </section>
 
     <!-- TAB 3: DATABASE BROWSER (Phase 2) -->
-    <section id="tab-database" class="tab-panel active" role="tabpanel">
+    <section id="tab-database" class="tab-panel" role="tabpanel">
       <div class="db-layout">
         <aside class="db-sidebar card">
           <h3>Sources</h3>
