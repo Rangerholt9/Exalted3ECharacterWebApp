@@ -373,9 +373,224 @@ export function computeDerivedStats(character, splatData) {
   };
 }
 
+const ELEMENT_TOKENS = new Set(["air", "earth", "fire", "water", "wood"]);
+const PARENT_PREFIX_PATTERN =
+  "sidereal martial arts|sidereal martial art|sidereal ma|martial arts|martial art|sma|ma|" +
+  "craft|lore|performance|occult|presence|socialize|brawl|melee|athletics|medicine|" +
+  "survival|investigation|bureaucracy|war|sail|ride|linguistics";
+
+function normalizeTraitText(str) {
+  return String(str || "")
+    .toLowerCase()
+    .replace(/[\u2018\u2019\u02bc]/g, "'")
+    .replace(/[\u2010-\u2015]/g, "-")
+    .replace(/\bsepulchur\b/g, "sepulcher")
+    .replace(/\bdefence\b/g, "defense")
+    .replace(/\boffence\b/g, "offense")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function normalizeParentPrefix(rawPrefix) {
+  const p = String(rawPrefix || "").replace(/[-_]/g, " ").replace(/\s+/g, " ").trim();
+  if (/^(martial arts|martial art|ma|sma|sidereal martial arts|sidereal martial art|sidereal ma)$/.test(p)) {
+    return "martial arts";
+  }
+  return p;
+}
+
+function parseAbilityName(rawName) {
+  const norm = normalizeTraitText(rawName);
+  if (!norm) return { full: "", core: "", tokens: [], parentPrefix: "", raw: "" };
+
+  let working = norm;
+  let parentPrefix = "";
+
+  const parenMatch = working.match(/^([a-z\s\-]+?)\s*\(([^)]+)\)\s*$/);
+  let sepMatch = null;
+  if (!parenMatch) {
+    sepMatch = working.match(new RegExp(`^(${PARENT_PREFIX_PATTERN})(?:\\s*:\\s*|\\s+-\\s+)(.+)$`, "i"));
+  }
+  if (!parenMatch && !sepMatch) {
+    sepMatch = working.match(/^(sidereal martial arts?|sidereal ma|martial arts?|sma|ma)\s+(.+)$/i);
+  }
+
+  if (parenMatch) {
+    const outer = parenMatch[1].trim();
+    const inner = parenMatch[2].trim();
+    const outerNorm = normalizeParentPrefix(outer);
+    const innerNorm = normalizeParentPrefix(inner);
+    if (innerNorm === "martial arts" && outerNorm !== "martial arts") {
+      // Handle reversed form like "Devil-Prince Sword (Martial Arts)"
+      parentPrefix = "martial arts";
+      working = outer;
+    } else {
+      parentPrefix = outerNorm;
+      working = inner;
+    }
+  } else if (sepMatch) {
+    parentPrefix = normalizeParentPrefix(sepMatch[1]);
+    working = sepMatch[2].trim();
+  }
+
+  const cleanWords = (w) =>
+    w
+      .replace(/['"`.,:;!?()\[\]]/g, "")
+      .replace(/[-_]/g, " ");
+
+  const stripped = cleanWords(working)
+    .replace(/\bstyle\b/g, " ")
+    .replace(/\bmartial arts?\b/g, " ")
+    .replace(/\bsidereal\b/g, " ")
+    .replace(/\bma\b/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+
+  const fallback = cleanWords(working).replace(/\s+/g, " ").trim();
+  const effective = stripped || fallback;
+
+  const full = norm.replace(/[^a-z0-9]+/g, "");
+  const core = effective.replace(/[^a-z0-9]+/g, "");
+  const tokens = effective ? effective.split(" ").filter(Boolean) : [];
+
+  return { full, core, tokens, parentPrefix, raw: norm };
+}
+
+function singularizeToken(tok) {
+  return tok.length >= 4 && tok.endsWith("s") && !tok.endsWith("ss") ? tok.slice(0, -1) : tok;
+}
+
+function levenshtein(a, b) {
+  if (a === b) return 0;
+  if (!a.length) return b.length;
+  if (!b.length) return a.length;
+  let prev = Array.from({ length: b.length + 1 }, (_, i) => i);
+  for (let i = 1; i <= a.length; i++) {
+    const curr = [i];
+    for (let j = 1; j <= b.length; j++) {
+      const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+      curr[j] = Math.min(prev[j] + 1, curr[j - 1] + 1, prev[j - 1] + cost);
+    }
+    prev = curr;
+  }
+  return prev[b.length];
+}
+
+function hasConflictingElements(tokensA, tokensB) {
+  const elemsA = tokensA.filter((t) => ELEMENT_TOKENS.has(t));
+  const elemsB = tokensB.filter((t) => ELEMENT_TOKENS.has(t));
+  if (!elemsA.length || !elemsB.length) return false;
+  return !elemsA.some((e) => elemsB.includes(e));
+}
+
+function tokenSimilar(a, b) {
+  if (a === b || singularizeToken(a) === singularizeToken(b)) return true;
+  const maxLen = Math.max(a.length, b.length);
+  if (maxLen <= 4) return false;
+  const dist = levenshtein(a, b);
+  return maxLen <= 7 ? dist <= 1 : dist <= 2;
+}
+
+/**
+ * Scores how closely a custom Sub-Ability name matches a Charm's group/trait requirement.
+ * Returns 0 if unrelated, or a positive specificity score (higher = closer match).
+ */
+function scoreSubAbilityMatch(subName, targetGroup, isMartialArt = false) {
+  if (!subName || !subName.trim() || !targetGroup || !targetGroup.trim()) return 0;
+
+  const sub = parseAbilityName(subName);
+  const tgt = parseAbilityName(targetGroup);
+  if (!sub.full || !tgt.full) return 0;
+
+  // 1. Exact full compact match (e.g., "Devil-Prince Sword" === "Devil-Prince Sword")
+  if (sub.full === tgt.full) return 100;
+
+  // Guard mismatched parent prefixes (e.g., "Craft (Snake)" must not match "Snake Style")
+  if (sub.parentPrefix) {
+    if (isMartialArt && sub.parentPrefix !== "martial arts") return 0;
+    if (tgt.parentPrefix && sub.parentPrefix !== tgt.parentPrefix) return 0;
+  }
+  if (tgt.parentPrefix && sub.parentPrefix && tgt.parentPrefix !== sub.parentPrefix) return 0;
+
+  // 2. Exact core match (handles "Style", "Martial Arts (...)", "MA: ...", hyphens, apostrophes, spelling)
+  if (sub.core && tgt.core && sub.core === tgt.core) return 95;
+
+  // 3. Singular/plural core token match (e.g., "Ebon Shadows" vs "Ebon Shadow Style")
+  if (
+    sub.tokens.length > 0 &&
+    sub.tokens.length === tgt.tokens.length &&
+    sub.tokens.every((t, idx) => singularizeToken(t) === singularizeToken(tgt.tokens[idx]))
+  ) {
+    return 90;
+  }
+
+  // Reject conflicting element styles (e.g., "Air Dragon" must not match "Fire Dragon")
+  if (hasConflictingElements(sub.tokens, tgt.tokens)) return 0;
+
+  // 4. Token-prefix match for shortened multi-word names (e.g., "Single Point" -> "Single Point Shining Into the Void")
+  const [shorter, longer] =
+    sub.tokens.length <= tgt.tokens.length ? [sub.tokens, tgt.tokens] : [tgt.tokens, sub.tokens];
+  if (shorter.length >= 2 && shorter.every((t, idx) => tokenSimilar(t, longer[idx]))) {
+    return 80;
+  }
+
+  // 5. Strict whole-string typo tolerance (e.g., "Devil-Prnce Sword" -> "Devil-Prince Sword")
+  const maxLen = Math.max(sub.core.length, tgt.core.length);
+  if (maxLen >= 7 && sub.core.length >= 5 && tgt.core.length >= 5) {
+    const dist = levenshtein(sub.core, tgt.core);
+    if (1 - dist / maxLen >= 0.86) return 70;
+  }
+
+  return 0;
+}
+
+/**
+ * Finds the best-matching custom Sub-Ability for a Charm's trait requirement.
+ * Returns { item, score } or null.
+ */
+export function findMatchingSubAbility(targetGroup, customAbilities, isMartialArt = false) {
+  let best = null;
+  for (const ca of customAbilities || []) {
+    if (!ca || !ca.name || !ca.name.trim()) continue;
+    const score = scoreSubAbilityMatch(ca.name, targetGroup, isMartialArt);
+    if (score <= 0) continue;
+    const rating = Number(ca.rating) || 0;
+    if (
+      !best ||
+      score > best.score ||
+      (score === best.score && rating > (Number(best.item.rating) || 0))
+    ) {
+      best = { item: ca, score };
+    }
+  }
+  return best;
+}
+
+/**
+ * Finds the highest-rated Sub-Ability belonging to a standard parent Ability
+ * (e.g., "Craft (Weaponsmithing)" or "Craft: Air" for "Craft").
+ */
+function findParentSubAbilityMatch(parentAbility, customAbilities) {
+  const targetNorm = normalizeParentPrefix(normalizeTraitText(parentAbility));
+  const targetFull = targetNorm.replace(/[^a-z0-9]+/g, "");
+  let best = null;
+  for (const ca of customAbilities || []) {
+    if (!ca || !ca.name || !ca.name.trim()) continue;
+    const parsed = parseAbilityName(ca.name);
+    const exactMatch = parsed.raw === targetNorm || parsed.full === targetFull;
+    const childMatch = parsed.parentPrefix === targetNorm;
+    if (!exactMatch && !childMatch) continue;
+    const rating = Number(ca.rating) || 0;
+    if (!best || rating > (Number(best.item.rating) || 0)) {
+      best = { item: ca, score: exactMatch ? 100 : 85 };
+    }
+  }
+  return best;
+}
+
 /**
  * Soft check for whether the character meets a Charm/Spell/Evocation's minimums.
- * Never blocks adding—just returns { met: boolean, reason: string }.
+ * Never blocks adding—just returns { met: boolean, isSupernal: boolean, matchedAbility: string|null, reason: string }.
  */
 export function checkCharmMinimums(entry, character, splatData) {
   const essMin = entry.mins?.essence;
@@ -401,20 +616,29 @@ export function checkCharmMinimums(entry, character, splatData) {
     missing.push(`Ess ${essMin}`);
   }
 
+  let matchedAbility = null;
   if (traitMin && traitMin > 0) {
     let charRating = null;
-    if (character.attributes[group] !== undefined) {
-      charRating = character.attributes[group];
-    } else if (character.abilities[group] !== undefined) {
-      charRating = character.abilities[group];
-    } else if (entry.category === "martialArt" || entry.category === "sma") {
-      charRating = character.abilities["Martial Arts"] ?? 0;
+    const isMartialArt = entry.category === "martialArt" || entry.category === "sma";
+
+    if (Object.prototype.hasOwnProperty.call(character.attributes || {}, group)) {
+      charRating = Number(character.attributes[group]) || 0;
+    } else if (Object.prototype.hasOwnProperty.call(character.abilities || {}, group)) {
+      charRating = Number(character.abilities[group]) || 0;
+      const subMatch = findParentSubAbilityMatch(group, character.customAbilities);
+      if (subMatch && (Number(subMatch.item.rating) || 0) > charRating) {
+        charRating = Number(subMatch.item.rating) || 0;
+        matchedAbility = subMatch.item.name.trim();
+      }
     } else {
-      // Check custom abilities
-      const match = (character.customAbilities || []).find(
-        (ca) => ca.name.toLowerCase() === group.toLowerCase()
-      );
-      if (match) charRating = match.rating;
+      const subMatch = findMatchingSubAbility(group, character.customAbilities, isMartialArt);
+      if (subMatch) {
+        charRating = Number(subMatch.item.rating) || 0;
+        matchedAbility = subMatch.item.name.trim();
+      } else if (isMartialArt) {
+        charRating = Number(character.abilities?.["Martial Arts"]) || 0;
+        if (charRating > 0) matchedAbility = "Martial Arts";
+      }
     }
 
     if (charRating !== null && charRating < traitMin) {
@@ -425,6 +649,7 @@ export function checkCharmMinimums(entry, character, splatData) {
   return {
     met: missing.length === 0,
     isSupernal,
+    matchedAbility,
     reason: missing.length ? `Needs ${missing.join(", ")}` : isSupernal ? (isPrimordial ? "Primordial" : (info.supernalLabel || "Supernal")) : "Meets Mins",
   };
 }

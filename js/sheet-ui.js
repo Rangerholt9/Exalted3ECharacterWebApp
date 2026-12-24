@@ -974,7 +974,7 @@ export class SheetController {
               <div style="display:flex; align-items:center; gap:0.5rem; flex-wrap:wrap;">
                 <h3 class="entry-title">${escapeHtml(ch.name)}</h3>
                 <span class="entry-group-pill">${escapeHtml(ch.group)}</span>
-                <span class="min-badge ${check.met ? "met" : "unmet"}">${escapeHtml(check.reason)}</span>
+                <span class="min-badge ${check.met ? "met" : "unmet"}" data-charm-min-badge="${escapeHtml(ch.uid)}"${check.matchedAbility ? ` title="Checked via ${escapeHtml(check.matchedAbility)}"` : ""}>${escapeHtml(check.reason)}</span>
                 ${ownedCount > 0 ? `<span class="keyword-pill">${ownedCount} ${escapeHtml(altLabel)}${ownedCount === 1 ? "" : "s"} Owned</span>` : ""}
               </div>
               <div style="display:flex; gap:0.35rem; flex-wrap:wrap; align-items:center;">
@@ -1046,6 +1046,21 @@ export class SheetController {
       const el = this.root.querySelector(`[data-attr-group-spent="${groupName}"]`);
       if (el) el.textContent = `+${spent} dots`;
     }
+    this.updateCharmMinBadges();
+  }
+
+  updateCharmMinBadges() {
+    const listEl = this.root.querySelector("#sheet-charms-list");
+    if (!listEl) return;
+    const byUid = new Map((this.character?.charms || []).map((ch) => [ch.uid, ch]));
+    listEl.querySelectorAll("[data-charm-min-badge]").forEach((badge) => {
+      const ch = byUid.get(badge.dataset.charmMinBadge);
+      if (!ch) return;
+      const check = checkCharmMinimums(ch, this.character, this.splatData);
+      badge.className = `min-badge ${check.met ? "met" : "unmet"}`;
+      badge.textContent = check.reason;
+      badge.title = check.matchedAbility ? `Checked via ${check.matchedAbility}` : "";
+    });
   }
 
   // ---- Event Wiring ----
@@ -1240,6 +1255,7 @@ export class SheetController {
         const item = this.character.customAbilities.find((x) => x.id === el.dataset.caName);
         if (item) {
           item.name = el.value;
+          this.updateLiveCounters();
           this.scheduleSave();
         }
       });
@@ -1824,7 +1840,7 @@ export class SheetController {
         <div class="picker-item-head">
           <strong>${escapeHtml(item.name)}</strong>
           <span class="entry-group-pill">${escapeHtml(item.group)}</span>
-          <span class="min-badge ${check.met ? "met" : "unmet"}">${escapeHtml(check.reason)}</span>
+          <span class="min-badge ${check.met ? "met" : "unmet"}"${check.matchedAbility ? ` title="Checked via ${escapeHtml(check.matchedAbility)}"` : ""}>${escapeHtml(check.reason)}</span>
           ${subCount > 0 ? `<span class="keyword-pill">${subCount} ${escapeHtml(altLabel)}${subCount === 1 ? "" : "s"}</span>` : ""}
         </div>
         <div class="muted small">
