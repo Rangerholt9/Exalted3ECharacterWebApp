@@ -1294,3 +1294,369 @@ code {
   margin-top: 0.2rem;
   accent-color: var(--gold);
 }
+
+
+/* =========================================================
+   Phase 4: Combat & Mote Tracker
+   ========================================================= */
+
+.gold-text {
+  color: var(--gold);
+}
+
+.combat-topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+  padding: 0.85rem 1.15rem;
+}
+
+.combat-quick-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.combat-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  align-items: start;
+}
+
+.pool-block {
+  margin-bottom: 1rem;
+}
+
+.pool-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 0.35rem;
+}
+
+.pool-bar {
+  height: 14px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  overflow: hidden;
+  display: flex;
+  margin-bottom: 0.5rem;
+}
+
+.pool-bar-avail {
+  background: linear-gradient(90deg, #c99a3a, #e9c066);
+  height: 100%;
+  transition: width 0.2s;
+}
+
+.pool-bar-avail.peripheral {
+  background: linear-gradient(90deg, #3b82c4, #6ab6f5);
+}
+
+.pool-bar-comm {
+  background: repeating-linear-gradient(
+    45deg,
+    rgba(255, 255, 255, 0.22),
+    rgba(255, 255, 255, 0.22) 6px,
+    rgba(255, 255, 255, 0.08) 6px,
+    rgba(255, 255, 255, 0.08) 12px
+  );
+  height: 100%;
+  transition: width 0.2s;
+}
+
+.pool-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.commit-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 0.45rem 0.7rem;
+}
+
+.combat-status-grid {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: 0.75rem;
+}
+
+.status-box {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 0.75rem;
+  text-align: center;
+}
+
+.status-box.crashed-box {
+  border-color: var(--danger);
+  background: rgba(224, 90, 90, 0.09);
+}
+
+.status-label {
+  font-size: 0.76rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.crash-badge {
+  display: inline-block;
+  margin-left: 0.35rem;
+  padding: 0.05rem 0.4rem;
+  border-radius: 4px;
+  background: var(--danger);
+  color: #fff;
+  font-size: 0.68rem;
+}
+
+.init-value {
+  font-size: 2.1rem;
+  font-weight: 800;
+  color: var(--gold);
+  line-height: 1.2;
+  margin: 0.2rem 0 0.5rem;
+}
+
+.anima-track {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.4rem;
+}
+
+.anima-btn {
+  padding: 0.45rem 0.5rem;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text-muted);
+  font-weight: 600;
+  font-size: 0.84rem;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.anima-btn:hover {
+  border-color: var(--gold);
+  color: var(--text);
+}
+
+.anima-btn.active.anima-dim {
+  background: #2b3140;
+  color: var(--text);
+  border-color: #6b768f;
+}
+
+.anima-btn.active.anima-glowing {
+  background: rgba(224, 179, 84, 0.18);
+  color: #f3d285;
+  border-color: var(--gold-dim);
+}
+
+.anima-btn.active.anima-burning {
+  background: rgba(230, 145, 50, 0.25);
+  color: #ffbe6b;
+  border-color: #e69132;
+  box-shadow: 0 0 10px rgba(230, 145, 50, 0.25);
+}
+
+.anima-btn.active.anima-bonfire {
+  background: rgba(224, 179, 84, 0.32);
+  color: #fff2c6;
+  border-color: var(--gold);
+  box-shadow: 0 0 14px rgba(224, 179, 84, 0.45);
+}
+
+.box-track {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.track-box {
+  width: 24px;
+  height: 24px;
+  border-radius: 4px;
+  border: 1.5px solid #59637a;
+  background: var(--bg);
+  cursor: pointer;
+  padding: 0;
+}
+
+.track-box.wp-avail {
+  background: var(--accent-blue);
+  border-color: var(--accent-blue);
+}
+
+.track-box.wp-spent {
+  background: transparent;
+  border-color: #4a5368;
+}
+
+.track-box.limit-filled {
+  background: var(--danger);
+  border-color: var(--danger);
+}
+
+/* Health Track */
+.wound-badge {
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 0.2rem 0.55rem;
+  border-radius: 6px;
+}
+
+.wound-badge.healthy {
+  background: rgba(76, 195, 138, 0.14);
+  color: #8ee5b9;
+}
+
+.wound-badge.wounded {
+  background: rgba(230, 162, 60, 0.18);
+  color: #f6d18a;
+}
+
+.wound-badge.incap {
+  background: rgba(224, 90, 90, 0.24);
+  color: #ff9c9c;
+}
+
+.health-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.health-cell {
+  width: 54px;
+  height: 54px;
+  border-radius: 6px;
+  border: 1.5px solid var(--border);
+  background: var(--bg);
+  color: var(--text);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.health-cell:hover {
+  border-color: var(--gold);
+}
+
+.health-lvl {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  font-weight: 700;
+}
+
+.health-mark {
+  font-size: 1.25rem;
+  font-weight: 800;
+  line-height: 1.1;
+  min-height: 1.35rem;
+}
+
+.health-cell.dmg-B {
+  border-color: var(--warning);
+  background: rgba(230, 162, 60, 0.14);
+  color: #f6d18a;
+}
+
+.health-cell.dmg-L {
+  border-color: var(--danger);
+  background: rgba(224, 90, 90, 0.18);
+  color: #ff9c9c;
+}
+
+.health-cell.dmg-A {
+  border-color: #d65ad6;
+  background: rgba(214, 90, 214, 0.22);
+  color: #f7b5f7;
+}
+
+/* Defenses & Gear */
+.combat-stat-strip {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.5rem;
+  margin-bottom: 0.9rem;
+}
+
+.gear-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.55rem;
+  margin-bottom: 0.85rem;
+}
+
+.attack-summary {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 0.55rem 0.75rem;
+  font-size: 0.88rem;
+  color: var(--text);
+}
+
+.combat-charm-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  max-height: 360px;
+  overflow-y: auto;
+  padding-right: 0.2rem;
+}
+
+.combat-charm-item {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 0.5rem 0.75rem;
+}
+
+.combat-charm-item summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+  list-style: none;
+}
+
+.combat-charm-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.combat-charm-body {
+  margin-top: 0.55rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--border);
+}
+
+@media (max-width: 960px) {
+  .combat-grid-2,
+  .combat-status-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .gear-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

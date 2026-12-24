@@ -4,9 +4,11 @@
 
 import { DataManager, CATEGORY_LABELS } from "./data-manager.js";
 import { SheetController } from "./sheet-ui.js";
+import { CombatController } from "./combat-ui.js";
 
 const dm = new DataManager();
 let sheetController = null;
+let combatController = null;
 
 const PAGE_SIZE = 60;
 const state = {
@@ -665,10 +667,14 @@ document.querySelectorAll("[data-template]").forEach((btn) => {
   renderSourceLists();
   renderDataManagerLists();
 
-  // Initialize Phase 3 Character Sheet
+  // Initialize Phase 4 Combat Tracker & Phase 3 Character Sheet
+  combatController = new CombatController({
+    showToast,
+    requestSave: () => sheetController?.scheduleSave(),
+  });
   sheetController = new SheetController(dm, {
     showToast,
-    onCharacterChange: () => {},
+    onCharacterChange: (char, splat) => combatController.setCharacter(char, splat),
   });
   await sheetController.init();
 
