@@ -124,7 +124,7 @@ export function normalizeCharacter(raw) {
     specialties: Array.isArray(raw.specialties) ? raw.specialties : [],
     merits: Array.isArray(raw.merits) ? raw.merits : [],
     intimacies: Array.isArray(raw.intimacies) ? raw.intimacies : [],
-    charms: Array.isArray(raw.charms) ? raw.charms : [],
+    charms: Array.isArray(raw.charms) ? raw.charms.map((ch) => ({ ...ch, formsOrAlternates: Array.isArray(ch.formsOrAlternates) ? ch.formsOrAlternates : [], purchasedAlternates: Array.isArray(ch.purchasedAlternates) ? ch.purchasedAlternates : [] })) : [],
     combat: { ...base.combat, ...(raw.combat || {}) },
   };
   if (!merged.id) merged.id = makeId("char");
@@ -212,14 +212,23 @@ export function computeChargenBudget(character, splatData) {
   const meritDots = (character.merits || []).reduce((s, m) => s + (Number(m.rating) || 0), 0);
   const specialtyCount = (character.specialties || []).length;
 
-  // 5. Charms & Excellencies
+  // 5. Charms, Excellencies, and Purchased Keys / Alternate Forms
   let charmCount = 0;
   let excellencyCount = 0;
+  let altFormsCount = 0;
+  let bpAltForms = 0;
   for (const c of character.charms || []) {
     if (c.isExcellency || (c.keywords || []).includes("Excellency")) {
       excellencyCount++;
     } else {
       charmCount++;
+    }
+    for (const alt of c.purchasedAlternates || []) {
+      altFormsCount++;
+      const parsedBp = Number(alt.bpCost);
+      if (!Number.isNaN(parsedBp) && parsedBp > 0) {
+        bpAltForms += parsedBp;
+      }
     }
   }
 
@@ -237,7 +246,7 @@ export function computeChargenBudget(character, splatData) {
   const bpCharms = Math.max(0, charmCount - (pts.charms ?? 15)) * (bpCosts.favoredCharm ?? 4);
   const bpWillpower = Math.max(0, (character.willpower || 5) - 5) * (bpCosts.willpower ?? 2);
 
-  const estimatedBP = bpAttr + bpAbilOver + bpMerits + bpSpecs + bpCharms + bpWillpower;
+  const estimatedBP = bpAttr + bpAbilOver + bpMerits + bpSpecs + bpCharms + bpWillpower + bpAltForms;
 
   return {
     presetName: preset.name,
@@ -250,6 +259,7 @@ export function computeChargenBudget(character, splatData) {
     specialties: { spent: specialtyCount, target: pts.specialties ?? 4 },
     charms: { spent: charmCount, target: pts.charms ?? 15 },
     excellencies: { spent: excellencyCount, target: pts.excellencies ?? 0 },
+    altForms: altFormsCount,
     bonusPoints: { spent: estimatedBP, target: pts.bonusPoints ?? 15 },
   };
 }

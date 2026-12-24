@@ -1130,3 +1130,136 @@ code {
     position: static;
   }
 }
+
+
+/* =========================================================
+   Artifact Accordions & Charm Keys / Alternate Forms
+   ========================================================= */
+
+.artifact-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.artifact-card.expanded {
+  border-color: var(--border-accent);
+}
+
+.artifact-header {
+  width: 100%;
+  background: transparent;
+  color: var(--text);
+  border: none;
+  padding: 0.75rem 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  cursor: pointer;
+  text-align: left;
+  transition: background 0.15s;
+}
+
+.artifact-header:hover {
+  background: var(--bg-hover);
+}
+
+.artifact-header-main {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.artifact-chevron {
+  color: var(--gold);
+  font-size: 1rem;
+  width: 1rem;
+  text-align: center;
+}
+
+.artifact-name {
+  color: var(--gold);
+  font-size: 0.98rem;
+}
+
+.artifact-body {
+  padding: 0.75rem 1rem 0.95rem;
+  border-top: 1px solid var(--border);
+  background: rgba(15, 17, 22, 0.55);
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.alt-section-label {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--text-muted);
+  font-weight: 600;
+  margin-bottom: 0.35rem;
+}
+
+.alt-item-desc {
+  font-size: 0.84rem;
+  color: #cdd3df;
+  margin-top: 0.2rem;
+  white-space: pre-line;
+}
+
+.alt-sheet-list {
+  margin-top: 0.75rem;
+  padding-top: 0.65rem;
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.alt-sheet-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--border);
+  border-radius: 6px;
+  padding: 0.55rem 0.75rem;
+}
+
+.alt-sheet-row.alt-owned {
+  border-left-color: var(--gold);
+  background: rgba(224, 179, 84, 0.06);
+}
+
+.alt-sheet-head strong {
+  color: var(--text);
+  font-size: 0.88rem;
+}
+
+.alt-sheet-row.alt-owned .alt-sheet-head strong {
+  color: var(--gold);
+}
+
+.alt-sheet-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex-shrink: 0;
+}
+
+.alt-bp-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.alt-cost-input {
+  width: 56px;
+  padding: 0.25rem 0.4rem;
+  font-size: 0.82rem;
+  text-align: center;
+}

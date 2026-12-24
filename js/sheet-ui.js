@@ -42,6 +42,8 @@ export class SheetController {
     this.pickerEntries = [];
     this.pickerFiltered = [];
     this.pickerVisible = 50;
+    this.pickerPackData = null;
+    this.pickerExpandedArtifacts = new Set();
 
     this.root = document.getElementById("tab-sheet");
   }
@@ -461,6 +463,7 @@ export class SheetController {
         ${pill("Specialties", b.specialties.spent, b.specialties.target)}
         ${pill("Charms", b.charms.spent, b.charms.target)}
         ${b.excellencies.target > 0 ? pill("Excellencies", b.excellencies.spent, b.excellencies.target) : ""}
+        ${b.altForms > 0 ? `<div class="budget-pill"><span class="bp-label">Keys / Forms</span><span class="bp-val">${b.altForms}</span></div>` : ""}
         ${pill("Est. BP", b.bonusPoints.spent, b.bonusPoints.target)}
       </div>
     `;
@@ -614,6 +617,8 @@ export class SheetController {
       return `<div class="empty-state">No Charms, Spells, or Evocations added yet. Click <strong>+ Pick from Database</strong> above.</div>`;
     }
 
+    const defaultAltLabel = this.splatData?.exaltTypeInfo?.alternateFormLabel || "Key / Mode";
+
     return list
       .map((ch) => {
         const minsParts = [];
@@ -625,6 +630,70 @@ export class SheetController {
           .map((k) => `<span class="keyword-pill">${escapeHtml(k)}</span>`)
           .join("");
 
+        const availableAlts = ch.formsOrAlternates || [];
+        const purchasedAlts = ch.purchasedAlternates || [];
+
+        // Build rows for built-in alternates from the Charm JSON
+        const builtInAltRows = availableAlts
+          .map((alt, idx) => {
+            const owned = purchasedAlts.find((p) => p.name === alt.name);
+            const metaBits = [];
+            if (alt.prerequisites) metaBits.push(`Prereqs: ${alt.prerequisites}`);
+            else if (alt.mins?.essence) metaBits.push(`Essence ${alt.mins.essence}`);
+            if (alt.cost) metaBits.push(`Cost: ${alt.cost}`);
+
+            return `
+              <div class="alt-sheet-row ${owned ? "alt-owned" : ""}">
+                <div class="alt-sheet-main">
+                  <div class="alt-sheet-head">
+                    <strong>${escapeHtml(alt.label || defaultAltLabel)}: ${escapeHtml(alt.name)}</strong>
+                    ${metaBits.length ? `<span class="muted small"> · ${escapeHtml(metaBits.join(" · "))}</span>` : ""}
+                  </div>
+                  ${alt.description ? `<div class="alt-item-desc">${escapeHtml(alt.description)}</div>` : ""}
+                </div>
+                <div class="alt-sheet-actions">
+                  ${
+                    owned
+                      ? `<label class="alt-bp-label small muted">BP:
+                          <input type="number" min="0" max="20" class="input alt-cost-input" data-alt-bp-charm="${escapeHtml(ch.uid)}" data-alt-bp-uid="${escapeHtml(owned.uid)}" value="${owned.bpCost ?? ""}" placeholder="var" title="Optional custom BP cost (leave blank if variable/XP)" />
+                        </label>
+                        <button type="button" class="btn btn-danger btn-sm" data-alt-remove-charm="${escapeHtml(ch.uid)}" data-alt-remove-uid="${escapeHtml(owned.uid)}">Remove</button>`
+                      : `<button type="button" class="btn btn-secondary btn-sm" data-alt-buy-charm="${escapeHtml(ch.uid)}" data-alt-buy-idx="${idx}">+ Buy ${escapeHtml(alt.label || "Form")}</button>`
+                  }
+                </div>
+              </div>
+            `;
+          })
+          .join("");
+
+        // Build rows for any user-added custom keys/modes not in availableAlts
+        const builtInNames = new Set(availableAlts.map((a) => a.name));
+        const customOwnedRows = purchasedAlts
+          .filter((p) => !builtInNames.has(p.name))
+          .map(
+            (p) => `
+            <div class="alt-sheet-row alt-owned">
+              <div class="alt-sheet-main">
+                <div class="alt-sheet-head">
+                  <strong>${escapeHtml(p.label || defaultAltLabel)}: ${escapeHtml(p.name)}</strong>
+                  ${p.cost ? `<span class="muted small"> · Cost: ${escapeHtml(p.cost)}</span>` : ""}
+                </div>
+                ${p.description ? `<div class="alt-item-desc">${escapeHtml(p.description)}</div>` : ""}
+              </div>
+              <div class="alt-sheet-actions">
+                <label class="alt-bp-label small muted">BP:
+                  <input type="number" min="0" max="20" class="input alt-cost-input" data-alt-bp-charm="${escapeHtml(ch.uid)}" data-alt-bp-uid="${escapeHtml(p.uid)}" value="${p.bpCost ?? ""}" placeholder="var" title="Optional custom BP cost" />
+                </label>
+                <button type="button" class="btn btn-danger btn-sm" data-alt-remove-charm="${escapeHtml(ch.uid)}" data-alt-remove-uid="${escapeHtml(p.uid)}">Remove</button>
+              </div>
+            </div>
+          `
+          )
+          .join("");
+
+        const hasAlts = builtInAltRows || customOwnedRows;
+        const ownedCount = purchasedAlts.length;
+
         return `
           <article class="entry-card">
             <div class="entry-head">
@@ -632,8 +701,12 @@ export class SheetController {
                 <h3 class="entry-title">${escapeHtml(ch.name)}</h3>
                 <span class="entry-group-pill">${escapeHtml(ch.group)}</span>
                 <span class="min-badge ${check.met ? "met" : "unmet"}">${escapeHtml(check.reason)}</span>
+                ${ownedCount > 0 ? `<span class="keyword-pill">${ownedCount} ${escapeHtml(defaultAltLabel)}${ownedCount === 1 ? "" : "s"} Owned</span>` : ""}
               </div>
-              <button type="button" class="btn btn-danger btn-sm" data-remove-charm="${escapeHtml(ch.uid)}">Remove</button>
+              <div style="display:flex; gap:0.35rem; flex-wrap:wrap;">
+                <button type="button" class="btn btn-secondary btn-sm" data-add-custom-alt="${escapeHtml(ch.uid)}">+ Custom Key/Form</button>
+                <button type="button" class="btn btn-danger btn-sm" data-remove-charm="${escapeHtml(ch.uid)}">Remove</button>
+              </div>
             </div>
             <div class="entry-meta">
               ${ch.cost ? `<span><strong>Cost:</strong> ${escapeHtml(ch.cost)}</span>` : ""}
@@ -645,6 +718,15 @@ export class SheetController {
             </div>
             ${kwHtml ? `<div class="keyword-row">${kwHtml}</div>` : ""}
             ${ch.description ? `<p class="entry-desc">${escapeHtml(ch.description)}</p>` : ""}
+            ${
+              hasAlts
+                ? `<div class="alt-sheet-list">
+                    <div class="alt-section-label">Available &amp; Purchased Keys / Alternate Forms</div>
+                    ${builtInAltRows}
+                    ${customOwnedRows}
+                  </div>`
+                : ""
+            }
           </article>
         `;
       })
@@ -964,14 +1046,8 @@ export class SheetController {
       });
     });
 
-    // Remove charm from sheet
-    this.root.querySelectorAll("[data-remove-charm]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        this.character.charms = this.character.charms.filter((ch) => ch.uid !== btn.dataset.removeCharm);
-        this.scheduleSave();
-        this.render();
-      });
-    });
+    // Charm & Key/Alternate Form handlers
+    this.bindCharmListEvents();
 
     // Ad-hoc custom charm entry
     this.root.querySelector("#btn-add-custom-charm")?.addEventListener("click", () => {
@@ -1060,6 +1136,8 @@ export class SheetController {
 
     try {
       const data = await this.dm.loadSource(src);
+      this.pickerPackData = data;
+      this.pickerExpandedArtifacts = new Set();
       const { entries, groups } = this.dm.extractEntries(data);
       this.pickerEntries = entries.map((e) => ({
         ...e,
@@ -1116,10 +1194,235 @@ export class SheetController {
     });
 
     this.pickerVisible = 50;
+    this.pickerPackData = null;
+    this.pickerExpandedArtifacts = new Set();
     this.renderPickerResults();
   }
 
+  bindCharmListEvents() {
+    // Remove base charm
+    this.root.querySelectorAll("[data-remove-charm]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        this.character.charms = this.character.charms.filter((ch) => ch.uid !== btn.dataset.removeCharm);
+        this.scheduleSave();
+        this.render();
+      });
+    });
+
+    // Buy built-in Key / Alternate Form
+    this.root.querySelectorAll("[data-alt-buy-charm]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const ch = this.character.charms.find((x) => x.uid === btn.dataset.altBuyCharm);
+        if (!ch) return;
+        const alt = (ch.formsOrAlternates || [])[Number(btn.dataset.altBuyIdx)];
+        if (!alt) return;
+        if (!Array.isArray(ch.purchasedAlternates)) ch.purchasedAlternates = [];
+        ch.purchasedAlternates.push({
+          uid: makeId("alt"),
+          name: alt.name,
+          label: alt.label || "Key",
+          cost: alt.cost || "",
+          prerequisites: alt.prerequisites || "",
+          description: alt.description || "",
+          bpCost: null,
+        });
+        this.scheduleSave();
+        this.render();
+        this.showToast(`Added ${alt.label || "Form"}: "${alt.name}".`);
+      });
+    });
+
+    // Remove purchased Key / Alternate Form
+    this.root.querySelectorAll("[data-alt-remove-charm]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const ch = this.character.charms.find((x) => x.uid === btn.dataset.altRemoveCharm);
+        if (!ch) return;
+        ch.purchasedAlternates = (ch.purchasedAlternates || []).filter(
+          (a) => a.uid !== btn.dataset.altRemoveUid
+        );
+        this.scheduleSave();
+        this.render();
+      });
+    });
+
+    // Edit variable BP cost on purchased Key / Alternate Form
+    this.root.querySelectorAll("[data-alt-bp-charm]").forEach((input) => {
+      input.addEventListener("input", () => {
+        const ch = this.character.charms.find((x) => x.uid === input.dataset.altBpCharm);
+        if (!ch) return;
+        const alt = (ch.purchasedAlternates || []).find((a) => a.uid === input.dataset.altBpUid);
+        if (!alt) return;
+        alt.bpCost = input.value === "" ? null : Number(input.value);
+        this.updateLiveCounters();
+        this.scheduleSave();
+      });
+    });
+
+    // Add custom Key / Mode / Alternate Form to any owned charm
+    this.root.querySelectorAll("[data-add-custom-alt]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const ch = this.character.charms.find((x) => x.uid === btn.dataset.addCustomAlt);
+        if (!ch) return;
+        const defaultLabel = this.splatData?.exaltTypeInfo?.alternateFormLabel || "Key / Mode";
+        const name = prompt(`Name of ${defaultLabel} for "${ch.name}":`);
+        if (!name || !name.trim()) return;
+        const label = prompt("Type label (e.g., Key, Mode, Submodule):", defaultLabel) || defaultLabel;
+        const moteCost = prompt("Mote / WP surcharge (optional, e.g. +2m):", "") || "";
+        const bpRaw = prompt("Optional BP cost (leave blank if variable / XP):", "");
+        const bpCost = bpRaw && !Number.isNaN(Number(bpRaw)) ? Number(bpRaw) : null;
+        const desc = prompt("Effect description (optional):", "") || "";
+
+        if (!Array.isArray(ch.purchasedAlternates)) ch.purchasedAlternates = [];
+        ch.purchasedAlternates.push({
+          uid: makeId("alt"),
+          name: name.trim(),
+          label: label.trim(),
+          cost: moteCost.trim(),
+          prerequisites: "",
+          description: desc.trim(),
+          bpCost,
+        });
+        this.scheduleSave();
+        this.render();
+        this.showToast(`Added ${label.trim()}: "${name.trim()}".`);
+      });
+    });
+  }
+
+  addCharmToCharacter(item) {
+    this.character.charms.push({
+      ...item,
+      uid: makeId("ch"),
+      formsOrAlternates: Array.isArray(item.formsOrAlternates) ? item.formsOrAlternates : [],
+      purchasedAlternates: [],
+      isExcellency: (item.keywords || []).includes("Excellency"),
+    });
+    this.scheduleSave();
+    const listEl = this.root.querySelector("#sheet-charms-list");
+    if (listEl) listEl.innerHTML = this.renderSheetCharmsList();
+    const cntEl = this.root.querySelector("#sheet-charm-count");
+    if (cntEl) cntEl.textContent = String(this.character.charms.length);
+    this.bindCharmListEvents();
+    this.updateLiveCounters();
+    this.renderPickerResults();
+    this.showToast(`Added "${item.name}".`);
+  }
+
+  buildPickerRow(item) {
+    const existingCount = this.character.charms.filter(
+      (ch) => ch.id === item.id && ch.group === item.group
+    ).length;
+    const check = checkCharmMinimums(item, this.character, this.splatData);
+    const keyCount = (item.formsOrAlternates || []).length;
+
+    const row = document.createElement("div");
+    row.className = "picker-item";
+    row.innerHTML = `
+      <div class="picker-item-main">
+        <div class="picker-item-head">
+          <strong>${escapeHtml(item.name)}</strong>
+          <span class="entry-group-pill">${escapeHtml(item.group)}</span>
+          <span class="min-badge ${check.met ? "met" : "unmet"}">${escapeHtml(check.reason)}</span>
+          ${keyCount > 0 ? `<span class="keyword-pill">${keyCount} Key${keyCount === 1 ? "" : "s"}</span>` : ""}
+        </div>
+        <div class="muted small">
+          ${item.cost ? `Cost: ${escapeHtml(item.cost)} · ` : ""}
+          ${item.type ? `${escapeHtml(item.type)} · ` : ""}
+          ${item.duration ? `${escapeHtml(item.duration)}` : ""}
+          ${item.prerequisites?.length ? ` · Prereqs: ${escapeHtml(item.prerequisites.join(", "))}` : ""}
+        </div>
+        ${item.description ? `<div class="picker-desc">${escapeHtml(item.description.slice(0, 220))}${item.description.length > 220 ? "…" : ""}</div>` : ""}
+      </div>
+      <button type="button" class="btn btn-primary btn-sm picker-add-btn">
+        ${existingCount > 0 ? `Add Another (${existingCount})` : "+ Add"}
+      </button>
+    `;
+    row.querySelector(".picker-add-btn").addEventListener("click", () => this.addCharmToCharacter(item));
+    return row;
+  }
+
+  renderPickerArtifacts() {
+    const resultsEl = this.root.querySelector("#picker-results");
+    const countEl = this.root.querySelector("#picker-count");
+    const artifactsMap = this.pickerPackData?.artifacts || {};
+    const q = (this.root.querySelector("#picker-search")?.value || "").trim().toLowerCase();
+    const grp = this.root.querySelector("#picker-group-select")?.value || "ALL";
+
+    const grouped = new Map();
+    for (const ev of this.pickerFiltered) {
+      if (!grouped.has(ev.group)) grouped.set(ev.group, []);
+      grouped.get(ev.group).push(ev);
+    }
+
+    const artifactNames = Array.from(grouped.keys());
+    countEl.textContent = `Showing ${artifactNames.length} artifacts (${this.pickerFiltered.length} evocations) — click an artifact to expand its Evocations`;
+
+    if (!artifactNames.length) {
+      resultsEl.innerHTML = `<div class="empty-state">No matching artifacts or evocations.</div>`;
+      return;
+    }
+
+    const frag = document.createDocumentFragment();
+    for (const artName of artifactNames) {
+      const evs = grouped.get(artName) || [];
+      const artMeta = artifactsMap[artName] || {};
+      const autoExpand = Boolean(q) || grp !== "ALL";
+      const isExpanded = autoExpand || this.pickerExpandedArtifacts.has(artName);
+      const ownedFromArt = this.character.charms.filter((c) => c.group === artName).length;
+
+      const wrapper = document.createElement("div");
+      wrapper.className = `artifact-card ${isExpanded ? "expanded" : ""}`;
+
+      const headerBtn = document.createElement("button");
+      headerBtn.type = "button";
+      headerBtn.className = "artifact-header";
+      headerBtn.innerHTML = `
+        <div class="artifact-header-main">
+          <span class="artifact-chevron">${isExpanded ? "▾" : "▸"}</span>
+          <div>
+            <strong class="artifact-name">${escapeHtml(artName)}</strong>
+            ${artMeta.material ? `<span class="muted small"> · ${escapeHtml(artMeta.material)}</span>` : ""}
+          </div>
+        </div>
+        <div style="display:flex; gap:0.4rem; align-items:center;">
+          ${ownedFromArt > 0 ? `<span class="keyword-pill">${ownedFromArt} Owned</span>` : ""}
+          <span class="entry-group-pill">${evs.length} Evocation${evs.length === 1 ? "" : "s"}</span>
+        </div>
+      `;
+
+      headerBtn.addEventListener("click", () => {
+        if (this.pickerExpandedArtifacts.has(artName)) {
+          this.pickerExpandedArtifacts.delete(artName);
+        } else {
+          this.pickerExpandedArtifacts.add(artName);
+        }
+        this.renderPickerArtifacts();
+      });
+
+      wrapper.appendChild(headerBtn);
+
+      if (isExpanded) {
+        const body = document.createElement("div");
+        body.className = "artifact-body";
+        for (const ev of evs) {
+          body.appendChild(this.buildPickerRow(ev));
+        }
+        wrapper.appendChild(body);
+      }
+
+      frag.appendChild(wrapper);
+    }
+
+    resultsEl.innerHTML = "";
+    resultsEl.appendChild(frag);
+  }
+
   renderPickerResults() {
+    if (this.pickerPackData?.category === "artifact") {
+      this.renderPickerArtifacts();
+      return;
+    }
+
     const resultsEl = this.root.querySelector("#picker-results");
     const countEl = this.root.querySelector("#picker-count");
     const total = this.pickerFiltered.length;
@@ -1134,58 +1437,7 @@ export class SheetController {
     const frag = document.createDocumentFragment();
 
     for (const item of slice) {
-      const existingCount = this.character.charms.filter(
-        (ch) => ch.id === item.id && ch.group === item.group
-      ).length;
-      const check = checkCharmMinimums(item, this.character, this.splatData);
-
-      const row = document.createElement("div");
-      row.className = "picker-item";
-      row.innerHTML = `
-        <div class="picker-item-main">
-          <div class="picker-item-head">
-            <strong>${escapeHtml(item.name)}</strong>
-            <span class="entry-group-pill">${escapeHtml(item.group)}</span>
-            <span class="min-badge ${check.met ? "met" : "unmet"}">${escapeHtml(check.reason)}</span>
-          </div>
-          <div class="muted small">
-            ${item.cost ? `Cost: ${escapeHtml(item.cost)} · ` : ""}
-            ${item.type ? `${escapeHtml(item.type)} · ` : ""}
-            ${item.duration ? `${escapeHtml(item.duration)}` : ""}
-            ${item.prerequisites?.length ? ` · Prereqs: ${escapeHtml(item.prerequisites.join(", "))}` : ""}
-          </div>
-          ${item.description ? `<div class="picker-desc">${escapeHtml(item.description.slice(0, 220))}${item.description.length > 220 ? "…" : ""}</div>` : ""}
-        </div>
-        <button type="button" class="btn btn-primary btn-sm picker-add-btn">
-          ${existingCount > 0 ? `Add Another (${existingCount})` : "+ Add"}
-        </button>
-      `;
-
-      row.querySelector(".picker-add-btn").addEventListener("click", () => {
-        this.character.charms.push({
-          ...item,
-          uid: makeId("ch"),
-          isExcellency: (item.keywords || []).includes("Excellency"),
-        });
-        this.scheduleSave();
-        // Refresh sheet charm list & live counters without closing modal
-        const listEl = this.root.querySelector("#sheet-charms-list");
-        if (listEl) listEl.innerHTML = this.renderSheetCharmsList();
-        const cntEl = this.root.querySelector("#sheet-charm-count");
-        if (cntEl) cntEl.textContent = String(this.character.charms.length);
-        this.root.querySelectorAll("[data-remove-charm]").forEach((b) => {
-          b.addEventListener("click", () => {
-            this.character.charms = this.character.charms.filter((ch) => ch.uid !== b.dataset.removeCharm);
-            this.scheduleSave();
-            this.render();
-          });
-        });
-        this.updateLiveCounters();
-        this.renderPickerResults();
-        this.showToast(`Added "${item.name}".`);
-      });
-
-      frag.appendChild(row);
+      frag.appendChild(this.buildPickerRow(item));
     }
 
     resultsEl.innerHTML = "";

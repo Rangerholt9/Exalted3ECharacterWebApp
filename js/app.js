@@ -16,6 +16,7 @@ const state = {
   allEntries: [],
   filteredEntries: [],
   visibleCount: PAGE_SIZE,
+  expandedArtifacts: new Set(),
 };
 
 // DOM References
@@ -231,6 +232,7 @@ async function selectSource(src) {
   try {
     const data = await dm.loadSource(src);
     state.activePackData = data;
+    state.expandedArtifacts = new Set();
 
     const { entries, groups } = dm.extractEntries(data);
     state.allEntries = entries;
@@ -348,7 +350,177 @@ function applyFilters() {
   renderEntries();
 }
 
+function buildEntryCardElement(item) {
+  const card = document.createElement("article");
+  card.className = "entry-card";
+
+  const minsParts = [];
+  if (item.mins?.trait !== null && item.mins?.trait !== undefined) {
+    minsParts.push(`${item.group} ${item.mins.trait}`);
+  }
+  if (item.mins?.essence !== null && item.mins?.essence !== undefined) {
+    minsParts.push(`Essence ${item.mins.essence}`);
+  }
+
+  const keywordsHtml = (item.keywords || [])
+    .map((kw) => `<span class="keyword-pill">${escapeHtml(kw)}</span>`)
+    .join("");
+
+  const prereqHtml =
+    item.prerequisites && item.prerequisites.length
+      ? `<span><strong>Prereqs:</strong> ${escapeHtml(item.prerequisites.join(", "))}</span>`
+      : "";
+
+  const pageHtml = item.page
+    ? `<span><strong>Ref:</strong> ${escapeHtml(item.page)}</span>`
+    : "";
+
+  const altsHtml =
+    item.formsOrAlternates && item.formsOrAlternates.length
+      ? `<div class="entry-alternates">
+          <div class="alt-section-label">Keys / Alternate Forms (${item.formsOrAlternates.length})</div>
+          ${item.formsOrAlternates
+            .map((alt) => {
+              const metaBits = [];
+              if (alt.prerequisites) metaBits.push(`Prereqs: ${alt.prerequisites}`);
+              else if (alt.mins?.essence) metaBits.push(`Essence ${alt.mins.essence}`);
+              if (alt.cost) metaBits.push(`Cost: ${alt.cost}`);
+              return `
+            <div class="alt-item">
+              <div class="alt-item-head">
+                <strong>${escapeHtml(alt.label ? `${alt.label}: ` : "")}${escapeHtml(alt.name)}</strong>
+                ${metaBits.length ? `<span class="muted small"> · ${escapeHtml(metaBits.join(" · "))}</span>` : ""}
+              </div>
+              ${alt.description ? `<div class="alt-item-desc">${escapeHtml(alt.description)}</div>` : ""}
+            </div>`;
+            })
+            .join("")}
+        </div>`
+      : "";
+
+  card.innerHTML = `
+    <div class="entry-head">
+      <h3 class="entry-title">${escapeHtml(item.name)}</h3>
+      <span class="entry-group-pill">${escapeHtml(item.group)}</span>
+    </div>
+    <div class="entry-meta">
+      ${item.cost ? `<span><strong>Cost:</strong> ${escapeHtml(item.cost)}</span>` : ""}
+      ${item.type ? `<span><strong>Type:</strong> ${escapeHtml(item.type)}</span>` : ""}
+      ${item.duration ? `<span><strong>Duration:</strong> ${escapeHtml(item.duration)}</span>` : ""}
+      ${minsParts.length ? `<span><strong>Mins:</strong> ${escapeHtml(minsParts.join(", "))}</span>` : ""}
+      ${prereqHtml}
+      ${pageHtml}
+    </div>
+    ${keywordsHtml ? `<div class="keyword-row">${keywordsHtml}</div>` : ""}
+    ${item.description ? `<p class="entry-desc">${escapeHtml(item.description)}</p>` : ""}
+    ${altsHtml}
+  `;
+  return card;
+}
+
+function renderArtifactGroups() {
+  const artifactsMap = state.activePackData?.artifacts || {};
+  const q = dbSearch.value.trim().toLowerCase();
+  const grp = dbGroupFilter.value;
+
+  // Group filtered evocations by artifact name
+  const grouped = new Map();
+  for (const ev of state.filteredEntries) {
+    if (!grouped.has(ev.group)) grouped.set(ev.group, []);
+    grouped.get(ev.group).push(ev);
+  }
+
+  // Also include artifacts whose name matches the search even if they have 0 evocations
+  for (const artName of Object.keys(artifactsMap)) {
+    if (grp !== "ALL" && artName !== grp) continue;
+    if (q && !artName.toLowerCase().includes(q) && !grouped.has(artName)) continue;
+    if (!q && !grouped.has(artName) && dbEssenceFilter.value === "ALL") {
+      grouped.set(artName, []);
+    }
+  }
+
+  const artifactNames = Array.from(grouped.keys());
+  dbResultCount.textContent = `Showing ${artifactNames.length} artifacts (${state.filteredEntries.length} evocations) — click an artifact to view its Evocations`;
+
+  if (!artifactNames.length) {
+    dbEntries.innerHTML = `<div class="empty-state">No artifacts or evocations match your filters.</div>`;
+    return;
+  }
+
+  const frag = document.createDocumentFragment();
+  for (const artName of artifactNames) {
+    const evs = grouped.get(artName) || [];
+    const artMeta = artifactsMap[artName] || {};
+    const autoExpand = Boolean(q) || grp !== "ALL";
+    const isExpanded = autoExpand || state.expandedArtifacts.has(artName);
+
+    const metaParts = [];
+    if (artMeta.rating) metaParts.push(`Rating ${"●".repeat(artMeta.rating)}`);
+    if (artMeta.material) metaParts.push(artMeta.material);
+    if (artMeta.type) metaParts.push(artMeta.type);
+    if (artMeta.attunement) metaParts.push(`Attune ${artMeta.attunement}m`);
+
+    const wrapper = document.createElement("div");
+    wrapper.className = `artifact-card ${isExpanded ? "expanded" : ""}`;
+
+    const headerBtn = document.createElement("button");
+    headerBtn.type = "button";
+    headerBtn.className = "artifact-header";
+    headerBtn.innerHTML = `
+      <div class="artifact-header-main">
+        <span class="artifact-chevron">${isExpanded ? "▾" : "▸"}</span>
+        <div>
+          <strong class="artifact-name">${escapeHtml(artName)}</strong>
+          ${metaParts.length ? `<div class="muted small">${escapeHtml(metaParts.join(" · "))}</div>` : ""}
+        </div>
+      </div>
+      <span class="entry-group-pill">${evs.length} Evocation${evs.length === 1 ? "" : "s"}</span>
+    `;
+
+    headerBtn.addEventListener("click", () => {
+      if (state.expandedArtifacts.has(artName)) {
+        state.expandedArtifacts.delete(artName);
+      } else {
+        state.expandedArtifacts.add(artName);
+      }
+      renderArtifactGroups();
+    });
+
+    wrapper.appendChild(headerBtn);
+
+    if (isExpanded) {
+      const body = document.createElement("div");
+      body.className = "artifact-body";
+      if (artMeta.description) {
+        const descP = document.createElement("p");
+        descP.className = "muted small";
+        descP.style.marginTop = "0";
+        descP.textContent = artMeta.description;
+        body.appendChild(descP);
+      }
+      if (!evs.length) {
+        body.innerHTML += `<div class="muted small">No evocations listed for this artifact.</div>`;
+      } else {
+        for (const ev of evs) {
+          body.appendChild(buildEntryCardElement(ev));
+        }
+      }
+      wrapper.appendChild(body);
+    }
+
+    frag.appendChild(wrapper);
+  }
+
+  dbEntries.innerHTML = "";
+  dbEntries.appendChild(frag);
+}
+
 function renderEntries() {
+  if (state.activePackData?.category === "artifact") {
+    renderArtifactGroups();
+    return;
+  }
+
   const total = state.filteredEntries.length;
   dbResultCount.textContent = `Showing ${Math.min(state.visibleCount, total)} of ${total} matching entries`;
 
@@ -361,65 +533,7 @@ function renderEntries() {
   const frag = document.createDocumentFragment();
 
   for (const item of slice) {
-    const card = document.createElement("article");
-    card.className = "entry-card";
-
-    const minsParts = [];
-    if (item.mins?.trait !== null && item.mins?.trait !== undefined) {
-      minsParts.push(`${item.group} ${item.mins.trait}`);
-    }
-    if (item.mins?.essence !== null && item.mins?.essence !== undefined) {
-      minsParts.push(`Essence ${item.mins.essence}`);
-    }
-
-    const keywordsHtml = (item.keywords || [])
-      .map((kw) => `<span class="keyword-pill">${escapeHtml(kw)}</span>`)
-      .join("");
-
-    const prereqHtml =
-      item.prerequisites && item.prerequisites.length
-        ? `<span><strong>Prereqs:</strong> ${escapeHtml(item.prerequisites.join(", "))}</span>`
-        : "";
-
-    const pageHtml = item.page
-      ? `<span><strong>Ref:</strong> ${escapeHtml(item.page)}</span>`
-      : "";
-
-    const altsHtml =
-      item.formsOrAlternates && item.formsOrAlternates.length
-        ? `<div class="entry-alternates">
-            ${item.formsOrAlternates
-              .map(
-                (alt) => `
-              <div class="alt-item">
-                <strong>${escapeHtml(alt.label ? `${alt.label}: ` : "")}${escapeHtml(alt.name)}</strong>
-                ${alt.cost ? ` · <span>${escapeHtml(alt.cost)}</span>` : ""}
-                ${alt.description ? `<div>${escapeHtml(alt.description)}</div>` : ""}
-              </div>`
-              )
-              .join("")}
-          </div>`
-        : "";
-
-    card.innerHTML = `
-      <div class="entry-head">
-        <h3 class="entry-title">${escapeHtml(item.name)}</h3>
-        <span class="entry-group-pill">${escapeHtml(item.group)}</span>
-      </div>
-      <div class="entry-meta">
-        ${item.cost ? `<span><strong>Cost:</strong> ${escapeHtml(item.cost)}</span>` : ""}
-        ${item.type ? `<span><strong>Type:</strong> ${escapeHtml(item.type)}</span>` : ""}
-        ${item.duration ? `<span><strong>Duration:</strong> ${escapeHtml(item.duration)}</span>` : ""}
-        ${minsParts.length ? `<span><strong>Mins:</strong> ${escapeHtml(minsParts.join(", "))}</span>` : ""}
-        ${prereqHtml}
-        ${pageHtml}
-      </div>
-      ${keywordsHtml ? `<div class="keyword-row">${keywordsHtml}</div>` : ""}
-      ${item.description ? `<p class="entry-desc">${escapeHtml(item.description)}</p>` : ""}
-      ${altsHtml}
-    `;
-
-    frag.appendChild(card);
+    frag.appendChild(buildEntryCardElement(item));
   }
 
   dbEntries.innerHTML = "";
