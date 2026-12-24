@@ -94,6 +94,7 @@ export function createBlankCharacter(splatSource = null, splatData = null) {
     appearance: "",
     notes: "",
     backstory: "",
+    themeOverrides: {}, // Optional per-character CSS hex overrides
     xpLog: [],           // [{ id, date, kind: "earn"|"spend", pool: "regular"|"splat", amount, note }]
     combat: {
       personalSpent: 0,
@@ -164,6 +165,7 @@ export function normalizeCharacter(raw) {
     limitTrigger: typeof raw.limitTrigger === "string" ? raw.limitTrigger : "",
     appearance: typeof raw.appearance === "string" ? raw.appearance : "",
     backstory: typeof raw.backstory === "string" ? raw.backstory : "",
+    themeOverrides: raw.themeOverrides && typeof raw.themeOverrides === "object" ? { ...raw.themeOverrides } : {},
     xpLog: Array.isArray(raw.xpLog) ? raw.xpLog : [],
     charms: Array.isArray(raw.charms) ? raw.charms.map((ch) => ({ ...ch, isFavorite: Boolean(ch.isFavorite), formsOrAlternates: Array.isArray(ch.formsOrAlternates) ? ch.formsOrAlternates : [], purchasedAlternates: Array.isArray(ch.purchasedAlternates) ? ch.purchasedAlternates : [] })) : [],
     combat: { ...base.combat, ...(raw.combat || {}) },
@@ -528,4 +530,241 @@ export function computeFreeExcellencies(character, splatData) {
   }
 
   return [...granted].sort((a, b) => a.localeCompare(b));
+}
+
+
+/* =========================================================
+   Dynamic Splat Themes & Per-Character Color Overrides
+   ========================================================= */
+
+export const THEME_FIELDS = [
+  { key: "gold", label: "Primary Accent" },
+  { key: "goldDim", label: "Secondary / Dim Accent" },
+  { key: "accentBlue", label: "Tertiary Accent" },
+  { key: "bg", label: "Page Background" },
+  { key: "bgElev", label: "Header / Elevated BG" },
+  { key: "bgCard", label: "Card Surface" },
+  { key: "border", label: "Border" },
+  { key: "text", label: "Main Text" },
+  { key: "textMuted", label: "Muted Text" },
+];
+
+export const DEFAULT_THEME = {
+  bg: "#0f1116",
+  bgElev: "#171a22",
+  bgCard: "#1d212b",
+  bgHover: "#262b38",
+  border: "#2e3444",
+  borderAccent: "#7a5f28",
+  text: "#e8eaef",
+  textMuted: "#9aa3b5",
+  gold: "#e0b354",
+  goldDim: "#b58c38",
+  goldContrast: "#141414",
+  accentBlue: "#5fa8e8",
+};
+
+export const THEME_PRESETS = {
+  solar: {
+    label: "Solar (Gold & White)",
+    bg: "#171612",
+    bgElev: "#211f18",
+    bgCard: "#29261d",
+    bgHover: "#353125",
+    border: "#4d4530",
+    borderAccent: "#c99c35",
+    text: "#fffdf5",
+    textMuted: "#d4cbb0",
+    gold: "#f2c14e",
+    goldDim: "#c99c35",
+    goldContrast: "#1a1406",
+    accentBlue: "#f7e7b4",
+  },
+  lunar: {
+    label: "Lunar (Silver & Black)",
+    bg: "#08090c",
+    bgElev: "#101218",
+    bgCard: "#161922",
+    bgHover: "#202533",
+    border: "#343b4d",
+    borderAccent: "#8f9bb3",
+    text: "#f0f3f9",
+    textMuted: "#9aa5b8",
+    gold: "#c8d2e3",
+    goldDim: "#8f9bb3",
+    goldContrast: "#0b0e14",
+    accentBlue: "#7ea8d9",
+  },
+  infernal: {
+    label: "Infernal (Green & Dark Red)",
+    bg: "#0d0607",
+    bgElev: "#180b0d",
+    bgCard: "#210f12",
+    bgHover: "#2e161a",
+    border: "#4f1e24",
+    borderAccent: "#38a852",
+    text: "#f2ebe9",
+    textMuted: "#b89c9e",
+    gold: "#39d353",
+    goldDim: "#218c38",
+    goldContrast: "#07170a",
+    accentBlue: "#b8323c",
+  },
+  abyssal: {
+    label: "Abyssal (Purple & Black)",
+    bg: "#07050a",
+    bgElev: "#100b17",
+    bgCard: "#171021",
+    bgHover: "#231933",
+    border: "#3a2952",
+    borderAccent: "#7d4bc4",
+    text: "#efeaf7",
+    textMuted: "#a898c0",
+    gold: "#a66bff",
+    goldDim: "#7340ba",
+    goldContrast: "#12081f",
+    accentBlue: "#c996ff",
+  },
+  liminal: {
+    label: "Liminal (Sickly Green & Bruise)",
+    bg: "#120e17",
+    bgElev: "#1b1422",
+    bgCard: "#241b2c",
+    bgHover: "#30253b",
+    border: "#4a3859",
+    borderAccent: "#788f46",
+    text: "#e9ebe3",
+    textMuted: "#a69eb0",
+    gold: "#9ab84f",
+    goldDim: "#6c8532",
+    goldContrast: "#121707",
+    accentBlue: "#8f629e",
+  },
+  dragonblooded: {
+    label: "Dragon-Blooded (Earth + Aspect)",
+    bg: "#17120e",
+    bgElev: "#211a14",
+    bgCard: "#2b221a",
+    bgHover: "#382c22",
+    border: "#4f3f31",
+    borderAccent: "#8f6f4f",
+    text: "#f2ece4",
+    textMuted: "#b8a99a",
+    gold: "#c49a6c",
+    goldDim: "#8f6f4f",
+    goldContrast: "#1c130a",
+    accentBlue: "#7da87b",
+  },
+  sidereal: {
+    label: "Sidereal (Purple & Gold)",
+    bg: "#120d1c",
+    bgElev: "#1b132b",
+    bgCard: "#241938",
+    bgHover: "#31234a",
+    border: "#48356b",
+    borderAccent: "#b89030",
+    text: "#f4effa",
+    textMuted: "#b6a6cc",
+    gold: "#e6be5a",
+    goldDim: "#b89030",
+    goldContrast: "#1a1305",
+    accentBlue: "#b388ff",
+  },
+};
+
+export const DRAGON_BLOODED_ASPECT_ACCENTS = {
+  fire: { gold: "#e0533c", goldDim: "#a33322", borderAccent: "#b53f2c", goldContrast: "#1f0805", accentBlue: "#f29c46" },
+  water: { gold: "#4da3e0", goldDim: "#2d6f9e", borderAccent: "#367fb3", goldContrast: "#06141f", accentBlue: "#7fd1e8" },
+  earth: { gold: "#c9a259", goldDim: "#917034", borderAccent: "#9e7c3d", goldContrast: "#1c1406", accentBlue: "#d9c391" },
+  air: { gold: "#85c7e8", goldDim: "#528ead", borderAccent: "#62a3c4", goldContrast: "#07171f", accentBlue: "#d6eefc" },
+  wood: { gold: "#63b868", goldDim: "#3e8543", borderAccent: "#4c9951", goldContrast: "#081a09", accentBlue: "#a3d977" },
+};
+
+export function isValidHex(hex) {
+  return typeof hex === "string" && /^#[0-9a-fA-F]{6}$/.test(hex.trim());
+}
+
+export function hexToRgbString(hex) {
+  if (!isValidHex(hex)) return "224, 179, 84";
+  const h = hex.trim().slice(1);
+  const r = parseInt(h.slice(0, 2), 16);
+  const g = parseInt(h.slice(2, 4), 16);
+  const b = parseInt(h.slice(4, 6), 16);
+  return `${r}, ${g}, ${b}`;
+}
+
+export function getContrastText(hex) {
+  if (!isValidHex(hex)) return "#141414";
+  const h = hex.trim().slice(1);
+  const r = parseInt(h.slice(0, 2), 16);
+  const g = parseInt(h.slice(2, 4), 16);
+  const b = parseInt(h.slice(4, 6), 16);
+  const lum = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+  return lum > 0.55 ? "#141414" : "#f7f8fa";
+}
+
+function resolveSplatThemeKey(character) {
+  const id = String(character?.splatId || "").toLowerCase();
+  const name = String(character?.splatName || "").toLowerCase();
+  const combined = `${id} ${name}`;
+  if (combined.includes("solar")) return "solar";
+  if (combined.includes("lunar")) return "lunar";
+  if (combined.includes("infernal")) return "infernal";
+  if (combined.includes("abyssal")) return "abyssal";
+  if (combined.includes("liminal")) return "liminal";
+  if (combined.includes("dragon")) return "dragonblooded";
+  if (combined.includes("sidereal")) return "sidereal";
+  return null;
+}
+
+export function getResolvedTheme(character) {
+  const key = resolveSplatThemeKey(character);
+  const base = key ? { ...DEFAULT_THEME, ...THEME_PRESETS[key] } : { ...DEFAULT_THEME };
+  let themeLabel = key ? THEME_PRESETS[key].label : "Default (Custom / Other)";
+
+  if (key === "dragonblooded" && character?.caste) {
+    const casteLower = String(character.caste).toLowerCase();
+    for (const [aspect, overrides] of Object.entries(DRAGON_BLOODED_ASPECT_ACCENTS)) {
+      if (casteLower.includes(aspect)) {
+        Object.assign(base, overrides);
+        themeLabel = `Dragon-Blooded (${character.caste})`;
+        break;
+      }
+    }
+  }
+
+  const overrides = character?.themeOverrides || {};
+  const hasOverrides = Object.keys(overrides).some((k) => isValidHex(overrides[k]));
+  for (const [k, v] of Object.entries(overrides)) {
+    if (isValidHex(v)) {
+      base[k] = v.trim();
+      if (k === "gold") {
+        base.goldContrast = getContrastText(v);
+        if (!isValidHex(overrides.borderAccent)) {
+          base.borderAccent = v.trim();
+        }
+      }
+    }
+  }
+
+  return { theme: base, splatKey: key || "default", themeLabel, hasOverrides };
+}
+
+export function applyCharacterTheme(character) {
+  if (typeof document === "undefined") return;
+  const { theme } = getResolvedTheme(character);
+  const root = document.documentElement;
+  root.style.setProperty("--bg", theme.bg);
+  root.style.setProperty("--bg-elev", theme.bgElev);
+  root.style.setProperty("--bg-card", theme.bgCard);
+  root.style.setProperty("--bg-hover", theme.bgHover);
+  root.style.setProperty("--border", theme.border);
+  root.style.setProperty("--border-accent", theme.borderAccent);
+  root.style.setProperty("--text", theme.text);
+  root.style.setProperty("--text-muted", theme.textMuted);
+  root.style.setProperty("--gold", theme.gold);
+  root.style.setProperty("--gold-dim", theme.goldDim);
+  root.style.setProperty("--gold-contrast", theme.goldContrast || getContrastText(theme.gold));
+  root.style.setProperty("--accent-blue", theme.accentBlue);
+  root.style.setProperty("--accent-rgb", hexToRgbString(theme.gold));
 }

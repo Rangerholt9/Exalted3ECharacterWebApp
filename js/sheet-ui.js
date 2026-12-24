@@ -14,6 +14,10 @@ import {
   checkCharmMinimums,
   computeXpSummary,
   computeFreeExcellencies,
+  THEME_FIELDS,
+  getResolvedTheme,
+  applyCharacterTheme,
+  isValidHex,
 } from "./sheet-logic.js";
 import { saveCharacter, getAllCharacters, deleteCharacter } from "./db.js";
 import { CATEGORY_LABELS } from "./data-manager.js";
@@ -324,6 +328,38 @@ export class SheetController {
           ${this.renderDerivedStripInner(derived)}
         </div>
       </div>
+
+      <!-- Theme & Color Overrides -->
+      <details class="card sheet-section theme-customizer" id="theme-customizer-panel">
+        <summary>
+          <div style="display:flex; align-items:center; gap:0.5rem; flex-wrap:wrap;">
+            <strong class="gold-text">🎨 Theme &amp; Colors</strong>
+            <span class="entry-group-pill">${escapeHtml(getResolvedTheme(c).themeLabel)}</span>
+            ${getResolvedTheme(c).hasOverrides ? `<span class="keyword-pill">Custom Override Active</span>` : ""}
+          </div>
+          <span class="muted small">Click to customize colors</span>
+        </summary>
+        <div class="theme-customizer-body">
+          <div class="theme-grid">
+            ${THEME_FIELDS.map(({ key, label }) => {
+              const val = getResolvedTheme(c).theme[key] || "#000000";
+              return `
+                <div class="theme-field">
+                  <label for="theme-hex-${key}">${escapeHtml(label)}</label>
+                  <div class="theme-swatch-row">
+                    <input type="color" class="theme-color-picker" data-theme-color="${key}" value="${escapeHtml(val)}" aria-label="${escapeHtml(label)} color picker" />
+                    <input type="text" id="theme-hex-${key}" class="input input-sm theme-hex-input" data-theme-hex="${key}" value="${escapeHtml(val)}" maxlength="7" placeholder="#rrggbb" />
+                  </div>
+                </div>
+              `;
+            }).join("")}
+          </div>
+          <div style="margin-top:0.85rem; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:0.5rem;">
+            <span class="muted small">Overrides are saved per character and included in JSON exports.</span>
+            <button type="button" id="btn-reset-theme" class="btn btn-secondary btn-sm">Reset to Splat Theme</button>
+          </div>
+        </div>
+      </details>
 
       <!-- Attributes -->
       <div class="card sheet-section">

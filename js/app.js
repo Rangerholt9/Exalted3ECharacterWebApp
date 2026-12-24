@@ -7,7 +7,7 @@ import { SheetController } from "./sheet-ui.js";
 import { CombatController } from "./combat-ui.js";
 import { DiceRollerController } from "./dice-roller.js";
 import { getAllCharacters, saveCharacter, getAllCustomPacks, saveCustomPack } from "./db.js";
-import { normalizeCharacter } from "./sheet-logic.js";
+import { normalizeCharacter, applyCharacterTheme } from "./sheet-logic.js";
 
 const dm = new DataManager();
 let sheetController = null;
@@ -798,6 +798,7 @@ backupRestoreInput?.addEventListener("change", async () => {
   sheetController = new SheetController(dm, {
     showToast,
     onCharacterChange: (char, splat) => {
+      applyCharacterTheme(char);
       combatController.setCharacter(char, splat);
       diceRoller.setCharacter(char, splat);
     },
