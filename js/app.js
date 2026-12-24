@@ -779,8 +779,34 @@ backupRestoreInput?.addEventListener("change", async () => {
   backupRestoreInput.value = "";
 });
 
+
+function showLoadingOverlay(statusText = "Loading compendium...") {
+  let el = document.getElementById("app-loading-overlay");
+  if (!el) {
+    el = document.createElement("div");
+    el.id = "app-loading-overlay";
+    el.className = "app-loading-overlay";
+    el.innerHTML = `
+      <img src="./assets/prompted-by-rats.png" alt="Prompted by Rats logo" class="brand-logo-img" />
+      <div class="brand-logo-caption">Prompted by Rats</div>
+      <div class="app-loading-sub" id="app-loading-status">${escapeHtml(statusText)}</div>
+    `;
+    document.body.appendChild(el);
+  } else {
+    el.classList.remove("is-hidden");
+    const st = el.querySelector("#app-loading-status");
+    if (st) st.textContent = statusText;
+  }
+}
+
+function hideLoadingOverlay() {
+  const el = document.getElementById("app-loading-overlay");
+  if (el) el.classList.add("is-hidden");
+}
+
 // ---- Bootstrap ----
 (async function init() {
+  showLoadingOverlay("Loading compendium...");
   await dm.init();
   if (dm.corsBlocked) {
     corsWarning.classList.remove("hidden");
@@ -811,6 +837,7 @@ backupRestoreInput?.addEventListener("change", async () => {
     dm.getBuiltInPacks()[0] ||
     dm.getCustomSources()[0];
   if (first) {
-    selectSource(first);
+    await selectSource(first);
   }
+  hideLoadingOverlay();
 })();
