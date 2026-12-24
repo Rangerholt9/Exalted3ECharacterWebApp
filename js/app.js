@@ -787,7 +787,7 @@ function showLoadingOverlay(statusText = "Loading compendium...") {
     el.id = "app-loading-overlay";
     el.className = "app-loading-overlay";
     el.innerHTML = `
-      <img src="./assets/prompted-by-rats.png" alt="Prompted by Rats logo" class="brand-logo-img" />
+      <img src="./assets/prompted-by-rats.png" alt="Prompted by Rats logo" class="brand-logo-img" width="160" height="160" style="width:160px;height:160px;max-width:45vw;max-height:30vh;object-fit:contain;" />
       <div class="brand-logo-caption">Prompted by Rats</div>
       <div class="app-loading-sub" id="app-loading-status">${escapeHtml(statusText)}</div>
     `;

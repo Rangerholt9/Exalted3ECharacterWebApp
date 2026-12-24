@@ -2227,3 +2227,14 @@ code {
   font-size: 0.84rem;
   text-transform: lowercase;
 }
+
+
+/* Hard viewport-safe scaling guard */
+#app-loading-overlay .brand-logo-img,
+.placeholder-card .brand-logo-img {
+  width: 160px !important;
+  height: 160px !important;
+  max-width: 45vw !important;
+  max-height: 30vh !important;
+  object-fit: contain !important;
+}
