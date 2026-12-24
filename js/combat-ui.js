@@ -3,7 +3,7 @@
  * Syncs bidirectionally with the active character from SheetController.
  */
 
-import { computeDerivedStats, makeId, getActiveWeapon, getActiveArmor } from "./sheet-logic.js";
+import { computeDerivedStats, computeFreeExcellencies, makeId, getActiveWeapon, getActiveArmor } from "./sheet-logic.js";
 
 const ANIMA_LEVELS = ["Dim", "Glowing", "Burning", "Bonfire"];
 const DMG_ORDER = { A: 3, L: 2, B: 1, "": 0 };
@@ -608,6 +608,14 @@ export class CombatController {
             <h2>Favorited Charms Quick-Ref (${favoritedCharms.length})</h2>
             <input type="search" id="combat-charm-search" class="input input-sm" style="max-width:240px;" value="${escapeHtml(this.charmFilter)}" placeholder="Filter favorited charms..." />
           </div>
+        ${(() => {
+          const info = this.splatData?.exaltTypeInfo || {};
+          if (!info.autoExcellencies) return "";
+          const exc = computeFreeExcellencies(c, this.splatData);
+          if (!exc.length) return "";
+          return `<div class="xp-costs-strip" style="margin-bottom:0.65rem; align-items:center;"><strong>Free Excellencies (${exc.length}):</strong> ${exc.map((ab) => `<span class="keyword-pill">${escapeHtml(ab)}</span>`).join(" ")}</div>`;
+        })()}
+
           <div class="combat-charm-list">
             ${
               filteredCharms.length === 0
@@ -621,7 +629,7 @@ export class CombatController {
                             <div>
                               <strong class="gold-text">${escapeHtml(ch.name)}</strong>
                               <span class="entry-group-pill">${escapeHtml(ch.group)}</span>
-                              ${ownedAlts.length ? `<span class="keyword-pill">+${ownedAlts.length} Sub-Charm${ownedAlts.length === 1 ? "" : "s"}</span>` : ""}
+                              ${ownedAlts.length ? `<span class="keyword-pill">+${ownedAlts.length} ${escapeHtml(this.splatData?.exaltTypeInfo?.alternateFormLabel || "Sub-Charm")}${ownedAlts.length === 1 ? "" : "s"}</span>` : ""}
                             </div>
                             <span class="muted small">${escapeHtml(ch.cost || "—")} · ${escapeHtml(ch.type || "")}</span>
                           </summary>
@@ -634,7 +642,7 @@ export class CombatController {
                                 ? `<div class="entry-alternates">
                                     ${ownedAlts
                                       .map(
-                                        (a) => `<div class="alt-item"><strong>Sub-Charm: ${escapeHtml(a.name)}</strong>${a.cost ? ` (${escapeHtml(a.cost)})` : ""}${a.description ? `<div>${escapeHtml(a.description)}</div>` : ""}</div>`
+                                        (a) => `<div class="alt-item"><strong>${escapeHtml(a.label || this.splatData?.exaltTypeInfo?.alternateFormLabel || "Sub-Charm")}: ${escapeHtml(a.name)}</strong>${a.cost ? ` (${escapeHtml(a.cost)})` : ""}${a.description ? `<div>${escapeHtml(a.description)}</div>` : ""}</div>`
                                       )
                                       .join("")}
                                   </div>`

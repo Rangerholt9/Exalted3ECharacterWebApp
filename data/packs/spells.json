@@ -412,6 +412,81 @@
           "duration": "Instant",
           "page": "334",
           "description": "It does what it does"
+        },
+        {
+          "id": "corrosive-flame-of-intent",
+          "name": "Corrosive Flame of Intent",
+          "group": "Tier 1: Terrestrial Circle",
+          "cost": "15sm",
+          "type": "Spell",
+          "keywords": [],
+          "duration": "Instant",
+          "mins": {
+            "trait": null,
+            "essence": 1
+          },
+          "aspect": null,
+          "prerequisites": [],
+          "page": "Inf 409",
+          "description": "The sorcerer calls forth an ember of indescribable color — a spark from one of the outermost spheres of She Who Lives in Her Name. The sorcerer rolls (Intelligence + Occult) against the Resolve of a character who’s acted on one of his Principles this scene. Success ignites a flame that latches onto the Principle behind the action, forcing the victim to act on it further or burn alive. The flame ignites if the victim goes a scene without meaningfully acting on the inflamed Principle or acts in a way that opposes it. He suffers three dice of lethal damage, ignoring Hardness. This recurs each hour until five hours have passed. During this time, the victim suffers a −(Principle) penalty on all rolls that don’t align with that Intimacy. If he performs a life-altering task (Exalted, p. 216) that’s supported by the inflamed Principle, the duration is reduced by (Principle) hours. victim killed by this spell is instantly consumed by flame of unnamable color, leaving no physical trace.\nControl: Those who gaze upon the sorcerer for too long see afterimages of her when they close their eyes for hours afterwards, drawn in impossible colors. If she targets a Defining Principle, the flame burns for an additional hour. The sorcerer may cast the spell and hold the flame in her cupped hand for up to a day until she locates a suitable target, requiring an unrolled Shape Sorcery action to unleash it.\nDistortion (10): The flame’s duration is reduced by one hour.",
+          "formsOrAlternates": []
+        },
+        {
+          "id": "embrace-of-the-jealous-heart",
+          "name": "Embrace of the Jealous Heart",
+          "group": "Tier 1: Terrestrial Circle",
+          "cost": "20sm, 1wp",
+          "type": "Spell",
+          "keywords": [],
+          "duration": "One scene",
+          "mins": {
+            "trait": null,
+            "essence": 1
+          },
+          "aspect": null,
+          "prerequisites": [],
+          "page": "Inf 410",
+          "description": "The sorcerer rubs her hands together. When she draws them apart, a pupating Jealous Heart of Hazeca unsticks from her palms, flying forward to cling to its target. The sorcerer flings a dark, sticky blob — a Jealous Heart — at a creature or object within long range requiring a difficulty 3 (Perception + Occult) gambit against enemies. If the gambit fails, the blob falls to the ground. It sticks fast to the first thing it touches other than the ground, bouncing off floors with soft, wet noises. If the Jealous Heart is affixed to a character, it increases his mobility penalty by 2. If it’s touched by another character or object, they become stuck to it as well, up to a maximum of (Essence + 2) targets. It won’t stick to the sorcerer unless she chooses to allow it. A stuck character can try to pull themselves free, though not with their bare hands, as can their allies. Doing so is a difficulty 5 feat of strength that requires Strength 5+. However, the Heart will still cling to other people or objects that touch it. The sorcerer can remove it without needing a roll. The Heart can also be attacked, ending this effect if it’s slain. However, if an attack fails to kill it, the attacker’s weapon becomes stuck to it — or the attacker himself, for unarmed attacks and natural weapons. It has Defense 1, Hardness 4, and seven −0 health levels. The Heart remains after this spell ends, but loses its supernatural adhesion, only requiring a sharp tug or impact to pull it off.\nControl: Small objects cling gently to the sorcerer’s hands, as does skin, making her touch feel firm and controlling; they count as exceptional equipment for climbing. If the Heart is removed from all stuck targets, she can make a gambit to fling it again without needing to recast this spell.\nDistortion (10): The difficulty and Strength minimum to remove the Heart are reduced by two and its Hardness is halved, rounded up.",
+          "formsOrAlternates": []
+        },
+        {
+          "id": "motley-of-the-cruel-smile",
+          "name": "Motley of the Cruel Smile",
+          "group": "Tier 1: Terrestrial Circle",
+          "cost": "15sm, 1wp",
+          "type": "Spell",
+          "keywords": [],
+          "duration": "(Essence) days",
+          "mins": {
+            "trait": null,
+            "essence": 1
+          },
+          "aspect": null,
+          "prerequisites": [],
+          "page": "Inf 410",
+          "description": "Cruel laughter seeps through cracks and crevices in the world as the sorcerer shapes the raw stuff of mockery into a crude leather mask that snaps into place around her victim’s face. The sorcerer lobs the fool’s mask over the face of a character within short range, stitching leather to flesh with threads of raw Essence. This requires a difficulty 2 (Wits + Occult) gambit against unwilling targets. Others perceive the masked character as a fool unfit for serious consideration, which is treated as a Major Tie of contempt. This Intimacy always opposes the victim’s influence unless it comports with his new, unwilling role. The mask falls from the victim’s face once this spell ends. Removing it prematurely is exactly as painful as cutting off the victim’s true face, requiring a difficulty 4 (Intelligence + Medicine) roll for an hour-long surgery. Doing so leaves their face beneath bloody and raw for the spell’s duration.\nControl: The sorcerer’s lips creak like leather when she smiles falsely. When she affects a happy or contented countenance, she gains +1 Guile. If she has a negative Tie toward her target, the spell’s duration increases to (Essence + Intimacy) days, and she can gain a point of Willpower when she sees the victim suffer a significant setback as a result of the spell, though only once per casting.\nDistortion (8): The mask conforms itself more tightly to the target’s face, better translating their actual expressions. Other characters’ scorn only counts as a Minor Tie for the scene.",
+          "formsOrAlternates": []
+        },
+        {
+          "id": "vitreous-heart-emetic",
+          "name": "Vitreous Heart Emetic",
+          "group": "Tier 1: Terrestrial Circle",
+          "cost": "15sm, 1wp",
+          "type": "Spell",
+          "keywords": [
+            "Psyche",
+            "Shaping (Mind)"
+          ],
+          "duration": "(Essence) weeks",
+          "mins": {
+            "trait": null,
+            "essence": 1
+          },
+          "aspect": null,
+          "prerequisites": [],
+          "page": "Inf 411",
+          "description": "Wrapping her victim in a grotesque perfume of bile and the tang of molten metal, the sorcerer compels him to vomit up a marble of green glass — the manifestation of one of his most fundamental emotions. The sorcerer condenses one of a character’s emotions into a thumb-sized glass orb, rolling (Wits + Occult) with (Essence) bonus dice against the Resolve of a target within medium range. If successful, he begins to heave, inflicting a −2 penalty on all rolls until the end of his next turn. At that time, he coughs up the orb, which flies to the sorcerer’s waiting hand. As long as the marble exists, any of the victim’s Intimacies based on the chosen emotion count as one step weaker, including emotions stirred by inspire actions or temporarily imposed by magic. He can prevent Defining Intimacies from being affected for one Willpower each. The marble may be socketed as a hearthstone, granting the bearer two non-Charm dice on influence rolls against the target. The bearer may choose to leverage an Intimacy weakened by this spell as if it was still at its original intensity. The spell ends immediately if the marble is destroyed, requiring no more effort than mundane quartz. It also ends if the victim swallows the marble.\nControl: A green, glassy indentation forms over the sorcerer’s heart. She may socket marbles created by this spell within it. When she sleeps with a marble socketed within it, she may roll (Perception + Occult) against the target’s Resolve to trawl through his memories associated with that emotions. The Storyteller reveals a memory that’s either useful, relevant, or insightful.\nDistortion (15): The victim is freed from this spell’s effect for (distorting sorcerer’s Essence) days. If the sorcerer or one of her allies is within long range and has the marble, that character must make a difficulty 3 (Dexterity + Athletics) roll or else drop it, even if it was socketed. It rolls one range band toward the rival sorcerer.",
+          "formsOrAlternates": []
         }
       ]
     },
@@ -761,6 +836,102 @@
           "page": "Sid 361",
           "description": "The sorcerer shapes a slender needle of prismatic light and looses it into the sky, where it explodes into a swarm of sparkling constellations. The false stars linger in the sky, tracing lazy orbits that entrance all who look upon them. The sorcerer makes a (Manipulation + Occult) roll, doubling 9s, against the Resolve of everyone within a mile who can see the open sky. Those overcome by the spell stare contentedly at the lights unless provoked or endangered, taking only reflexive actions. Characters can enter a Decision Point and cite a Major or Defining Intimacy that compels them to resist, allowing them to spend one Willpower to shake off the enchantment. Actions that don’t directly serve or flow from the cited Intimacy suffer a −2 penalty, as their minds return time and again to how pleasant it would be to look back up at the display. At the end of the spell, anyone entranced loses all memory of the spell and what happened during it, as per arcane fate (p. XX); some savants suggest, in half-remembered accounts, that this wasn’t always the case.\nControl: The sorcerer can shape dazzling displays of light that count as exceptional equipment to entertain, distract, or inspire feelings of joy and wonder. When using this to enhance social influence, she may spend anima to add one non-Charm success for each level spent.\nDistortion (15): The sorcerer may spend one Willpower to free up to (Essence) characters at short range from the spell’s entrancement. Characters freed this way must roll (Wits + Integrity) against the original caster’s (Manipulation) at the end of the spell, or else forget the events as normal.",
           "formsOrAlternates": []
+        },
+        {
+          "id": "appropriation-of-the-spire",
+          "name": "Appropriation of the Spire",
+          "group": "Tier 2: Celestial Circle",
+          "cost": "20sm, 2wp",
+          "type": "Spell",
+          "keywords": [],
+          "duration": "Until Calibration",
+          "mins": {
+            "trait": null,
+            "essence": 3
+          },
+          "aspect": null,
+          "prerequisites": [],
+          "page": "Inf 412",
+          "description": "The sorcerer steals a word from the lips of Jacint, whose voice creates the causeways of Hell; beneath her feet, a spike of black stone erupts and extends towards any point she can see. The sorcerer instantaneously creates a road that can stretch up to (Essence x 2) miles, shooting forward from her position. The chosen path must be perfectly straight, though it can be at any angle, even vertical, and must both begin and end at a building or on solid ground. It requires no other supports, allowing it to bridge canyons or pass over lakes. This road harmlessly shunts aside anything in its path that can be moved even slightly, but stops prematurely at any obstacle it cannot move. The bridge is only wide enough for a single person to walk and thin enough to be grasped with a single hand. It is far stronger than it appears, able to bear any weight, and as difficult to destroy as foot-thick stone. Any damage or force that mars the road’s surface is naturally smoothed away over a few minutes, and it can’t be made slippery by water, ice, or the like.\nControl: When the sorcerer speaks with great conviction, a small patch of black stone forms at her feet, though it lacks the road’s supernatural properties. After creating a road, she can cast this spell a second time to expand it to the width of several people walking side-by-side.\nDistortion (15): The road’s surface is twisted into a helix for (distorting character’s Essence) range bands, becoming difficult terrain.",
+          "formsOrAlternates": []
+        },
+        {
+          "id": "oubliette-spike",
+          "name": "Oubliette Spike",
+          "group": "Tier 2: Celestial Circle",
+          "cost": "20sm, 2wp",
+          "type": "Spell",
+          "keywords": [
+            "Aggravated"
+          ],
+          "duration": "(Essence) days",
+          "mins": {
+            "trait": null,
+            "essence": 3
+          },
+          "aspect": null,
+          "prerequisites": [],
+          "page": "Inf 412",
+          "description": "A jagged spike of bismuth unfurls itself in the sorcerer’s grasp, undulating with alien geometries. It pierces not the flesh, but the soul, pinning victims in place and tethering them to it by the gory entrails of their own spirit. The sorcerer makes an unblockable difficulty 3 (Wits + Occult) gambit against a character within short range. She can use Melee instead of Occult at close range, or Thrown beyond that. The attack can strike dematerialized creatures. If the gambit succeeds, the spike is magically anchored in place, sympathetically tethering the victim to it by his own maimed soul. If he moves further than long range from it, he begins to suffocate (Exalted, p. 232), even if he does not normally need to breathe, and cannot regain motes by any means. Characters with Essence 3+ can go up to (Essence) miles away before suffering this. The spike can be removed with a difficulty (5 + sorcerer’s Essence) feat of strength that requires Strength 5+, though the victim must still remain within range of it or suffer the consequences. A character can destroy it outright to end this spell, but doing so increases the difficulty and Strength minimum by two. A character who attempts a feat and rolls fewer than five successes suffers one die of aggravated damage as the spike briefly extrudes a jagged limb in retribution.\nControl: The sorcerer’s nails take on a shifting bismuth hue. She treats her victim’s Essence as 2 lower to determine how far he may move from the spike, and she can meditate to displace her senses to the spike’s location, perceiving her surroundings out to medium range from it.\nDistortion (15): The target treats his Essence as 2 higher to determine how far he can move from the spike. The difficulty of feats to remove (but not destroy) the spike is reduced by (distorting sorcerer’s Essence).",
+          "formsOrAlternates": []
+        },
+        {
+          "id": "parlor-of-treacherous-whispers",
+          "name": "Parlor of Treacherous Whispers",
+          "group": "Tier 2: Celestial Circle",
+          "cost": "20sm, 2wp",
+          "type": "Spell",
+          "keywords": [
+            "Psyche"
+          ],
+          "duration": "One day",
+          "mins": {
+            "trait": null,
+            "essence": 3
+          },
+          "aspect": null,
+          "prerequisites": [],
+          "page": "Inf 413",
+          "description": "The demon Munaxes knows every traitorous word spoken. Scribing her sign upon the wall or floor, the sorcerer fills her surroundings with Munaxes’ great wisdom: Treachery is infinite and inevitable. The sorcerer fills a discrete area up to (Essence x 300) feet in diameter with whispering treachery, from a single bedchamber to a lesser palace. She makes a special (Manipulation + Occult) instill roll with (Socialize) bonus dice. This influence is applied against all characters other than the sorcerer within the area and anyone who subsequently enters it. Affected characters count as suffering Major Paranoia (Exalted, p. 169) while in the enchanted space, perceiving treachery and intrigue at even the slightest provocation. Any bargain, persuade, or threaten roll to convince an affected character to confess to a treacherous deed that he’s actually committed increases the strength of Intimacy needed to resist in a Decision Point by one step. If it already requires a Defining Intimacy, it costs an additional point of Willpower to resist. If a character’s paranoia comes into conflict with a Major or Defining Intimacy based on trust, he can spend two Willpower to resist this Psyche effect. Characters can likewise resist if presented with convincing evidence that the source of their paranoia is supernatural.\nControl: Faint whispers and the sound of churning stone can be heard when the sorcerer is silent. She adds (Essence) bonus dice on Investigation rolls to investigate treachery and influence rolls to compel confessions and repentance. If she has evidence of a character’s betrayal, she can sense the distance and direction towards him until he is punished for his act. She can only gain this benefit against (Perception) characters at a time.\nDistortion (15): The imposed Paranoia is only Minor and affects the sorcerer as well.",
+          "formsOrAlternates": []
+        },
+        {
+          "id": "the-spy-that-walks-in-darkness",
+          "name": "The Spy That Walks in Darkness",
+          "group": "Tier 2: Celestial Circle",
+          "cost": "25sm, 1wp",
+          "type": "Spell",
+          "keywords": [],
+          "duration": "Until dawn or until Calibration",
+          "mins": {
+            "trait": null,
+            "essence": 3
+          },
+          "aspect": null,
+          "prerequisites": [],
+          "page": "Inf 413",
+          "description": "The sorcerer makes the motions of gathering and snipping a thread, cutting free a victim’s shadow to serve as her spy. The sorcerer severs the shadow of a character within medium range. Against unwilling targets, this requires an unblockable (Intelligence + Occult) gambit at difficulty (target’s Essence) difficulty, unless he’s helpless. Success strips away his shadow, which squirms in the sorcerer’s grasp. He gains a Minor Obsession (Exalted, p. 169) with regaining his shadow until it’s restored. During the day, the stolen shadow takes refuge alongside the sorcerer’s own. From sundown to sunrise, the sorcerer can command as the Spy That Walks in Darkness, an ideal infiltrator, thief, and assassin. Ordinarily, this spell ends with the next dawn, returning the shadow to its owner. However, the sorcerer can trap the shadow indefinitely in a lightless room in which Erembour’s sigil has been painted in pitch. She can also cage it in a plum-sized orb of smoky quartz bound with gold wire, a Resources ••• purchase. She can send the Spy out each night, returning to its prison with the dawn. At Calibration, the imprisoned shadow escapes its bond and returns to its owner. The sorcerer can sever her own shadow to use as a spy, but must have a prison prepared for it. Otherwise, it returns to her immediately.\nControl: The sorcerer can draw a stolen shadow into herself from sunset to sunrise instead of releasing it as a spy. This grants her the Spy’s Shadow Bond and Uncanny Doppelganger Merits.\nDistortion (15): The opposing sorcerer can ask the shadow three questions about what it has witnessed and experienced since being severed from its owner. Shadow Spy\nEssence: 1; Willpower: 8; Join Battle: 9 dice\nHealth Levels: −0/−1×2/−2×2/−4/Incap.\nActions: Disguise: 14 dice (see Uncanny Doppelganger) ; Larceny: 12 dice; Read Intentions: 10 dice (see Inner Darkness Understanding); Senses: 9 dice (see Shadow Bond); Stealth: 14 dice (see Darkness Itself); Tracking: 9 dice (see Shadow Bond).\nAppearance 1, Resolve 4, Guile 7 Combat Attack: (Unarmed): 10 dice (Damage 9B) Attack: (Grapple): 10 dice (9 dice to control)\nCombat Movement: 10 dice\nEvasion: 7; Parry: 2\nSoak/Hardness: 5/0 Intimacies\nDefining Principle: The sorcerer (Obedience)\nMajor Tie: Its owner (Longing)\nMajor Tie: Light (Fear) Merits Caged Shade: Any influence opposed by the Spy’s Tie toward the sorcerer is unacceptable. It can’t voluntarily weaken the Tie. Darkest Self Duality: In addition to the actions listed above, the sorcerer grants the Spy three of her target’s action pools. She can’t grant attack roll pools. She can also grant the target’s Appearance or Resolve in place of an action pool, but not other static values. Darkness Itself: The Spy blends into darkness, doubling 9s on Stealth rolls except in very brightly lit areas. It doubles 8s in darkness deep enough to inflict a visibility penalty and doubles 7s in complete darkness. Inner Darkness Understanding: The Spy doubles 7s on read intentions and profile character rolls against its owner. If it succeeds, the sorcerer becomes aware of whatever it learned. Shadow Bond: The Spy automatically succeeds on rolls to notice, find, or track its owner. It instinctively knows the direction to him. Striking Shade: The Spy’s attacks unless there’s bright light source within close range of it, like an anima banner or burning torch. Umbral Form: The Spy is immune to poison, disease, deprivation, and similar frailties of the flesh. It can move freely across two -dimensional surfaces and slip through anything that light could penetrate. Uncanny Doppelganger: The Spy adds (sorcerer’s Essence) automatic successes on rolls to disguise itself as its owner. It flawlessly resembles him in all respects, save that its don’t reflect light, and it cannot speak above a whisper. Like its owner, it casts no shadow. Characters can’t roll to see through the disguise without superhuman or magically enhanced senses.",
+          "formsOrAlternates": []
+        },
+        {
+          "id": "viscid-conciliator-of-enmities",
+          "name": "Viscid Conciliator of Enmities",
+          "group": "Tier 2: Celestial Circle",
+          "cost": "Ritual, 2wp",
+          "type": "Spell",
+          "keywords": [
+            "Psyche"
+          ],
+          "duration": "Three nights",
+          "mins": {
+            "trait": null,
+            "essence": 3
+          },
+          "aspect": null,
+          "prerequisites": [],
+          "page": "Inf 415",
+          "description": "The sorcerer calls on the irreal Domain of Nine Arches, where the Yozis once bound monstrous ambassadors to settle disputes during their initial voyages through the seas of chaos. The sorcerer summons a Conciliator of Enmities, a slug-like spirit the size of a wolf, with six delicate arms and a single eye of burning topaz. The Conciliator is a unique spirit. It’s naturally immaterial, though always visible to the sorcerer. If the sorcerer supplies it with someone’s name or a symbolic link to a character, like a scrap of clothing or lock of hair, the Conciliator vanishes, reappearing to visit that character a few minutes after the next sunset. Upon appearing each night, the Conciliator makes a special instill roll with a dice pool of (sorcerer’s Essence + Perception + Occult). Success weakens the target’s strongest negative Tie to the sorcerer by one step . He can’t spend Willpower to resist this. If he doesn’t have such a Tie, this weakens his strongest Intimacy that would support enmity with the sorcerer. The Conciliator also absorbs any of the target’s memories that cast the sorcerer specifically in a negative light. Weakening a Tie of romantic rivalry would erase a victim’s memories of the sorcerer kissing his husband, but weakening a Principle of belief in the Immaculate Philosophy wouldn’t affect memories of a monk’s sermon about mistrusting Anathema in general. If a target is left with no remaining Intimacies that the Conciliator could target, the erased memories are replaced with pleasant memories reflecting an affable and agreeable outlook on the sorcerer. The Conciliator visits the victim again on the next two nights, repeating this process. After its third visit, the spirit returns to the sorcerer, bows once more, and departs. If a victim is presented with convincing proof that his memories have been altered, he can pay (sorcerer’s Essence) Willpower to recover them and restore any weakened Intimacies to their original intensity. This doesn’t render him immune to the effects of the next night’s visitation. The Conciliator can be banished prematurely if damaged with magic capable of striking dematerialized foes. Characters able to perceive it may initiate hostilities before it has the chance to assail the victim. It has (sorcerer’s Essence) Evasion, (sorcerer’s Intelligence) soak, and a single health level. If relevant, it has Join Battle, Stealth, and movement pools of (sorcerer’s Intelligence + Occult), but it can’t take any other actions. If damaged, it ruptures in a rush of foul air, ending the spell and undoing its Psyche effect as if the victim had spent Willpower to resist. If it isn’t slain by the start of its second turn in combat, it makes its influence roll and vanishes for the night.\nControl: Before the Conciliator departs, if it succeeded in weakening any Intimacies, it allows the sorcerer to remove its topaz eye, which immediately hardens into a gemstone. Once per day, the sorcerer can look through the gem to make a read intentions roll against the victim regardless of range, adding (Occult) bonus dice and inflicting the −2 Guile penalty for being unaware of her observation. Success reveals both the target’s current intentions and a glimpse of the target’s surroundings. The gem shatters if the target spends Willpower to resist the Psyche effect or if it’s broken by other magic.\nDistortion (5): A character can distort the spell if they interrupt the Conciliator before it feeds on its victim. Success causes it to depart for the night without assailing its victim, believing its duty is done.",
+          "formsOrAlternates": []
         }
       ]
     },
@@ -875,6 +1046,250 @@
           "duration": "Instant",
           "page": "334",
           "description": "It does what it does"
+        },
+        {
+          "id": "army-of-the-old-ones",
+          "name": "Army of the Old Ones",
+          "group": "Tier 3: Solar Circle",
+          "cost": "Ritual, 1wp per Size",
+          "type": "Spell",
+          "keywords": [],
+          "duration": "Instant",
+          "mins": {
+            "trait": null,
+            "essence": 5
+          },
+          "aspect": null,
+          "prerequisites": [],
+          "page": "Inf 416",
+          "description": "The sorcerer styles herself a marshal of Malfeas, mustering a force to send Heaven quaking. The sorcerer summons an army of First Circle demons in a ritual that’s near-identical to casting Demon of the Second Circle (Exalted, p. 477). As the ritual concludes, however, the sorcerer reaches out and shatters the summoning mandala with a rod of Malfean brass, releasing hundreds of fiery green shards that cut open a burning gateway for her army. The sorcerer summons a battle group of First Circle demons. She chooses its Size, which can range from 2-5, though summoning larger armies is more difficult. It has Might 2 and a Drill that depends on the nature of the demons summoned, though elite Drill is rare, limited to demons such as teodozjia that act in concert or pre-existing group, such as one of Octavian’s battalions. Typically, this battle group consists of a single type of First Circle demon, but the Storyteller may allow suitable mixed groups, such as blood ape cavalry mounted atop agatae or a performing troupe of angyalkas, decanthropes, and gilmynes. Binding the battle group is an extended (Intelligence + Occult) action with difficulty (group’s Resolve), a goal number of (group’s Size + Willpower), a terminus of (group’s Size), and a one-minute interval. The difficulty is increased by one for groups with average Drill and two for elite . On success, she binds the entire battle group to completing a specific task. Each of its members forms a Defining Principle of “we must complete our task, and a Major Tie of loyalty to group, which can’t be weakened or altered while they remain bound. On a failed binding roll, the sorcerer rolls (Wits + Occult) at a difficulty of the group’s (Willpower + 3), applying a penalty equal to its Size. Success halves its Size, banishing many of the demons back to Hell. The remainder are released into Creation, unbound to the sorcerer or even each other.\nControl: First Circle demons with Resolve 4 or less are compelled to bow or make some other brief show of respect when the sorcerer passes, even those bound to other sorcerers. She may issue telepathic orders to demons summoned by this spell, so long as they are within the same realm of existence. She can’t receive such messages from the demons, but can sense the distance and direction to them and the general state of their morale.",
+          "formsOrAlternates": []
+        },
+        {
+          "id": "atrocious-fire-transformation",
+          "name": "Atrocious Fire Transformation",
+          "group": "Tier 3: Solar Circle",
+          "cost": "50sm, 3wp",
+          "type": "Spell",
+          "keywords": [],
+          "duration": "One day",
+          "mins": {
+            "trait": null,
+            "essence": 5
+          },
+          "aspect": null,
+          "prerequisites": [],
+          "page": "Inf 417",
+          "description": "Speaking the name of the Tragedian of Flame Undaunted, the sorcerer transforms standing water into a conflagration of devil-fire that burns unnatural deepest crimson. The sorcerer targets a body of water within (Perception x 50) miles that she can perceive, setting its surface ablaze. The flames extend out to (Essence x 5) miles from a chosen point within range — enough to set all but the widest parts of its greatest rivers aflame from bank to bank. In a standing body like a lake, the flames are content to burn merrily until the spell’s end; in running water, they flow downstream or with the tide like a raft of fire. No matter how hot the fires burn, the water around them won’t evaporate. The inferno created by this spell is hotter than any bonfire, an environmental hazard with difficulty 5, Damage 5L/round. The flames don’t extend beneath the water’s surface, but the superheated water them is scarcely any better, a hazard with difficulty 3, Damage 3L/round. Even characters who aren’t directly exposed to the flame or boiling water, such as those aboard a ship, must still contend with incredible heat, a hazard with difficulty 3, Damage 1B/minute. (Only the most severe hazard applies.) Mundane ships are all but lost. The inferno is a marine hazard with difficulty 7 that inflicts (sorcerer’s Essence) levels of Hull damage on a failed roll (Exalted, p. 244-245). Rolls to navigate the hazard fail automatically unless enhanced by magic or if the ship in question is an artifact or magically reinforced. The number of rolls needed to escape is based on the distance to be traveled, as usual. The sorcerer is unharmed by these flames, as is any vessel she’s aboard.\nControl: Raindrops and sweat shed off the sorcerer as crimson sparks, and her tears are painless fire. When casting this spell, she may shelter any number of individuals or vessels from it, halving any damage they take from the environmental hazards, rounded down. Once per scene, she may take an unrolled Shape Sorcery action and pay one Willpower to ignite a smaller body of self-contained water that spans no more than (Essence/2, rounded up) range bands, such as a fountain, pond, or small reservoir, dealing damage as per a bonfire.\nDistortion (20): The flames abate, decreasing all hazards’ difficulty by one and damage by two. Alternatively, a distorting sorcerer may render himself immune to the spell’s hazards. If he’s aboard a ship, he can also protect it and any characters he chooses within long range of it.",
+          "formsOrAlternates": []
+        },
+        {
+          "id": "chariot-of-the-blazing-sun",
+          "name": "Chariot of the Blazing Sun",
+          "group": "Tier 3: Solar Circle",
+          "cost": "40sm, 2wp",
+          "type": "Spell",
+          "keywords": [],
+          "duration": "Until sunset",
+          "mins": {
+            "trait": null,
+            "essence": 5
+          },
+          "aspect": null,
+          "prerequisites": [],
+          "page": "Inf 418",
+          "description": "A helix of light flies from the sorcerer’s hands towards the sun, cohering into reins that draw down rays of sunlight, transforming them into powerful steeds. The sorcerer conjures a chariot and five horses made of sun-colored flame, capable of carrying herself and up to five passengers (or equivalent cargo) for as long as a sun hangs in the sky. When cast it Malfeas, the chariot is formed from emerald sunfire instead. Once laden, this chariot takes off into the sky, following an arc towards any destination the sorcerer desires. The sorcerer sets its course, meaning that the precise location of her landing relies on her knowledge and navigation. The chariot can’t veer from the chosen course, though it can maneuver in mid-air as needed. The chariot is bright enough to be seen from the ground even during the day, though it flies several miles high. The chariot can travel from one end of Creation to the other in a single day if she casts the spell at sunrise, and moves at approximately 750 miles per hour for shorter journeys. The sorcerer must concentrate on holding the reins to maintain this spell, unable to perform any non-reflexive actions, though she can still engage in casual conversation and other activities that don’t require a roll. The chariot isn’t limited to mere flight. It can travel from Creation to Heaven, or vice versa, over the course of an hour. In Malfeas, it can move from one layer to any other by flying towards the Green Sun itself. The chariot is inured to the perils of travel through the sky, including environmental hazards, environmental Shaping effects, and the like. Hurricane winds and lightning alike rebound off its fiery corona, the Wyld’s chaos-wind evaporates into harmless shimmers, and even the Silent Wind of Hell falters against the green flame. The guardians of Creation’s firmament and Heaven’s skies recognize the chariot as holding authority to pass through their domains, but demons and the denizens of stranger skies have no such automatic regard. While few assailants can keep up with the chariot, those who do find it nigh-impervious. The chariot’s corona is an environmental hazard that extends out to close range from it with difficulty 7 that deals three levels of aggravated damage per round. The sorcerer and her chosen passengers aren’t affected by this. Those aboard the chariot have heavy cover against attacks from without. Ranged attacks are burnt away by the chariot’s corona before they can hit unless they use projectiles that are artifacts or otherwise supernatural in nature, or don’t use a physical projectile. Spells of the First or Second Circles can’t affect the chariot or anything within. This spell ends once the chariot lands. If the sun sets while it’s still in transit, the chariot gently descends to the ground before fading. Should some power take the sun from the sky or turn the day to night, the chariot instead disintegrates, leaving the passengers to contend with a fall from extreme height (Exalted, p. 232). This renders the spell unreliable in most regions of the Underworld, where suns are rare, temperamental, and inconstant.\nControl: Birds, air elementals, devil-stars, and all things that dwell in the sky perceive the sorcerer as an authority and count as having a Minor Tie of deference to her. The sorcerer may act normally while piloting the chariot, though she must still keep a hand on the reins and cannot cast spells.\nDistortion (30): The distorting sorcerer causes the chariot to veer 10 miles off-course in a direction of his choice, plus another 10 miles for each extra success above the goal number on his final distortion roll.",
+          "formsOrAlternates": []
+        },
+        {
+          "id": "hand-of-the-world-makers",
+          "name": "Hand of the World-Makers",
+          "group": "Tier 3: Solar Circle",
+          "cost": "50sm, 3wp",
+          "type": "Spell",
+          "keywords": [
+            "Shaping (Terrain)"
+          ],
+          "duration": "Instant",
+          "mins": {
+            "trait": null,
+            "essence": 5
+          },
+          "aspect": null,
+          "prerequisites": [],
+          "page": "Inf 419",
+          "description": "Wrapping her hands in the shimmering glyphs of the First Principle of Matter, the sorcerer bends and folds space itself to better suit her purposes. The sorcerer rearranges any amount of ground, water, air, and inanimate structures within long range, moving them as she wills in a single horrific instant. She can move living beings and objects by moving the surface they stand on, but they can avoid being moved with a difficulty 5 (Dexterity + [Athletics or Dodge]) roll. This transformation is disorienting for those caught within, but not inherently harmful, allowing a merciful sorcerer to work changes with no disturbance greater than a clap of thunder and a wave of mild nausea for those displaced. This spell allows for wide-ranging transformations. The sorcerer can rearrange all moved matter however she chooses and can bend and combine terrain and buildings with no concern for practicality. She can inflict uncountable damage on mundane structures and on any trivial characters caught within more perilous transformations. The transformation can also impose any of the following effects that are suitable to the changes, applying to an area or areas of the sorcerer’s choice. Buried Under Dust: Particulate matter blankets and smothers everything. Those within the area fall prone under its weight, requiring a difficulty 5 rise from prone action, and begin to suffocate (Exalted, p. 232). The particulates render obstruct vision completely and impose a −3 penalty on hearing-related rolls. Geomantic Backlash: The sorcerer disrupts portions of demesnes, manses, or other magical sites within this spell’s range, unleashing a torrent of energy. This is an environmental hazard with difficulty (Manse or Demesne rating) and Damage 1L/round that lasts for the rest of the scene. Thunderous Cavitation: The sorcerer expels all air or water from an area, causing those within to begin suffocating. They must make a difficulty 3 (Stamina + Resistance) roll; failure means they begin suffocating without the chance to take a breath. Exposure to this vacuum is inherently harmful, creating an environmental hazard with difficulty 2, Damage 3L/round as the body starts to burst. If there’s any air or water adjacent to the affected area, they rush in violently to fill the vacuum, forcing all characters within to make a difficulty 3 (Stamina + Athletics) roll at the beginning of each of their turn to avoid falling prone prone. Depending on other materials present in the scene, the chaotic movement may cause other hazards. After two rounds of this, the environmental hazard dissipates. After five rounds, breathing becomes possible again if there’s any air to fill in the void. Trapped in Stone: Thick stone or other dense materials fill the area wherever the sorcerer pleases, obstructing motion and potentially trapping characters by encircling them in solid barriers. Creating an opening wide enough for a single character to pass through is a difficulty 10 feat of strength that requires Strength 7+. If the sorcerer has an abundant source of especially strong materials, such as solid iron, this becomes difficulty 15 with a minimum Strength of 10. It’s easier if a character spends an entire scene digging, reducing the difficulty by 5 and the minimum Strength by 2. Vanishing Ground: The sorcerer displaces the ground or other surface from beneath an area within range, leaving anything within it to the mercies of gravity. This doesn’t take place until the beginning of her next turn, but moving out of the area requires difficulty 5 (Dexterity + Athletics) roll for characters without flight or magic that enhances their speed, like Racing Hare Method (Exalted, p. 264). Once the sorcerer’s next turn begins, everything inside the area falls. If they were on ground level, they suffer a short-range fall as it opens up beneath them; those who were on elevated structures fall the full distance. This doesn’t free characters from other transformations, like Trapped in Stone, as the transformed matter falls with them.\nControl: The sorcerer’s hands ever tug at reality, and when she clenches her fingers, space appears to distort around them. If she crushes an object in her hands, she can turn it perfectly inside-out rather than damaging it. The sorcerer can also create structures out of raw materials with this spell rather than simply manipulating existing ones, allowing her to create any structure that could be built with a basic or major crafting project as long as suitable materials are available (Exalted, p. 240). If she has Craft (Architecture) or a similar Craft, doing so awards craft points as per a major project.",
+          "formsOrAlternates": []
+        },
+        {
+          "id": "invoking-the-eyeless-face",
+          "name": "Invoking the Eyeless Face",
+          "group": "Tier 3: Solar Circle",
+          "cost": "Ritual, 3wp",
+          "type": "Spell",
+          "keywords": [],
+          "duration": "Indefinite",
+          "mins": {
+            "trait": null,
+            "essence": 5
+          },
+          "aspect": null,
+          "prerequisites": [],
+          "page": "Inf 420",
+          "description": "The sorcerer reaches out to an ancient enemy of the Yozis, forever chained in darkness beyond the world. The fetters that bind it cannot — must not — be disturbed, but the sorcerer’s profane magic extracts a sliver of its power and authority over its teeming servant-limbs. The sorcerer spends six hours chanting an invocation over a pool of scented black oil. At the culmination of the ritual, she submerges herself in the pool and is transported into the prison-realm of the Eyeless Face for one hour before returning. When she emerges from the pool, hundreds of uncanny beings crawl from the oil with her, depleting the pool with each one that emerges until the last drains it entirely. They are humanoid, but clearly inhuman. Their bodies are irregularly asymmetrical, smooth and sexless, with iridescent black flesh like solidified tar that’s pliant to the touch. Their faces are blank ovals of maggot- pale skin, entirely lacking features. These are the Minions of the Eyeless Face, and they will serve the sorcerer until death. This spell brings forth enough Minions to form a Size 5 battle group. They have perfect morale, elite Drill, and Might 1, which increases to Might 2 while lead by the sorcerer. They have no equipment when summoned, but can use weapons and armor suitable for humans. They act with eerie uniformity, but the longer they spend outside their prison the more they develop individual personalities, sometimes adorning themselves in jewelry or piercing their unfeeling flesh to better distinguish their appearances. The sorcerer is changed from her journey as well, a transformation that lasts for this spell’s duration. Her irises vanish, and her body is unsettlingly still at rest and precise in its movements. She becomes a creature of darkness if she wasn’t already. While under the effects of the spell, she gains the following powers: The Eyes of the Eyeless (5m, Simple; One scene): The sorcerer can extend her senses through one of her Minions, even sight, regardless of range. She uses her own dice pools for any observation-related rolls and can enhance them with her Charms as usual. However, she’s unable to return to her own perspective unless she ends this power. Servant-Limb Command (3m; Reflexive; Instant): The sorcerer can mentally communicate a message to any number of Minions, regardless of distance. She can use this together with a command action targeting a battle group of Minions, letting her roll with (Intelligence + Occult). Slave-Marrow Consumption (20m, 2wp; Simple; Until end of next turn): The sorcerer vanishes at the end of her next turn, reappearing by manifesting through a Minion’s body, regardless of distance. The Minion painfully transforms into the sorcerer, a process that’s essentially fatal for it. This is interrupted if the sorcerer is crashed or incapacitated before her next turn, causing her to reappear at her original location. Thousand Ears Listening (Permanent): The sorcerer is always aware of the approximate locations of each of her Minions. She senses when her name is spoken in a Minion’s presence, though she doesn’t hear anything else that’s said. The sorcerer can replenish her Minions’ numbers by casting the spell again while it’s still active, reducing its Willpower cost by one. Doing so brings forth enough Minions to restore them to Size 5. Once this spell ends, the Minions choose to die, rather than return to the Eyeless Face.\nControl: The sorcerer’s transformation becomes more profound when she casts this spell, causing her to resemble a strange amalgam of her original appearance and that of the Minions. She gains their Alien Biology Merit, and the Hideous Merit if she lacked it.\nDistortion (20): The sorcerer’s hold over her Minions weakens. For the rest of the scene, she can’t use any powers granted by the spell. Her Minions lose the benefits of their Binding Freedom and Synchronized Obedience Merits, and no longer have perfect morale in battle. Minions of the Eyeless Face These traits represent a Minion bearing weapons and armor given to it by its master.\nEssence: 1; Willpower: 6; Join Battle: 10 dice\nHealth Levels: −0×4/−1×4/−2×2/−4/Incap.\nActions: Artistic Impulses: 6 dice; Bureaucracy: 6 dice; Feats of Strength: 10 dice (can attempt Strength 3 feats); Investigation: 6 dice; Read Intentions: 7 dice; Senses: 10 dice; Social Influence: 7 dice; Stealth: 9 dice; Tracking: 9 dice.\nAppearance 3 (Hideous), Resolve 6, Guile 4 Combat\nAttack (Unarmed): 12 dice (Damage 11B)\nAttack (Spear): 10 dice (Damage 13L)\nAttack (Grapple): 8 dice (10 dice to control)\nCombat Movement: 10 dice\nEvasion: 4; Parry: 6\nSoak/Hardness: 8/4 (Breastplate) Intimacies\nDefining Tie: The sorcerer (Loyalty)\nDefining Tie: The Eyeless Face (Terror)\nMajor Tie: Demons (Fascination)\nMinor Principle: I will distinguish myself. Merits Alien Biology: Under their elastic skin, the Minions have a bizarre physiology composed of compounded layers of dry powder. They have Exalted Healing, are immune to mundane disease and poisons, and do not need to eat, drink, breathe, or sleep. Binding Freedom: Social influence that would weaken or alter a Minion’s Tie to the sorcerer or stop it from fulfilling her instructions is unacceptable , unless it comes from the Eyeless Face. Eyeless: Minions are blind, but suffer no penalties because of this. Synchronized Obedience: Minions double 9s on rolls made to fulfill the sorcerer’s instructions. Once per scene, a minion can add five dice on such an action. Voiceless Thrall: Minions cannot speak, but understand Old Realm . They suffer no impediments from communicating through body language and pantomime.",
+          "formsOrAlternates": []
+        },
+        {
+          "id": "mirror-of-symmetrical-opposition",
+          "name": "Mirror of Symmetrical Opposition",
+          "group": "Tier 3: Solar Circle",
+          "cost": "20sm, 3wp",
+          "type": "Spell",
+          "keywords": [
+            "Counterattack",
+            "Decisive-Only"
+          ],
+          "duration": "One scene",
+          "mins": {
+            "trait": null,
+            "essence": 5
+          },
+          "aspect": null,
+          "prerequisites": [],
+          "page": "Inf 422",
+          "description": "The sorcerer traces out a palindromic poem in a long-forgotten language in shimmering, reflective letters, creating a mirror to all hostility that spins above her head. Whenever an enemy makes a decisive attack, his reflection emerges from the mirror-poem to make a counterattack. It has the same dice pool as the original attack, including bonuses and penalties, and benefits from any magic that enhanced the original attack. It likewise uses the attacker’s Initiative for the counterattack’s damage, rather than the sorcerer’s, and doesn’t reset the sorcerer’s Initiative. Any other effects conveyed by the attack likewise use the attacker’s traits at the time he made the attack. If necessary, the Storyteller may alter an effect if the attacker would be an invalid target or the effect would be otherwise inapplicable, but this can’t bypass defensive effects or immunities. The reflection fades once the counterattack is made. This ends any effects that require the attacker’s continuing presence, such as a grappling — on a successful grapple, the reflection can only throw or slam the attacker before disappearing. Enemies can end this spell prematurely by attacking the conjured mirror. It has Defense 4, Hardness 6, and twenty −0 health levels. However, attacks against it provoke reflected counterattacks just like attacking the sorcerer.\nControl: The sorcerer’s fingertip drips with silvery, reflecting ink. She can cover surfaces with it as swiftly as she can brush her hand over them, creating impromptu mirrors. She can pay five motes to have a reflection clash a decisive attack against her instead of making a counterattack.\nDistortion (20): The distorting sorcerer wrests away control of the mirror, though he must hold it in his hands, rather than letting it float above him. If he makes an attack (not counting the mirror’s counterattacks), takes a Shape Sorcery action, or takes a similar harmful action, he loses his grip on the mirror, which returns to the caster.",
+          "formsOrAlternates": []
+        },
+        {
+          "id": "sentinel-of-the-panopticon",
+          "name": "Sentinel of the Panopticon",
+          "group": "Tier 3: Solar Circle",
+          "cost": "40sm, 3wp",
+          "type": "Spell",
+          "keywords": [],
+          "duration": "Five days",
+          "mins": {
+            "trait": null,
+            "essence": 5
+          },
+          "aspect": null,
+          "prerequisites": [],
+          "page": "Inf 423",
+          "description": "Plucking one of her own eyes from its socket, the sorcerer casts it into the sky with the Recitation of the Ninth Horizon. Her prayer blasphemes against Heaven and Hell alike as, for an instant, a fragment of Sacheverell stirs in its slumbering durance. Clouds gather overhead, parting at the center to reveal a colossal version of the sorcerer’s eye, visible for (Essence x 10) miles. She may reflexively shift her sight between her own perspective and the eye’s. While inhabiting the eye, she can perceive anything within (Essence x 10) miles, ignoring all penalties for mundane obstructions like smoke, crowds, and the like. She adds five dice on all vision-based Awareness rolls made from this vantage. Onlookers can’t determine what the eye is looking at specifically through observation, but a difficulty 5 (Perception + Occult) roll lets a character sense whether it’s regarding them for the scene. The sorcerer also gains the following powers: Phosphorescent Gaze (10m, 1wp; Simple; One day): The eye shines with merciless white light, casting all under its gaze into oppressive day. All characters other than the sorcerer within the eye’s range suffer a −2 penalty on vision-based actions. The light seeps through even the slightest openings, even the spaces between mortared bricks. Sleep is impossible unless this light is fully blocked out. Wall-Piercing Sight (15m, 1wp; Simple; One tick): The eye’s pupil becomes shifting and fluid, capable of seeing through solid matter. Only the most dramatic barriers pose any obstruction, such as buildings with many floors, deep caverns or catacombs, fortified structures, or First Age ruins. Such impediments impose a −2 penalty, potentially rising to −5 for the most extreme examples. Attacking the eye is possible but difficult, as it’s suspended at extreme range above the ground. The Storyteller determines exactly how many range bands this is, but range-enhancing magic will almost be required. It has (sorcerer’s Perception) Defense and fifteen −0 health levels. It can’t take more than a single level of damage from an attack unless the attacker has Legendary Size, though this doesn’t apply against uncountable damage. If destroyed, it deflates slowly, raining down a typhoon of vitreous fluid. Otherwise, the sorcerer’s eye returns at the end of spell, bloodshot but unharmed.\nControl: A phantasmal eye orbits the sorcerer’s head, allowing her to see in all directions at once. She may will it to fly up to long range from her, seeing through it perfectly. In combat, she can reflexively move it one range band on each of her turns. If she attempts to conceal the eye, she suffers a −1 penalty to vision-based rolls.\nDistortion (20): A rival sorcerer may blind the eye to a region that extends out to (his Essence/2, rounded up) range bands from a chosen point within long range of him. The caster can notice the blind spot with a (Perception + Awareness) roll at a difficulty of (distorting sorcerer’s Wits), but can’t see what’s within it.",
+          "formsOrAlternates": []
+        },
+        {
+          "id": "sovereign-apparition-of-thunder",
+          "name": "Sovereign Apparition of Thunder",
+          "group": "Tier 3: Solar Circle",
+          "cost": "40sm, 3wp",
+          "type": "Spell",
+          "keywords": [],
+          "duration": "Indefinite",
+          "mins": {
+            "trait": null,
+            "essence": 5
+          },
+          "aspect": null,
+          "prerequisites": [],
+          "page": "Inf 424",
+          "description": "The sorcerer coaxes her voice from her throat as a coruscating spear of song and lightning. Through this art, the sorcerers of eld delivered their edicts to entire empires at once. The sorcerer transforms her voice into a spear (Accuracy +2, Damage 9L, Defense +1, Overwhelming 1). This leaves her mute for the spell’s duration. The voice-spear cannot be disarmed or destroyed. Successfully attacking or parrying with it releases a bone-rattling shout; other characters within medium range must make a difficulty 3 (Stamina + Resistance) roll or be deafened until the end of her next turn. However, this is but a fragment of this spell’s true power. The sorcerer can deliver a message through the spear by launching it into the sky as a miscellaneous action. Over the course of a minute, a column of dark storm clouds forms in the sorcerer’s likeness, quelling all other weather within (Essence) miles, save only for weather conjured by Solar Circle sorcery, the Celestial Incarnae, the Yozis, or beings of comparable power. The storm-visage delivers a short speech of roughly (Essence) sentences in a thundering voice that can be heard clearly for (Essence x 50) miles. The sorcerer can use this to make an influence roll against everyone who hears the message, ignoring multiple target penalties, but can’t enhance it with Charms other than Excellencies. The sorcerer may cast her spear farther afield, choosing a location she’s aware of in the same realm of existence. The spear flies there by the most direct route possible at 100 miles per hour, delivering its message as above once it arrives.\nControl: The sorcerer has perfect control over the volume of her voice. She can speak loudly enough to be heard clearly out to one range band beyond long range, or render her voice quiet enough to be heard only by those within a chosen distance. Her voice-spear has artifact traits, and she can awaken Evocations from it as if it were a five-dot artifact. The difficulty of the roll to resist deafening increases to 5 and it lasts until the end of the scene.\nDistortion (25): This spell can be distorted only after the storm-visage begins to take form, but before it delivers its message. Successful distortion reduces the storm-visage’s range to (Essence) miles. Alternatively, the opposing sorcerer may censor its proclamation. He learns what its message is before it speaks and may render a single sentence inaudible, replaced with a terrible, electric buzzing.",
+          "formsOrAlternates": []
+        },
+        {
+          "id": "the-wandering-earth",
+          "name": "The Wandering Earth",
+          "group": "Tier 3: Solar Circle",
+          "cost": "Ritual, 3wp",
+          "type": "Spell",
+          "keywords": [],
+          "duration": "One year",
+          "mins": {
+            "trait": null,
+            "essence": 5
+          },
+          "aspect": null,
+          "prerequisites": [],
+          "page": "Inf 424",
+          "description": "The sorcerer catalyzes an inchoate elemental intelligence from the world’s Essence, sending the very land a-wandering. The sorcerer spends a day pacing the perimeter of a discrete region covering at least several acres, up to the size of a large town or city district, shedding drops of her blood with each step. A terrestrial god governing this region, such as a city mother or forest king, can recognize the spell’s growing influence over their purview with a difficulty 5 (Perception + Occult) roll. Upon the ritual’s completion, the region becomes independently mobile. It can rise up to short range above ground level and travel up to 100 miles per day. The area atop (or within) the region is undisturbed by its movement, but the area in its wake is utterly trampled by its sheer weight — though its movement is slow enough that there’s ample time to avoid it. The sorcerer sets the region’s movement patterns when she casts this spell. It follows them with animal- like intelligence, and can follow directions that involve responding to environmental conditions such as weather, dragon lines, large obstacles, or nearby resources. The sorcerer might command it to migrate between specific areas, move only at night, seek out ore deposits, avoid warzones, and so on. The region develops a sacred site that can be attuned as though it were a demesne (Exalted, p. 161). If the region already contains a demesne or manse, it becomes the sacred site instead. Those attuned to this site can commune with the region’s intelligence and request adjustments to its movement patterns, though these are reluctant and temporary. Making a single permanent change requires an Ambition 2 Celestial Circle working by someone attuned to the site, though it doesn’t cost experience. The region’s nature and mode of locomotion depend on the element it’s most closely tied to. This is usually determined by the character of the region of itself, but the sorcerer can impose a different elemental nature by making significant sacrifices suited to the chosen aspect.\n• Air: The region glides on cloud-wings and a cushion of wind-fins. It can rise up to long range from the ground and fly through midair for several miles before harmlessly descending. Those aboard are protected from extremes of weather and always have clear, breathable air. Land in its wake is swept flat and frozen, but cleansed of impurities.\n• Earth: The region stomps on crushing turtle-legs of living rock. It can tunnel underground or through mountains at half-speed without endangering those aboard and isn’t slowed by solid obstacles that are smaller than it. Sources of stone and veins of ore within the region replenish over time, providing those aboard with a steady supply of such resources. Land in its wake is flattened, but mineral veins are drawn up into its footprints.\n• Fire: The region grinds on great wheels of molten rock and burning ore. Those within close range of its base suffer a difficulty 4, Damage 5L/round environmental hazard. It can suppress this hazard if directed to as part of its movement patterns. Those aboard always have light and warmth. Land in its wake is scorched, but left rich with volcanic ash.\n• Water: The region sails atop a serpent-tail of rushing waves. It can move twice as fast over bodies of water. Endless springs and wells are available to those aboard, ensuring a constant water supply. Land in its wake is flooded, but the waters are unusually clean.\n• Wood: The region lumbers on spindly root-legs and branch-arms. It can climb over and around most obstacles without slowing or destroying them. Those aboard enjoy an abundance of vegetation, which flourishes even in the most arid soil. Its passage is less destructive than those of other aspects and scatters growth in its wake.\nControl: An elemental token or talisman forms at the region’s sacred site when this spell is cast. If the sacred site already produces a hearthstone, it becomes the token. As long as the sorcerer bears it, she can maintain her attunement to the region from afar, as if it were a manse’s hearthstone, though it provides none of a hearthstone’s other benefits. She can use it to commune with the region’s intelligence at any distance.\nDistortion (30): This spell can only be distorted from within short range of its sacred site. The distorting sorcerer makes a single change to the region’s movement patterns that applies the next time it becomes relevant, though only once. He might change the next destination in its circuit or cause it to ignore a prohibition on passing through inhabited areas the next time it comes across one.",
+          "formsOrAlternates": []
+        },
+        {
+          "id": "total-annihilation",
+          "name": "Total Annihilation",
+          "group": "Tier 3: Solar Circle",
+          "cost": "35sm, 3wp",
+          "type": "Spell",
+          "keywords": [
+            "Aggravated",
+            "Perilous"
+          ],
+          "duration": "Instant",
+          "mins": {
+            "trait": null,
+            "essence": 5
+          },
+          "aspect": null,
+          "prerequisites": [],
+          "page": "Inf 426",
+          "description": "The sorcerer raises one finger to the sky in a heaven-piercing mudra. All light bends and dim around her hand, desperate to escape the Elder Sun whose lost name she now invokes. The sorcerer casts a orb of coruscating emerald energy at a point within medium range. No attack roll is required, but such power is reluctant to be commanded: the blaze doesn’t impact its destination until the start of her next turn, though its intended destination is clear to all observers. On impact, the facsimile Green Sun erupts into a spear of all-consuming emerald light. This burning pillar extends out to close range from the point of impact and extends outward by another range band at the end of each round, maximum long range. It extends six range bands upwards. All characters who must succeed on a difficulty 5 (Wits + Resistance) roll or be permanently blinded. The difficulty is reduced by 1 for each range band past the first between a character and the point of impact, minimum 2. The emerald light is an environmental hazard with difficulty 5. Unlike most hazards, it inflicts five levels of aggravated damage on a failed roll, or five dice of aggravated damage on a successful roll. Characters damaged by it are exposed to green sun wasting (p. XX), and are permanently blinded if they suffer 3+ levels of damage. Those killed by it become shadows smeared across the landscape, leaving not even dust behind. The hazard deals uncountable damage to trivial characters, Might 0 battle groups, and most mundane scenery. It always counts as a source of recurring uncountable damage for Charms capable of defending against them. Once the hazard reaches long range, it releases a shockwave of burning ash and tainted air at the end of the next round. This is a lesser environmental hazard with difficulty 5, Damage 5L that extends out to short range from the emerald light’s edges. At the end of each subsequent round, it expands outward by one range band, but its difficulty is reduced by 1 each time. Once it reaches long from the blaze’s edge, it disperses. With that, the emerald light finally curdles and collapses, leaving desolation in its wake.\nControl: The sorcerer’s anima and eyes throb with emerald light. She can hurl the orb out to long range and is immune to being blinded by both the initial flash and the hazard. Characters with Ties of fear toward Ligier also treat them as applying to the sorcerer while interacting with her.\nDistortion (15): This spell can only be distorted in the time between the sorcerer casting it and the blaze impacting its destination. If successful, the distorting sorcerer redirects the orb to a new destination before it impacts. The destination must be within the spell’s range and within medium range of the original destination.",
+          "formsOrAlternates": []
+        },
+        {
+          "id": "transmigration-of-the-garnet-mirror",
+          "name": "Transmigration of the Garnet Mirror",
+          "group": "Tier 3: Solar Circle",
+          "cost": "Ritual, 3wp",
+          "type": "Spell",
+          "keywords": [],
+          "duration": "Five days",
+          "mins": {
+            "trait": null,
+            "essence": 5
+          },
+          "aspect": null,
+          "prerequisites": [],
+          "page": "Inf 426",
+          "description": "The sorcerer creates a domain within which things cease to be real, existing only as unrealized potential for five days before this doomed half-reality collapses back into its original state. She must stand at the highest point within the area to be affected, which can encompass up to (Essence x 20) square miles, turning a red-stained mirror to face the four cardinal directions for one hour each before raising it toward the skies and offering the Prayers of the Resentful Heart. At that moment, the region and everything within it is drawn into a strange parascape. This has the following effects:\n• The area is completely cut off from outside. No one can leave, and those who try find themselves inexplicably looping back. Nothing from the outside can enter, likewise finding their path distorted. This applies to magic as well, such as teleportation and summoning. Inanimate natural phenomena such as clouds and rivers are not interrupted, flowing seemingly from nowhere.\n• The world outside is completely imperceptible. Looking outward reveals only vague contours of what should be there. Scrying and similar magic to observe the outside world completely fails.\n• The sky is pitch black, with no stars or sun. A swirling garnet moon hangs in the sky, neither rising nor setting — instead, it fully waxes and wanes each day. During the day, the full moon’s light is as bright as daylight; at night, the new moon casts the region into darkness.\n• All writing is transformed and translated into a mirrored form of Old Realm script. Characters can read this text normally as if fluent in Old Realm.\n• Sidereal Divination Charms and similar prophetic magic returns garbled nonsense, referencing the future as the past and forecasting mutual impossibilities. Beyond five days, it offers nothing at all.\n• Characters other than the sorcerer won’t recognize or acknowledge these oddities as anything unusual. If confronted, they’ll explain them away as a result of unseasonal weather, road collapses, mass hysteria, and so on. This stubborn denial counts as a Defining Principle. When this spell ends, the area and everything within it return to reality. They revert to the exact same state as when the sorcerer cast the spell, as though the previous five days never happened: destroyed buildings return to their original condition; a disease’s progression is undone; wine that was drunk is back in its bottle; those who died are alive. Only the sorcerer remembers what happened during the spell’s duration. She can restore other characters’ memories by touching them and spending one mote. The reversion applies to Intimacies that were created, weakened, or strengthened during the five days. Characters presented with evidence of what happened can spend one Willpower to regain their memories of the parascape for a scene; when they have spent three Willpower in total, they retain their memories forever. A given area may only be affected by this spell once per year.\nControl: The sorcerer’s eyes are blank red orbs, and she weeps bloody tears while sleeping. She can exclude specific characters from this spell’s area by speaking their names while casting it. They do not appear within the parascape, displaced outside the borders by distorted pathways or bizarre coincidence. Their absence is overlooked like the spell’s other oddities. She can shorten the spell’s duration to as little as five hours and may specify a condition that will cause it to end early, such as the finale of a local festival or the death of a particular character.\nDistortion (25): The sorcerer forgets events within the parascape like everyone else once this spell concludes and can’t restore other character’s memories.",
+          "formsOrAlternates": []
+        },
+        {
+          "id": "unity-of-the-closed-fist",
+          "name": "Unity of the Closed Fist",
+          "group": "Tier 3: Solar Circle",
+          "cost": "30sm, 3wp",
+          "type": "Spell",
+          "keywords": [],
+          "duration": "One scene",
+          "mins": {
+            "trait": null,
+            "essence": 5
+          },
+          "aspect": null,
+          "prerequisites": [],
+          "page": "Inf 428",
+          "description": "Uttering the true name of a being who does not yet exist, the sorcerer forces the universe to rectify this lack, fusing her Circle into a single entity of awe-inspiring power. The sorcerer merges her body and Essence with those of up to four willing characters within close range, each of whom must have a positive Defining Tie towards the other characters, either individually or as a whole. Each other participant must pay one Willpower to help catalyze the spell. The merged characters form a single being, known as an Amalgam. It has the following traits:\n• It uses all of the merged character’s Initiative tracks, rather than having one of its own. Enemies making withering attacks or using similar effects against it must choose which Initiative track to target.\n• It has the highest Essence and Willpower ratings among the merged characters. It doesn’t have an independent mote pool or temporary Willpower — instead, each merged character retains their own pools.\n• It uses the highest Attribute and Ability ratings among the merged characters.\n• Each merged character distributes two bonus dots of Attributes and three dots of Abilities among the Amalgam’s traits, represent their particular contributions to the whole. These can raise its traits above 5, to a maximum of 10. They count as dice from Charms.\n• It has (Essence + 10) −0 health levels. If it’s incapacitated, the spell ends. If it suffered any excess damage beyond its Incapacitated level, that damage is divided evenly among the merged characters, rounded down.\n• If it includes Exalted, it has an anima banner, which begins at the highest level among the merged characters’. It’s is shared among them, but each level of anima spent from it counts as three levels.\n• It gains three Intimacies from each character. The Storyteller may give it a further Intimacy from each character, prioritizing conflicting feelings from the component characters.\n• It gains either the Legendary Size Merit or 7 dots worth of Innate Merits of the players’ choosing.\n• The merged characters’ equipment combines into a composite panoply. All weapons that are compatible with a given combat Ability merge into one, using the best of each merged weapon’s traits (though not their Evocations). The same applies to armor. The merged characters still take turns normally using their individual Initiative tracks. On a character’s turn, they become the Amalgam’s “oversoul,” The oversoul can only use their own Charms, Evocations, and similar magic, and any ongoing Charms or effects they use apply only while they remain at the fore. Characters other than the oversoul can’t use their own Charms, with the exception of Reflexive Charms that don’t create or enhance actions. The oversoul remains in control until the start of the next constituent character’s turn. (If two merged characters act on the same tick, they choose what order they act in, but remain separate oversouls). Alternatively, the oversoul may pay one Willpower to cede control to another merged character, letting him take the turn in her stead, in addition to taking his own turn for the round. The oversoul can also do so outside of her turn to allow another character to take reflexive actions or use Charms in her stead until the next merged character’s turn. At the end of the spell, the Amalgam dissipates, and its constituent characters reappear in a flash of light. Each of them gains one of the Intimacies given to the Amalgam by another merged character at Minor intensity, chosen by the Storyteller. The merged characters’ players make all choices related to the Amalgam the first time this spell is cast on them. These choices remain the same for subsequent castings, though radical changes in a constituent character’s nature, expertise, or motivation may give reason for a change. Spirits and most un-Exalted supernatural beings cannot join the Amalgam; its magic relies on something fundamentally mortal which they lack.\nControl: The sorcerer chooses an additional Attribute dot and Ability dot for the Amalgam. This spell creates a bond between merged characters that endures after the Amalgam dissipates. They often unwittingly complete one another’s sentences, and always know the distance and direction to one another, as well as their general condition. They can spend one Willpower to reflexively send a mental message to the rest of the group regardless of distance, relaying a few sentences worth of thought or a single image.\nDistortion (15): The Amalgam is destabilized, losing all bonus dots in an Attribute or Ability of the rival sorcerer’s choice and suffering a −1 penalty on all rolls for the rest of the spell’s duration. This spell can be distorted multiple times to strip bonus dots from different traits, stacking the inflicted penalty up to a maximum of −3. Players, Have Mercy Unity of the Closed Fist is a powerful tool brimming with dramatic potential. It also asks a lot of both the players and the Storyteller. We strongly recommend that players create the traits for their Amalgam long before casting the spell. By default, the Amalgam is limited to five participants, but this should be adjusted if there’s a higher or lower number of player characters. We recommend against mixing player characters and Storyteller characters as part of the same Amalgam; the intention is to give players the opportunity to shine cooperatively, rather than picking the optimum fifth participant. Likewise, a Circle is intended to have only one Amalgam, rather than many theoretical permutations of two-, three-, or four- character combinations. These guidelines are meant to help maintain the spirit of the spell as a wondrous miracle of cooperation. Feel free to diverge from them to better suit the wants, needs, and preferences of your group as a whole.",
+          "formsOrAlternates": []
+        },
+        {
+          "id": "winds-of-confusion",
+          "name": "Winds of Confusion",
+          "group": "Tier 3: Solar Circle",
+          "cost": "40sm, 3wp",
+          "type": "Spell",
+          "keywords": [
+            "Psyche"
+          ],
+          "duration": "One scene",
+          "mins": {
+            "trait": null,
+            "essence": 5
+          },
+          "aspect": null,
+          "prerequisites": [],
+          "page": "Inf 429",
+          "description": "The sorcerer whispers the secret name of the hurricane that formed where Hell’s first stars were unmade, blowing a black wind of mind-death. Purplish-black air blows from behind the sorcerer, creating a wind corridor that’s one mile wide and five miles long. It extends up to medium range vertically. The wind isn’t impeded by any mundane materials unless they’re completely airtight. Other characters exposed to the wind slowly lose their mental faculties. At the start of each of their turns, they must make a difficulty 5 (Intelligence + Integrity) roll. Characters who fail are addled, temporarily lowering their Intelligence and permanent Willpower by one dot, to a minimum of 0. This reduction applies for all purposes, including Charm calculations, with the exception of meeting Attribute minimums for Charms or similar effects. If a character’s permanent Willpower is reduced below their current temporary Willpower, they lose any excess points. The sorcerer is completely immune to the wind. This reduction is cumulative for characters who fail multiple times, quickly eliminating the minds of all but the most resilient. A character whose effective Intelligence or Willpower is reduced to 0 becomes completely unaware of the world. Such characters stand, sit, or lie in a comatose state. They wake from this torpor if they’re damaged or otherwise harmed. However, this doesn’t restore the reduced traits, and they’re unable to use or comprehend language for this spell’s duration. Once the spell ends, reduced values return at a rate of one dot per hour.\nControl: The sorcerer’s breath smells sweet and causes momentary dizziness for those who breathe it in deeply. When a character’s Intelligence or Willpower is reduced to zero, the sorcerer may choose to put them in a mindless trance, rather than rendering them comatose. They wander mindlessly, unaware of their surroundings or identity. The sorcerer can use social influence to command them, and they count as having as a Major Intimacy that supports any influence she uses. However, they cannot manage tasks more complicated than what a common working animal could understand.\nDistortion (20): The sorcerer is no longer immune to the wind.",
+          "formsOrAlternates": []
         }
       ]
     }

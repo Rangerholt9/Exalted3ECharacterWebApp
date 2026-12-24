@@ -13,6 +13,7 @@ import {
   computeDerivedStats,
   checkCharmMinimums,
   computeXpSummary,
+  computeFreeExcellencies,
 } from "./sheet-logic.js";
 import { saveCharacter, getAllCharacters, deleteCharacter } from "./db.js";
 import { CATEGORY_LABELS } from "./data-manager.js";
@@ -274,16 +275,30 @@ export class SheetController {
           </div>
           ${
             info.supernalType
-              ? `<div class="field">
-                  <label>Supernal Ability</label>
-                  <select id="sheet-supernal-select" class="select">
-                    <option value="">— Choose Supernal —</option>
-                    ${STANDARD_ABILITIES.map(
-                      (ab) =>
-                        `<option value="${escapeHtml(ab)}" ${ab === c.supernalAbility ? "selected" : ""}>${escapeHtml(ab)}</option>`
-                    ).join("")}
-                  </select>
-                </div>`
+              ? (() => {
+                  const supLabel = info.supernalLabel || "Supernal Ability";
+                  const supShort = supLabel === "Primordial Ability" ? "Primordial" : supLabel.replace(/\s+Ability$/i, "");
+                  const isAzimuthPrim = supLabel === "Primordial Ability" && c.caste === "Azimuth";
+                  const casteOpts = c.caste && Array.isArray(castes[c.caste]) ? castes[c.caste] : [];
+                  const supList = isAzimuthPrim && !casteOpts.includes("Martial Arts")
+                    ? [...casteOpts, "Martial Arts"]
+                    : casteOpts;
+                  const supHint = isAzimuthPrim
+                    ? "Azimuth Caste Abilities (+ Martial Arts)"
+                    : supList.length
+                    ? `${c.caste} Caste Abilities`
+                    : supLabel;
+                  return `<div class="field">
+                    <label title="${escapeHtml(supHint)}">${escapeHtml(supLabel)}</label>
+                    <select id="sheet-supernal-select" class="select" title="${escapeHtml(supHint)}">
+                      <option value="">— Choose ${escapeHtml(supShort)} —</option>
+                      ${STANDARD_ABILITIES.map((ab) => {
+                        const isRec = supList.includes(ab);
+                        return `<option value="${escapeHtml(ab)}" ${ab === c.supernalAbility ? "selected" : ""}>${escapeHtml(ab)}${isRec && supList.length ? " ★" : ""}</option>`;
+                      }).join("")}
+                    </select>
+                  </div>`;
+                })()
               : ""
           }
           <div class="field field-compact">
@@ -347,7 +362,7 @@ export class SheetController {
           <div class="ability-legend muted small">
             <span><strong>C</strong> = ${escapeHtml(info.casteLabel || "Caste")}</span> ·
             <span><strong>F</strong> = Favored</span>
-            ${info.supernalType ? ` · <span class="supernal-legend">★ = Supernal</span>` : ""}
+            ${info.supernalType ? ` · <span class="supernal-legend">★ = ${escapeHtml((info.supernalLabel || "Supernal").replace(/\s+Ability$/i, ""))}</span>` : ""}
           </div>
         </div>
         <div class="abilities-grid">
@@ -422,6 +437,7 @@ export class SheetController {
             <button id="btn-add-custom-charm" class="btn btn-secondary btn-sm">+ Add Ad-Hoc Entry</button>
           </div>
         </div>
+        <div id="free-excellencies-strip">${this.renderFreeExcellenciesStripInner()}</div>
         <div id="sheet-charms-list" class="entry-list">
           ${this.renderSheetCharmsList()}
         </div>
@@ -610,7 +626,7 @@ export class SheetController {
       <div class="trait-row ${isSupernal ? "is-supernal" : ""}">
         <div class="trait-label">
           ${cfHtml}
-          <span class="trait-name">${escapeHtml(name)}${isSupernal ? ' <span class="supernal-star" title="Supernal Ability">★</span>' : ""}</span>
+          <span class="trait-name">${escapeHtml(name)}${isSupernal ? ' <span class="supernal-star" title="${escapeHtml(this.splatData?.exaltTypeInfo?.supernalLabel || "Supernal Ability")}">★</span>' : ""}</span>
         </div>
         <div class="dot-track" data-min="${minDots}">
           ${dotsHtml.join("")}
@@ -790,7 +806,7 @@ export class SheetController {
       ["MA (Fav/Non)", costs.maFavored && costs.maNonFavored ? `${costs.maFavored}/${costs.maNonFavored}` : null],
       ["Spell (Fav/Non)", costs.spellFavored && costs.spellNonFavored ? `${costs.spellFavored}/${costs.spellNonFavored}` : null],
       ["Evocation", costs.evocation],
-      ["SMA", costs.sma],
+      [costs.smaFavored ? "SMA (Fav/Non)" : "SMA", costs.smaFavored && costs.sma ? `${costs.smaFavored}/${costs.sma}` : costs.sma],
     ].filter(([, v]) => v !== null && v !== undefined);
 
     const log = this.character.xpLog || [];
@@ -857,6 +873,7 @@ export class SheetController {
           .map((k) => `<span class="keyword-pill">${escapeHtml(k)}</span>`)
           .join("");
 
+        const altLabel = this.splatData?.exaltTypeInfo?.alternateFormLabel || "Sub-Charm";
         const availableAlts = ch.formsOrAlternates || [];
         const purchasedAlts = ch.purchasedAlternates || [];
 
@@ -873,7 +890,7 @@ export class SheetController {
               <div class="alt-sheet-row ${owned ? "alt-owned" : ""}">
                 <div class="alt-sheet-main">
                   <div class="alt-sheet-head">
-                    <strong>Sub-Charm: ${escapeHtml(alt.name)}</strong>
+                    <strong>${escapeHtml(alt.label || altLabel)}: ${escapeHtml(alt.name)}</strong>
                     ${metaBits.length ? `<span class="muted small"> · ${escapeHtml(metaBits.join(" · "))}</span>` : ""}
                   </div>
                   ${alt.description ? `<div class="alt-item-desc">${escapeHtml(alt.description)}</div>` : ""}
@@ -882,7 +899,7 @@ export class SheetController {
                   ${
                     owned
                       ? `<button type="button" class="btn btn-danger btn-sm" data-alt-remove-charm="${escapeHtml(ch.uid)}" data-alt-remove-uid="${escapeHtml(owned.uid)}">Remove</button>`
-                      : `<button type="button" class="btn btn-secondary btn-sm" data-alt-buy-charm="${escapeHtml(ch.uid)}" data-alt-buy-idx="${idx}">+ Buy Sub-Charm</button>`
+                      : `<button type="button" class="btn btn-secondary btn-sm" data-alt-buy-charm="${escapeHtml(ch.uid)}" data-alt-buy-idx="${idx}">+ Buy ${escapeHtml(alt.label || altLabel)}</button>`
                   }
                 </div>
               </div>
@@ -899,7 +916,7 @@ export class SheetController {
             <div class="alt-sheet-row alt-owned">
               <div class="alt-sheet-main">
                 <div class="alt-sheet-head">
-                  <strong>Sub-Charm: ${escapeHtml(p.name)}</strong>
+                  <strong>${escapeHtml(p.label || altLabel)}: ${escapeHtml(p.name)}</strong>
                   ${p.cost ? `<span class="muted small"> · Cost: ${escapeHtml(p.cost)}</span>` : ""}
                 </div>
                 ${p.description ? `<div class="alt-item-desc">${escapeHtml(p.description)}</div>` : ""}
@@ -922,11 +939,11 @@ export class SheetController {
                 <h3 class="entry-title">${escapeHtml(ch.name)}</h3>
                 <span class="entry-group-pill">${escapeHtml(ch.group)}</span>
                 <span class="min-badge ${check.met ? "met" : "unmet"}">${escapeHtml(check.reason)}</span>
-                ${ownedCount > 0 ? `<span class="keyword-pill">${ownedCount} Sub-Charm${ownedCount === 1 ? "" : "s"} Owned</span>` : ""}
+                ${ownedCount > 0 ? `<span class="keyword-pill">${ownedCount} ${escapeHtml(altLabel)}${ownedCount === 1 ? "" : "s"} Owned</span>` : ""}
               </div>
               <div style="display:flex; gap:0.35rem; flex-wrap:wrap; align-items:center;">
                 <button type="button" class="btn btn-sm fav-btn ${ch.isFavorite ? "is-fav" : ""}" data-fav-charm="${escapeHtml(ch.uid)}" title="${ch.isFavorite ? "Remove from Combat Quick-Ref" : "Favorite for Combat Quick-Ref"}" aria-pressed="${ch.isFavorite ? "true" : "false"}">${ch.isFavorite ? "★ Favorited" : "☆ Favorite"}</button>
-                <button type="button" class="btn btn-secondary btn-sm" data-add-custom-alt="${escapeHtml(ch.uid)}">+ Custom Sub-Charm</button>
+                <button type="button" class="btn btn-secondary btn-sm" data-add-custom-alt="${escapeHtml(ch.uid)}">+ Custom ${escapeHtml(altLabel)}</button>
                 <button type="button" class="btn btn-danger btn-sm" data-remove-charm="${escapeHtml(ch.uid)}">Remove</button>
               </div>
             </div>
@@ -943,7 +960,7 @@ export class SheetController {
             ${
               hasAlts
                 ? `<div class="alt-sheet-list">
-                    <div class="alt-section-label">Available &amp; Purchased Sub-Charms</div>
+                    <div class="alt-section-label">Available &amp; Purchased ${escapeHtml(altLabel)}s</div>
                     ${builtInAltRows}
                     ${customOwnedRows}
                   </div>`
@@ -955,6 +972,28 @@ export class SheetController {
       .join("");
   }
 
+  renderFreeExcellenciesStripInner() {
+    const info = this.splatData?.exaltTypeInfo || {};
+    if (!info.autoExcellencies) return "";
+    const list = computeFreeExcellencies(this.character, this.splatData);
+    const limitNote =
+      info.excellencyDiceLimit === "attributePlusAbility"
+        ? "1m/die · 2m/+1 static · Limit: (Attr + Abil) dice / ⌊(Attr + Abil)/2⌋ static"
+        : "1m/die · 2m/+1 static";
+    const pills = list.length
+      ? list
+          .map((ab) => `<span class="keyword-pill">${escapeHtml(ab)}</span>`)
+          .join(" ")
+      : `<span class="muted small">None yet — mark Caste/Favored Abilities with 1+ dot or add a Charm.</span>`;
+    return `
+      <div class="xp-costs-strip" style="margin-bottom:0.75rem; align-items:center;" title="${escapeHtml(limitNote)}">
+        <strong>Free Excellencies (${list.length}):</strong>
+        ${pills}
+        <span class="muted small" style="margin-left:auto;">${escapeHtml(limitNote)}</span>
+      </div>
+    `;
+  }
+
   // ---- Lightweight partial update for budget bar & derived stats ----
   updateLiveCounters() {
     const budget = computeChargenBudget(this.character, this.splatData);
@@ -963,6 +1002,8 @@ export class SheetController {
     if (bar) bar.innerHTML = this.renderBudgetBarInner(budget);
     const strip = this.root.querySelector("#derived-strip");
     if (strip) strip.innerHTML = this.renderDerivedStripInner(derived);
+    const excStrip = this.root.querySelector("#free-excellencies-strip");
+    if (excStrip) excStrip.innerHTML = this.renderFreeExcellenciesStripInner();
 
     for (const [groupName, attrs] of Object.entries(ATTRIBUTE_GROUPS)) {
       const spent = attrs.reduce((s, a) => s + Math.max(0, (this.character.attributes[a] || 1) - 1), 0);
@@ -1079,6 +1120,13 @@ export class SheetController {
     // Preset change
     this.root.querySelector("#sheet-preset-select")?.addEventListener("change", (e) => {
       this.character.presetId = e.target.value;
+      const preset = (this.splatData?.chargenPresets || []).find((p) => p.id === e.target.value);
+      if (preset?.startingEssence && Number(this.character.essence) < Number(preset.startingEssence)) {
+        this.character.essence = Number(preset.startingEssence);
+        this.scheduleSave();
+        this.render();
+        return;
+      }
       this.updateLiveCounters();
       this.scheduleSave();
     });
@@ -1618,14 +1666,14 @@ export class SheetController {
         ch.purchasedAlternates.push({
           uid: makeId("alt"),
           name: alt.name,
-          label: "Sub-Charm",
+          label: alt.label || this.splatData?.exaltTypeInfo?.alternateFormLabel || "Sub-Charm",
           cost: alt.cost || "",
           prerequisites: alt.prerequisites || "",
           description: alt.description || "",
         });
         this.scheduleSave();
         this.render();
-        this.showToast(`Added Sub-Charm: "${alt.name}".`);
+        this.showToast(`Added ${alt.label || this.splatData?.exaltTypeInfo?.alternateFormLabel || "Sub-Charm"}: "${alt.name}".`);
       });
     });
 
@@ -1647,7 +1695,8 @@ export class SheetController {
       btn.addEventListener("click", () => {
         const ch = this.character.charms.find((x) => x.uid === btn.dataset.addCustomAlt);
         if (!ch) return;
-        const name = prompt(`Name of Sub-Charm for "${ch.name}":`);
+        const altLbl = this.splatData?.exaltTypeInfo?.alternateFormLabel || "Sub-Charm";
+        const name = prompt(`Name of ${altLbl} for "${ch.name}":`);
         if (!name || !name.trim()) return;
         const moteCost = prompt("Mote / WP surcharge (optional, e.g. +2m):", "") || "";
         const desc = prompt("Effect description (optional):", "") || "";
@@ -1656,14 +1705,14 @@ export class SheetController {
         ch.purchasedAlternates.push({
           uid: makeId("alt"),
           name: name.trim(),
-          label: "Sub-Charm",
+          label: altLbl,
           cost: moteCost.trim(),
           prerequisites: "",
           description: desc.trim(),
         });
         this.scheduleSave();
         this.render();
-        this.showToast(`Added Sub-Charm: "${name.trim()}".`);
+        this.showToast(`Added ${altLbl}: "${name.trim()}".`);
       });
     });
   }
@@ -1672,7 +1721,7 @@ export class SheetController {
     const purchasedAlternates = selectedAlts.map((alt) => ({
       uid: makeId("alt"),
       name: alt.name,
-      label: "Sub-Charm",
+      label: alt.label || this.splatData?.exaltTypeInfo?.alternateFormLabel || "Sub-Charm",
       cost: alt.cost || "",
       prerequisites: alt.prerequisites || "",
       description: alt.description || "",
@@ -1694,7 +1743,8 @@ export class SheetController {
     this.bindCharmListEvents();
     this.updateLiveCounters();
     this.renderPickerResults();
-    const altNote = purchasedAlternates.length ? ` (+${purchasedAlternates.length} Sub-Charm${purchasedAlternates.length === 1 ? "" : "s"})` : "";
+    const altLbl = this.splatData?.exaltTypeInfo?.alternateFormLabel || "Sub-Charm";
+    const altNote = purchasedAlternates.length ? ` (+${purchasedAlternates.length} ${altLbl}${purchasedAlternates.length === 1 ? "" : "s"})` : "";
     this.showToast(`Added "${item.name}"${altNote}.`);
   }
 
@@ -1704,11 +1754,12 @@ export class SheetController {
     ).length;
     const check = checkCharmMinimums(item, this.character, this.splatData);
     const alts = item.formsOrAlternates || [];
+    const altLabel = this.splatData?.exaltTypeInfo?.alternateFormLabel || "Sub-Charm";
     const subCount = alts.length;
 
     const altsPickerHtml = subCount
       ? `<div class="picker-alts">
-          <div class="alt-section-label">Premade Sub-Charms (optional — check to include):</div>
+          <div class="alt-section-label">Premade ${escapeHtml(altLabel)}s (optional — check to include):</div>
           ${alts
             .map((alt, idx) => {
               const meta = [];
@@ -1738,7 +1789,7 @@ export class SheetController {
           <strong>${escapeHtml(item.name)}</strong>
           <span class="entry-group-pill">${escapeHtml(item.group)}</span>
           <span class="min-badge ${check.met ? "met" : "unmet"}">${escapeHtml(check.reason)}</span>
-          ${subCount > 0 ? `<span class="keyword-pill">${subCount} Sub-Charm${subCount === 1 ? "" : "s"}</span>` : ""}
+          ${subCount > 0 ? `<span class="keyword-pill">${subCount} ${escapeHtml(altLabel)}${subCount === 1 ? "" : "s"}</span>` : ""}
         </div>
         <div class="muted small">
           ${item.cost ? `Cost: ${escapeHtml(item.cost)} · ` : ""}

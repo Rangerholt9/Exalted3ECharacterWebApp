@@ -381,8 +381,13 @@ export function checkCharmMinimums(entry, character, splatData) {
   const group = entry.group || "";
   const info = splatData?.exaltTypeInfo || {};
 
-  // Check Supernal override
+  // Check Supernal / Primordial Ability override
+  // Per Infernals manuscript (p. 85), Primordial Ability does not apply to sorcery, necromancy, or Sidereal Martial Arts.
+  const isPrimordial = info.supernalLabel === "Primordial Ability";
+  const isExcludedFromOverride =
+    isPrimordial && (entry.category === "spellPack" || entry.category === "sma");
   const isSupernal =
+    !isExcludedFromOverride &&
     Boolean(info.supernalType) &&
     character.supernalAbility &&
     character.supernalAbility.toLowerCase() === group.toLowerCase();
@@ -418,7 +423,7 @@ export function checkCharmMinimums(entry, character, splatData) {
   return {
     met: missing.length === 0,
     isSupernal,
-    reason: missing.length ? `Needs ${missing.join(", ")}` : isSupernal ? "Supernal" : "Meets Mins",
+    reason: missing.length ? `Needs ${missing.join(", ")}` : isSupernal ? (isPrimordial ? "Primordial" : (info.supernalLabel || "Supernal")) : "Meets Mins",
   };
 }
 
@@ -474,4 +479,53 @@ export function getActiveArmor(character) {
     if (found) return found;
   }
   return list.find((a) => a.isPrimary) || null;
+}
+
+
+/**
+ * Computes auto-granted Excellencies for splats with `exaltTypeInfo.autoExcellencies` (e.g., Infernals).
+ * Per Infernals manuscript (p. 114): automatically grants the Excellency for every Caste or Favored
+ * Ability with 1+ dots (plus Martial Arts when Brawl is Caste/Favored and Martial Arts >= 1), and any
+ * other Ability in which the character knows at least one Charm. Does not consume chargen Charm picks.
+ */
+export function computeFreeExcellencies(character, splatData) {
+  const info = splatData?.exaltTypeInfo || {};
+  if (!info.autoExcellencies) return [];
+
+  const granted = new Set();
+  const abTags = character?.abilityTags || {};
+  const abRatings = character?.abilities || {};
+
+  // 1. Caste or Favored Abilities with at least 1 dot
+  for (const [ab, tag] of Object.entries(abTags)) {
+    if ((tag === "caste" || tag === "favored") && (Number(abRatings[ab]) || 0) >= 1) {
+      granted.add(ab);
+    }
+  }
+  for (const ca of character?.customAbilities || []) {
+    if ((ca.tag === "caste" || ca.tag === "favored") && (Number(ca.rating) || 0) >= 1 && ca.name?.trim()) {
+      granted.add(ca.name.trim());
+    }
+  }
+
+  // 2. Brawl Caste/Favored also treats Martial Arts as Caste/Favored
+  if (
+    (abTags.Brawl === "caste" || abTags.Brawl === "favored") &&
+    (Number(abRatings["Martial Arts"]) || 0) >= 1
+  ) {
+    granted.add("Martial Arts");
+  }
+
+  // 3. Any other Ability in which the character knows at least 1 Charm
+  const nonAbilityGroups = new Set(["Universal", "Soul Pantheon", ""]);
+  for (const ch of character?.charms || []) {
+    if (ch.category === "spellPack" || ch.category === "artifact") continue;
+    if (ch.category === "martialArt" || ch.category === "sma") {
+      granted.add("Martial Arts");
+    } else if (ch.group && !nonAbilityGroups.has(ch.group)) {
+      granted.add(ch.group);
+    }
+  }
+
+  return [...granted].sort((a, b) => a.localeCompare(b));
 }

@@ -8895,6 +8895,200 @@
           "formsOrAlternates": []
         }
       ]
+    },
+    "Devil-Prince Sword": {
+      "weapons": "Auzhians, chopping swords, and hatchets. Incompatible with unarmed attacks.",
+      "armor": "Compatible with light armor.",
+      "complementaryAbilities": [
+        "Performance",
+        "Presence"
+      ],
+      "isHomebrew": false,
+      "description": "Devil-Prince Sword style maims and terrifies before it kills, a wicked art created by ancient Lintha corsairs and refined across bloodstained centuries by their piratical kin. Wielding a serrated auzhian blade, a skilled practitioner is capable of a dozen different expressions of violence with each movement. Devil-Prince Sword style exploits its victim’s craven Intimacies — Ties of fear toward the stylist as well as Principles based on self-loathing, self-hatred, or humiliation.\n\nNew Weapon — Auzhian: Medium (Accuracy +2, Damage +9, Defense +1, Overwhelming 1). Tags: Chopping, Disarming, Melee.",
+      "charms": [
+        {
+          "id": "heart-razor-strike",
+          "name": "Heart-Razor Strike",
+          "group": "Devil-Prince Sword",
+          "cost": "3m",
+          "type": "Supplemental",
+          "keywords": [
+            "Mastery",
+            "Uniform"
+          ],
+          "duration": "Instant",
+          "mins": {
+            "trait": 2,
+            "essence": 1
+          },
+          "aspect": null,
+          "prerequisites": [],
+          "page": "Inf 401",
+          "description": "The Devil-Prince cuts her foes’ spirit as easily as their flesh, revealing weakness where there was once strength.\nIf the stylist hits with an attack, she also treats her attack roll’s successes as an instill roll against her target to create or strengthen a craven Intimacy. He loses one Initiative if she beats his Resolve, which the stylist gains unless her foe spends Willpower to resist this influence.\nMastery: If the stylist rolls 3+ extra successes over her target’s Resolve, the instilled Intimacy counts as one step stronger for the rest of the scene.",
+          "formsOrAlternates": []
+        },
+        {
+          "id": "finger-stealing-feint",
+          "name": "Finger-Stealing Feint",
+          "group": "Devil-Prince Sword",
+          "cost": "3m",
+          "type": "Supplemental",
+          "keywords": [
+            "Decisive-only",
+            "Terrestrial"
+          ],
+          "duration": "Instant",
+          "mins": {
+            "trait": 3,
+            "essence": 1
+          },
+          "aspect": null,
+          "prerequisites": [
+            "Heart-Razor Strike"
+          ],
+          "page": "Inf 402",
+          "description": "Even the Devil-Prince’s distractions prove dangerous, every feint offering her foe a chance to lose a finger to a vicious twist of her blade.\nThe stylist adds (Essence) dice on the Initiative roll of a distract or disarm gambit. Each 10 on the Initiative roll also inflicts one level of decisive damage, maximum (Essence). Every rolled 10 also causes one health level of damage to the target, to a maximum of the stylist’s Essence.\nTerrestrial: The stylist can’t inflict more than (Essence/2, rounded up) levels of damage.",
+          "formsOrAlternates": []
+        },
+        {
+          "id": "contempt-driven-deflection",
+          "name": "Contempt-Driven Deflection",
+          "group": "Devil-Prince Sword",
+          "cost": "3m",
+          "type": "Reflexive",
+          "keywords": [
+            "Uniform"
+          ],
+          "duration": "Instant",
+          "mins": {
+            "trait": 3,
+            "essence": 1
+          },
+          "aspect": null,
+          "prerequisites": [],
+          "page": "Inf 402",
+          "description": "The Devil-Prince’s weapon swings wide, disdain for her attackers eating into their confidence and causing fatal pauses and errors in their attacks.\nThe stylist gains +1 Parry against an attack. If her attacker has a craven Intimacy, the attack roll suffers a −(Intimacy) penalty.\nIf the stylist successfully defends, her victim suffers −1 Resolve against her instill and threaten rolls until the end of her next turn.",
+          "formsOrAlternates": []
+        },
+        {
+          "id": "devil-prince-sword-form",
+          "name": "Devil-Prince Sword Form",
+          "group": "Devil-Prince Sword",
+          "cost": "8m",
+          "type": "Simple",
+          "keywords": [
+            "Dual",
+            "Form"
+          ],
+          "duration": "One scene",
+          "mins": {
+            "trait": 4,
+            "essence": 1
+          },
+          "aspect": null,
+          "prerequisites": [
+            "Contempt-Driven Deflection",
+            "Finger-Stealing Feint"
+          ],
+          "page": "Inf 403",
+          "description": "The Devil-Prince’s intricate, beautiful, and frenetic swordplay are a thing of terror, her graceful blade an abattoir’s cleaver for those caught in her reach.\nThe stylist gains the following benefits:\n• She doubles up to (Essence) 10s on decisive damage rolls, or up to (Essence + Intimacy) against enemies with craven Intimacies.\n• She adds an automatic success on the attack rolls of distract and disarm gambits. She also gains this bonus on withering attacks against foes with Major or Defining craven Intimacies.\n• She doesn’t suffer onslaught penalties from the attacks of foes with craven Intimacies. This doesn’t prevent onslaught penalties inflicted by magic.\n• She adds two non-Charm dice on influence rolls to instill craven Intimacies. If she succeeds against at least one target, she gains one Initiative.\nSpecial activation rules: Whenever the stylist deals decisive damage or succeeds on a gambit against an enemy with a craven Intimacy, she may reflexively enter this Form. She can also do so when she inflicts a crippling injury against any enemy.",
+          "formsOrAlternates": []
+        },
+        {
+          "id": "promise-of-a-red-future",
+          "name": "Promise of a Red Future",
+          "group": "Devil-Prince Sword",
+          "cost": "5m",
+          "type": "Supplemental",
+          "keywords": [
+            "Decisive-only"
+          ],
+          "duration": "Instant",
+          "mins": {
+            "trait": 4,
+            "essence": 2
+          },
+          "aspect": null,
+          "prerequisites": [
+            "Devil-Prince Sword Form"
+          ],
+          "page": "Inf 403",
+          "description": "The Devil-Prince’s blade enters flesh easily and perfectly, carving promises of forthcoming terror into the body of her victim.\nThe stylist adds one die of damage on a decisive attack, or (Intimacy + 1) against enemies with craven Intimacies. If she deals damage, her target’s wound penalty is increased by one and penalizes his soak until the end of the scene as a crippling effect.\nThis Charm can enhance gambits made with Finger-Stealing Feint, adding its damage bonus to the Initiative roll and inflicting its crippling effect if it deals damage.",
+          "formsOrAlternates": []
+        },
+        {
+          "id": "wicked-torment-dream",
+          "name": "Wicked Torment Dream",
+          "group": "Devil-Prince Sword",
+          "cost": "1m, 1wp",
+          "type": "Reflexive",
+          "keywords": [
+            "Clash",
+            "Decisive-only",
+            "Terrestrial"
+          ],
+          "duration": "Instant",
+          "mins": {
+            "trait": 5,
+            "essence": 2
+          },
+          "aspect": null,
+          "prerequisites": [
+            "Promise of a Red Future"
+          ],
+          "page": "Inf 404",
+          "description": "The Devil-Prince’s beautiful, complex swordplay makes a hateful answer to a foe foolish enough to defy her, marring flesh and winnowing spirit in return for his audacity.\nThe stylist clashes an attack with a difficulty 3 gambit. Success inflicts one level of damage, ignoring Hardness. If her attacker has a craven Intimacy, his attack suffers a −(Intimacy) penalty, and the stylist rolls an additional die of damage for each extra success on the Initiative roll, maximum (Intimacy). This gambit counts as a distract gambit for purposes of this style’s other Charms.\nTerrestrial: This counts as the stylist’s attack for the round.",
+          "formsOrAlternates": []
+        },
+        {
+          "id": "bloody-sky-omen-flourish",
+          "name": "Bloody Sky Omen Flourish",
+          "group": "Devil-Prince Sword",
+          "cost": "2m, 1wp",
+          "type": "Reflexive",
+          "keywords": [
+            "Decisive-only",
+            "Terrestrial"
+          ],
+          "duration": "Instant",
+          "mins": {
+            "trait": 5,
+            "essence": 2
+          },
+          "aspect": null,
+          "prerequisites": [
+            "Devil-Prince Sword Form"
+          ],
+          "page": "Inf 404",
+          "description": "The Devil-Prince celebrates her kill with a spray of blood and a cry of victory, letting surviving enemies know it’s merely a matter of time before they fall to her artistry.\nThe stylist can use this Charm after dealing decisive damage, reflexively rolling ([Appearance or Charisma] + [Performance or Presence]) against her victim and all other enemies who witnessed her attack to instill a craven Intimacy. (Note that this can strengthen existing craven Intimacies.) Affected characters lose (1 + 10s on the damage roll, maximum 5) Initiative unless they resist this with Willpower.\nIf the stylist uses this Charm after an attack that incapacitates an enemy or inflicts a crippling injury, characters who already have craven Intimacies suffer one die of lethal damage, ignoring Hardness, in addition to losing Initiative as their fear and misery churns in their body.\nTerrestrial: The Initiative loss can’t exceed (Essence).",
+          "formsOrAlternates": []
+        },
+        {
+          "id": "agonizing-dismemberment-flourish",
+          "name": "Agonizing Dismemberment Flourish",
+          "group": "Devil-Prince Sword",
+          "cost": "7m, 1wp",
+          "type": "Reflexive",
+          "keywords": [
+            "Decisive-only",
+            "Mastery",
+            "Terrestrial"
+          ],
+          "duration": "Instant",
+          "mins": {
+            "trait": 5,
+            "essence": 3
+          },
+          "aspect": null,
+          "prerequisites": [
+            "Bloody Sky Omen Flourish",
+            "Wicked Torment Dream"
+          ],
+          "page": "Inf 404",
+          "description": "Fear becomes fatal as the Devil-Prince severs her victim’s limbs just as surely as she breaks his spirit.\nThe stylist can use this Charm after a successful disarm or distract gambit. She rolls one die of lethal damage, ignoring Hardness, plus an additional die for each extra success on the gambit’s Initiative roll. If her target has a craven Intimacy, she adds (Intimacy) additional dice.\nThe stylist’s victim may commit in advance to accepting the highest level of crippling injury possible to prevent this damage (Exalted, p. 201). If he doesn’t, the stylist adds three automatic successes on this damage roll, or (Intimacy + 3) successes if her target has a craven Intimacy. This doesn’t count against the once-per-story limit on taking crippling injuries, and doing so renders her victim immune to this Charm for the rest of the scene.\nThe stylist can also use this Charm after dealing 3+ decisive damage with Promise of a Red Future, treating levels of damage over three on the initial damage as extra successes to determine how many additional dice she rolls.\nThis Charm’s Willpower cost is waived against trivial characters, who have no choice but to take a crippling injury.\nMastery: The stylist gains one Willpower if this incapacitates her enemy or he takes a crippling injury. Trivial enemies don’t provide this bonus.\nTerrestrial: This can only be used against enemies with Major or Defining craven Intimacies. The stylist can’t add more than (Essence) extra successes as dice of damage.",
+          "formsOrAlternates": []
+        }
+      ]
     }
   }
 }

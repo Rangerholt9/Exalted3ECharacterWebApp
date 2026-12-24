@@ -12833,6 +12833,783 @@
           "formsOrAlternates": []
         }
       ]
+    },
+    "Sky-Stitch Needle": {
+      "rating": 3,
+      "material": "Malfean / Infernal",
+      "type": "Minor Artifact (Utility)",
+      "attunement": 3,
+      "description": "Mihai the Fool has earned his moniker many times over, but his crowning achievement came when he hitched a ride upon the Black Boar himself to harvest the sky-twisting Essence that bled from the Yozi’s great bristles. Mihai survived (though none of his subordinates did) and claimed three bristles (though his original project design would have required six). Ever one to make the best of a situation, Mihai made a different artifact of each bristle. One he fashioned into a spear that could flash across great distances; one he made the core of a jade pillar that could not be moved by any force; and the last he carved into a needle sharp enough to pierce space. The Sky-Stitch Needle resembles a sewing needle the length of a dagger’s blade. When attuned for five motes, it trails black thread that fades out of sight a yard or so out. It’s exceptional equipment for sewing. Its wielder awakens Knot Anchor for free upon attuning to it.",
+      "evocations": [
+        {
+          "id": "knot-anchor",
+          "name": "Knot Anchor",
+          "group": "Sky-Stitch Needle",
+          "cost": "3m, 1wp",
+          "type": "Simple",
+          "keywords": [],
+          "duration": "One hour or Instant",
+          "mins": {
+            "trait": null,
+            "essence": 1
+          },
+          "aspect": null,
+          "prerequisites": [],
+          "page": "Inf 436",
+          "description": "The Sky-Stich Needle pierces space, leaving behind a marble-sized knot of black thread that tethers its wielder through space. The needle’s wielder pierces space in her current location over the course of a minute, creating a knot that hangs in the air (or in the water, on the ground, etc.). It’s visible but immaterial and remains in place for one hour. The knot immediately dissipates if the needle moves more than a mile away from it, or if this Evocation is used again. Characters capable of striking dematerialized targets can destroy the knot with a difficulty 2 gambit against Defense 1. A second use of this Evocation lets the wielder make a difficulty 3 (Dexterity + Athletics) roll to pull the herself through space. On success, she immediately teleports back to the knot, ending this Evocation. When used this way, the Evocation’s Willpower cost is waived.",
+          "formsOrAlternates": []
+        },
+        {
+          "id": "convergence-of-threads",
+          "name": "Convergence of Threads",
+          "group": "Sky-Stitch Needle",
+          "cost": "6m, 1wp",
+          "type": "Simple",
+          "keywords": [],
+          "duration": "Special",
+          "mins": {
+            "trait": null,
+            "essence": 3
+          },
+          "aspect": null,
+          "prerequisites": [
+            "Knot Anchor"
+          ],
+          "page": "Inf 437",
+          "description": "The needle sews threads of space together in impossibly unorthodox patterns. While using Knot Anchor, the wielder can make a difficulty 3 (Dexterity + Craft [Tailoring]) roll to sew her current location and the knot’s location together, creating a stable passage. As long as the knot remains intact, any character can pass between the two locations as if walking through an open doorway. The wielder can’t end this Evocation before the knot has dissipated.",
+          "formsOrAlternates": []
+        }
+      ]
+    },
+    "Brazen Harvest": {
+      "rating": 3,
+      "material": "Hell-Metal",
+      "type": "Medium (+3 ACC, +12 DMG, +1 DEF, OVW 4) Tags: Bashing, Melee, Smashing Hearthstone Slots: 2 Era: The Endless Festival Decade Evocations of Brazen Harvest While attuned, Brazen Harvest causes strange growths to proliferate from inanimate materials within close range of it. Most materials spawn plantlike growths of their own substance. The magical materials produce growths of their base metal instead: gold from orichalcum, silver from moonsilver, iron from starmetal, and jadeite from jade; soulsteel produces nothing but moans. Bone, wood, and other formerly living matter produces hairlike vines of carbon, sticky with unctuous liquids, that grow in ever more complicated tangles. Its wielder can quiet this effect for a scene simply by willing it. Harvesting materials created by Brazen Harvest provides small quantities of the parent substance. A day spent collecting materials provides enough to make a Resources • purchase, or a Resources •• purchase for particularly valuable seed materials, like silver or firedust.",
+      "attunement": 5,
+      "description": "Cut and shaped from the living brass of Hrotsvitha, Brazen Harvest exudes the seething, constant fecundity of the hungry woods. It is an enormous, bulbous mace, and its surface is covered with nodules and polyps that slowly form, split, and reform themselves endlessly while Brazen Harvest is quiescent. When attuned, Brazen Harvest gives birth to a riot of unseemly growth around it. Simple earth becomes squirming mats of fibrous grass; carved stone sprouts translucent leaves of lithic growth that thicken into veinous stony shrubs; metal plates offer up teaming stalks of glittering fractal plants. In Malfeas, its unchecked use can create entire microclimes as it arouses the Demon City’s materials into a localized frenzy, turning alleyways or oubliettes into pockets of festering inanimate life. In Creation, such use can lead to places where plant and animal life is driven out or smothered. Any that remain become carbon fodder for successive spawning inorganic growth. A driven adherent to the forest’s voracious hunger, Brazen Harvest’s unknown creator fed ever greater wealth, treasures, and still-living victims to Hrotsvitha’s heart in acts of ecstatic worship, hoping to one day spread its obscene creed across Malfeas and beyond. Instead, the creator’s name was consumed along with their life in a final orgy of consumption, leaving behind only the blood-slick weapon, which was born away by the creator’s last near-victims. In Malfeas, it has been wielded as a battle standard by demon legions, an artist’s tool by the neomah Suxi the Crucible, and even a gourmand’s utensil by the insatiable Seven-Tongued Saint. Attunement: 5m Type: Medium (+3 ACC, +12 DMG, +1 DEF, OVW 4) Tags: Bashing, Melee, Smashing Hearthstone Slots: 2 Era: The Endless Festival Decade Evocations of Brazen Harvest While attuned, Brazen Harvest causes strange growths to proliferate from inanimate materials within close range of it. Most materials spawn plantlike growths of their own substance. The magical materials produce growths of their base metal instead: gold from orichalcum, silver from moonsilver, iron from starmetal, and jadeite from jade; soulsteel produces nothing but moans. Bone, wood, and other formerly living matter produces hairlike vines of carbon, sticky with unctuous liquids, that grow in ever more complicated tangles. Its wielder can quiet this effect for a scene simply by willing it. Harvesting materials created by Brazen Harvest provides small quantities of the parent substance. A day spent collecting materials provides enough to make a Resources • purchase, or a Resources •• purchase for particularly valuable seed materials, like silver or firedust.",
+      "evocations": [
+        {
+          "id": "overflowing-abundance",
+          "name": "Overflowing Abundance",
+          "group": "Brazen Harvest",
+          "cost": "3m, 1wp",
+          "type": "Simple",
+          "keywords": [
+            "Dissonant"
+          ],
+          "duration": "Instant",
+          "mins": {
+            "trait": null,
+            "essence": 1
+          },
+          "aspect": null,
+          "prerequisites": [],
+          "page": "Inf 439",
+          "description": "Touching Brazen Harvest to the ground unleashes an explosion of lush, inanimate growth, steaming with living heat and dripping saline afterbirth. The wielder expands Brazen Harvest’s transformation out to short range for an instant, creating an overgrowth of materials. Collecting it takes only a few minutes, and its Resources value is increased by one dot. If it’s used in a crafting project, the crafter gains an additional silver point per objective triggered for basic projects, or that many gold points for other projects. Characters within the affected area increase the Resolve penalty of their Intimacies based on greed or a desire for violence by one. This property ends if the materials are harvested.\nResonant: Once per day, the wielder may waive this Evocation’s Willpower cost.\nDissonant: Using this Evocation requires a difficulty 3 ([Strength or Wits] + [applicable Craft]) roll, or difficulty 5 for precious materials.\nReset: Once per scene. This can’t affect the same source more than once per month unless reset by killing a nontrivial character. out of greed or anger.",
+          "formsOrAlternates": []
+        },
+        {
+          "id": "entombed-in-luxury",
+          "name": "Entombed in Luxury",
+          "group": "Brazen Harvest",
+          "cost": "3m",
+          "type": "Supplemental",
+          "keywords": [
+            "Stackable",
+            "Uniform"
+          ],
+          "duration": "Instant",
+          "mins": {
+            "trait": null,
+            "essence": 1
+          },
+          "aspect": null,
+          "prerequisites": [
+            "Shining Ivy Shackle"
+          ],
+          "page": "Inf 439",
+          "description": "Each caress of Brazen Harvest buries its victims in wealth. Damaging an armored enemy increases his armor’s mobility penalty by one. Clothing is also transformed, even if worn under armor, inflicting a −1 penalty on influence rolls where being well-dressed is relevant. These penalties stack, up to a maximum of −3. Mundane armor requires a basic repair project to clear away the overgrowth, while mundane clothing is ruined beyond repair. Artifacts need only a few minutes of cleaning. If the wielder incapacitates an enemy affected by this Evocation, she may reflexively activate Overflowing Abundance on his armor, waiving its Willpower cost. Mundane armor used as a seedbed is destroyed, while artifact armor is damaged severely enough to require repairs.",
+          "formsOrAlternates": []
+        },
+        {
+          "id": "forest-raising-fecundity",
+          "name": "Forest-Raising Fecundity",
+          "group": "Brazen Harvest",
+          "cost": "5m",
+          "type": "Simple",
+          "keywords": [
+            "Resonant"
+          ],
+          "duration": "(Essence) hours",
+          "mins": {
+            "trait": null,
+            "essence": 2
+          },
+          "aspect": null,
+          "prerequisites": [
+            "Overflowing Abundance"
+          ],
+          "page": "Inf 440",
+          "description": "Brazen Harvest causes stone to froth and metal to spasm, great trunks and twisting vines growing from the ferment to protect its wielder from harm. The wielder creates a wall, barricade, or other simple construction from the Brazen Harvest’s growths. In combat, she can create a barrier sufficient to provide her with light or heavy cover and reflexively roll to take cover behind it, or create similarly-sized structures. With a few minutes, she can create larger structures, up to a story tall and with up to (Essence) internal chambers. Characters who are touching or inside these structures add one Willpower to the cost of resisting influence that leverages their Intimacies of greed or desire for violence. This Evocation grants (Essence) automatic successes to a Strategic Maneuver roll for a Fortifications stratagem. The increased Willpower cost applies to all characters on the battlefield. Such uses have instant duration. Destroying or damaging such structures require a Strength 5+ feat of strength at a difficulty of (5 + wielder’s Essence). They crumble away once this Evocation ends.\nResonant: This Evocation has Indefinite duration.",
+          "formsOrAlternates": []
+        },
+        {
+          "id": "shining-ivy-shackle",
+          "name": "Shining Ivy Shackle",
+          "group": "Brazen Harvest",
+          "cost": "3m, 2i",
+          "type": "Reflexive",
+          "keywords": [
+            "Perilous",
+            "Stackable",
+            "Uniform"
+          ],
+          "duration": "Instant",
+          "mins": {
+            "trait": null,
+            "essence": 2
+          },
+          "aspect": null,
+          "prerequisites": [
+            "Entombed in Luxury"
+          ],
+          "page": "Inf 441",
+          "description": "As Brazan Harvest clashes with enemy weapons, it stirs sudden growths of unwanted foliage. This Evocation can be used when the wielder successfully parries an attack or when one of her attacks is parried, before the damage roll. It can also be used after a clash attack at close range, regardless of success or failure. The enemy’s weapon becomes overgrown, inflicting a −1 penalty on attack rolls with it and −1 Parry when blocking with it. Any Initiative costs for using weapon tags also increase by one. The penalty on attack rolls and Initiative costs stack, up to a maximum of 3. Once a weapon’s penalty increases to −3, a subsequent use of this Evocation automatically disarms it. For the rest of the scene, characters with Intimacies of greed perceive it as being incredibly valuable, regardless of its true worth, The weapon’s wielder can clear overgrowth with a miscellaneous action, negating a single use of this Evocation. It can’t affect unarmed attacks and natural weapons.",
+          "formsOrAlternates": []
+        },
+        {
+          "id": "ruinous-fruit-of-want",
+          "name": "Ruinous Fruit of Want",
+          "group": "Brazen Harvest",
+          "cost": "7m, 1wp",
+          "type": "Simple",
+          "keywords": [
+            "Dissonant",
+            "Psyche",
+            "Shaping (Object)",
+            "Withering-only"
+          ],
+          "duration": "Instant",
+          "mins": {
+            "trait": null,
+            "essence": 3
+          },
+          "aspect": null,
+          "prerequisites": [
+            "Forest-Raising Fecundity",
+            "Shining Ivy Shackle"
+          ],
+          "page": "Inf 441",
+          "description": "Brazen Harvest’s riotous Essence forces its way into a victim, turning his flesh and will into a seedbed for Hrotsvita’s ceaseless, hungry growth. The wielder makes a withering attack against an enemy suffering at least a −1 penalty from Entombed in Luxury or Shining Ivy Shackle, adding dice of post-soak damage equal to the target’s penalties from both those Evocations. Crashing them inflicts the following effects:\n• The maximum penalty he can suffer from Entombed in Luxury and Shining Ivy Shackle increases to (wielder’s Essence + 1). Clearing the overgrowth from either requires a basic repair project, even for artifacts.\n• At the start of each of his turns, any weapons he wields grows as if affected by a use of Shining Ivy Shackle, while armor and clothing suffers Entombed in Luxury.\n• Any other objects he touches swiftly become squirming masses of hellish growth. Tools or other handheld equipment become unusable at the end of his next turn, requiring a basic repair project to restore. Larger objects and portions of structures that he touches remain horribly enlivened as long as he’s within short range. This includes bedding, furniture, and other constructed comforts, preventing him from receiving the benefits of rest for healing and mote recovery.\n• He counts as having a Minor Intimacy that supports greed and a desire for violence, or treats existing Intimacies based on them as one step higher. He increases such Intimacies’ Resolve penalties by one and must spend an additional point of Willpower to resist influence they support.\n• Once per day, when he has the opportunity to indulge his greed or desire for violence, he must spend one Willpower to refrain from doing so. If he indulges, he regains one Willpower. This isn’t triggered by opportunities that would threaten his Intimacies. Affected characters are dimly aware that they may free themselves from Hrotsvitha’s touch by fasting and abstaining from violence and indulgence for three days. Magic that prevents Shaping effects can protect objects from transformation, but freeing the affected character from its transformative touch requires magic that can break curses. Outside of combat, this Evocation can also be used on a helpless character without requiring a roll.\nDissonant: The curse lasts for (wielder’s Essence) days.\nReset: This Evocation can’t be used on the same character more than once per story. No reset is needed for attacks that don’t crash their target.",
+          "formsOrAlternates": []
+        }
+      ]
+    },
+    "Scar Upon Perfection": {
+      "rating": 3,
+      "material": "Malfean Lead",
+      "type": "Medium (+3 ACC, +12 DMG, +1 DEF, OVW 5) Tags: Lethal, Melee, Balanced Hearthstone Slot(s): 1 Era: The Unseen Horizon Years Evocations of Scar Upon Perfection The wielder’s sword hand is coated with an acidic residue that lasts until washed away. With a touch, she can wipe away ink, smooth statuary, wilt flowers, and weaken chains. It counts as exceptional equipment on rolls to erase, ruin, or erode material: feats of demolition, Craft rolls to sculpt stone, Larceny rolls to corrode locks, etc. If her target is especially resilient or valuable, she converts the added die to a non- Charm success. The wearer awakens Scar the Pillar for free upon attunement.",
+      "attunement": 5,
+      "description": "The sun-blessed sage Thundering Heris discovered the depths of true grief when his journeys took him to the palace of Sirla Songbright and her Kingdom of the Thousand Perfect Things. Its people celebrated their Lunar queen’s false promises as a true future and her glittering glamour as great riches, while their minds rotted and bellies starved. Heris found his practical wisdom a poor match for the Lunar’s eloquent philosophy, and thus, he set upon a secret path to Hell. He returned on a moonless night with a black blade that shimmered green in the witchlight, scarring both the queen and her palace with its corrosive edge. The kingdom’s people found themselves both well-fed and trapped behind walls of scarred stone, now subjects of the King of the Thousand Broken Crowns. The pitted surface and crude practicality of the Scar Upon Perfection have kept it from the treasure-halls of many would-be rulers of the Broken Crown valleys, but it finds a new hand whenever the wealthy become complacent and dare to decorate themselves in opulent excess. It was last seen in the hands of Sirla’s reincarnation, the revolutionary martyr Vitra Stonebreak, who never emerged from the caustic pit that was once the satrap of Ikaji’s palace. Attunement: 5m Type: Medium (+3 ACC, +12 DMG, +1 DEF, OVW 5) Tags: Lethal, Melee, Balanced Hearthstone Slot(s): 1 Era: The Unseen Horizon Years Evocations of Scar Upon Perfection The wielder’s sword hand is coated with an acidic residue that lasts until washed away. With a touch, she can wipe away ink, smooth statuary, wilt flowers, and weaken chains. It counts as exceptional equipment on rolls to erase, ruin, or erode material: feats of demolition, Craft rolls to sculpt stone, Larceny rolls to corrode locks, etc. If her target is especially resilient or valuable, she converts the added die to a non- Charm success. The wearer awakens Scar the Pillar for free upon attunement.",
+      "evocations": [
+        {
+          "id": "scar-the-pillar",
+          "name": "Scar the Pillar",
+          "group": "Scar Upon Perfection",
+          "cost": "3m",
+          "type": "Simple",
+          "keywords": [],
+          "duration": "Instant",
+          "mins": {
+            "trait": null,
+            "essence": 1
+          },
+          "aspect": null,
+          "prerequisites": [],
+          "page": "Inf 443",
+          "description": "The Scar’s caustic edge cuts through stone as easily as through skin. The wielder makes a feat of demolition using the Scar’s edge, reducing its difficulty and minimum Strength by 1. The reduction increases to two against objects made to be decorative or exceptionally beautiful. Once per day, successfully destroying a thing of beauty grants the wielder one Willpower.\nSpecial activation rules: This Evocation can be flurried with an attack without suffering flurry penalties.",
+          "formsOrAlternates": []
+        },
+        {
+          "id": "burn-the-beauty",
+          "name": "Burn the Beauty",
+          "group": "Scar Upon Perfection",
+          "cost": "4m",
+          "type": "Supplemental",
+          "keywords": [
+            "Decisive-only",
+            "Dissonant",
+            "Resonant"
+          ],
+          "duration": "Instant",
+          "mins": {
+            "trait": null,
+            "essence": 1
+          },
+          "aspect": null,
+          "prerequisites": [
+            "Scar the Pillar"
+          ],
+          "page": "Inf 443",
+          "description": "Armed with skin-boiling acid, the Scar’s wielder strikes not to kill, but to disfigure. The wielder adds dice equal to her target’s Appearance on a decisive attack roll. Dealing damage inflicts a gruesome wound as a crippling effect. The target’s wound penalty subtracts successes instead of dice on Appearance rolls and is subtracted from his Appearance when determining how many bonus dice it adds on influence rolls. It’s impossible to conceal the wound with mundane means: bandages dissolve, cosmetics melt off skin, and clothing placed over it yellows, fades, and frays. This crippling effect lasts until the target has healed all damage in his health track. This Evocation doesn’t affect Hideous characters.\nDissonant: This effect ends after a day for characters with Exalted Healing.\nResonant: A character whose wound penalty equals or exceeds his Appearance is left supernaturally wretched until he fully heals from the crippling effect. Other characters count as having a Minor Tie of either pity and disgust towards him, depending which emotional context fits their other Intimacies best.",
+          "formsOrAlternates": []
+        },
+        {
+          "id": "sting-the-guard",
+          "name": "Sting the Guard",
+          "group": "Scar Upon Perfection",
+          "cost": "3m",
+          "type": "Supplemental",
+          "keywords": [
+            "Dissonant",
+            "Dual"
+          ],
+          "duration": "Instant",
+          "mins": {
+            "trait": null,
+            "essence": 1
+          },
+          "aspect": null,
+          "prerequisites": [
+            "Scar the Pillar"
+          ],
+          "page": "Inf 443",
+          "description": "The Scar skates across blades and sinks into faulds as acid eats away resistance. The wielder inflicts a −1 penalty to her foe’s Parry against an attack or subtracts a success from a clash roll against her using a hand-to-hand weapon. This doesn’t apply against unarmed attacks or natural weapons. If her foe is armored, she ignores two points of soak or Hardness. Against enemies with Principles or pride or vanity or Ties towards material objects, the wielder ignores three points of soak or Hardness.\nDissonant: This Evocation only inflicts a Parry penalty against enemies with applicable Intimacies.",
+          "formsOrAlternates": []
+        },
+        {
+          "id": "melt-the-blade",
+          "name": "Melt the Blade",
+          "group": "Scar Upon Perfection",
+          "cost": "3m",
+          "type": "Supplemental",
+          "keywords": [
+            "Decisive-only",
+            "Dissonant"
+          ],
+          "duration": "Instant",
+          "mins": {
+            "trait": null,
+            "essence": 1
+          },
+          "aspect": null,
+          "prerequisites": [
+            "Sting the Guard"
+          ],
+          "page": "Inf 444",
+          "description": "Locked in a bind, the Scar’s acid blunts edges and splinters wood. A successful disarm also corrodes the target’s weapon. It suffers −4 Damage and −1 Overwhelming, minimum 0. This lasts until the end of the scene for artifact weapons, while mundane weapons require a repair project. The wielder can use this Evocation to weaken weapons that can’t be disarmed, like Worn weapons. It can’t affect unarmed attacks or natural weapons.\nWith Essence 2, if the wielder rolls 3+ extra successes on the Initiative roll against a mundane weapon wielded by an enemy with a Principle or pride or vanity or a Tie towards material objects, the weapon is destroyed completely.\nDissonant: The wielder doesn’t gain this Evocation’s Essence 2 benefit.",
+          "formsOrAlternates": []
+        },
+        {
+          "id": "pit-the-armor",
+          "name": "Pit the Armor",
+          "group": "Scar Upon Perfection",
+          "cost": "5m",
+          "type": "Reflexive",
+          "keywords": [
+            "Decisive-only",
+            "Stackable"
+          ],
+          "duration": "Instant",
+          "mins": {
+            "trait": null,
+            "essence": 1
+          },
+          "aspect": null,
+          "prerequisites": [
+            "Melt the Blade"
+          ],
+          "page": "Inf 444",
+          "description": "The Scar melts through chain and plate that stands between its blade and flesh. The wielder can use this Evocation after dealing decisive damage to an armored foe. His armor suffers −2 soak and −2 Hardness, which increase to −(higher of wielder’s Essence or 3) against attacks enhanced by Sting the Guard. This lasts until the end of the scene for artifact armor, while mundane armor requires a repair project. This Evocation’s penalty stacks. Artifact armor can’t be reduced below half its base soak or Hardness, rounded down, but there’s no limit against mundane armor. Reducing mundane armor’s soak to zero destroys it beyond repair, though it still inflicts a mobility penalty. Against enemies with Principles or pride or vanity or Ties towards material objects, the penalty is increased by an additional point against attack enhanced by Sting the Guard.",
+          "formsOrAlternates": []
+        },
+        {
+          "id": "dissolve-the-legion",
+          "name": "Dissolve the Legion",
+          "group": "Scar Upon Perfection",
+          "cost": "3i, 1wp",
+          "type": "Simple",
+          "keywords": [
+            "Dissonant",
+            "Perilous",
+            "Resonant"
+          ],
+          "duration": "Instant",
+          "mins": {
+            "trait": null,
+            "essence": 2
+          },
+          "aspect": null,
+          "prerequisites": [
+            "Burn the Beauty",
+            "Pit the Armor"
+          ],
+          "page": "Inf 445",
+          "description": "With a wild swing, the Scar’s acid flies off as a wave of ruin. The wielder unleashes a one-time environmental hazard with difficulty (Essence + 1) and Damage 3L against all characters within close range. Non-Hideous characters suffer a penalty equal to their Appearance on the opposed roll, and battle groups suffer an additional −(Size) penalty. Characters damaged by the hazard suffer Burn the Beauty’s crippling effect and the effect of either Melt the Blade or Pit the Armor. She can inflict both effects against enemies that take 2+ levels of damage. Damaged battle groups also reduce any bonuses they receive from Size by one for the rest of the scene for each level of damage.\nDissonant: The wielder must deal 2+ damage to inflict Melt the Blade or Pit the Armor’s effects, and can’t inflict both.\nResonant: The acid clings to damaged characters, exposing them to the hazard again at the start of each turn and potentially inflicting this Evocation’s debilitating effects anew. This lasts until they’ve taken (wielder’s Essence) turns or they take a miscellaneous action to wash away the acid.",
+          "formsOrAlternates": []
+        },
+        {
+          "id": "blister-the-hand",
+          "name": "Blister the Hand",
+          "group": "Scar Upon Perfection",
+          "cost": "—(+3m, 1wp)",
+          "type": "Permanent",
+          "keywords": [
+            "Dissonant"
+          ],
+          "duration": "Permanent",
+          "mins": {
+            "trait": null,
+            "essence": 2
+          },
+          "aspect": null,
+          "prerequisites": [
+            "Dissolve the Legion"
+          ],
+          "page": "Inf 445",
+          "description": "Even stone and metal bleed from the wounds gouged into them by the Scar. The wielder can pay a three-mote, one-Willpower surcharge when she uses Melt the Blade, Pit the Armor, or Scar the Pillar to curse a damaged object, causing it to continuously drip acid for the rest of the scene. Anyone touching or holding it is exposed to an environmental hazard with difficulty 5, Damage 3L/round. As a small grace, characters trapped in acid-eaten armor can easily remove it as it dissolves, requiring only a single miscellaneous action, or two miscellaneous actions for heavy armor.\nDissonant: This can only be used once per scene.",
+          "formsOrAlternates": []
+        },
+        {
+          "id": "spite-the-queen",
+          "name": "Spite the Queen",
+          "group": "Scar Upon Perfection",
+          "cost": "10m, 3i, 1wp",
+          "type": "Simple",
+          "keywords": [
+            "Dissonant",
+            "Perilous",
+            "Resonant"
+          ],
+          "duration": "One scene",
+          "mins": {
+            "trait": null,
+            "essence": 3
+          },
+          "aspect": null,
+          "prerequisites": [
+            "Blister the Hand"
+          ],
+          "page": "Inf 446",
+          "description": "A battlefield anointed by the Scar’s acid becomes a caustic reproach against the foolishness of opposing its wielder. The Scar’s wielder pierces the ground, creating a violent spring of acid that grows and spreads. It’s an environmental hazard with difficulty 5 and Damage 3L/round that extends out to short range from the point where she used this Evocation and surges upward to short range above the ground. At the start of each of the wielder’s turns, it extends another range band outward horizontally, maximum long. Enemies damaged by this hazard suffer the same effects inflicted by Dissolve the Legion. Surroundings and scenery are damaged by corrosion: floors stain before rotting away entirely, tainted soil is rendered incapable of sustaining plant life, and unattended objects are tarnished or corroded. It won’t completely destroy structures unless they’re especially flimsy, but still weakens or damages them. Feats of demolition against mundane objects or structures exposed to the acid receive Scar the Pillar’s benefits. (This stacks with that Evocation if the wielder uses it). This lasts until mended with a repair project.\nDissonant: The hazard can’t extend beyond short range unless the wielder has Essence 4. Even then, it can’t extend beyond medium.\nResonant: Once per story, the wielder can unleash a wave of corrosion once the hazard reaches long range, spreading out to one mile. This destroys scenery and kills trivial characters at the Storyteller’s discretion. Any characters significant enough to be tracked individual suffer a single interval of this Evocation’s hazard. The wave taints the land and weakens any structures that survive as above.",
+          "formsOrAlternates": []
+        }
+      ]
+    },
+    "The Mourning of Itreyoun": {
+      "rating": 4,
+      "material": "Hellish Tapestry",
+      "type": "Light (Soak +5, Hardness 4, Mobility Penalty −0) Tags: Silent Hearthstone Slot(s): 1 Era: Falling Stars Interregnum Evocations of The Mourning of Itreyoun The Mourning of Itreyoun’s wearer suffers no penalty for flurrying influence rolls to inspire melancholy or fascination. The robe doesn’t count as armor for its compatibility with Martial Arts.",
+      "attunement": 4,
+      "description": "Artifact ••••) In the sorcerous clashes that marked the end of the First Deliberative, something was unleashed. Some said it was a wishing tree that spanned the sky, or a song that broke all hearts, or a numinous being of light and glory. None could agree on the details, save for three: it was beautiful, it could never be again, and its name was Itreyoun. Those who witnessed Itreyoun were changed by the experience. They did their best to spread word of the wonder, and though their stories and songs made little sense to outsiders, they communicated a tragic loss of something that should have remained. These storytellers formed a monastic order, the Mourners of Itreyoun, and enjoyed the patronage of those Exalted who succeeded the First Deliberative as masters of Creation. But the Mourners were mortal, and their tales too would fade in time. Moved by their plight, the Solar arch-sorcerer Yar-Atun bound Berengiere, the Weaver of Voices, to steal their words and spin from them a tapestry to forever memorialize the miracle. The demoness savored each tale as she teased them from the throats of the monks and wove it into her fabric. The tapestry was rightly considered a masterpiece, and it fascinated Yar-Atun. It hung in the halls of the Hexmanse for a handful of years, but the sorcerer soon grew paranoid and covetous. He ordered it tailored into a beautiful robe by his apprentices, who he then slew, so that he and only he could always hold it close. He met his end at the hands of the sorcerer-cataphract Ostra Luka, who entombed the Mourning of Itreyoun with him. Only Berengiere remembers Itreyoun. Within the last year, she has called on long-held favors to retrieve the robe from Yar-Atun’s lonely grave. She now ponders which of the Infernal Exalted is worthy of such a princely gift. The Mourning of Itreyoun is a hooded robe of many-colored cloth, heavy as brocade but soft and airy as byssus to the touch. It is woven with strange, abstract images that fascinate the eye and excite the imagination. Attunement: 4m Type: Light (Soak +5, Hardness 4, Mobility Penalty −0) Tags: Silent Hearthstone Slot(s): 1 Era: Falling Stars Interregnum Evocations of The Mourning of Itreyoun The Mourning of Itreyoun’s wearer suffers no penalty for flurrying influence rolls to inspire melancholy or fascination. The robe doesn’t count as armor for its compatibility with Martial Arts.",
+      "evocations": [
+        {
+          "id": "forgotten-woven-dreams",
+          "name": "Forgotten Woven Dreams",
+          "group": "The Mourning of Itreyoun",
+          "cost": "1m, 1i",
+          "type": "Reflexive",
+          "keywords": [
+            "Dissonant",
+            "Perilous",
+            "Resonant"
+          ],
+          "duration": "Instant",
+          "mins": {
+            "trait": null,
+            "essence": 1
+          },
+          "aspect": null,
+          "prerequisites": [],
+          "page": "Inf 447",
+          "description": "“In time, Itreyoun and its legacy will slip away.” The wearer inflicts a −1 penalty on an attack against or a movement action opposing her. The penalty increases to −2 against enemies whose Resolve the wearer has beaten with an inspire roll this scene or who have an Obsession inflicted by this artifact’s Evocations.\nDissonant: The wearer can only use this Evocation against enemies whose Resolve she’s beaten or who have an Obsession.\nResonant: The wearer waives the Initiative cost against enemies with lower Initiative.",
+          "formsOrAlternates": []
+        },
+        {
+          "id": "embrace-of-bygone-stories",
+          "name": "Embrace of Bygone Stories",
+          "group": "The Mourning of Itreyoun",
+          "cost": "5m",
+          "type": "Reflexive",
+          "keywords": [
+            "Resonant"
+          ],
+          "duration": "Instant",
+          "mins": {
+            "trait": null,
+            "essence": 2
+          },
+          "aspect": null,
+          "prerequisites": [
+            "Forgotten Woven Dreams"
+          ],
+          "page": "Inf 448",
+          "description": "“It is our duty to share the memory as best we can with those who will never understand.” When attacked by an enemy within medium range who can see her, the wearer counterattacks with an (Appearance + [Performance or Presence]) inspire roll to fill her attacker with fascination or melancholy. If she succeeds, he must take a miscellaneous action on his next turn to stare at the robe’s embroidery, which may be flurried. This costs one Willpower and two Initiative to resist. If the wearer uses Forgotten Woven Dreams and the attack misses her, that Evocation’s penalty also applies to the attacker’s Resolve against this influence.\nResonant: The wearer can use Tale-Teller’s Fading Memorial reflexively with this Evocation, combining both Evocations’ influence in one roll.",
+          "formsOrAlternates": []
+        },
+        {
+          "id": "tale-tellers-fading-memorial",
+          "name": "Tale-Teller’s Fading Memorial",
+          "group": "The Mourning of Itreyoun",
+          "cost": "7m, 1wp",
+          "type": "Simple",
+          "keywords": [
+            "Dissonant",
+            "Resonant",
+            "Perilous",
+            "Psyche"
+          ],
+          "duration": "Instant",
+          "mins": {
+            "trait": null,
+            "essence": 2
+          },
+          "aspect": null,
+          "prerequisites": [
+            "Embrace of Bygone Stories"
+          ],
+          "page": "Inf 448",
+          "description": "“We must strive to remember for as long as we can. Anything else would be a betrayal.” The wearer makes a special (Appearance + [Performance or Presence]) inspire roll against a single character within short range who can see her, captivating him with the robe’s hypnotic patterns. Success causes the target to lose (wearer’s Appearance) Initiative and inflicts a Minor Obsession with learning about or celebrating Itreyoun (Exalted, p. 169). If he already has such an Obsession, it’s instead strengthened by one step As long as a character has an Obsession, he suffers a penalty equal to its intensity to his Guile and Resolve against the wearer. He suffers the same penalty on the raw damage and Overwhelming of his withering attacks against her. If she uses Forgotten Woven Dreams against his attacks, this penalty subtracts post-soak withering damage instead, and penalizes decisive attacks’ damage too. This influence can’t be resisted with Willpower. The inflicted Obsession fades by one step every (10 − target’s Resolve) days. If he spends much of a day indulging his Obsession, it doesn’t count toward this Once the Obsession fades entirely, he forgets all he knows of Itreyoun. He can choose to keep the Obsession from fading to preserve these memories.\nDissonant: The Obsession fades by one step each time the target gains Willpower from resting, unless he spent much of the day before indulging it.\nResonant: The Obsession fades by one step each month, or each year for mortals and First Circle demons. The wearer waives this Evocation’s Willpower cost when using it to strengthen existing Obsessions.",
+          "formsOrAlternates": []
+        },
+        {
+          "id": "remembrance-of-the-miracle",
+          "name": "Remembrance of the Miracle",
+          "group": "The Mourning of Itreyoun",
+          "cost": "2wp",
+          "type": "Reflexive",
+          "keywords": [
+            "Dissonant"
+          ],
+          "duration": "One scene",
+          "mins": {
+            "trait": null,
+            "essence": 3
+          },
+          "aspect": null,
+          "prerequisites": [
+            "Tell-Taler’s Fading Memorial"
+          ],
+          "page": "Inf 449",
+          "description": "“Long after we are gone, the world will bear witness again, if only for a moment.” This Evocation can only be used in the instant the wearer’s anima reaches bonfire, replacing her iconic display with a mesmerizing image of Itreyoun. She increases Forgotten Woven Dreams’ penalty to (Essence) against enemies whose Resolve she’s beaten or who suffer an Obsession. At the start of each of the wearer’s turns, she reflexively makes an (Appearance + [Performance or Presence]) inspire roll against everyone who can see her, conveying the same effect as Embrace of Bygone Stories. If a character is simultaneously affected both by this Charm and Embrace of Bygone Stories, he cannot flurry the action to stare at Itreyoun’s image. Characters can avoid this influence by averting their eyes for this Evocation’s duration, suffering a −3 penalty on vision-based actions against the wearer, including attacks. This Evocation ends if the wearer’s anima falls below bonfire.\nDissonant: Instead of increasing Forgotten Woven Dreams’ penalty, this Evocation removes its Dissonant effect.",
+          "formsOrAlternates": []
+        },
+        {
+          "id": "a-truth-that-never-was",
+          "name": "A Truth that Never Was",
+          "group": "The Mourning of Itreyoun",
+          "cost": "3a",
+          "type": "Simple",
+          "keywords": [
+            "Resonant",
+            "Shaping (Fate, Terrain)"
+          ],
+          "duration": "Instant",
+          "mins": {
+            "trait": null,
+            "essence": 3
+          },
+          "aspect": null,
+          "prerequisites": [
+            "Remembrance of the Miracle"
+          ],
+          "page": "Inf 449",
+          "description": "“But then Itreyoun will fade, at once false and all too real, the way things appear in our dreams as we are waking.”\nResonant: Only characters resonant with the Mourning of Itreyoun can awaken this Evocation. This Evocation can only be used while Remembrance of the Miracle is active, and ends that Evocation. As the image of Itreyoun fades, part of the world fades with it. The wearer can cause any number of unattended mundane objects within long range to fade from reality, as well as portions of mundane structures within range: huts and hovels vanish, holes to appear in fortress walls, storied artworks fade away, and so on. The wearer can likewise banish environmental phenomena that would last no more than a day otherwise. This includes even phenomena created by magic, like flames ignited by Flight of the Brilliant Raptor. She can also end any deleterious magic she suffers if it would last no more than a day normally. If a character within long range has an Obsession inflicted by Tale-Teller’s Fading Memorial and no remaining temporary Willpower, he must make a Willpower roll against his Obsession (Exalted, p. 169). If he fails, he discovers the nature and fate of Itreyoun, and he too is gone.\nReset: Once per story unless reset by maintaining a Defining Intimacy of fascination or obsession with Itreyoun — or a Defining Obsession — for a full month.",
+          "formsOrAlternates": []
+        }
+      ]
+    },
+    "Second Sister": {
+      "rating": 4,
+      "material": "Malfean / Shadow",
+      "type": "Heavy (Soak +11, Hardness 10, Mobility Penalty −2) Tags: None Hearthstone Slot(s): 2 Era: The Midnight Century Evocations of Second Sister The wearer awakens Life Forsworn for free upon attunement.",
+      "attunement": 5,
+      "description": "Artifact ••••) “In the course of things, it was inevitable that my misfortunes should lead me to Hell. After departing the Whim of the Wind’s raucous company, I was fortunate, after a fashion, to eventually come to the attention of the demon-citizen Ricimer, who I was flattered to find had read my previous books. They advised me at some length on which demonic notables I had offended in my writings and entreated me for my expert opinion on a suit of armor they had acquired at considerable expense. The suit was largely of the same velvet-black metal that characterized the demon-smith Alveua’s prodigies, shaped delicately in a woman’s form. The helm bore a serene face for a mask, the breastplate was shrouded in a mail chiton, and the greaves and vambraces were wrought to resemble limbs coiling protectively around the wearer’s own. The right vambrace, though identical to the left in form, was forged from starmetal, a material that the Mistress of the Forge of Night would never deign to use. Happily, I was able to offer an assessment on the item’s provenance. Several contemporary accounts concerning the Midnight Century tell of the sorceress Nazirem and her unnamed twin bodyguard. During the unnatural strife of that period, her twin was maimed and her sword arm lost. Accounts differ as to whether Nazirem consigned her twin to the Forge of Night, or whether her sister went voluntarily to continue her duty. The Thief of Meru suggests that Nazirem reforged her sister’s broken daiklave to complete the armor, replacing a missing part that corresponded with her sword arm. Though it is avowedly a book of tall tales, it seems in some part accurate. Ricimer’s gratitude proved short-lived, and though a timely invasion by a rival citizen saved me from execution, the suit somehow vanished in the chaos. The escalating conflict would prove instrumental to my escape from the Demon City. My misadventures there I must relegate to future volumes; suffice it to say that though the experience was singular, I would sooner not return.” — Ledaal Kusam Valdris, One Thousand Shards of Jade Attunement: 5m Type: Heavy (Soak +11, Hardness 10, Mobility Penalty −2) Tags: None Hearthstone Slot(s): 2 Era: The Midnight Century Evocations of Second Sister The wearer awakens Life Forsworn for free upon attunement.",
+      "evocations": [
+        {
+          "id": "life-forsworn",
+          "name": "Life Forsworn",
+          "group": "Second Sister",
+          "cost": "—",
+          "type": "Permanent",
+          "keywords": [
+            "Dissonant",
+            "Resonant"
+          ],
+          "duration": "Permanent",
+          "mins": {
+            "trait": null,
+            "essence": 1
+          },
+          "aspect": null,
+          "prerequisites": [],
+          "page": "Inf 451",
+          "description": "The sister’s final wish was to never fail in her duty again. Second Sister has a health track with two −0 health levels. Whenever the wearer takes decisive damage, these health levels are filled first. Each level of damage in Second Sister’s health track reduces its soak by one as stylized wounds appear worked into the form of the armor as though they were always there, like artfully engraved lacerations and intricately embossed rivulets of metal blood. Second Sister heals at a rate of one level of bashing damage per hour, one level of lethal damage per day, and one level of aggravated damage per week, leaving only faint scars etched in the metal. An Essence 3 repurchase increases the armor’s health track to (Essence) −0 levels.\nDissonant: The armor only has one −0 level, or (Essence − 1) with the Essence 3 repurchase.\nResonant: The soak penalty from damage is halved, rounded up.",
+          "formsOrAlternates": []
+        },
+        {
+          "id": "secret-of-the-broken-sword",
+          "name": "Secret of the Broken Sword",
+          "group": "Second Sister",
+          "cost": "4m, 3i",
+          "type": "Reflexive",
+          "keywords": [
+            "Counterattack",
+            "Decisive-only",
+            "Dissonant",
+            "Resonant"
+          ],
+          "duration": "Instant",
+          "mins": {
+            "trait": null,
+            "essence": 1
+          },
+          "aspect": null,
+          "prerequisites": [
+            "Life Forsworn"
+          ],
+          "page": "Inf 451",
+          "description": "Second Sister’s starmetal vambrace manifests fleeting shards of a forgotten daiklave to slash at an attacker. If a decisive attack from close range damages Second Sister or its wearer, she makes a decisive (Stamina + [Melee or Resistance]) counterattack. It has a base damage of one die for each level of damage dealt by the initial attack, ignoring Hardness, and adds the wearer’s attack roll extra successes as additional damage dice. This doesn’t use her Initiative or reset her to base. If the wearer makes a counterattack in response to an attack that damaged both her and second sister, she adds (Essence) additional dice of damage.\nResonant: The wearer always gains the additional damage bonus against attacks that dealt damage to her.\nDissonant: This Evocation counts as the wielder’s attack for the round unless used in response to an attack that damaged Second Sister’s health track.",
+          "formsOrAlternates": []
+        },
+        {
+          "id": "sisters-suffering",
+          "name": "Sister’s Suffering",
+          "group": "Second Sister",
+          "cost": "4m, 1wp",
+          "type": "Reflexive",
+          "keywords": [
+            "Dissonant",
+            "Resonant"
+          ],
+          "duration": "Instant",
+          "mins": {
+            "trait": null,
+            "essence": 2
+          },
+          "aspect": null,
+          "prerequisites": [
+            "Life Forsworn"
+          ],
+          "page": "Inf 452",
+          "description": "Even at the cost of herself, the sister protects her charge. When the wearer would suffer decisive damage, she may have Second Sister take a crippling injury (Exalted, p. 201) in her stead. Its soak and Hardness are reduced by one for each level of damage negated, but the mangling of metal reduces its mobility penalty is reduced by one until it’s repaired. This does not count towards the once-per-story limit on taking crippling injuries. Repairing the “injury” and the penalties it inflicts requires a major repair project that takes one day per point of penalty. It can’t be repaired if there’s still any damage in Second Sister’s health track. This Evocation can’t be used again until the damage is repaired.\nDissonant: Second Sister can only negate up to three levels of damage as a crippling injury.\nResonant: The wearer can negate a hostile crippling effect or body-altering Shaping effect, inflicting analogous effects on the armor instead. This causes a soak and Hardness penalty of −5, or one that’s equal to any penalty inflicted by the negated effect if it’s lower. If the effect normally lasts for a scene or less, the armor recovers at the end of the scene; otherwise it requires repairs as normal.",
+          "formsOrAlternates": []
+        },
+        {
+          "id": "key-to-outer-darkness",
+          "name": "Key to Outer Darkness",
+          "group": "Second Sister",
+          "cost": "10m, 1wp",
+          "type": "Reflexive",
+          "keywords": [
+            "Decisive-only",
+            "Mute",
+            "Resonant"
+          ],
+          "duration": "Instant",
+          "mins": {
+            "trait": null,
+            "essence": 3
+          },
+          "aspect": null,
+          "prerequisites": [
+            "Life Forsworn (x2)",
+            "Secret of the Broken Sword",
+            "Sister’s Suffering"
+          ],
+          "page": "Inf 452",
+          "description": "Sensing fatal peril to its charge, Second Sister gives everything it has left.\nResonant: Only a character resonant with Second Sister can awaken this Evocation. This Evocation can only be used if Second Sister’s health track has been filled with damage and it suffers an injury from using Sister’s Suffering. The wearer can use it after a decisive attack roll, before the damage roll. Her anima abruptly gutters out, fading to dim, as she falls through her own shadow and vanishes. She perfectly defends against the attack, reappearing in a safe place nearby that’s in total darkness, like a cave or cellar, chosen by the Storyteller. In Malfeas, she invariably reappears at Alveua’s Forge of Night. Using this Evocation leaves Second Sister riven and cracked, rendering it and its Evocations unusable until it’s repaired with a superior repair project.\nReset: Once per story.",
+          "formsOrAlternates": []
+        }
+      ]
+    },
+    "Emerald Sunset": {
+      "rating": 5,
+      "material": "Orichalcum",
+      "type": "Medium (+12 DMG, OVW 4) Accuracy: Close −1, Short +5, Medium +3, Long +1, Extreme −1 Tags: Lethal, Archery (Long) Hearthstone slot(s): 2 Era: Era of Limitless Light Evocations of Emerald Sunset Emerald Sunset is a slender bow, its orichalcum covered by a greenish patina from channeling demonic Essence. It is embossed with sigils of authority and inspires a faint sense of dread. Emerald Sunset’s wielder can flurry threaten actions with aim actions without any penalties.",
+      "attunement": 5,
+      "description": "ACT I A great sound of thunder; green fire; LIGIER appears. LIGIER: You have summoned me, yet the chains of your will do not shackle my soul. THE PRINCE: I do not seek to bind you, O mighty one. LIGIER: Such is the arrogance of the masters of this earth! Then ere I return I shall take my revenge upon you, for the suffering inflicted, the prison of torment which you have made of my father. ’Tis paltry reward, but all the same. THE PRINCE: O mighty one, hear me, then slay me, if you still will. I beckoned you here not to bind you, but in hope of swaying your heart. I, who have delved into all the mysteries of Hell, can conceive of nothing greater than this, Prince of Princes: Your love. No binding could give it to me. Embrace me, and stay a night; and then slay me, or love me, and I shall accept it either way. LIGIER: Your pride is your doom; take my hand. ACT II The throne room. THE PRINCE: How many years has it been? Yet my love does not falter. LIGIER: Neither does mine. Each time I look upon our son, it is renewed. So why then the shadow in your eyes? THE PRINCE: It is my kin. We are all crowned in the sun; yet they think me serving a master of emerald. They do not understand we are equals. LIGIER: We are not, for all our love. THE PRINCE: O Mighty one! Beloved one! I beseech you: Make for me a work most beautiful, which unites in gold and brass our two worlds, which in my hand shall proclaim my authority over demonkind, that I am the greatest of sorcerers, who alone won Ligier’s love! LIGIER: This, as all things, is in my power. I shall make for you a bow whose strings keen like a heart, whose arrows are each a demon’s life, which shall proclaim your authority over both of our realms. Yet the cost— THE PRINCE: Anything. LIGIER: Anything? I must ask— THE PRINCE: Do not. Such is my love, I shall not ask. Anything of mine is yours. Take it. Go. LIGIER: As you will. ACT III Night; the workshop. THE PRINCE: O Mighty one — Ligier! My love. ’Tis late, and dark. Still you work. LIGIER: It is done. THE PRINCE: Such clanging of the hammer! And yet I hear no cry. Where is our son? Ligier produces THE BOW. THE PRINCE takes it. LIGIER, kindly: You hold him now. Hold tight, and never let him go. – From The Tragedy of the Five-Arrow Prince Attunement: 5m Type: Medium (+12 DMG, OVW 4) Accuracy: Close −1, Short +5, Medium +3, Long +1, Extreme −1 Tags: Lethal, Archery (Long) Hearthstone slot(s): 2 Era: Era of Limitless Light Evocations of Emerald Sunset Emerald Sunset is a slender bow, its orichalcum covered by a greenish patina from channeling demonic Essence. It is embossed with sigils of authority and inspires a faint sense of dread. Emerald Sunset’s wielder can flurry threaten actions with aim actions without any penalties.",
+      "evocations": [
+        {
+          "id": "first-arrow-of-the-prince-baleful-sunset-glare",
+          "name": "First Arrow of the Prince: Baleful Sunset Glare",
+          "group": "Emerald Sunset",
+          "cost": "6m",
+          "type": "Supplemental",
+          "keywords": [
+            "Dual",
+            "Resonant"
+          ],
+          "duration": "Instant",
+          "mins": {
+            "trait": null,
+            "essence": 1
+          },
+          "aspect": null,
+          "prerequisites": [],
+          "page": "Inf 454",
+          "description": "The wielder intertwines a mote of Ligier’s light with the burning proof of her own authority, infusing them into an arrow that testifies her supremacy over all sorcerers and demonkind. The wielder’s attack adds +2 raw withering damage or one die of decisive damage for each of the following that’s true:\n• She benefits from aiming.\n• She’s successfully beaten her target’s Resolve with a threaten action in this scene.\n• Her target is a demon.\n• Her target has gathered sorcerous motes or disrupted one of the wielder’s spells this scene, or has any sorcerous motes stored. If her attack deals 3+ decisive damage, 5+ withering damage, or crashes her target, her arrow explodes in a burst of green-gold flame, engulfing the target and those around her. This is a one-time environmental hazard out to short range of the original target, with difficulty 5 and Damage 4L/round, which only affects enemies. It affects dematerialized spirits, and demons cannot roll to resist .\nResonant: The wielder may pay a one-Willpower surcharge to expand the hazard out to medium range.",
+          "formsOrAlternates": []
+        },
+        {
+          "id": "first-meeting-awe-and-terror",
+          "name": "First Meeting: Awe and Terror",
+          "group": "Emerald Sunset",
+          "cost": "3m",
+          "type": "Supplemental",
+          "keywords": [],
+          "duration": "Instant",
+          "mins": {
+            "trait": null,
+            "essence": 1
+          },
+          "aspect": null,
+          "prerequisites": [
+            "Baleful Sunset Glare"
+          ],
+          "page": "Inf 455",
+          "description": "The wielder plucks her bowstrings, releasing a keening song of dread. When the wielder flurries an aim action with a threaten roll against the enemy she aims at, she adds the bonus from aiming on the threaten roll as well as her attack. If she beats a demon’s Resolve with the threaten roll, she steals one Initiative from it. Until the wielder makes an attack enhanced by the aim action, enemies whom she’s successfully threatened this scene suffer a −2 penalty on attack rolls and similar harmful rolls against her. She loses this benefit if she doesn’t attack by the end of her next turn. Allied demons who witness a successful threaten action against a non-trivial enemy gain +1 Resolve against fear-based effects for the rest of the scene or +1 die on rout checks for demonic battle groups, fearing the wielder more than her foes.",
+          "formsOrAlternates": []
+        },
+        {
+          "id": "second-arrow-of-the-prince-verdigris-grief-punishment",
+          "name": "Second Arrow of the Prince: Verdigris Grief Punishment",
+          "group": "Emerald Sunset",
+          "cost": "5m, 1wp",
+          "type": "Simple",
+          "keywords": [
+            "Decisive-only",
+            "Dissonant",
+            "Resonant"
+          ],
+          "duration": "Instant",
+          "mins": {
+            "trait": null,
+            "essence": 2
+          },
+          "aspect": null,
+          "prerequisites": [
+            "Baleful Sunset Glare"
+          ],
+          "page": "Inf 455",
+          "description": "Emerald Sunset blazes with a forbidden sigil, endowing it with power over sorcery and demonkind. The wielder makes one of the following gambits. Banish Demon: The wielder can banish a demon back to Hell with a difficulty (demon’s Essence + 3) gambit. The banishment doesn’t take hold until the demon has taken (Circle) turns, vanishing at the end of the last one. This doesn’t work within Malfeas. This can only be used once per session, or once per scene against First Circle demons. Unbind Demon: The wielder can unbind a bound demon with a difficulty (binder’s Essence + 3) gambit. The demon is unleashed at the start of its next turn. He retains the Intimacy imposed by the binding, but it can now be eroded. This can only be used once per session, or once per scene against First Circle demons. Drain Sorcerous Motes: The wielder can target a sorcerer who’s shaping a spell with a difficulty (his Essence) gambit, causing him to lose (her Essence + [Archery or Occult]) sorcerous motes. If she rolls (spell’s Circle + 2) extra successes on the Initiative roll, he can’t cast that spell again for the rest of the scene, unless it was his control spell. Distort Sorcery: The wielder can distort an ongoing spell with a difficulty (sorcerer’s Essence + 3) gambit (Exalted, p. 466). She must make the gambit against a character affected by the spell, or against an effective defense of (sorcerer’s Essence + spell’s Circle) for other effects. The wielder reduces a gambit’s difficulty by one if the attack benefits from aiming or she’s beaten her target’s Resolve with a threaten roll this scene.\nResonant: The wielder can use Baleful Sunset Glare with this Evocation, adding dice to its Initiative roll. A successful Initiative roll triggers the environmental hazard. The gambit’s effect applies to any characters damaged by the hazard who are valid targets if the wielder’s Initiative roll successes are sufficient. Demons damaged by the conflagration must pay a one-Willpower surcharge the next time they use a Charm this scene, while sorcerers must do so the next time they start shaping a spell.\nDissonant: The wielder can’t banish or unbind Third Circle demons, nor can she distort or drain sorcerous motes from Solar Circle spells.",
+          "formsOrAlternates": []
+        },
+        {
+          "id": "invitation-to-the-wedding-hallowed-messenger",
+          "name": "Invitation to the Wedding: Hallowed Messenger",
+          "group": "Emerald Sunset",
+          "cost": "4m, 2i",
+          "type": "Simple",
+          "keywords": [
+            "Perilous",
+            "Resonant"
+          ],
+          "duration": "Instant",
+          "mins": {
+            "trait": null,
+            "essence": 2
+          },
+          "aspect": null,
+          "prerequisites": [
+            "Baleful Sunset Glare"
+          ],
+          "page": "Inf 456",
+          "description": "Bequeathed authority over the denizens of Hell, the wielder sends them to bring the word of her glory to her foes. The wielder dissolves an allied demon within short range into green-gold light, drawing it into her arrow. She fires it at a point within her weapon’s range, causing the demon to manifest in a burst of emerald flame where it lands. If the demon appears within close range of an opponent, it may make a reflexive attack, which counts as a surprise attack.\nResonant: The wielder can use this Charm to make a withering or decisive attack with the demon-fused arrow. The demon manifests within close range of the target even if the attack misses, but it may only make a reflexive attack if the attack hits.",
+          "formsOrAlternates": []
+        },
+        {
+          "id": "betrothal-gift-unquestionable-sorcerer-lord-dominion",
+          "name": "Betrothal Gift: Unquestionable Sorcerer-Lord Dominion",
+          "group": "Emerald Sunset",
+          "cost": "—",
+          "type": "Permanent",
+          "keywords": [],
+          "duration": "Permanent",
+          "mins": {
+            "trait": null,
+            "essence": 2
+          },
+          "aspect": null,
+          "prerequisites": [
+            "Verdigris Grief Punishment"
+          ],
+          "page": "Inf 457",
+          "description": "Sorcery flows through Emerald Sunset like ichor through a demon’s veins. Emerald Sunset’s wielder may flurry Shape Sorcery actions with aim or threaten actions and suffers no flurry penalties for doing so. Once per scene, the wielder may reflexively aim while she flurries a Shape Sorcery action and a threaten action.",
+          "formsOrAlternates": []
+        },
+        {
+          "id": "third-arrow-of-the-prince-weeping-sky-elegy",
+          "name": "Third Arrow of the Prince: Weeping Sky Elegy",
+          "group": "Emerald Sunset",
+          "cost": "10m, 1wp",
+          "type": "Simple",
+          "keywords": [
+            "Perilous",
+            "Resonant"
+          ],
+          "duration": "Instant",
+          "mins": {
+            "trait": null,
+            "essence": 3
+          },
+          "aspect": null,
+          "prerequisites": [
+            "Verdigris Grief Punishment"
+          ],
+          "page": "Inf 457",
+          "description": "Emerald Sunset scorches the sky, searing its wielder’s authority into that distant boundary between Hell and earth. The skies out to long range become choked with billowing smoke for the rest of the scene, shining through with rays of gold and emerald, banishing even supernatural darkness. This has the following effects:\n• The wielder gains one Initiative at the start of each turn for each of the following that’s true: she’s successfully threatened a nontrivial enemy this scene; a demon is present; or she’s currently shaping a spell. She doesn’t gain this bonus while crashed.\n• Enemies count as having a Minor Tie of fearful awe towards the wielder, and she may retry failed threaten rolls without needing to reset them.\n• She counts as fulfilling an additional condition for Baleful Sunset Glare.\n• She reduces the Initiative cost of Verdigris Grief Punishment’s gambits by one.\nResonant: The wielder can use this Evocation reflexively when she wins Join Battle.",
+          "formsOrAlternates": []
+        },
+        {
+          "id": "fourth-arrow-of-the-prince-supreme-authority-proclamation",
+          "name": "Fourth Arrow of the Prince: Supreme Authority Proclamation",
+          "group": "Emerald Sunset",
+          "cost": "10m",
+          "type": "Supplemental",
+          "keywords": [
+            "Dissonant",
+            "Dual"
+          ],
+          "duration": "Instant",
+          "mins": {
+            "trait": null,
+            "essence": 4
+          },
+          "aspect": null,
+          "prerequisites": [
+            "Weeping Sky Elegy",
+            "Hallowed Messenger"
+          ],
+          "page": "Inf 457",
+          "description": "Hell is love: So says Ligier. Pain and grief are not a price to pay; they are beauty itself. The wielder demonstrates this lesson by twisting a loving demon into the shape it was meant to have. The wielder unravels the Essence of a bound demon within short range as she aims, remaking it as an arrow of light. She can’t do so on unwilling Second or Third Circle demons. When she attacks, she adds (demon’s Essence) dice of decisive damage or post-soak withering damage in addition to the usual benefits of aiming. If she hits, the target and all characters within him also suffers (demon’s Essence) dice of decisive damage. The wielder can use one of the unraveled demon’s Charms to enhance the attack, paying its cost herself, even if it’s normally incompatible with ranged attacks. She can use a Simple Charm that create an attack, applying its benefit to her own. However, the attack must still make sense as an effect conveyed through her ranged attack. If she uses an Eclipse Charm, she can incur experience debt to learn it instantly. First Circle demons used as arrows are utterly destroyed. Second and Third Circle demons lose motes equal to the total levels of damage dealt to all targets and are forcibly dematerialized. They cannot willingly materialize again for the rest of the scene, even in realms like Malfeas where they’re naturally material. If the wielder used one of their Charms, they can’t use it again for the rest of the scene.\nDissonant: The wielder can’t use this Evocations on demons with Essence 6+.",
+          "formsOrAlternates": []
+        },
+        {
+          "id": "wedding-night-emerald-and-gold-union",
+          "name": "Wedding Night: Emerald-and-Gold Union",
+          "group": "Emerald Sunset",
+          "cost": "5m, 1wp",
+          "type": "Simple",
+          "keywords": [
+            "Dissonant",
+            "Dual",
+            "Resonant"
+          ],
+          "duration": "One scene",
+          "mins": {
+            "trait": null,
+            "essence": 5
+          },
+          "aspect": null,
+          "prerequisites": [
+            "Supreme Authority Proclamation"
+          ],
+          "page": "Inf 458",
+          "description": "Like two suns comingling, Emerald Sunset brings together the Essence of Creation and Hell into a grand and terrible union.\nDissonant: Dissonant characters cannot awaken this Evocation. The wielder immolates a willing Second or Third Circle Demon within short range, mantling its Essence in the form of a gold-green halo. Emerald Sunset is wreathed in hellfire, and a faint image of the demon towers over its wielder. She gains the following benefits:\n• She adds (demon’s Essence/2, rounded up) to her withering attack’s raw damage and Overwhelming, and on Initiative rolls for Verdigris Grief Punishment.\n• She regains two additional motes at the start of each of her turn.\n• She counts as fulfilling an additional condition for Baleful Sunset Glare and for Weeping Sky Lamentation’s Initiative recovery.\n• She can use Supreme Authority Proclamation as if the mantled demon were her arrow, without causing any harm to it.\n• She can use any Eclipse Charm known to the demon, and can use offensive Eclipse Charms that are normally incompatible with ranged attacks with Emerald Sunset as long as this makes sense.\n• She counts as a demon of the same Circle whenever it’s advantageous for her.\n• Demons with Ties of fear, awe or similar towards her cannot attack her, even at the order of a sorcerer who’s bound them. The absorbed demon has no independent existence while mantled. It can’t take action or be targeted by other effects. It reforms without any ill effect when this Evocation ends\nResonant: The wielder can use Supreme Authority Proclamation reflexively together with this Evocation, drawing on the mantled demon for both.\nReset: Once per scene.",
+          "formsOrAlternates": []
+        }
+      ]
     }
   }
 }
