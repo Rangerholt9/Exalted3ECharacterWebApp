@@ -780,7 +780,7 @@ backupRestoreInput?.addEventListener("change", async () => {
 });
 
 
-function showLoadingOverlay(statusText = "Loading compendium...") {
+function showLoadingOverlay() {
   let el = document.getElementById("app-loading-overlay");
   if (!el) {
     el = document.createElement("div");
@@ -791,13 +791,10 @@ function showLoadingOverlay(statusText = "Loading compendium...") {
         <img src="./assets/prompted-by-rats.png" alt="Prompted by Rats logo" class="brand-logo-img" width="160" height="160" style="width:160px;height:160px;max-width:45vw;max-height:30vh;object-fit:contain;" />
         <span class="brand-logo-caption">Prompted by Rats</span>
       </div>
-      <div class="app-loading-sub" id="app-loading-status">${escapeHtml(statusText)}</div>
     `;
     document.body.appendChild(el);
   } else {
     el.classList.remove("is-hidden");
-    const st = el.querySelector("#app-loading-status");
-    if (st) st.textContent = statusText;
   }
 }
 
@@ -808,7 +805,7 @@ function hideLoadingOverlay() {
 
 // ---- Bootstrap ----
 (async function init() {
-  showLoadingOverlay("Loading compendium...");
+  showLoadingOverlay();
   await dm.init();
   if (dm.corsBlocked) {
     corsWarning.classList.remove("hidden");
