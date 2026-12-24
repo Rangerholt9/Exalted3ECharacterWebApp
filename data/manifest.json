@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "exaltTypes": [
+    {
+      "id": "solar",
+      "name": "Solar",
+      "file": "./data/splats/solar.json"
+    },
+    {
+      "id": "lunar",
+      "name": "Lunar",
+      "file": "./data/splats/lunar.json"
+    },
+    {
+      "id": "dragonblooded",
+      "name": "Dragon-Blooded",
+      "file": "./data/splats/dragonblooded.json"
+    },
+    {
+      "id": "sidereal",
+      "name": "Sidereal",
+      "file": "./data/splats/sidereal.json"
+    },
+    {
+      "id": "abyssal",
+      "name": "Abyssal",
+      "file": "./data/splats/abyssal.json"
+    },
+    {
+      "id": "infernal",
+      "name": "Infernal",
+      "file": "./data/splats/infernal.json"
+    }
+  ],
+  "packs": [
+    {
+      "id": "martial-arts-core",
+      "category": "martialArt",
+      "name": "Martial Arts",
+      "file": "./data/packs/martial-arts.json"
+    },
+    {
+      "id": "sma-core",
+      "category": "sma",
+      "name": "Sidereal Martial Arts",
+      "file": "./data/packs/smas.json"
+    },
+    {
+      "id": "evocations-core",
+      "category": "artifact",
+      "name": "Artifacts & Evocations",
+      "file": "./data/packs/evocations.json"
+    },
+    {
+      "id": "sorcery-core",
+      "category": "spellPack",
+      "name": "Sorcery Spells",
+      "file": "./data/packs/spells.json"
+    }
+  ]
+}

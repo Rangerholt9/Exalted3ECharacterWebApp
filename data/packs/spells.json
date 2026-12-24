@@ -1,0 +1,810 @@
+{
+  "schemaVersion": 1,
+  "category": "spellPack",
+  "id": "sorcery-core",
+  "name": "Sorcery Spells",
+  "magicSystem": "Sorcery",
+  "tiers": [
+    {
+      "tier": 1,
+      "id": "terrestrial",
+      "name": "Terrestrial Circle",
+      "spells": [
+        {
+          "id": "cirrus-skiff",
+          "name": "Cirrus Skiff",
+          "cost": "15sm, 1wp",
+          "keywords": [],
+          "duration": "Until Ended",
+          "page": "471",
+          "description": ""
+        },
+        {
+          "id": "corrupted-words",
+          "name": "Corrupted Words",
+          "cost": "15sm, 1wp",
+          "keywords": [
+            "Psyche"
+          ],
+          "duration": "Indefinite",
+          "page": "472",
+          "description": ""
+        },
+        {
+          "id": "death-of-obsidian-butterflies",
+          "name": "Death of Obsidian Butterflies",
+          "cost": "15sm, 1wp",
+          "keywords": [
+            "Decisive-only",
+            "Perilous"
+          ],
+          "duration": "Instant",
+          "page": "472",
+          "description": ""
+        },
+        {
+          "id": "demon-of-the-first-circle",
+          "name": "Demon of the First Circle",
+          "cost": "Ritual, 2wp",
+          "keywords": [],
+          "duration": "Instant",
+          "page": "473",
+          "description": ""
+        },
+        {
+          "id": "flight-of-the-brilliant-raptor",
+          "name": "Flight of the Brilliant Raptor",
+          "cost": "15sm, 1wp",
+          "keywords": [
+            "Decisive-only",
+            "Perilous"
+          ],
+          "duration": "Instant",
+          "page": "473",
+          "description": ""
+        },
+        {
+          "id": "infallible-messenger",
+          "name": "Infallible Messenger",
+          "cost": "5sm, 2wp",
+          "keywords": [],
+          "duration": "Until message is delivered",
+          "page": "474",
+          "description": ""
+        },
+        {
+          "id": "invulnerable-skin-of-bronze",
+          "name": "Invulnerable Skin of Bronze",
+          "cost": "20sm, 1wp",
+          "keywords": [],
+          "duration": "One Day",
+          "page": "474",
+          "description": ""
+        },
+        {
+          "id": "mists-of-eventide",
+          "name": "Mists of Eventide",
+          "cost": "7sm, 2wp",
+          "keywords": [],
+          "duration": "Three rounds",
+          "page": "474",
+          "description": ""
+        },
+        {
+          "id": "silent-words-of-dreams-and-nightmares",
+          "name": "Silent Words of Dreams and Nightmares",
+          "cost": "Ritual, 1wp",
+          "keywords": [],
+          "duration": "One dream",
+          "page": "475",
+          "description": ""
+        },
+        {
+          "id": "stormwind-rider",
+          "name": "Stormwind Rider",
+          "cost": "15sm, 1wp",
+          "keywords": [],
+          "duration": "One hour",
+          "page": "475",
+          "description": ""
+        },
+        {
+          "id": "summon-elemental",
+          "name": "Summon Elemental",
+          "cost": "Ritual, 2wp",
+          "keywords": [],
+          "duration": "Instant",
+          "page": "476",
+          "description": ""
+        },
+        {
+          "id": "wood-dragons-claws",
+          "name": "Wood Dragon's Claws",
+          "cost": "5sm, 1wp",
+          "keywords": [],
+          "duration": "Until dismissed",
+          "page": "476",
+          "description": ""
+        },
+        {
+          "id": "beckoning-that-which-stirs-the-sky",
+          "name": "Beckoning That Which Stirs the Sky",
+          "cost": "Ritual, 2wp",
+          "keywords": [],
+          "duration": "(1 + threshold successes) hours",
+          "page": "",
+          "description": ""
+        },
+        {
+          "id": "floral-ferry",
+          "name": "Floral Ferry",
+          "cost": "20sm, 1wp",
+          "keywords": [],
+          "duration": "Until journey is completed",
+          "page": "",
+          "description": ""
+        },
+        {
+          "id": "impervious-sphere-of-water",
+          "name": "Impervious Sphere of Water",
+          "cost": "15sm, 1wp",
+          "keywords": [],
+          "duration": "One scene",
+          "page": "",
+          "description": ""
+        },
+        {
+          "id": "keel-cleaves-the-clouds",
+          "name": "Keel Cleaves the Clouds",
+          "cost": "25sm, 2wp",
+          "keywords": [],
+          "duration": "One day",
+          "page": "",
+          "description": ""
+        },
+        {
+          "id": "sculpted-seafoam-eidolon",
+          "name": "Sculpted Seafoam Eidolon",
+          "cost": "10sm, 2wp",
+          "keywords": [],
+          "duration": "One day",
+          "page": "",
+          "description": ""
+        },
+        {
+          "id": "spoke-the-wooden-face",
+          "name": "Spoke the Wooden Face",
+          "cost": "5sm, 1wp",
+          "keywords": [],
+          "duration": "One scene",
+          "page": "",
+          "description": ""
+        },
+        {
+          "id": "stalwart-earth-guardian",
+          "name": "Stalwart Earth Guardian",
+          "cost": "Ritual, 1wp",
+          "keywords": [],
+          "duration": "Twelve hours",
+          "page": "",
+          "description": ""
+        },
+        {
+          "id": "thunder-wolf-howl",
+          "name": "Thunder Wolf Howl",
+          "cost": "15sm, 1wp",
+          "keywords": [
+            "Decisive-only"
+          ],
+          "duration": "Instant",
+          "page": "",
+          "description": ""
+        },
+        {
+          "id": "unslakable-thrist-of-the-devil-maw",
+          "name": "Unslakable Thrist of the Devil-Maw",
+          "cost": "15sm, 1wp",
+          "keywords": [],
+          "duration": "Instant",
+          "page": "",
+          "description": ""
+        },
+        {
+          "id": "virtuous-guardian-of-flame",
+          "name": "Virtuous Guardian of Flame",
+          "cost": "15sm, 2wp",
+          "keywords": [],
+          "duration": "One day",
+          "page": "",
+          "description": ""
+        },
+        {
+          "id": "blood-lash",
+          "name": "Blood Lash",
+          "cost": "10sm, 1lhl, 1wp",
+          "keywords": [],
+          "duration": "Until Dismissed",
+          "page": "",
+          "description": ""
+        },
+        {
+          "id": "flight-of-separation",
+          "name": "Flight of Separation",
+          "cost": "15sm, 1wp",
+          "keywords": [],
+          "duration": "Indefinite",
+          "page": "",
+          "description": ""
+        },
+        {
+          "id": "peacock-shadow-eyes",
+          "name": "Peacock Shadow Eyes",
+          "cost": "7sm, 2wp",
+          "keywords": [
+            "Psyche"
+          ],
+          "duration": "One Scene",
+          "page": "",
+          "description": ""
+        },
+        {
+          "id": "abhorrence-of-breath",
+          "name": "Abhorrence of Breath",
+          "cost": "10nm, 1wp",
+          "keywords": [],
+          "duration": "One scene",
+          "page": "Aby 335",
+          "description": ""
+        },
+        {
+          "id": "blessed-dead-fools",
+          "name": "Blessed Dead Fools",
+          "cost": "Ritual, 1wp",
+          "keywords": [],
+          "duration": "One night",
+          "page": "Aby 335",
+          "description": ""
+        },
+        {
+          "id": "blessure-of-bloody-respite",
+          "name": "Blessure of Bloody Respite",
+          "cost": "Ritual, 1wp",
+          "keywords": [],
+          "duration": "One week",
+          "page": "Aby 336",
+          "description": ""
+        },
+        {
+          "id": "bone-puppet-dance",
+          "name": "Bone Puppet Dance",
+          "cost": "13nm, 1wp",
+          "keywords": [],
+          "duration": "Instant",
+          "page": "Aby 336",
+          "description": ""
+        },
+        {
+          "id": "curse-of-creeping-calcification",
+          "name": "Curse of Creeping Calcification",
+          "cost": "13nm, 1wp",
+          "keywords": [
+            "Decisive-only",
+            "Shaping (Body)"
+          ],
+          "duration": "One Week",
+          "page": "Aby 337",
+          "description": ""
+        },
+        {
+          "id": "door-of-the-dead",
+          "name": "Door of the Dead",
+          "cost": "Ritual, 1wp",
+          "keywords": [],
+          "duration": "Instant",
+          "page": "Aby 337",
+          "description": ""
+        },
+        {
+          "id": "field-of-fell-dreams",
+          "name": "Field of Fell Dreams",
+          "cost": "10nm, 1wp",
+          "keywords": [],
+          "duration": "Instant",
+          "page": "Aby 338",
+          "description": ""
+        },
+        {
+          "id": "flesh-and-bone-winds",
+          "name": "Flesh and Bone Winds",
+          "cost": "10nm, 1wp",
+          "keywords": [
+            "Perilous"
+          ],
+          "duration": "One scene",
+          "page": "Aby 338",
+          "description": ""
+        },
+        {
+          "id": "flesh-slouging-wave",
+          "name": "Flesh-Slouging Wave",
+          "cost": "13nm, 1wp",
+          "keywords": [
+            "Decisive-only"
+          ],
+          "duration": "Instant",
+          "page": "Aby 339",
+          "description": ""
+        },
+        {
+          "id": "grotesque-masque-of-the-inevitable",
+          "name": "Grotesque Masque of the Inevitable",
+          "cost": "10nm, 1wp",
+          "keywords": [],
+          "duration": "One week",
+          "page": "Aby 339",
+          "description": ""
+        },
+        {
+          "id": "malediction-of-the-infested-heart",
+          "name": "Malediction of the Infested HEart",
+          "cost": "13nm, 1wp",
+          "keywords": [
+            "Psyche"
+          ],
+          "duration": "Instant",
+          "page": "Aby 340",
+          "description": ""
+        },
+        {
+          "id": "raise-the-skeletal-horde",
+          "name": "Raise the Skeletal Horde",
+          "cost": "13nm, 2wp",
+          "keywords": [],
+          "duration": "Indefinite",
+          "page": "Aby 340",
+          "description": ""
+        },
+        {
+          "id": "seat-of-deadly-splendor",
+          "name": "Seat of Deadly Splendor",
+          "cost": "10nm, 1wp",
+          "keywords": [],
+          "duration": "Until the necromancer rises",
+          "page": "Aby 340",
+          "description": ""
+        },
+        {
+          "id": "summon-ghost",
+          "name": "Summon Ghost",
+          "cost": "Ritual, 2wp",
+          "keywords": [],
+          "duration": "Instant",
+          "page": "Aby 341",
+          "description": ""
+        },
+        {
+          "id": "visions-of-the-bonfire",
+          "name": "Visions of the Bonfire",
+          "cost": "Ritual, 2wp",
+          "keywords": [],
+          "duration": "One scene",
+          "page": "Aby 341",
+          "description": ""
+        },
+        {
+          "id": "wrath-of-ravenous-hunger",
+          "name": "Wrath of Ravenous Hunger",
+          "cost": "13nm, 1wp",
+          "keywords": [
+            "Psyche"
+          ],
+          "duration": "One week",
+          "page": "Aby 342",
+          "description": ""
+        },
+        {
+          "id": "example-terr",
+          "name": "Example Terr.",
+          "cost": "1m",
+          "keywords": [
+            "Mute"
+          ],
+          "duration": "Instant",
+          "page": "334",
+          "description": "It does what it does"
+        }
+      ]
+    },
+    {
+      "tier": 2,
+      "id": "celestial",
+      "name": "Celestial Circle",
+      "spells": [
+        {
+          "id": "cantata-of-empty-voices",
+          "name": "Cantata of Empty Voices",
+          "cost": "15sm, 2wp",
+          "keywords": [
+            "Perilous"
+          ],
+          "duration": "Instant or until ended",
+          "page": "476",
+          "description": ""
+        },
+        {
+          "id": "demon-of-the-second-circle",
+          "name": "Demon of the Second Circle",
+          "cost": "Ritual, 3wp",
+          "keywords": [],
+          "duration": "Instant",
+          "page": "477",
+          "description": ""
+        },
+        {
+          "id": "impenetrable-veil-of-night",
+          "name": "Impenetrable Veil of Night",
+          "cost": "30sm, 1wp",
+          "keywords": [],
+          "duration": "One day",
+          "page": "477",
+          "description": ""
+        },
+        {
+          "id": "incomparable-body-arsenel",
+          "name": "Incomparable Body Arsenel",
+          "cost": "30sm, 2wp",
+          "keywords": [],
+          "duration": "(Essence) hours",
+          "page": "477",
+          "description": ""
+        },
+        {
+          "id": "ivory-orchid-pavilion",
+          "name": "Ivory Orchid Pavilion",
+          "cost": "Ritual, 1wp",
+          "keywords": [],
+          "duration": "One day",
+          "page": "478",
+          "description": ""
+        },
+        {
+          "id": "magma-kraken",
+          "name": "Magma Kraken",
+          "cost": "30sm, 1wp",
+          "keywords": [],
+          "duration": "One scene",
+          "page": "478",
+          "description": ""
+        },
+        {
+          "id": "shadows-of-the-ancient-past",
+          "name": "Shadows of the Ancient Past",
+          "cost": "10sm, 2wp",
+          "keywords": [],
+          "duration": "One scene",
+          "page": "480",
+          "description": ""
+        },
+        {
+          "id": "travel-without-distance",
+          "name": "Travel Without Distance",
+          "cost": "25sm, 2wp",
+          "keywords": [
+            "Perilous"
+          ],
+          "duration": "Instant",
+          "page": "480",
+          "description": ""
+        },
+        {
+          "id": "cloud-trapeze",
+          "name": "Cloud Trapeze",
+          "cost": "30sm, 1wp",
+          "keywords": [],
+          "duration": "Until Dismissed",
+          "page": "",
+          "description": ""
+        },
+        {
+          "id": "insidious-tendrils-of-hate",
+          "name": "Insidious Tendrils of Hate",
+          "cost": "Ritual, 2wp",
+          "keywords": [
+            "Psyche"
+          ],
+          "duration": "(Manipulation) Days",
+          "page": "",
+          "description": ""
+        },
+        {
+          "id": "prince-of-the-fallen-tower",
+          "name": "Prince of the Fallen Tower",
+          "cost": "20sm, 1wp",
+          "keywords": [],
+          "duration": "(Essence) hours",
+          "page": "",
+          "description": ""
+        },
+        {
+          "id": "molten-shape-of-shifting-glas",
+          "name": "Molten Shape of Shifting Glas",
+          "cost": "20sm, 2wp",
+          "keywords": [],
+          "duration": "One scene",
+          "page": "",
+          "description": ""
+        },
+        {
+          "id": "hidden-judges-of-the-secret-flame",
+          "name": "Hidden Judges of the Secret Flame",
+          "cost": "20sm, 1wp",
+          "keywords": [],
+          "duration": "Varies",
+          "page": "",
+          "description": ""
+        },
+        {
+          "id": "mirror-nemesis-vizier",
+          "name": "Mirror Nemesis Vizier",
+          "cost": "Ritual, 2wp",
+          "keywords": [],
+          "duration": "One week",
+          "page": "",
+          "description": ""
+        },
+        {
+          "id": "masquerade-of-coquelicot-veils",
+          "name": "Masquerade of Coquelicot Veils",
+          "cost": "20m, 2wp",
+          "keywords": [
+            "Psyche"
+          ],
+          "duration": "(Essence) days",
+          "page": "",
+          "description": ""
+        },
+        {
+          "id": "warden-of-the-nepenthean-gardens",
+          "name": "Warden of the Nepenthean Gardens",
+          "cost": "25sm, 2wp",
+          "keywords": [],
+          "duration": "(Essence) hours",
+          "page": "",
+          "description": ""
+        },
+        {
+          "id": "banished-from-the-sunlit-realm",
+          "name": "Banished from the Sunlit Realm",
+          "cost": "15nm, 2wp",
+          "keywords": [
+            "Shaping (Soul)"
+          ],
+          "duration": "Instant",
+          "page": "Aby 342",
+          "description": ""
+        },
+        {
+          "id": "caging-the-broken-soul",
+          "name": "Caging the Broken Soul",
+          "cost": "Ritual, 2wp",
+          "keywords": [
+            "Psyche"
+          ],
+          "duration": "Instant",
+          "page": "Aby 342",
+          "description": ""
+        },
+        {
+          "id": "corpse-engine-of-annihilation",
+          "name": "Corpse-Engine of Annihilation",
+          "cost": "Ritual, 3wp",
+          "keywords": [],
+          "duration": "Indefinite",
+          "page": "Aby 343",
+          "description": ""
+        },
+        {
+          "id": "forest-of-ivory-razors",
+          "name": "Forest of Ivory Razors",
+          "cost": "20nm, 2wp",
+          "keywords": [],
+          "duration": "One day",
+          "page": "Aby 344",
+          "description": ""
+        },
+        {
+          "id": "halls-of-labyrinthine-horror",
+          "name": "Halls of Labyrinthine Horror",
+          "cost": "20nm, 2wp",
+          "keywords": [
+            "Shaping (Terrain)"
+          ],
+          "duration": "One day",
+          "page": "Aby 345",
+          "description": ""
+        },
+        {
+          "id": "harrowing-scythe-of-azet-ithey",
+          "name": "Harrowing Scythe of Azet-Ithey",
+          "cost": "20nm, 2wp",
+          "keywords": [
+            "Psyche"
+          ],
+          "duration": "Instant or One scene",
+          "page": "Aby 346",
+          "description": ""
+        },
+        {
+          "id": "haunting-the-dying-breath",
+          "name": "Haunting the Dying Breath",
+          "cost": "Ritual, 2wp",
+          "keywords": [],
+          "duration": "One scene",
+          "page": "Aby 346",
+          "description": ""
+        },
+        {
+          "id": "hundred-shade-breath",
+          "name": "Hundred Shade Breath",
+          "cost": "7nm, 1lhl, 2wp",
+          "keywords": [],
+          "duration": "One scene",
+          "page": "Aby 347",
+          "description": ""
+        },
+        {
+          "id": "jackal-who-feasts-upon-lies",
+          "name": "Jackal Who Feasts Upon Lies",
+          "cost": "20nm, 1wp",
+          "keywords": [],
+          "duration": "Instant",
+          "page": "Aby 347",
+          "description": ""
+        },
+        {
+          "id": "mortification-of-the-hallowed-self",
+          "name": "Mortification of the Hallowed Self",
+          "cost": "15nm, 2wp",
+          "keywords": [],
+          "duration": "One day",
+          "page": "Aby 348",
+          "description": ""
+        },
+        {
+          "id": "slumber-of-the-wandering-shade",
+          "name": "Slumber of the Wandering Shade",
+          "cost": "20nm, 2wp",
+          "keywords": [],
+          "duration": "One scene",
+          "page": "Aby 348",
+          "description": ""
+        },
+        {
+          "id": "example-cel",
+          "name": "Example Cel.",
+          "cost": "2m",
+          "keywords": [
+            "Mute"
+          ],
+          "duration": "Instant",
+          "page": "334",
+          "description": "It does what it does"
+        }
+      ]
+    },
+    {
+      "tier": 3,
+      "id": "solar",
+      "name": "Solar Circle",
+      "spells": [
+        {
+          "id": "benediction-of-archgenesis",
+          "name": "Benediction of Archgenesis",
+          "cost": "Ritual, 3wp",
+          "keywords": [],
+          "duration": "Instant",
+          "page": "480",
+          "description": ""
+        },
+        {
+          "id": "death-ray",
+          "name": "Death Ray",
+          "cost": "25sm, 2wp",
+          "keywords": [
+            "Aggravated",
+            "Decisive-only",
+            "Perilous"
+          ],
+          "duration": "Instant or until ended",
+          "page": "481",
+          "description": ""
+        },
+        {
+          "id": "demon-of-the-third-circle",
+          "name": "Demon of the Third Circle",
+          "cost": "Ritual, 4wp",
+          "keywords": [],
+          "duration": "Instant",
+          "page": "482",
+          "description": ""
+        },
+        {
+          "id": "rain-of-doom",
+          "name": "Rain of Doom",
+          "cost": "40sm, 3wp",
+          "keywords": [
+            "Aggravated"
+          ],
+          "duration": "Until sunrise",
+          "page": "483",
+          "description": ""
+        },
+        {
+          "id": "birth-of-sanitys-sorrow",
+          "name": "Birth of Sanity's Sorrow",
+          "cost": "30nm, 3wp",
+          "keywords": [],
+          "duration": "One scene",
+          "page": "Aby 350",
+          "description": ""
+        },
+        {
+          "id": "dolorous-mist-of-domination",
+          "name": "Dolorous Mist of Domination",
+          "cost": "Ritual, 3wp",
+          "keywords": [],
+          "duration": "Indefinite",
+          "page": "Aby 350",
+          "description": ""
+        },
+        {
+          "id": "drowning-in-the-endless-dark",
+          "name": "Drowning in the Endless Dark",
+          "cost": "40nm, 3wp",
+          "keywords": [],
+          "duration": "One scene",
+          "page": "Aby 351",
+          "description": ""
+        },
+        {
+          "id": "invocation-of-the-hekatonkhires",
+          "name": "Invocation of the Hekatonkhires",
+          "cost": "Ritual, 4wp",
+          "keywords": [],
+          "duration": "Instant",
+          "page": "Aby 352",
+          "description": ""
+        },
+        {
+          "id": "mouth-of-the-abyss",
+          "name": "Mouth of the Abyss",
+          "cost": "40nm, 3wp",
+          "keywords": [],
+          "duration": "Instant",
+          "page": "Aby 353",
+          "description": ""
+        },
+        {
+          "id": "thus-ends-all-flame",
+          "name": "Thus Ends All Flame",
+          "cost": "33nm, 3wp",
+          "keywords": [],
+          "duration": "One week",
+          "page": "Aby 353",
+          "description": ""
+        },
+        {
+          "id": "example-sol",
+          "name": "Example Sol.",
+          "cost": "3m",
+          "keywords": [
+            "Mute"
+          ],
+          "duration": "Instant",
+          "page": "334",
+          "description": "It does what it does"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1403 @@
+{
+  "schemaVersion": 1,
+  "category": "sma",
+  "id": "sma-core",
+  "name": "Sidereal Martial Arts",
+  "styles": {
+    "Charcoal March of Spiders": {
+      "weapons": "",
+      "armor": "",
+      "complementaryAbilities": [],
+      "isHomebrew": false,
+      "charms": [
+        {
+          "id": "rain-of-unseen-threads",
+          "name": "Rain of Unseen Threads",
+          "group": "Charcoal March of Spiders",
+          "cost": "5m (1m)",
+          "type": "Reflexive",
+          "keywords": [
+            "Mute"
+          ],
+          "duration": "One scene",
+          "mins": {
+            "trait": 3,
+            "essence": 3
+          },
+          "aspect": null,
+          "prerequisites": [],
+          "page": "",
+          "description": "",
+          "formsOrAlternates": []
+        },
+        {
+          "id": "nest-of-living-strands",
+          "name": "Nest of Living Strands",
+          "group": "Charcoal March of Spiders",
+          "cost": "- (+1wp)",
+          "type": "Permanent",
+          "keywords": [
+            "Enlightenment"
+          ],
+          "duration": "Permanent",
+          "mins": {
+            "trait": 4,
+            "essence": 3
+          },
+          "aspect": null,
+          "prerequisites": [
+            "Rain of Unseen Threads"
+          ],
+          "page": "",
+          "description": "",
+          "formsOrAlternates": []
+        },
+        {
+          "id": "unnatural-many-step-stride",
+          "name": "Unnatural Many-Step Stride",
+          "group": "Charcoal March of Spiders",
+          "cost": "5m (+1wp)",
+          "type": "Reflexive",
+          "keywords": [
+            "Enlightenment",
+            "Mute",
+            "Perilous"
+          ],
+          "duration": "Until next turn",
+          "mins": {
+            "trait": 4,
+            "essence": 3
+          },
+          "aspect": null,
+          "prerequisites": [
+            "Rain of Unseen Threads"
+          ],
+          "page": "",
+          "description": "",
+          "formsOrAlternates": []
+        },
+        {
+          "id": "dance-of-the-hungry-spider",
+          "name": "Dance of the Hungry Spider",
+          "group": "Charcoal March of Spiders",
+          "cost": "5m, 1wp",
+          "type": "Reflexive",
+          "keywords": [
+            "Enlightenment",
+            "Uniform"
+          ],
+          "duration": "One scene",
+          "mins": {
+            "trait": 5,
+            "essence": 3
+          },
+          "aspect": null,
+          "prerequisites": [
+            "Unnatural Many-Step Stride"
+          ],
+          "page": "",
+          "description": "",
+          "formsOrAlternates": []
+        },
+        {
+          "id": "maw-of-dripping-venom",
+          "name": "Maw of Dripping Venom",
+          "group": "Charcoal March of Spiders",
+          "cost": "5m, 1wp",
+          "type": "Simple",
+          "keywords": [
+            "Decisive-only",
+            "Enlightenment"
+          ],
+          "duration": "Instant",
+          "mins": {
+            "trait": 5,
+            "essence": 3
+          },
+          "aspect": null,
+          "prerequisites": [
+            "Rain of Unseen Threads"
+          ],
+          "page": "",
+          "description": "",
+          "formsOrAlternates": []
+        },
+        {
+          "id": "charcoal-march-of-spiders-form",
+          "name": "Charcoal March of Spiders Form",
+          "group": "Charcoal March of Spiders",
+          "cost": "10m",
+          "type": "Simple",
+          "keywords": [
+            "Form",
+            "Perilous"
+          ],
+          "duration": "One scene",
+          "mins": {
+            "trait": 5,
+            "essence": 4
+          },
+          "aspect": null,
+          "prerequisites": [
+            "Dance of the Hungry Spider",
+            "Maw of Dripping Venom"
+          ],
+          "page": "",
+          "description": "",
+          "formsOrAlternates": []
+        },
+        {
+          "id": "cannibalistic-heritage-technique",
+          "name": "Cannibalistic Heritage Technique",
+          "group": "Charcoal March of Spiders",
+          "cost": "5m, 1wp",
+          "type": "Reflexive",
+          "keywords": [
+            "Clash",
+            "Decisive-only"
+          ],
+          "duration": "Instant",
+          "mins": {
+            "trait": 5,
+            "essence": 4
+          },
+          "aspect": null,
+          "prerequisites": [
+            "Charcoal March of Spiders Form"
+          ],
+          "page": "",
+          "description": "",
+          "formsOrAlternates": []
+        },
+        {
+          "id": "jumping-spider-strike",
+          "name": "Jumping Spider Strike",
+          "group": "Charcoal March of Spiders",
+          "cost": "15m, 1wp",
+          "type": "Simple",
+          "keywords": [
+            "Decisive-only",
+            "Enlightenment"
+          ],
+          "duration": "Instant",
+          "mins": {
+            "trait": 5,
+            "essence": 4
+          },
+          "aspect": null,
+          "prerequisites": [
+            "Charcoal March of Spiders Form"
+          ],
+          "page": "",
+          "description": "",
+          "formsOrAlternates": []
+        },
+        {
+          "id": "thumbnail-spider-march",
+          "name": "Thumbnail Spider March",
+          "group": "Charcoal March of Spiders",
+          "cost": "15m, 1wp (+1wp)",
+          "type": "Simple",
+          "keywords": [
+            "Decisive-only",
+            "Enlightenment"
+          ],
+          "duration": "Instant",
+          "mins": {
+            "trait": 5,
+            "essence": 4
+          },
+          "aspect": null,
+          "prerequisites": [
+            "Jumping Spider Strike"
+          ],
+          "page": "",
+          "description": "",
+          "formsOrAlternates": []
+        },
+        {
+          "id": "water-spider-bite",
+          "name": "Water Spider Bite",
+          "group": "Charcoal March of Spiders",
+          "cost": "- (+5m)",
+          "type": "Permanent",
+          "keywords": [
+            "Enlightenment",
+            "Shaping (Soul)"
+          ],
+          "duration": "Permanent",
+          "mins": {
+            "trait": 5,
+            "essence": 4
+          },
+          "aspect": null,
+          "prerequisites": [
+            "Charcoal March of Spiders Form"
+          ],
+          "page": "",
+          "description": "",
+          "formsOrAlternates": []
+        },
+        {
+          "id": "pattern-spider-touch",
+          "name": "Pattern Spider Touch",
+          "group": "Charcoal March of Spiders",
+          "cost": "10m, 1wp",
+          "type": "Simple",
+          "keywords": [
+            "Decisive-only",
+            "Psyche",
+            "Shaping (Body",
+            "Fate",
+            "Mind)"
+          ],
+          "duration": "Instant",
+          "mins": {
+            "trait": 5,
+            "essence": 4
+          },
+          "aspect": null,
+          "prerequisites": [
+            "Cannibalistic Heritage Technique",
+            "Jumping Spider"
+          ],
+          "page": "",
+          "description": "",
+          "formsOrAlternates": []
+        }
+      ]
+    },
+    "Citrine Pox of Contagion": {
+      "weapons": "",
+      "armor": "",
+      "complementaryAbilities": [],
+      "isHomebrew": false,
+      "charms": [
+        {
+          "id": "grandmother-spider-mastery",
+          "name": "Grandmother Spider Mastery",
+          "group": "Citrine Pox of Contagion",
+          "cost": "- (+15m, 1wp)",
+          "type": "Permanent",
+          "keywords": [
+            "Enlightenment"
+          ],
+          "duration": "Permanent",
+          "mins": {
+            "trait": 5,
+            "essence": 5
+          },
+          "aspect": null,
+          "prerequisites": [
+            "Pattern Spider Touch"
+          ],
+          "page": "",
+          "description": "",
+          "formsOrAlternates": []
+        },
+        {
+          "id": "perfect-reconstruction-method",
+          "name": "Perfect Reconstruction Method",
+          "group": "Citrine Pox of Contagion",
+          "cost": "5m, 1wp",
+          "type": "Simple",
+          "keywords": [
+            "Decisive-only",
+            "Enlightenment"
+          ],
+          "duration": "Instant",
+          "mins": {
+            "trait": 3,
+            "essence": 3
+          },
+          "aspect": null,
+          "prerequisites": [],
+          "page": "",
+          "description": "",
+          "formsOrAlternates": []
+        },
+        {
+          "id": "spirit-and-body-purification-touch",
+          "name": "Spirit-and-Body Purification Touch",
+          "group": "Citrine Pox of Contagion",
+          "cost": "- (Varies)",
+          "type": "Permanent",
+          "keywords": [],
+          "duration": "Permanent",
+          "mins": {
+            "trait": 5,
+            "essence": 3
+          },
+          "aspect": null,
+          "prerequisites": [
+            "Perfect Reconstruction Method"
+          ],
+          "page": "",
+          "description": "",
+          "formsOrAlternates": []
+        },
+        {
+          "id": "feverish-essence-infection",
+          "name": "Feverish Essence Infection",
+          "group": "Citrine Pox of Contagion",
+          "cost": "10m, 1wp",
+          "type": "Simple",
+          "keywords": [
+            "Decisive-only",
+            "Enlightenment"
+          ],
+          "duration": "Instant",
+          "mins": {
+            "trait": 3,
+            "essence": 3
+          },
+          "aspect": null,
+          "prerequisites": [],
+          "page": "",
+          "description": "",
+          "formsOrAlternates": []
+        },
+        {
+          "id": "spiritual-decay",
+          "name": "Spiritual Decay",
+          "group": "Citrine Pox of Contagion",
+          "cost": "-",
+          "type": "Permanent",
+          "keywords": [
+            "Enlightenment",
+            "Uniform"
+          ],
+          "duration": "Permanent",
+          "mins": {
+            "trait": 4,
+            "essence": 3
+          },
+          "aspect": null,
+          "prerequisites": [
+            "Feverish Essence Infection"
+          ],
+          "page": "",
+          "description": "",
+          "formsOrAlternates": []
+        },
+        {
+          "id": "citrine-poxes-of-contagion-form",
+          "name": "Citrine Poxes of Contagion Form",
+          "group": "Citrine Pox of Contagion",
+          "cost": "20m, 1wp",
+          "type": "Simple",
+          "keywords": [
+            "Form",
+            "Withering-only"
+          ],
+          "duration": "One scene",
+          "mins": {
+            "trait": 5,
+            "essence": 4
+          },
+          "aspect": null,
+          "prerequisites": [
+            "Spirit-and-Body Purification Touch",
+            "Spiritual Decay"
+          ],
+          "page": "",
+          "description": "",
+          "formsOrAlternates": []
+        },
+        {
+          "id": "gentle-touch-of-the-wicked-hand",
+          "name": "Gentle Touch of the Wicked Hand",
+          "group": "Citrine Pox of Contagion",
+          "cost": "10m, 1wp",
+          "type": "Simple",
+          "keywords": [
+            "Decisive-only",
+            "Enlightenment"
+          ],
+          "duration": "Instant",
+          "mins": {
+            "trait": 5,
+            "essence": 4
+          },
+          "aspect": null,
+          "prerequisites": [
+            "Citrine Poxes of Contagion Form"
+          ],
+          "page": "",
+          "description": "",
+          "formsOrAlternates": []
+        },
+        {
+          "id": "spiritual-perfection",
+          "name": "Spiritual Perfection",
+          "group": "Citrine Pox of Contagion",
+          "cost": "10m, 1wp",
+          "type": "Reflexive",
+          "keywords": [
+            "Clash",
+            "Enlightenment"
+          ],
+          "duration": "Instant",
+          "mins": {
+            "trait": 5,
+            "essence": 4
+          },
+          "aspect": null,
+          "prerequisites": [
+            "Citrine Poxes of Contagion Form"
+          ],
+          "page": "",
+          "description": "",
+          "formsOrAlternates": []
+        },
+        {
+          "id": "glorious-citrine-protection",
+          "name": "Glorious Citrine Protection",
+          "group": "Citrine Pox of Contagion",
+          "cost": "3m, 1wp",
+          "type": "Reflexive",
+          "keywords": [
+            "Uniform"
+          ],
+          "duration": "Instant",
+          "mins": {
+            "trait": 5,
+            "essence": 4
+          },
+          "aspect": null,
+          "prerequisites": [
+            "Spiritual Perfection"
+          ],
+          "page": "",
+          "description": "",
+          "formsOrAlternates": []
+        },
+        {
+          "id": "inner-dragon-unbinding",
+          "name": "Inner Dragon Unbinding",
+          "group": "Citrine Pox of Contagion",
+          "cost": "15m, 1wp",
+          "type": "Simple",
+          "keywords": [
+            "Enlightenment",
+            "Perilous"
+          ],
+          "duration": "Instant",
+          "mins": {
+            "trait": 5,
+            "essence": 4
+          },
+          "aspect": null,
+          "prerequisites": [
+            "Spiritual Perfection"
+          ],
+          "page": "",
+          "description": "",
+          "formsOrAlternates": []
+        },
+        {
+          "id": "flare-of-invulnerability",
+          "name": "Flare of Invulnerability",
+          "group": "Citrine Pox of Contagion",
+          "cost": "5m",
+          "type": "Reflexive",
+          "keywords": [
+            "Dual",
+            "Perilous"
+          ],
+          "duration": "One scene",
+          "mins": {
+            "trait": 5,
+            "essence": 5
+          },
+          "aspect": null,
+          "prerequisites": [
+            "Glorious Citrine Protection"
+          ],
+          "page": "",
+          "description": "",
+          "formsOrAlternates": []
+        },
+        {
+          "id": "essence-shattering-typhoon",
+          "name": "Essence-Shattering Typhoon",
+          "group": "Citrine Pox of Contagion",
+          "cost": "20m, 1wp",
+          "type": "Simple",
+          "keywords": [
+            "Aggravated",
+            "Enlightenment",
+            "Perilous"
+          ],
+          "duration": "Indefinite",
+          "mins": {
+            "trait": 5,
+            "essence": 5
+          },
+          "aspect": null,
+          "prerequisites": [
+            "Flare of Invulnerability",
+            "Gentle Touch of the Wicked"
+          ],
+          "page": "",
+          "description": "",
+          "formsOrAlternates": []
+        }
+      ]
+    },
+    "Emerald Gyre of Aeons": {
+      "weapons": "",
+      "armor": "",
+      "complementaryAbilities": [],
+      "isHomebrew": false,
+      "charms": [
+        {
+          "id": "futures-best-avoided",
+          "name": "Futures Best Avoided",
+          "group": "Emerald Gyre of Aeons",
+          "cost": "5m, 2i, 1wp",
+          "type": "Reflexive",
+          "keywords": [
+            "Clash",
+            "Perilous"
+          ],
+          "duration": "Instant",
+          "mins": {
+            "trait": 3,
+            "essence": 3
+          },
+          "aspect": null,
+          "prerequisites": [],
+          "page": "",
+          "description": "",
+          "formsOrAlternates": []
+        },
+        {
+          "id": "striking-through-eternity",
+          "name": "Striking Through Eternity",
+          "group": "Emerald Gyre of Aeons",
+          "cost": "15m, 1wp",
+          "type": "Simple",
+          "keywords": [
+            "Uniform"
+          ],
+          "duration": "Instant",
+          "mins": {
+            "trait": 5,
+            "essence": 3
+          },
+          "aspect": null,
+          "prerequisites": [
+            "Futures Best Avoided"
+          ],
+          "page": "",
+          "description": "",
+          "formsOrAlternates": []
+        },
+        {
+          "id": "then-is-now",
+          "name": "Then Is Now",
+          "group": "Emerald Gyre of Aeons",
+          "cost": "10m, 1wp",
+          "type": "Simple",
+          "keywords": [
+            "Enlightenment",
+            "Shaping (Object)"
+          ],
+          "duration": "Instant",
+          "mins": {
+            "trait": 3,
+            "essence": 3
+          },
+          "aspect": null,
+          "prerequisites": [],
+          "page": "",
+          "description": "",
+          "formsOrAlternates": []
+        },
+        {
+          "id": "the-perpetual-moment",
+          "name": "The Perpetual Moment",
+          "group": "Emerald Gyre of Aeons",
+          "cost": "15m, 1wp",
+          "type": "Simple",
+          "keywords": [
+            "Decisive-only",
+            "Enlightenment"
+          ],
+          "duration": "Instant",
+          "mins": {
+            "trait": 5,
+            "essence": 3
+          },
+          "aspect": null,
+          "prerequisites": [
+            "Then Is Now"
+          ],
+          "page": "",
+          "description": "",
+          "formsOrAlternates": []
+        },
+        {
+          "id": "emerald-gyre-of-aeons-form",
+          "name": "Emerald Gyre of Aeons Form",
+          "group": "Emerald Gyre of Aeons",
+          "cost": "15m, 1wp",
+          "type": "Simple",
+          "keywords": [
+            "Dual",
+            "Form"
+          ],
+          "duration": "One scene",
+          "mins": {
+            "trait": 5,
+            "essence": 4
+          },
+          "aspect": null,
+          "prerequisites": [
+            "Striking Through Eternity",
+            "The Perpetual Moment"
+          ],
+          "page": "",
+          "description": "",
+          "formsOrAlternates": []
+        },
+        {
+          "id": "battered-by-eternitys-tides",
+          "name": "Battered by Eternity’s Tides",
+          "group": "Emerald Gyre of Aeons",
+          "cost": "10m, 1wp",
+          "type": "Simple",
+          "keywords": [
+            "Dual",
+            "Enlightenment"
+          ],
+          "duration": "Instant",
+          "mins": {
+            "trait": 5,
+            "essence": 4
+          },
+          "aspect": null,
+          "prerequisites": [
+            "Emerald Gyre of Aeons Form"
+          ],
+          "page": "",
+          "description": "",
+          "formsOrAlternates": []
+        },
+        {
+          "id": "doomed-to-repeat",
+          "name": "Doomed to Repeat",
+          "group": "Emerald Gyre of Aeons",
+          "cost": "5m, 5i, 1wp",
+          "type": "Reflexive",
+          "keywords": [
+            "Counterattack",
+            "Perilous"
+          ],
+          "duration": "Instant",
+          "mins": {
+            "trait": 5,
+            "essence": 4
+          },
+          "aspect": null,
+          "prerequisites": [
+            "Emerald Gyre of Aeons Form"
+          ],
+          "page": "",
+          "description": "",
+          "formsOrAlternates": []
+        },
+        {
+          "id": "lotus-labyrinth-durance",
+          "name": "Lotus Labyrinth Durance",
+          "group": "Emerald Gyre of Aeons",
+          "cost": "8m, 1wp",
+          "type": "Simple",
+          "keywords": [
+            "Decisive-only",
+            "Enlightenment",
+            "Psyche"
+          ],
+          "duration": "Instant",
+          "mins": {
+            "trait": 5,
+            "essence": 4
+          },
+          "aspect": null,
+          "prerequisites": [
+            "Doomed to Repeat"
+          ],
+          "page": "",
+          "description": "",
+          "formsOrAlternates": []
+        },
+        {
+          "id": "histories-yet-unwritten",
+          "name": "Histories Yet Unwritten",
+          "group": "Emerald Gyre of Aeons",
+          "cost": "5m per Charm, 1wp",
+          "type": "Simple",
+          "keywords": [
+            "Enlightenment"
+          ],
+          "duration": "Indefinite",
+          "mins": {
+            "trait": 5,
+            "essence": 4
+          },
+          "aspect": null,
+          "prerequisites": [
+            "Lotus Labyrinth Durance"
+          ],
+          "page": "",
+          "description": "",
+          "formsOrAlternates": []
+        },
+        {
+          "id": "the-unwinding-gyre",
+          "name": "The Unwinding Gyre",
+          "group": "Emerald Gyre of Aeons",
+          "cost": "10m, 3i, 1wp",
+          "type": "Reflexive",
+          "keywords": [
+            "Enlightenment",
+            "Perilous",
+            "Uniform"
+          ],
+          "duration": "Instant",
+          "mins": {
+            "trait": 5,
+            "essence": 4
+          },
+          "aspect": null,
+          "prerequisites": [
+            "Lotus Labyrinth Durance"
+          ],
+          "page": "",
+          "description": "",
+          "formsOrAlternates": []
+        },
+        {
+          "id": "today-is-tomorrow",
+          "name": "Today Is Tomorrow",
+          "group": "Emerald Gyre of Aeons",
+          "cost": "5m, 1i, 1wp",
+          "type": "Reflexive",
+          "keywords": [
+            "Enlightenment",
+            "Perilous",
+            "Uniform"
+          ],
+          "duration": "Until next turn",
+          "mins": {
+            "trait": 5,
+            "essence": 5
+          },
+          "aspect": null,
+          "prerequisites": [
+            "Histories Yet Unwritten",
+            "The Unwinding Gyre"
+          ],
+          "page": "",
+          "description": "",
+          "formsOrAlternates": []
+        },
+        {
+          "id": "the-moment-that-is-murder",
+          "name": "The Moment That Is Murder",
+          "group": "Emerald Gyre of Aeons",
+          "cost": "30m, 10i, 1wp",
+          "type": "Simple",
+          "keywords": [
+            "Decisive-only"
+          ],
+          "duration": "Instant",
+          "mins": {
+            "trait": 5,
+            "essence": 5
+          },
+          "aspect": null,
+          "prerequisites": [
+            "Battered by Eternity’s Tides",
+            "Today Is Tomorrow"
+          ],
+          "page": "",
+          "description": "",
+          "formsOrAlternates": []
+        }
+      ]
+    },
+    "Obsidian Shards of Infinity": {
+      "weapons": "",
+      "armor": "",
+      "complementaryAbilities": [],
+      "isHomebrew": false,
+      "charms": [
+        {
+          "id": "ripple-in-the-silvered-glass",
+          "name": "Ripple in the Silvered Glass",
+          "group": "Obsidian Shards of Infinity",
+          "cost": "5m, 1wp",
+          "type": "Reflexive",
+          "keywords": [
+            "Decisive-only",
+            "Enlightenment"
+          ],
+          "duration": "Instant",
+          "mins": {
+            "trait": 3,
+            "essence": 3
+          },
+          "aspect": null,
+          "prerequisites": [],
+          "page": "",
+          "description": "",
+          "formsOrAlternates": []
+        },
+        {
+          "id": "a-likeness-of-absence",
+          "name": "A Likeness of Absence",
+          "group": "Obsidian Shards of Infinity",
+          "cost": "10m, 1wp",
+          "type": "Reflexive",
+          "keywords": [
+            "Decisive-only",
+            "Enlightenment",
+            "Mute",
+            "Perilous"
+          ],
+          "duration": "Instant",
+          "mins": {
+            "trait": 4,
+            "essence": 3
+          },
+          "aspect": null,
+          "prerequisites": [
+            "Ripple in the Silvered Glass"
+          ],
+          "page": "",
+          "description": "",
+          "formsOrAlternates": []
+        },
+        {
+          "id": "black-shards-fall-like-ice",
+          "name": "Black Shards Fall Like Ice",
+          "group": "Obsidian Shards of Infinity",
+          "cost": "15m, 1wp",
+          "type": "Simple",
+          "keywords": [
+            "Decisive-only",
+            "Enlightenment"
+          ],
+          "duration": "Instant",
+          "mins": {
+            "trait": 5,
+            "essence": 3
+          },
+          "aspect": null,
+          "prerequisites": [
+            "A Likeness of Absence"
+          ],
+          "page": "",
+          "description": "",
+          "formsOrAlternates": []
+        },
+        {
+          "id": "vanished-within-the-glass",
+          "name": "Vanished Within the Glass",
+          "group": "Obsidian Shards of Infinity",
+          "cost": "5m, 1wp",
+          "type": "Simple",
+          "keywords": [
+            "Decisive-only"
+          ],
+          "duration": "Until the grapple is released",
+          "mins": {
+            "trait": 4,
+            "essence": 3
+          },
+          "aspect": null,
+          "prerequisites": [
+            "Ripple in the Silvered Glass"
+          ],
+          "page": "",
+          "description": "",
+          "formsOrAlternates": []
+        },
+        {
+          "id": "obsidian-shards-of-infinity-form",
+          "name": "Obsidian Shards of Infinity Form",
+          "group": "Obsidian Shards of Infinity",
+          "cost": "25m, 1wp",
+          "type": "Simple",
+          "keywords": [
+            "Clash",
+            "Dual",
+            "Form",
+            "Mute"
+          ],
+          "duration": "One scene",
+          "mins": {
+            "trait": 5,
+            "essence": 4
+          },
+          "aspect": null,
+          "prerequisites": [
+            "Black Shards Fall Like Ice",
+            "Vanished Within the Glass"
+          ],
+          "page": "",
+          "description": "",
+          "formsOrAlternates": []
+        },
+        {
+          "id": "shattered-self-duality",
+          "name": "Shattered Self Duality",
+          "group": "Obsidian Shards of Infinity",
+          "cost": "15m, 1wp",
+          "type": "Simple",
+          "keywords": [],
+          "duration": "One scene",
+          "mins": {
+            "trait": 5,
+            "essence": 4
+          },
+          "aspect": null,
+          "prerequisites": [
+            "Glimpse of Infinity"
+          ],
+          "page": "",
+          "description": "",
+          "formsOrAlternates": []
+        },
+        {
+          "id": "draw-forth-every-shard",
+          "name": "Draw Forth Every Shard",
+          "group": "Obsidian Shards of Infinity",
+          "cost": "- (+5m)",
+          "type": "Permanent",
+          "keywords": [
+            "Dual",
+            "Perilous"
+          ],
+          "duration": "Permanent",
+          "mins": {
+            "trait": 5,
+            "essence": 5
+          },
+          "aspect": null,
+          "prerequisites": [
+            "Shattered Self Duality"
+          ],
+          "page": "",
+          "description": "",
+          "formsOrAlternates": []
+        },
+        {
+          "id": "splintered-ego-nemesis",
+          "name": "Splintered Ego Nemesis",
+          "group": "Obsidian Shards of Infinity",
+          "cost": "15m, 1wp",
+          "type": "Simple",
+          "keywords": [
+            "Decisive-only",
+            "Enlightenment"
+          ],
+          "duration": "One scene",
+          "mins": {
+            "trait": 5,
+            "essence": 5
+          },
+          "aspect": null,
+          "prerequisites": [
+            "Shattered Self Duality"
+          ],
+          "page": "",
+          "description": "",
+          "formsOrAlternates": []
+        },
+        {
+          "id": "breathing-on-the-black-mirror",
+          "name": "Breathing on the Black Mirror",
+          "group": "Obsidian Shards of Infinity",
+          "cost": "20m, 2wp",
+          "type": "Simple",
+          "keywords": [
+            "Perilous"
+          ],
+          "duration": "Instant",
+          "mins": {
+            "trait": 5,
+            "essence": 5
+          },
+          "aspect": null,
+          "prerequisites": [
+            "Echoes of Infinity"
+          ],
+          "page": "",
+          "description": "",
+          "formsOrAlternates": []
+        }
+      ]
+    },
+    "Prismatic Arrangement of Creation": {
+      "weapons": "",
+      "armor": "",
+      "complementaryAbilities": [],
+      "isHomebrew": false,
+      "charms": [
+        {
+          "id": "deadly-starmetal-offensive",
+          "name": "Deadly Starmetal Offensive",
+          "group": "Prismatic Arrangement of Creation",
+          "cost": "5m",
+          "type": "Supplemental",
+          "keywords": [
+            "Uniform"
+          ],
+          "duration": "Instant",
+          "mins": {
+            "trait": 3,
+            "essence": 3
+          },
+          "aspect": null,
+          "prerequisites": [],
+          "page": "",
+          "description": "",
+          "formsOrAlternates": []
+        },
+        {
+          "id": "five-jade-fury",
+          "name": "Five Jade Fury",
+          "group": "Prismatic Arrangement of Creation",
+          "cost": "4m",
+          "type": "Supplemental",
+          "keywords": [
+            "Dual",
+            "Stackable"
+          ],
+          "duration": "Instant",
+          "mins": {
+            "trait": 3,
+            "essence": 3
+          },
+          "aspect": null,
+          "prerequisites": [],
+          "page": "",
+          "description": "",
+          "formsOrAlternates": []
+        },
+        {
+          "id": "orichalcum-sheathing-stance",
+          "name": "Orichalcum Sheathing Stance",
+          "group": "Prismatic Arrangement of Creation",
+          "cost": "5m, 3i",
+          "type": "Reflexive",
+          "keywords": [
+            "Dual",
+            "Perilous"
+          ],
+          "duration": "Instant",
+          "mins": {
+            "trait": 3,
+            "essence": 3
+          },
+          "aspect": null,
+          "prerequisites": [],
+          "page": "",
+          "description": "",
+          "formsOrAlternates": []
+        },
+        {
+          "id": "flickering-moonsilver-approach",
+          "name": "Flickering Moonsilver Approach",
+          "group": "Prismatic Arrangement of Creation",
+          "cost": "5m, 1wp",
+          "type": "Simple",
+          "keywords": [
+            "Uniform"
+          ],
+          "duration": "Instant",
+          "mins": {
+            "trait": 3,
+            "essence": 3
+          },
+          "aspect": null,
+          "prerequisites": [],
+          "page": "",
+          "description": "",
+          "formsOrAlternates": []
+        },
+        {
+          "id": "astrology-interruption-method",
+          "name": "Astrology Interruption Method",
+          "group": "Prismatic Arrangement of Creation",
+          "cost": "1m, 1wp",
+          "type": "Reflexive",
+          "keywords": [],
+          "duration": "Instant",
+          "mins": {
+            "trait": 3,
+            "essence": 3
+          },
+          "aspect": null,
+          "prerequisites": [],
+          "page": "",
+          "description": "",
+          "formsOrAlternates": []
+        },
+        {
+          "id": "sequential-essence-disruption",
+          "name": "Sequential Essence Disruption",
+          "group": "Prismatic Arrangement of Creation",
+          "cost": "1m, 1wp",
+          "type": "Supplemental",
+          "keywords": [
+            "Decisive-only"
+          ],
+          "duration": "Instant",
+          "mins": {
+            "trait": 5,
+            "essence": 3
+          },
+          "aspect": null,
+          "prerequisites": [
+            "Astrology Interruption Method"
+          ],
+          "page": "",
+          "description": "",
+          "formsOrAlternates": []
+        },
+        {
+          "id": "essence-redirection-technique",
+          "name": "Essence Redirection Technique",
+          "group": "Prismatic Arrangement of Creation",
+          "cost": "2m, 1wp",
+          "type": "Reflexive",
+          "keywords": [
+            "Enlightenment",
+            "Perilous",
+            "Uniform"
+          ],
+          "duration": "Instant",
+          "mins": {
+            "trait": 5,
+            "essence": 3
+          },
+          "aspect": null,
+          "prerequisites": [
+            "Sequential Essence Disruption"
+          ],
+          "page": "",
+          "description": "",
+          "formsOrAlternates": []
+        },
+        {
+          "id": "spell-shattering-palm",
+          "name": "Spell-Shattering Palm",
+          "group": "Prismatic Arrangement of Creation",
+          "cost": "5m (+0-3wp)",
+          "type": "Reflexive",
+          "keywords": [
+            "Clash",
+            "Decisive-only",
+            "Enlightenment"
+          ],
+          "duration": "Instant",
+          "mins": {
+            "trait": 5,
+            "essence": 3
+          },
+          "aspect": null,
+          "prerequisites": [
+            "Sequential Essence Disruption"
+          ],
+          "page": "",
+          "description": "",
+          "formsOrAlternates": []
+        },
+        {
+          "id": "demesne-emulation-practice",
+          "name": "Demesne Emulation Practice",
+          "group": "Prismatic Arrangement of Creation",
+          "cost": "- (2m or 4m)",
+          "type": "Permanent",
+          "keywords": [],
+          "duration": "Permanent",
+          "mins": {
+            "trait": 3,
+            "essence": 3
+          },
+          "aspect": null,
+          "prerequisites": [],
+          "page": "",
+          "description": "",
+          "formsOrAlternates": []
+        },
+        {
+          "id": "ways-of-exaltation",
+          "name": "Ways of Exaltation",
+          "group": "Prismatic Arrangement of Creation",
+          "cost": "5m, 1wp",
+          "type": "Simple",
+          "keywords": [
+            "Enlightenment"
+          ],
+          "duration": "Indefinite",
+          "mins": {
+            "trait": 3,
+            "essence": 3
+          },
+          "aspect": null,
+          "prerequisites": [],
+          "page": "",
+          "description": "",
+          "formsOrAlternates": []
+        },
+        {
+          "id": "god-ways",
+          "name": "God Ways",
+          "group": "Prismatic Arrangement of Creation",
+          "cost": "15m, 1wp",
+          "type": "Simple",
+          "keywords": [
+            "Enlightenment",
+            "Psyche"
+          ],
+          "duration": "(Essence) turns",
+          "mins": {
+            "trait": 5,
+            "essence": 3
+          },
+          "aspect": null,
+          "prerequisites": [
+            "Ways of Exaltation"
+          ],
+          "page": "",
+          "description": "",
+          "formsOrAlternates": []
+        },
+        {
+          "id": "four-magical-materials-form",
+          "name": "Four Magical Materials Form",
+          "group": "Prismatic Arrangement of Creation",
+          "cost": "10m, 1wp",
+          "type": "Simple",
+          "keywords": [
+            "Enlightenment",
+            "Form"
+          ],
+          "duration": "One scene",
+          "mins": {
+            "trait": 5,
+            "essence": 4
+          },
+          "aspect": null,
+          "prerequisites": [
+            "Deadly Starmetal Offensive",
+            "Five Jade Fury",
+            "Flickering"
+          ],
+          "page": "",
+          "description": "",
+          "formsOrAlternates": []
+        },
+        {
+          "id": "soul-fire-shaper-form",
+          "name": "Soul-Fire Shaper Form",
+          "group": "Prismatic Arrangement of Creation",
+          "cost": "10m, 1wp",
+          "type": "Simple",
+          "keywords": [
+            "Enlightenment",
+            "Form"
+          ],
+          "duration": "One scene",
+          "mins": {
+            "trait": 5,
+            "essence": 4
+          },
+          "aspect": null,
+          "prerequisites": [
+            "Essence Redirection Technique",
+            "Spell-Shattering Palm"
+          ],
+          "page": "",
+          "description": "",
+          "formsOrAlternates": []
+        },
+        {
+          "id": "demesne-and-manse-form",
+          "name": "Demesne-and-Manse Form",
+          "group": "Prismatic Arrangement of Creation",
+          "cost": "10m, 1wp",
+          "type": "Simple",
+          "keywords": [
+            "Aggravated",
+            "Dual",
+            "Enlightenment",
+            "Form"
+          ],
+          "duration": "One scene",
+          "mins": {
+            "trait": 5,
+            "essence": 4
+          },
+          "aspect": null,
+          "prerequisites": [
+            "Demesne Emulation Practice"
+          ],
+          "page": "",
+          "description": "",
+          "formsOrAlternates": []
+        },
+        {
+          "id": "games-of-divinity-form",
+          "name": "Games of Divinity Form",
+          "group": "Prismatic Arrangement of Creation",
+          "cost": "10m, 1wp",
+          "type": "Simple",
+          "keywords": [
+            "Form"
+          ],
+          "duration": "One scene",
+          "mins": {
+            "trait": 5,
+            "essence": 4
+          },
+          "aspect": null,
+          "prerequisites": [
+            "God Ways"
+          ],
+          "page": "",
+          "description": "",
+          "formsOrAlternates": []
+        },
+        {
+          "id": "prismatic-arrangement-of-creation-form",
+          "name": "Prismatic Arrangement of Creation Form",
+          "group": "Prismatic Arrangement of Creation",
+          "cost": "30m, 2wp",
+          "type": "Simple",
+          "keywords": [
+            "Form"
+          ],
+          "duration": "One scene",
+          "mins": {
+            "trait": 5,
+            "essence": 5
+          },
+          "aspect": null,
+          "prerequisites": [
+            "Demesne-and-Manse Form",
+            "Four Magical Materials"
+          ],
+          "page": "",
+          "description": "",
+          "formsOrAlternates": []
+        }
+      ]
+    }
+  }
+}
