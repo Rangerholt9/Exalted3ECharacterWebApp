@@ -6931,29 +6931,35 @@
       ]
     },
     "Throne Shadow": {
-      "weapons": "",
-      "armor": "",
-      "complementaryAbilities": [],
+      "weapons": "Unarmed (open palm strikes, pushes, low kicks, forearms, elbows, knees), fighting chains, rope darts, seven-section staffs, staffs, and wind-and-fire wheels",
+      "armor": "Incompatible with armor",
+      "complementaryAbilities": [
+        "Larceny",
+        "Socialize",
+        "Stealth"
+      ],
       "isHomebrew": false,
+      "description": "Throne Shadow style is the fighting art of the éminence grise who lurks behind queens and princes, moving unnoticed as all eyes watch the crown. Its practitioners master the ways of insight, subtlety, and misdirection; they’re sometimes called viziers, for while they’re skilled in hand-to-hand combat, their greatest strength is their students and disciples. When the vizier feints, her student strikes; when she moves back, he advances.",
       "charms": [
         {
           "id": "lion-mouse-stratagem",
           "name": "Lion Mouse Stratagem",
           "group": "Throne Shadow",
-          "cost": "4m",
+          "cost": "3m",
           "type": "Reflexive",
           "keywords": [
+            "Mastery",
             "Mute"
           ],
-          "duration": "One scene",
+          "duration": "Instant",
           "mins": {
-            "trait": 3,
+            "trait": 2,
             "essence": 1
           },
           "aspect": null,
           "prerequisites": [],
-          "page": "",
-          "description": "",
+          "page": "Sid 318",
+          "description": "The vizier affects the unassuming air of the neophyte and the hanger on, presenting herself as something less than she is.\nThe stylist gains +2 Guile against an effect that would reveal her hostile intentions or pierce a disguise that makes her seem less dangerous than she is. If the stylist rolls Join Battle in the same scene and uses her first turn to attack that enemy, it becomes a surprise attack, inflicting −2 Defense.\nAlternatively, the stylist can use this Charm when she makes a distract gambit, concealing the hostile intent behind her actions. She adds (base Guile/2, rounded up) dice on the Initiative roll. Enemies must succeed on a (Perception + Awareness) roll at a difficulty of (stylist’s Essence + Manipulation) to realize she made an attack.\nMastery: When the stylist makes a surprise attack with this Charm, she adds (base Guile) dice of post-soak withering damage or one automatic success on a decisive damage roll. When she uses this Charm to enhance a distract gambit, she adds her full (base Guile) in dice on the Initiative roll.",
           "formsOrAlternates": []
         },
         {
@@ -6972,8 +6978,8 @@
           "prerequisites": [
             "Lion Mouse Stratagem"
           ],
-          "page": "",
-          "description": "",
+          "page": "Sid 319",
+          "description": "The vizier’s learned eye discerns peers and worthy foes from the masses.\nThe stylist makes a special (Perception + Martial Arts) read intentions roll. Success lets her player ask the Storyteller one of the following questions about her target plus an additional question for every three extra successes:\n• How significant a threat would he pose to me in combat?\n• What should I watch out for in a fight with him?\n• Does he have any weapons, armor, or nearby allies I don’t know about?\n• Who’s someone he learned to fight from?\nIf the Storyteller doesn’t have an answer in mind for a question, the stylist’s player should provide one, as if introducing a fact.\nReset: Once per scene.",
           "formsOrAlternates": []
         },
         {
@@ -6996,18 +7002,19 @@
           "prerequisites": [
             "Lotus Eye Tactics"
           ],
-          "page": "",
-          "description": "",
+          "page": "Sid 319",
+          "description": "Disdaining such crude implements as blades, fists, and appropriated barstools, the vizier turns others into her weapons.\nThe stylist can train another character over a scene of conversation, sparring, or combat, letting him go into experience debt to purchase either the Martial Artist Merit, a single dot in a Martial Arts Ability, or a Martial Arts specialty. He can’t purchase dots in Martial Arts the stylist doesn’t know and can’t raise his rating above the stylist’s.\nIf the character chooses to go into experience debt, he becomes one of the stylist’s shadow fingers, students and disciples who benefit from other Throne Shadow Charms. The stylist can have up to (Essence × 2) shadow fingers at a time; claiming more requires revoking an existing shadow finger’s status.\nMastery: The stylist can train her student in up to (higher of Essence or 3) dots in Martial Arts Abilities and/or specialties with a single use of this Charm. With Martial Arts 5, Essence 3, she can instead teach him any Martial Arts Charm she knows whose prerequisites he meets. Sidereals may teach Sidereal Martial Arts Charms this way.\nTerrestrial: The stylist’s tutelage requires training time rather than occurring in a single scene, though the amount of time necessary is divided by the stylist’s (Charisma, Intelligence, or Manipulation) — whichever best fits her teaching style.",
           "formsOrAlternates": []
         },
         {
           "id": "throne-shadow-form",
           "name": "Throne Shadow Form",
           "group": "Throne Shadow",
-          "cost": "10m",
+          "cost": "7m",
           "type": "Simple",
           "keywords": [
-            "Form"
+            "Form",
+            "Mute"
           ],
           "duration": "One scene",
           "mins": {
@@ -7018,8 +7025,8 @@
           "prerequisites": [
             "Master’s Useful Fingers"
           ],
-          "page": "",
-          "description": "",
+          "page": "Sid 319",
+          "description": "Bending her knees low to sink into a stance that minimizes her profile, the vizier recedes from the front lines to guide her shadow fingers in battle.\nThe stylist gains the following benefits:\n• When she’s attacked, the stylist may treat a shadow finger within close range as protecting her with a defend other action.\n• When she makes a distract gambit to benefit a shadow finger, she grants an additional (Essence, maximum 5) Initiative. She may choose to divide the gambit’s Initiative among multiple shadow fingers.\n• She reduces the −3 penalty for Stealth in combat by the number of shadow fingers within short range.\n• She adds (higher of Essence or 3) dice on rolls to introduce facts and may do so reflexively.\nSpecial activation rules: When one of the stylist’s shadow fingers wins Join Battle, she may reflexively enter this Form.",
           "formsOrAlternates": []
         },
         {
@@ -7042,8 +7049,8 @@
           "prerequisites": [
             "Throne Shadow Form"
           ],
-          "page": "",
-          "description": "",
+          "page": "Sid 320",
+          "description": "Centering herself in mind, body, and Essence, the vizier strikes through magic that would cloud her vision or twist her mind to punish those responsible.\nThe stylist clashes a Psyche effect with a decisive attack, rolling Join Battle to determine her Initiative if she uses this Charm outside of combat. If the Psyche effect is normally unrolled, the character using it makes an appropriate (Attribute + Ability) roll.\nWinning this clash negates that Psyche effect; if the character using it is within range of the stylist’s attacks, she rolls decisive damage against him normally. She can also do so if he’s within range of a shadow finger’s weapon, making her attack through her disciple.\nMastery: The stylist may pay a five-mote surcharge to clash a Psyche effect against a shadow finger within long range.\nSpecial activation rules: The stylist can reflexively use Lion Mouse Stratagem to conceal this attack.",
           "formsOrAlternates": []
         },
         {
@@ -7065,8 +7072,8 @@
           "prerequisites": [
             "Throne Shadow Form"
           ],
-          "page": "",
-          "description": "",
+          "page": "Sid 320",
+          "description": "The vizier adopts the stance of one who lurks behind the throne, vanishing behind her shadow fingers.\nWhen a shadow finger within close range crashes an enemy whose Initiative was higher than the stylist’s or deals 5+ levels of decisive damage, she may reflexively roll to establish concealment without needing a hiding spot. If the shadow finger has an anima banner, the stylist adds (his Anima) successes on the roll.\nIn Throne Shadow Form, this extends to shadow fingers within short range.\nTerrestrial: This Charm’s minimums increase to Martial Arts 5, Essence 3. It can only be used once per scene unless reset by incapacitating an enemy with a decisive unexpected attack.",
           "formsOrAlternates": []
         },
         {
@@ -7088,8 +7095,8 @@
           "prerequisites": [
             "Throne Shadow Form"
           ],
-          "page": "",
-          "description": "",
+          "page": "Sid 320",
+          "description": "As the vizier’s subtle ways force an opening in her enemy’s guard, her shadow fingers strike like her closed fist.\nWhen the stylist succeeds on a distract gambit, disengage, read intentions, or influence roll against a nontrivial enemy or successfully asserts her Guile or Resolve against one, she may use this Charm to have a shadow finger reflexively make a withering or decisive attack against that enemy.\nTerrestrial: This counts as the stylist’s attack for the round.",
           "formsOrAlternates": []
         },
         {
@@ -7111,15 +7118,15 @@
           "prerequisites": [
             "Showing the Secret Hand"
           ],
-          "page": "",
-          "description": "",
+          "page": "Sid 320",
+          "description": "The vizier can’t always be assured of her trusted disciples’ presence, but with deft improvisation and well-chosen words, she makes do.\nThe stylist makes a ([Charisma or Manipulation] + Socialize) persuade roll against all bystanders and enemies, ignoring multiple target penalties, to sway them to her side. This is typically a life-changing task (Exalted, p. 216), but it may be only a serious task if the stylist and her allies seem likely to win the fight, or at least survive.\nEnemies with negative Ties to their leader or cause treat them as one step stronger for this influence. Trivial enemies and members of routed battle groups can be persuaded without needing a supporting Intimacy. Enemies who resist this influence with Willpower lose (stylist’s Essence + extra successes) Initiative, which she doesn’t gain.\nPersuaded characters gain a Minor Tie of respect to the stylist and count as shadow fingers for the scene. Once the scene ends, if she’s able to take on more shadow fingers, she may choose to retain any of them who’re willing to continue on with her.\nTerrestrial: Enemies who resist with Willpower lose only (stylist’s Essence) Initiative.\nReset: Once per scene.",
           "formsOrAlternates": []
         },
         {
           "id": "world-as-weapon-mastery",
           "name": "World-as-Weapon Mastery",
           "group": "Throne Shadow",
-          "cost": "- (Varies)",
+          "cost": "— (Varies)",
           "type": "Permanent",
           "keywords": [
             "Mastery",
@@ -7134,19 +7141,21 @@
           "aspect": null,
           "prerequisites": [
             "Clear Eyes Defense",
-            "Finger-Stealing Handshake"
+            "Finger-Stealing Handshake",
+            "Shadow Lost in the Court"
           ],
-          "page": "",
-          "description": "",
+          "page": "Sid 321",
+          "description": "The vizier need not act to seize victory; the lessons she’s imparted to her shadow fingers have already ensured her triumph.\nThe stylist can enhance the attacks of shadow fingers present in the same scene with the following techniques:\n• Deadliest of All Weapons (1m, 1wp; Supplemental; Decisive-only): If a shadow finger’s decisive attack hits and his attack roll also beats his target’s Resolve, the stylist asks that enemy one question, which he must answer truthfully (in character). If he enters a Decision Point and cites a Defining Intimacy, he may pay one Willpower to give an answer that’s vague, misleading, or only half-true. Incapacitated enemies answer before succumbing to their wounds and can’t resist with Willpower.\n• Flow-Breaking Strike (1m, 1wp; Supplemental; Decisive-only): Each 9 and 10 on a decisive attack also causes the enemy to lose one Initiative, which the shadow finger doesn’t gain.\n• Pneuma-Sealing Strike (5m; Reflexive; Withering-only): After a withering damage roll, the shadow finger can forgo up to (his Essence + stylist’s Essence) Initiative awarded by it. Each point of Initiative forgone reduces the number of motes regained by the damaged enemy at the end of the round by one. If this exceeds the amount he’d recover, the excess is applied to the next round’s recovery.\n• Welcoming the Uninvited Guest (3m; Supplemental; Uniform): The shadow finger can attack an enemy he’s unaware of as long as the stylist is aware of him and has beaten his Stealth, if applicable.\nMastery: The stylist’s shadow fingers can pay the cost of these techniques instead of her.\nTerrestrial: This Charm’s minimum Essence increases to 4. Each of its techniques can only be used once per scene, unless reset when a shadow finger lands a decisive attack that resets his Initiative and builds back to Initiative 15+. This resets all used techniques.",
           "formsOrAlternates": []
         }
       ]
     },
     "Violet Bier of Sorrows": {
-      "weapons": "",
-      "armor": "",
+      "weapons": "Unarmed (open-palmed blows, knife-hand strikes, graceful kicks; can be stunted to deal lethal damage with style Charms), chopping swords, great swords, short swords, slashing swords, straight swords, knives, staffs, and seven-section staffs",
+      "armor": "Incompatible with armor",
       "complementaryAbilities": [],
       "isHomebrew": false,
+      "description": "Violet Bier of Sorrows is an ancient style, old as the First Age if not older. It emphasizes speed, exploiting enemies’ injuries, and powerful killing blows. Its students often cultivate detachment from emotion and compassion in battle, able to act infinitesimally faster than enemies because they do not feel the emotional experience of violence in the moment.",
       "charms": [
         {
           "id": "secrets-of-future-strife",
@@ -7164,8 +7173,8 @@
           },
           "aspect": null,
           "prerequisites": [],
-          "page": "",
-          "description": "",
+          "page": "Sid 322",
+          "description": "The martial artist has resigned herself to never knowing when she might meet her death. Her unhesitating action chills the blood of those who still cling to survival.\nThe stylist adds (higher of Essence or 3) to her effective Initiative to determine when she takes her turn. If she takes her turn before any enemy does, all enemies increase their wound penalty by one for that round.\nMastery: If an enemy already suffers a wound penalty, the stylist automatically takes her turn before him, doing so one tick before him unless she’d normally act before then.",
           "formsOrAlternates": []
         },
         {
@@ -7187,8 +7196,8 @@
           "prerequisites": [
             "Secrets of Future Strife"
           ],
-          "page": "",
-          "description": "",
+          "page": "Sid 322",
+          "description": "The martial artist brings the battle to a close with grim solemnity, dispatching foes to their appointed ends.\nThe stylist’s attack adds (1 + enemy’s wound penalty) dice of post-soak withering or decisive damage. The damage bonus can’t exceed the stylist’s (Strength).\nMastery: If a decisive damage roll increases its target’s wound penalty, he suffers additional dice of decisive damage equal to the increase, ignoring Hardness. These are still subject to the limits above.",
           "formsOrAlternates": []
         },
         {
@@ -7198,8 +7207,8 @@
           "cost": "1m, 2i",
           "type": "Supplemental",
           "keywords": [
-            "Perilous",
-            "Uniform"
+            "Dual",
+            "Perilous"
           ],
           "duration": "Instant",
           "mins": {
@@ -7210,8 +7219,8 @@
           "prerequisites": [
             "Secrets of Future Strife"
           ],
-          "page": "",
-          "description": "",
+          "page": "Sid 322",
+          "description": "The stylist moves with the swift precision of one who knows the inevitability of her journey’s end.\nThe onslaught penalty inflicted by the stylist’s attack applies to her target’s Defense against that attack roll. If she deals 5+ withering damage or any decisive damage, she treats her target’s onslaught penalty as a wound penalty for this style’s Charms, stacking with any existing wound penalties. This lasts until his onslaught refreshes.",
           "formsOrAlternates": []
         },
         {
@@ -7234,15 +7243,15 @@
           "prerequisites": [
             "Secrets of Future Strife"
           ],
-          "page": "",
-          "description": "",
+          "page": "Sid 322",
+          "description": "Savoring each breath as though it were her last, the martial artist finds joy in each moment that postpones her end.\nThe stylist gains +1 Defense. Successfully defending awards motes equal to the attack roll’s 1s. The stylist can’t gain more than (higher of Essence or 3) motes per round with this Charm.\nTerrestrial: These motes are lost if not spent by the end of the stylist’s next turn.",
           "formsOrAlternates": []
         },
         {
           "id": "violet-bier-of-sorrows-form",
           "name": "Violet Bier of Sorrows Form",
           "group": "Violet Bier of Sorrows",
-          "cost": "10m",
+          "cost": "8m",
           "type": "Simple",
           "keywords": [
             "Form"
@@ -7256,10 +7265,10 @@
           "prerequisites": [
             "Blade of the Battle Maiden",
             "Flight of Mercury",
-            "Joy-inAdversity Stance"
+            "Joy-in-Adversity Stance"
           ],
-          "page": "",
-          "description": "",
+          "page": "Sid 322",
+          "description": "Having mastered those things that precede the end, the martial artist fights with the same cold detachment with which Saturn makes her sign.\nThe stylist gains the following benefits:\n• When she uses Secrets of Future Strife, her enemies’ wound penalties apply to their effective Initiative to determine when they act that round.\n• When she uses Blade of the Battle Maiden, she also adds the same number of dice on the attack roll.\n• When she uses Flight of Mercury, she may reflexively advance one range band toward her target if he’s crashed or has a wound penalty of −2 or worse. This doesn’t count as her move action.\n• Joy-in-Adversity Stance’s Initiative cost is reduced by one.\nSpecial activation rules: When the stylist deals enough decisive damage to increase a nontrivial enemy’s wound penalty, she may reflexively enter this Form.",
           "formsOrAlternates": []
         },
         {
@@ -7269,7 +7278,8 @@
           "cost": "1m, 1wp",
           "type": "Reflexive",
           "keywords": [
-            "Decisive-only"
+            "Decisive-only",
+            "Terrestrial"
           ],
           "duration": "Instant",
           "mins": {
@@ -7280,8 +7290,8 @@
           "prerequisites": [
             "Violet Bier of Sorrows Form"
           ],
-          "page": "",
-          "description": "",
+          "page": "Sid 323",
+          "description": "Focusing the entirety of her existence on ending her foe’s life, the martial artist cuts his corpse free from his soul.\nAfter a decisive attack roll, the stylist can use this Charm to add up to (Essence) extra successes from the attack roll as dice of damage. For each of the following conditions she satisfies, she may add an additional extra success from the attack roll:\n• Her enemy suffers at least a −1 wound penalty.\n• Her enemy’s Initiative is lower than hers.\n• Her enemy is crashed.\n• She’s in Violet Bier of Sorrows Form.\nTerrestrial: This Charm must be declared before the attack roll.",
           "formsOrAlternates": []
         },
         {
@@ -7303,19 +7313,20 @@
           "prerequisites": [
             "Life-Severing Blow"
           ],
-          "page": "",
-          "description": "",
+          "page": "Sid 323",
+          "description": "The martial artist strikes everywhere at once, leaving her victim nowhere to flee.\nTo use this Charm, the stylist must have Initiative 12+ and be within range to attack an enemy who has at least a −2 wound penalty. She gains Initiative equal to his wound penalty, maximum (lower of her Essence or 5). She then makes a decisive attack against him for each point of Initiative gained. If he has at least a −4 wound penalty, the attacks are undodgeable.\nSuccessful attacks don’t reset the stylist’s Initiative. Instead, after each attack, she loses Initiative equal to its damage roll’s successes, to a minimum of her base Initiative. Once all attacks have been completed, her Initiative resets as long as any of them hit.\nTerrestrial: The stylist can’t gain more than (lower of Essence or 3) Initiative or make more than that many attacks.\nReset: Once per scene.",
           "formsOrAlternates": []
         },
         {
           "id": "death-parrying-stroke",
           "name": "Death-Parrying Stroke",
           "group": "Violet Bier of Sorrows",
-          "cost": "8m, 1wp",
+          "cost": "5m, 1wp",
           "type": "Reflexive",
           "keywords": [
-            "Clash",
-            "Decisive-only"
+            "Counterattack",
+            "Decisive-only",
+            "Terrestrial"
           ],
           "duration": "Instant",
           "mins": {
@@ -7324,17 +7335,17 @@
           },
           "aspect": null,
           "prerequisites": [
-            "Metal Storm"
+            "Life-Severing Blow"
           ],
-          "page": "",
-          "description": "",
+          "page": "Sid 323",
+          "description": "Such is the martial artist’s speed that she is not seen to move as she strikes aside fatal blows.\nAfter an attack beats the stylist’s Defense, but before the damage roll, she can use this Charm to make a decisive counterattack. If she deals damage, her attacker’s damage roll suffers a penalty of (her attack roll extra successes + attacker’s wound penalty). If she incapacitates him, she gains one Willpower and is treated as if she’d successfully blocked the attack.\nTerrestrial: The damage roll penalty can’t exceed −5. This counts as the stylist’s attack for the round, or for the next round if she’s already attacked.\nReset: Once per scene unless reset by crashing an enemy who’s suffering wound penalties.",
           "formsOrAlternates": []
         },
         {
           "id": "conclusion-pursuing-approach",
           "name": "Conclusion-Pursuing Approach",
           "group": "Violet Bier of Sorrows",
-          "cost": "- (+5m, 1wp)",
+          "cost": "— (+5m, 1wp)",
           "type": "Permanent",
           "keywords": [
             "Dual"
@@ -7346,416 +7357,11 @@
           },
           "aspect": null,
           "prerequisites": [
-            "Death-Parrying Stroke"
+            "Death-Parrying Stroke",
+            "Metal Storm"
           ],
-          "page": "",
-          "description": "",
-          "formsOrAlternates": []
-        }
-      ]
-    },
-    "Violet Bier of Sorrows (HB)": {
-      "weapons": "",
-      "armor": "",
-      "complementaryAbilities": [],
-      "isHomebrew": true,
-      "charms": [
-        {
-          "id": "secrets-of-future-strife",
-          "name": "Secrets of Future Strife",
-          "group": "Violet Bier of Sorrows (HB)",
-          "cost": "-",
-          "type": "Permanent",
-          "keywords": [],
-          "duration": "Permanent",
-          "mins": {
-            "trait": 1,
-            "essence": 1
-          },
-          "aspect": null,
-          "prerequisites": [],
-          "page": "",
-          "description": "",
-          "formsOrAlternates": []
-        },
-        {
-          "id": "flight-of-mercury",
-          "name": "Flight of Mercury",
-          "group": "Violet Bier of Sorrows (HB)",
-          "cost": "3m, 1wp",
-          "type": "Simple",
-          "keywords": [
-            "Mastery"
-          ],
-          "duration": "Instant",
-          "mins": {
-            "trait": 2,
-            "essence": 1
-          },
-          "aspect": null,
-          "prerequisites": [],
-          "page": "",
-          "description": "",
-          "formsOrAlternates": []
-        },
-        {
-          "id": "blade-of-the-battle-maiden",
-          "name": "Blade of the Battle Maiden",
-          "group": "Violet Bier of Sorrows (HB)",
-          "cost": "5m",
-          "type": "Simple",
-          "keywords": [
-            "Dual",
-            "Terrestrial",
-            "Mastery"
-          ],
-          "duration": "One scene",
-          "mins": {
-            "trait": 3,
-            "essence": 1
-          },
-          "aspect": null,
-          "prerequisites": [],
-          "page": "",
-          "description": "",
-          "formsOrAlternates": []
-        },
-        {
-          "id": "joy-in-adversity-stance",
-          "name": "Joy in Adversity Stance",
-          "group": "Violet Bier of Sorrows (HB)",
-          "cost": "3m",
-          "type": "Reflexive",
-          "keywords": [
-            "Withering-only",
-            "Terrestrial"
-          ],
-          "duration": "Instant",
-          "mins": {
-            "trait": 3,
-            "essence": 1
-          },
-          "aspect": null,
-          "prerequisites": [],
-          "page": "",
-          "description": "",
-          "formsOrAlternates": []
-        },
-        {
-          "id": "violet-bier-of-sorrows-form",
-          "name": "Violet Bier of Sorrows Form",
-          "group": "Violet Bier of Sorrows (HB)",
-          "cost": "8m",
-          "type": "Simple",
-          "keywords": [
-            "Form"
-          ],
-          "duration": "One scene",
-          "mins": {
-            "trait": 4,
-            "essence": 1
-          },
-          "aspect": null,
-          "prerequisites": [],
-          "page": "",
-          "description": "",
-          "formsOrAlternates": []
-        },
-        {
-          "id": "death-parrying-stroke",
-          "name": "Death-Parrying Stroke",
-          "group": "Violet Bier of Sorrows (HB)",
-          "cost": "2m / success",
-          "type": "Reflexive",
-          "keywords": [
-            "Withering-only",
-            "Perilous",
-            "Terrestrial"
-          ],
-          "duration": "Instant",
-          "mins": {
-            "trait": 4,
-            "essence": 2
-          },
-          "aspect": null,
-          "prerequisites": [],
-          "page": "",
-          "description": "",
-          "formsOrAlternates": []
-        },
-        {
-          "id": "metal-storm",
-          "name": "Metal Storm",
-          "group": "Violet Bier of Sorrows (HB)",
-          "cost": "7m, 1wp",
-          "type": "Simple",
-          "keywords": [
-            "Decisive-only",
-            "Terrestrial"
-          ],
-          "duration": "Instant",
-          "mins": {
-            "trait": 4,
-            "essence": 2
-          },
-          "aspect": null,
-          "prerequisites": [],
-          "page": "",
-          "description": "",
-          "formsOrAlternates": []
-        },
-        {
-          "id": "conclusion-pursuing-approach",
-          "name": "Conclusion Pursuing Approach",
-          "group": "Violet Bier of Sorrows (HB)",
-          "cost": "3m",
-          "type": "Supplemental",
-          "keywords": [
-            "Decisive-only",
-            "Mastery"
-          ],
-          "duration": "Instant",
-          "mins": {
-            "trait": 5,
-            "essence": 2
-          },
-          "aspect": null,
-          "prerequisites": [],
-          "page": "",
-          "description": "",
-          "formsOrAlternates": []
-        },
-        {
-          "id": "life-severing-blow",
-          "name": "Life-Severing Blow",
-          "group": "Violet Bier of Sorrows (HB)",
-          "cost": "2m / die",
-          "type": "Supplemental",
-          "keywords": [
-            "Decisive-only",
-            "Mastery"
-          ],
-          "duration": "Instant",
-          "mins": {
-            "trait": 5,
-            "essence": 3
-          },
-          "aspect": null,
-          "prerequisites": [],
-          "page": "",
-          "description": "",
-          "formsOrAlternates": []
-        }
-      ]
-    },
-    "Throne Shadow Style (HB)": {
-      "weapons": "",
-      "armor": "",
-      "complementaryAbilities": [],
-      "isHomebrew": true,
-      "charms": [
-        {
-          "id": "sifus-useful-fingers",
-          "name": "Sifu's Useful Fingers",
-          "group": "Throne Shadow Style (HB)",
-          "cost": "1m",
-          "type": "Simple",
-          "keywords": [
-            "Terrestrial"
-          ],
-          "duration": "Indefinite",
-          "mins": {
-            "trait": 2,
-            "essence": 1
-          },
-          "aspect": null,
-          "prerequisites": [],
-          "page": "",
-          "description": "",
-          "formsOrAlternates": []
-        },
-        {
-          "id": "lotus-eye-tactics",
-          "name": "Lotus Eye Tactics",
-          "group": "Throne Shadow Style (HB)",
-          "cost": "1m",
-          "type": "Simple",
-          "keywords": [
-            "Mastery",
-            "Terrestrial"
-          ],
-          "duration": "Instant",
-          "mins": {
-            "trait": 2,
-            "essence": 1
-          },
-          "aspect": null,
-          "prerequisites": [],
-          "page": "",
-          "description": "",
-          "formsOrAlternates": []
-        },
-        {
-          "id": "lion-mouse-stratagem",
-          "name": "Lion Mouse Stratagem",
-          "group": "Throne Shadow Style (HB)",
-          "cost": "3m",
-          "type": "Simple",
-          "keywords": [
-            "Mastery"
-          ],
-          "duration": "One Scene",
-          "mins": {
-            "trait": 3,
-            "essence": 1
-          },
-          "aspect": null,
-          "prerequisites": [],
-          "page": "",
-          "description": "",
-          "formsOrAlternates": []
-        },
-        {
-          "id": "throne-shadow-form",
-          "name": "Throne Shadow Form",
-          "group": "Throne Shadow Style (HB)",
-          "cost": "6m",
-          "type": "Simple",
-          "keywords": [
-            "Form"
-          ],
-          "duration": "One Scene",
-          "mins": {
-            "trait": 3,
-            "essence": 2
-          },
-          "aspect": null,
-          "prerequisites": [],
-          "page": "",
-          "description": "",
-          "formsOrAlternates": []
-        },
-        {
-          "id": "clear-eyes-defense",
-          "name": "Clear Eyes Defense",
-          "group": "Throne Shadow Style (HB)",
-          "cost": "3m",
-          "type": "Reflexive",
-          "keywords": [
-            "Decisive-only",
-            "Counterattack",
-            "Mastery",
-            "Perilous"
-          ],
-          "duration": "Instant",
-          "mins": {
-            "trait": 5,
-            "essence": 2
-          },
-          "aspect": null,
-          "prerequisites": [],
-          "page": "",
-          "description": "",
-          "formsOrAlternates": []
-        },
-        {
-          "id": "shadow-lost-in-court",
-          "name": "Shadow Lost in Court",
-          "group": "Throne Shadow Style (HB)",
-          "cost": "5m",
-          "type": "Supplemental",
-          "keywords": [
-            "Terrestrial"
-          ],
-          "duration": "Instant",
-          "mins": {
-            "trait": 4,
-            "essence": 2
-          },
-          "aspect": null,
-          "prerequisites": [],
-          "page": "",
-          "description": "",
-          "formsOrAlternates": []
-        },
-        {
-          "id": "welcome-the-uninvited-guest",
-          "name": "Welcome the Uninvited Guest",
-          "group": "Throne Shadow Style (HB)",
-          "cost": "3m",
-          "type": "Simple",
-          "keywords": [],
-          "duration": "Five turns",
-          "mins": {
-            "trait": 5,
-            "essence": 2
-          },
-          "aspect": null,
-          "prerequisites": [],
-          "page": "",
-          "description": "",
-          "formsOrAlternates": []
-        },
-        {
-          "id": "pneuma-sealing-strike",
-          "name": "Pneuma-Sealing Strike",
-          "group": "Throne Shadow Style (HB)",
-          "cost": "5m",
-          "type": "Supplemental",
-          "keywords": [
-            "Decisive-only",
-            "Mastery"
-          ],
-          "duration": "Instant",
-          "mins": {
-            "trait": 5,
-            "essence": 3
-          },
-          "aspect": null,
-          "prerequisites": [],
-          "page": "",
-          "description": "",
-          "formsOrAlternates": []
-        },
-        {
-          "id": "showing-the-secret-hand",
-          "name": "Showing the Secret Hand",
-          "group": "Throne Shadow Style (HB)",
-          "cost": "3m per finger",
-          "type": "Reflexive",
-          "keywords": [
-            "Withering-only",
-            "Counterattack"
-          ],
-          "duration": "Instant",
-          "mins": {
-            "trait": 5,
-            "essence": 3
-          },
-          "aspect": null,
-          "prerequisites": [],
-          "page": "",
-          "description": "",
-          "formsOrAlternates": []
-        },
-        {
-          "id": "world-as-weapon-mastery",
-          "name": "World as Weapon Mastery",
-          "group": "Throne Shadow Style (HB)",
-          "cost": "(1wp)",
-          "type": "Reflexive",
-          "keywords": [
-            "Mastery"
-          ],
-          "duration": "Instant",
-          "mins": {
-            "trait": 5,
-            "essence": 3
-          },
-          "aspect": null,
-          "prerequisites": [],
-          "page": "",
-          "description": "",
+          "page": "Sid 323",
+          "description": "The martial artist is as death herself, her blade offering a final release to those whose time has come.\nThe stylist may pay a five-mote, one-Willpower surcharge when she uses Violet Bier of Sorrows Form to gain the following additional benefits:\n• Her withering attacks add (Strength) Overwhelming.\n• When she crashes an enemy, his wound penalty is doubled until he leaves crash. This doesn’t stack with other effects that multiply wound penalties.\n• When she lands a decisive attack that resets her Initiative, she adds her enemy’s wound penalty to her base Initiative, maximum (stylist’s Wits). If this incapacitates him, he counts as having a −5 penalty.\n• Incapacitating a nontrivial enemy awards her one Willpower.",
           "formsOrAlternates": []
         }
       ]
