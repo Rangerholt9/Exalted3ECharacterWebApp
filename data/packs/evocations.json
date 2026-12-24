@@ -5,11 +5,11 @@
   "name": "Artifacts & Evocations",
   "artifacts": {
     "Beloved Adorei": {
-      "rating": null,
-      "material": null,
-      "type": null,
+      "rating": 3,
+      "material": "Orichalcum",
+      "type": "Daiklave",
       "attunement": 5,
-      "description": "",
+      "description": "Auravash the Twilight craftsman saw a need for the daiklave Adorei when he looked upon the Dawn of his Circle, Brother of Brothers, Night of His Heart, whom he considered to be an idiot and perhaps the single greatest reaver the Celestial Host had ever produced.\nHe also saw a man who sowed his oats with gods and devils, spirits of the Wyld and the protected daughters of princes and the select and inviolate priestesses of various cults. Auravash forged Adorei to save the Idiot of His Heart from causing a national scandal, touching off a war, or bringing down the Deliberative on the heads of their Circle.\nAdorei was to be the perfect defender: powerful, temperate, and empathic. It would guide the unruly Dawn to true greatness, instilling him with a sense of decency and balance. When Auravash awoke the blade, he heard her sigh with relief to have finally been made, and he was glad, for he could feel the stolid power emanating from the inviolable weapon.\nBut Adorei fell madly in love with the Twilight’s Brother of Brothers and he ruined the daiklave as surely as he’d ruined the resolve of countless temple priestesses. The Dawn and his blade were inseparable, and she exulted in his prowess, increasing it by allowing him to understand his opponents on the instinctual level, in order to find a way to defeat them.\nIt would not be the sword to settle the Dawn’s wild heart, but a Lunar named Ashala. But that is a tale for another day.\nAdorei was lost in the fires of the Usurpation, and now it sits clasped in the lid of a sarcophagus in a lonely tomb, where its living glow pines for love of the Solar who would carry it into the light of Creation once again.\nAdorei has three hearthstone sockets.\nEvocations of Adorei If the Solar who wields Adorei exults in battles, the blade offers +1 to Accuracy upon attunement. The weapon will form an instant Major Tie of affection to a Solar who takes her out of the darkness of the tomb to carry her into battle. If the wielder uses her as their favored weapon, polishes her blade bright and acknowledges her as a companion, her bond will continue to grow until she has a Defining Tie. At the Defining level, Adorei grants one automatic success to all withering damage rolls. At this level, Adorei automatically knows all of her wielder’s Intimacies. Her Defining Tie is predicated on being taken into battle and experiencing her wielder’s battle prowess, and being the medium through which it manifests. After three stories in which the Tie is Defining, Adorei will love her wielder forever and nothing can break or lower the Tie, not even death.\nAdorei speaks in the mind of her wielder. She makes her will known through a language of strong emotions and instincts.",
       "evocations": [
         {
           "id": "heart-knowing-blade",
@@ -27,8 +27,8 @@
           },
           "aspect": null,
           "prerequisites": [],
-          "page": "614.0",
-          "description": "",
+          "page": "614",
+          "description": "Adorei cuts to the quick and finds truth in blood. The first Evocation of Adorei allows any successful decisive damage roll to act as a successful read intentions that checks the target’s Intimacies against the Solar’s own and reveals a Principle or Tie that aligns with the Solar’s own, or failing that, one that represents the most violent, aggressive, or extreme opposite to one of the Solar’s. The Storyteller chooses which Intimacy is revealed on a successful attack.\nQuoth the Daiklave: “Sorry lover, it looks like this one wants to be saved.”",
           "formsOrAlternates": []
         },
         {
@@ -46,16 +46,18 @@
             "essence": 1
           },
           "aspect": null,
-          "prerequisites": [],
-          "page": "614.0",
-          "description": "",
+          "prerequisites": [
+            "Heart-Knowing Blade"
+          ],
+          "page": "614",
+          "description": "The second Evocation of Adorei allows the Solar’s attacks to hone in on a target he’s struck with the prerequisite, granting one automatic non-Charm success if the attack roll has at least one 10 in it. However, after using this Charm, the Solar takes a -1 penalty to use any other weapon for the rest of the scene.\nQuoth the Daiklave: “What’s Spring Razor got on me?!”",
           "formsOrAlternates": []
         },
         {
           "id": "magnanimous-sunfire-blast",
           "name": "Magnanimous Sunfire Blast",
           "group": "Beloved Adorei",
-          "cost": "1m/revealed Intimacy",
+          "cost": "1m per revealed Intimacy",
           "type": "Reflexive",
           "keywords": [
             "Decisive-only"
@@ -66,9 +68,11 @@
             "essence": 2
           },
           "aspect": null,
-          "prerequisites": [],
-          "page": "615.0",
-          "description": "",
+          "prerequisites": [
+            "Heart-Knowing Blade"
+          ],
+          "page": "615",
+          "description": "Striking against an opponent whose values he finds abhorrent, the Solar may use the Evocation to punish the wickedness of his foe. When he has revealed a Major or Defining Intimacy that is opposed to one of his own using the prerequisite, he may use the third Evocation of Adorei on a successful decisive attack to roll damage dice equal to the number of opposed Intimacies he has uncovered at any point using Heart-Knowing Blade, at a rate of one mote per Intimacy. Adorei unleashes a burst of burning Solar Essence at the point of impact when this power is used.\nQuoth the Daiklave: “Smells like regret.”",
           "formsOrAlternates": []
         },
         {
@@ -86,9 +90,11 @@
             "essence": 3
           },
           "aspect": null,
-          "prerequisites": [],
-          "page": "615.0",
-          "description": "",
+          "prerequisites": [
+            "Heart-Knowing Blade"
+          ],
+          "page": "615",
+          "description": "The fourth Evocation of Adorei allows the Solar to draw on her understanding of a thing in order to cut through it. The Solar holds Beloved Adorei close to her face and focuses all of her martial skill into the moment of a perfect strike, while Adorei focuses her on the Intimacies required to make the cut, allowing the Solar to channel a perfect, unerring, unstoppable strike.\nThe effects of this Evocation are partly narrative: the Solar can break an unbreakable lock, cut through the unbreakable door of a Deathlord’s sanctum, destroy an ongoing spell effect without a sorcerous working, and so on. Using this Evocation to do any of those things requires the Solar to know at least two Defining Intimacies of the being the thing being cut represents. The Solar must channel these into her strike. Once she has used them, they can never be used in this way again. This Evocation does not work to kill other characters, but may be used to do decisive gambits which would break malevolent spells, curses, or Charm effects which are hurting or controlling the target. This too requires using the target’s Intimacies. This Evocation cannot knock someone out of Limit Break or break the Great Curse.\nQuoth the Daiklave: “I’ll cut through anything for you.”",
           "formsOrAlternates": []
         },
         {
@@ -106,25 +112,29 @@
             "essence": 3
           },
           "aspect": null,
-          "prerequisites": [],
-          "page": "615.0",
-          "description": "",
+          "prerequisites": [
+            "Holy Miracle Strike",
+            "Magnanimous Sunfire Blast",
+            "No Other Blade"
+          ],
+          "page": "615",
+          "description": "Adorei has dreams a daiklave should never have, and like all magic of the First Age, she is a thing which should not exist. To save her Solar’s life, Beloved Adorei may trade her own to activate this final Evocation. Adorei does not die instantly—she will stay alive until combat has ended before gradually fading out. Although Adorei knows she can never truly be her Solar’s wife, this Evocation grants her a wedding dance in which she recites her vows:\n• First Vow - Your Blood Is Mine: On a round in which the Solar successfully defends against every attack made against him, Adorei heals one of the Solar’s damaged health levels, starting with the -4 levels and going upward. If the Solar takes no attacks, nothing is healed. This power does not function in crash.\n• Second Vow - I Am Your Aegis: The Solar gains one point of Initiative at the start of each turn. This power functions in crash.\n• Third Vow - Life and Death Through Me: dance their final dance, no wound or social penalties can hurt the Solar’s Resolve or Guile. His own Intimacies can still be used to modify his Resolve downward or upward. Though it disgusts Adorei, she can know the Intimacies of the Solar’s attackers through their own attacks; when the Solar is struck with successful decisive damage, she can reveal a number of pertinent Intimacies equal to the damage successes. The Storyteller should draw from the Intimacies which are most likely to allow the Solar to unnerve, intimidate, or confuse the Solar’s foes. He then gains three automatic successes to threaten or instill emotions in his opponents which lower their defenses, sap their Initiative, or imposes penalties on their attack according to the profundity of the player’s social stunt and the Storyteller’s creativity.\nQuoth the Daiklave: “Challala chalandora Adorei.”\nThe Quest to Resurrect Beloved Adorei\nAfter using the final Evocation, Beloved Adorei dies. Her voice can no longer be heard and her presence can no longer be felt. The daiklave can still be attuned and wielded, but her special attunement bonuses cease to work, and her Evocations can no longer be channeled.\nIt is said that once her power has passed from the world, Beloved Adorei will return on the next solar eclipse. Yet the next may not happen for another hundred or thousand years, or even longer.\nIn order to revive Beloved Adorei, the Solar must be an Artifact crafter or must otherwise seek the aid of one. The weaponsmith must study the weapon continually over a month to understand it well enough to revive it with a fine tempering.\nThe rules for repairing an Artifact are on page 242. Each repair roll requires that the wielder recite a poem or haiku dedicated to Adorei, making a (Charisma + Performance) roll at difficulty 5 before the crafter rolls. The poem is then thrown into the tempering flames. Every success on the wielder’s roll serves to help awaken Adorei; extra successes on the roll reduce the crafter’s cost in gold points by an equal amount. The difficulty of the poetry reading drops by 1 on every consecutive roll. If the Solar doesn’t succeed at the roll, she must read another poem and make another roll before the crafter can roll to complete the project. Resurrecting Adorei requires as many poetry readings as the crafter needs craft rolls to complete the repair.",
           "formsOrAlternates": []
         }
       ]
     },
     "Brilliant Sentinel": {
-      "rating": null,
-      "material": null,
-      "type": null,
-      "attunement": 5,
-      "description": "",
+      "rating": 3,
+      "material": "Orichalcum",
+      "type": "Heavy Plate",
+      "attunement": 6,
+      "description": "There was once an enlightened city that sat alone on the shores of Creation. It was raised and ruled by a Solar of the Twilight, whose brilliance and prowess was seen as a threat. Though she fought valiantly to defend her paradise, she failed.\nA lone survivor amid the broken towers of her shattered kingdom, Za’Rei stood beneath the shattered skylight of her temple workshop and lifted her eyes to see the dust of her ruined creations suspended in a sunbeam. Never again, she vowed.\nShe summoned forth a majestic dragon from the Pole of Fire. In its blazing suspiration, she forged a suit of orichalcum plate fashioned after her own iconic banner, the chestplate resembling a stylized lantern, each smaller plate bearing the abstract semblance of flickering flames. This armor can absorb the very substance of an Exalted anima and use it to shield its wearer from deadly force. Once thus infused, it can channel that natural brilliance into a bold, bright challenge to all comers, empowering the Exalt to stand as an unyielding sentinel between the enemy and the innocent.\nBrilliant Sentinel possesses two hearthstone sockets, one just below the throat, the other on its back, between the user’s shoulderblades.\nEvocations of the Brilliant Sentinel\nWhen attuned and worn, the armor imposes a -1 penalty to the Join Battle rolls of all enemies who have harmed or wish to harm the object of one of the wearer’s Major or Defining Intimacies. This penalty becomes -1 success to all unExalted creatures of darkness.",
       "evocations": [
         {
           "id": "luminous-soul-warden",
           "name": "Luminous Soul Warden",
           "group": "Brilliant Sentinel",
-          "cost": "1m/1a",
+          "cost": "1m per 1a",
           "type": "Reflexive",
           "keywords": [
             "Decisive-only",
@@ -137,8 +147,8 @@
           },
           "aspect": null,
           "prerequisites": [],
-          "page": "616.0",
-          "description": "",
+          "page": "616",
+          "description": "The first Evocation of the Brilliant Sentinel draws the light of the wearer’s anima into the heart of the armor to feed its strength. This Evocation only functions if the Exalt’s anima is flaring at the glowing level or higher. For each mote the Exalt spends, she vents one display level of her anima into the armor, dimming her display by that much. The armor can hold up to three levels of anima flare, and when it is filled to its maximum capacity, it glows visibly, inflicting a -3 penalty to stealth attempts. Each level of anima flare contained within the armor negates one die of decisive damage rolled against its wearer. At any time, the Exalt may reflexively end Luminous Soul Warden, emptying the armor of all anima flare and reinstating her anima at a level equal to the number of display levels that were contained in the armor.\nSpecial activation rules: Rather than being bought with experience, Luminous Soul Warden is active the moment the breastplate is first attuned. In addition, once per scene, if she has a Solar-aspected hearthstone placed in the armor’s gorget, she may pay one mote to fill the armor with one charge of anima even if her own is still dim.",
           "formsOrAlternates": []
         },
         {
@@ -156,9 +166,11 @@
             "essence": 2
           },
           "aspect": null,
-          "prerequisites": [],
-          "page": "617.0",
-          "description": "",
+          "prerequisites": [
+            "Luminous Soul Warden"
+          ],
+          "page": "617",
+          "description": "To look directly at the sun is to dare beyond daring. The second Evocation of Brilliant Sentinel may be activated the moment a new round starts, regardless of the Solar’s position in the Initiative order, so long as three anima levels have been stored with the prerequisite. The Solar releases all three levels of anima as a blinding flash that reaches all enemies within three range bands in front of the Lawgiver. This a difficulty 3 gambit that rolls Charisma + Presence against the Wits + Resistance of all targets. It also adds the wearer’s Essence to the Initiative roll, and carries one automatic success against any cursed or blighted creature of the night that gets caught in the blast, as well as any character who has threatened or done harm to one of the Solar’s Major or Defining Intimacies.\nIf the gambit is successful, the target fails to shield his eyes and his vision is hampered for two rounds, taking a -3 penalty to any action that requires sight. This penalty also applies to the target’s combat order if done at the start of a round—treat their Initiative value as being five less than it really is, though it doesn’t actually change. This effect only lasts one round. Trivial opponents and unExalted wraiths, demons, and other creatures of darkness whose turns are driven to tick zero or lower lose their turns entirely for this round. Using this Charm does not count as the Solar’s action. Characters already penalized by this power cannot be affected by it again until the penalty has worn off.",
           "formsOrAlternates": []
         },
         {
@@ -174,19 +186,21 @@
             "essence": 3
           },
           "aspect": null,
-          "prerequisites": [],
-          "page": "617.0",
-          "description": "",
+          "prerequisites": [
+            "Dawn of a Hundred Rebukes"
+          ],
+          "page": "617",
+          "description": "As the Sun remains Unconquered, so too do those who awaken this armor’s power of aegis. On the Lawgiver’s turn, she may use the third Evocation of the Brilliant Sentinel against foes who are currently under the effects of the prerequisite. She draws on the illuminating power of the Brilliant Sentinel, causing herself to glow like a multi-colored glass mosaic, eating the light that burns in their eyes, twisting and distorting their vision so that she is the only thing they can perceive. Foes who have not yet acted that round cannot see nor attack anyone but the Solar. Exalted foes may break free of this effect by paying one Willpower and applying their Resolve against the Solar’s Charisma + Presence.",
           "formsOrAlternates": []
         }
       ]
     },
     "Moonlit Huntress": {
-      "rating": null,
-      "material": null,
-      "type": null,
+      "rating": 3,
+      "material": "Moonsilver",
+      "type": "Powerbow",
       "attunement": 5,
-      "description": "",
+      "description": "Moonlit Huntress was crafted in a potent Eastern demesne in the days when Creation was still untamed, shaped by the steady claw of the Lunar artisan Meheret. Burning ritually cultivated wood from the demesne, she heated and shaped the moonsilver by night, and hid it by day. Each night of its construction, she quenched it in the blood of a mighty beast hunted just for its making. After carrying it for some centuries, she later made of it a wedding gift to her Solar wife, who shared Meheret’s passion for the hunt.\nThe bow passed back into Lunar hands after the Usurpation. Its last owner, Fangs-of-Ivory, was slain by the Wyld Hunt three years ago. Moonlit Huntress still sleeps where the Lunar hid it, awaiting the arrival of a new Lunar or Solar master. Magic binds it into a clear stream somewhere in the East. It can only be seen at night during a full moon when the thaw is a month past and the stream is no longer rushing but no longer still, when the moonlight bends on the water in the rock bed where the bow rests. Then it’s the curve of a bow sleeping beneath the surface may be seen, and Moonlit Huntress claimed.\nMoonlit Huntress is a gracefully recurved bow decorated with carved lunar phases along its arms. The two new moons of this design are hearthstone sockets.\nEvocations of Moonlit Huntress A Solar or Lunar attuned to moonlit huntress gains a blessing from the weapon, which fluidly shifts depending on her standing in the ebb and flow of battle:\n• No Moon (0 or fewer Initiative): +1 non-Charm success to Stealth rolls.\n• Waning Moon (1-4 Initiative): +1 non-Charm success to disengage actions.\n• Half Moon (5-9 Initiative): +2 non-Charm successes to Awareness rolls.\n• Waxing Moon (10-14 Initiative): +3 automatic successes to rush and disengage actions.\n• Full Moon (15+ Initiative): The character may aim reflexively from up to long range for a decisive attack. Doing so grants no aiming bonus.",
       "evocations": [
         {
           "id": "moonlit-huntress-aura",
@@ -202,18 +216,18 @@
           },
           "aspect": null,
           "prerequisites": [],
-          "page": "618.0",
-          "description": "",
+          "page": "618",
+          "description": "The archer experiences a moment of near-release in which she almost loses herself in the flowing and deadly instincts of Moonlit Huntress. Rather than being carried away, her long communion with the bow mingles these killing instincts with the archer’s own Essence, granting a powerful unity of user and weapon. Activating this Evocation grants 15 points of Initiative, and while it is active, the character enjoys the benefits of all five phases of Moonlit Huntress at once, regardless of her current Initiative rating. This Evocation may only be used once per day.\nSpecial activation rules: primarily wielded Moonlit Huntress in battle for at least two stories before she can purchase this Evocation.",
           "formsOrAlternates": []
         }
       ]
     },
     "Shining Ice Mirror": {
-      "rating": null,
-      "material": null,
-      "type": null,
+      "rating": 3,
+      "material": "Blue Jade",
+      "type": "Reaper Daiklave",
       "attunement": 5,
-      "description": "",
+      "description": "Shining Ice Mirror is beautiful and minimalist by the standards of most daiklaves, with a thin, slightly curved jade blade the color of ice catching the afternoon sun and a hilt woven with the thinnest of precious starmetal wires. It’s a blade of deliberate nature, rewarding foresight in battle while disdaining those who hack and rend their way through their foes. Ancient records indicate the daiklave was forged by the Terrestrial sorceress Mikako Khem as a gift for the Solar her family served as retainers. Shining Ice Mirror was shaped entirely in frozen flames at the heart of manse now long destroyed, and served as a sign of Gens Mikako’s bond of devotion until the night of the Usurpation. Surviving documents from the Shogunate indicate that it was unearthed from its Solar owner’s grave and carried into battle against the Winter Folk in several major battles, reverently returned after each untombing with great propitiating rituals. The weapon was believed lost during the Wyld Crusade, until it was recently unearthed by Haslanti League explorers during the excavation of First Age ruin buried beneath a massive glacier. Now a terrible shadow stalks the daiklave as it makes its way across the North. Its last three owners have been found torn asunder, their blood frozen around them; and yet no records survive to indicate where the weapon was once entombed.\nShining Ice Mirror possesses a single hearthstone socket at the bottom of its hilt.\nEvocations of Shining Ice Mirror A Solar who pays two extra motes to attune to Shining Ice Mirror may partake of its perfect balance and discerning spirit so that an aim action taken with the intent to strike with the blade also conveys the benefits (but not costs) of a full defense action.",
       "evocations": [
         {
           "id": "winter-night-cut",
@@ -231,8 +245,8 @@
           },
           "aspect": null,
           "prerequisites": [],
-          "page": "618.0",
-          "description": "",
+          "page": "618",
+          "description": "Shining Ice Mirror exhales a freezing breath when the Solar’s technique sends her opponent into fatal disarray. This Evocation may be activated after the Solar crashes her opponent with Shining Ice Mirror to wreathe the foe in a numbing cold. Until they recover from in Initiative Crash, they suffer a -2 penalty to all actions and a -1 penalty to Defense.\nSpecial activation rules: Evocation, the Solar must first share a perfect moment of killing resolve with the daiklave—she must slay a significant opponent whose health track is undamaged in a single decisive attack.",
           "formsOrAlternates": []
         },
         {
@@ -251,8 +265,8 @@
           },
           "aspect": null,
           "prerequisites": [],
-          "page": "619.0",
-          "description": "",
+          "page": "619",
+          "description": "In the moment when fear’s cold fingers attempt to grasp the Exalt’s heart, she may draw upon her bond with Shining Ice Mirror to make her heart harder and colder than ice. Upon using this Evocaton, she raises her Resolve by one against an attempt to threaten, intimidate, overawe, or terrify her, and this does not count as a Charm bonus. However, all passionate Ties are lowered in intensity by one for the remainder of the scene.\nSpecial activation rules: This Evocation awakens at no experience cost when the Solar uses Shining Ice Mirror to defeat an enemy that she holds an Intimacy of fear or awe for; or a significant enemy that has attempted to threaten or intimidate her, or attempted to subject her to supernatural fear or awe.",
           "formsOrAlternates": []
         },
         {
@@ -271,9 +285,11 @@
             "essence": 2
           },
           "aspect": null,
-          "prerequisites": [],
-          "page": "619.0",
-          "description": "",
+          "prerequisites": [
+            "Winter Night Cut"
+          ],
+          "page": "619",
+          "description": "The Solar sets her feet, raises Shining Ice Mirror to her shoulder, and unleashes a powerful slash, sending a crescent wave of freezing Essence to strike a foe at up to short range. If this decisive attack damages its target, they also suffer a -2 penalty to mobility and to feats of strength for the next (Essence) turns. Successfully striking the opponent with this Evocation grants the Solar one point of Willpower. During her turn, the Exalt may move before using this Evocation, but not afterwards.\nAt Essence 4+, Cold Moon Slash can strike out to medium range if an aim action is used beforehand.\nSpecial activation rules: Evocation, the Solar must defeat a significant foe she has maneuvered into unfavorable fighting conditions by deliberately exploiting Intimacies she uncovered with read intentions actions.",
           "formsOrAlternates": []
         },
         {
@@ -291,19 +307,22 @@
             "essence": 3
           },
           "aspect": null,
-          "prerequisites": [],
-          "page": "619.0",
-          "description": "",
+          "prerequisites": [
+            "Cold Moon Slash",
+            "Frozen Soul Resolve"
+          ],
+          "page": "619",
+          "description": "The Solar swing Shining Ice Mirror in an Essence-laden arc, intensifying the killing cold it has already spread onto the battlefield into a mantle of ice. The Solar makes a withering attack against an opponent suffering penalties from Winter Night Cut or Cold Moon Slash, and if it inflicts damage, they’re immediately covered in a mantle of encumbering frost which makes movement actions and flurries impossible, and which inflicts a further -1 penalty to all actions and to Defense. This icy mantle breaks apart once the target no longer suffers any penalties from Winter Night Cut or Cold Moon Slash.",
           "formsOrAlternates": []
         }
       ]
     },
     "Spring Razor": {
-      "rating": null,
-      "material": null,
-      "type": null,
+      "rating": 3,
+      "material": "Green Jade",
+      "type": "Daiklave",
       "attunement": 5,
-      "description": "",
+      "description": "Long ago, in the remote jungles of the Silent Crescent, there once dwelt a hateful dragon named Vasshir. Its claws were cracking oak, its eyes two glittering emeralds, and its mane was a fragrant and beautiful wash of drifting petals. Its breath was sweet and heavy with poison, and in its wake it left towns filled with peacefully smiling corpses. A sworn brotherhood of Dragon-Blooded heroes slew Vasshir, and one of their number, Cynis Katen, carved out its most fragrant and poisonous fang and carried it home. Carefully calibrating the flames of her forge, she smelted down a fortune in green jade and the finest steel of the Blessed Isle, and set to make a weapon worthy of commemorating her brothers’ triumph. Month by month she labored, coaxing together wood and Essence and molten jade, for it was her intent to never once scorch or scar the wood dragon’s tooth as she made it the core of Spring Razor. Year by year she heated and cooled the steel and jade and chanted efficacious chants to safeguard the wood. Decade by decade she sought out or imported deadly saps and oils and worked these into the daiklave’s blade. At last, in Realm Year 632, the year Katen noticed the first grey streaks in her hair, Spring Razor was quenched in the sap of a tree planted on the same day its forging began, and deemed ready for battle.\nSpring Razor is a double-edged daiklave with a slight curve to its blade, and is a deep and shining green from tip to hilt. Its guard is fashioned as a tangle of flowering brambles. The blade itself cherishes only elegance, beauty, and death, and unfolds its Essence to those who best embody those things. Cynis Katen insisted that Spring Razor is the most pure expression of a venomous artifact to have emerged from a forge during the reign of the Scarlet Empress, though the wielders of other weapons such as the longfang Helltooth and the powerbow Green Death beg to differ.\nSpring Razor boasts a two hearthstone sockets hidden within the brambles of its guard.\nEvocations of Spring Razor A Solar or Dragon-Blooded who attunes to Spring Razor gains Howling Lotus Strike at no cost.",
       "evocations": [
         {
           "id": "howling-lotus-strike",
@@ -321,8 +340,8 @@
           },
           "aspect": null,
           "prerequisites": [],
-          "page": "620.0",
-          "description": "",
+          "page": "620",
+          "description": "Spring Razor’s edge burns with venomous emerald Essence as it delivers a fateful, poisonous strike. A decisive attack supplemented by this Charm poisons its target on a successful hit. This toxin possesses the traits of arrow frog venom (p. 234).",
           "formsOrAlternates": []
         },
         {
@@ -341,9 +360,11 @@
             "essence": 1
           },
           "aspect": null,
-          "prerequisites": [],
-          "page": "620.0",
-          "description": "",
+          "prerequisites": [
+            "Howling Lotus Strike"
+          ],
+          "page": "620",
+          "description": "A rippling haze of emerald-and-scarlet Essence roils around Spring Razor’s edge as the wielder slashes at her foes. On a successful attack, this nimbus of power intensifies the effects of any poison currently afflicting its target: the poison increases both its damage and duration by +1 until the toxin has run its course. Multiple uses of this Evocation stack—thus, three attacks with Venom-Intensifying Stroke would extend the duration of a poison by 3 rounds, and increase its damage by +3.",
           "formsOrAlternates": []
         },
         {
@@ -359,9 +380,11 @@
             "essence": 2
           },
           "aspect": null,
-          "prerequisites": [],
-          "page": "620.0",
-          "description": "",
+          "prerequisites": [
+            "Venom-Intensifying Stroke"
+          ],
+          "page": "620",
+          "description": "This Evocation permanently intensifies the poison produced by Howling Lotus Strike, ensuring that no matter how well the target rolls to resist the poison (p. 232), its duration cannot be reduced below one round.\nSpecial activation rules: purchased by non-hideous (p. 162) characters with Dexterity 4+, Appearance 4+, or a specialty in an elegant fighting style applicable to Spring Razor.",
           "formsOrAlternates": []
         },
         {
@@ -379,9 +402,11 @@
             "essence": 2
           },
           "aspect": null,
-          "prerequisites": [],
-          "page": "620.0",
-          "description": "",
+          "prerequisites": [
+            "Venom-Intensifying Stroke"
+          ],
+          "page": "620",
+          "description": "This Evocation must be used on the wielder’s turn, and may only be used once per round. The Exalt feeds her Essence into Spring Razor, causing beautiful pink-and-crimson flowers to begin to bud across the surface of its blade. After three activations (for a total commitment of 6m), these Essence-wrought buds come into full and deadly bloom, intensifying the poison that lives deep within the weapon’s Essence. While the flowers are in full bloom, the poison delivered by Howling Lotus Strike increases its damage and duration by one each. The flowers adorning Spring Razor can be destroyed with a specially-targeted disarm gambit (which does not remove the weapon from its wielder’s hand), ending the Evocation prematurely.\nSpecial activation rules: purchased by non-hideous (p. 162) characters with Dexterity 4+, Appearance 4+, or a specialty in an elegant fighting style applicable to Spring Razor.",
           "formsOrAlternates": []
         },
         {
@@ -399,19 +424,22 @@
             "essence": 3
           },
           "aspect": null,
-          "prerequisites": [],
-          "page": "621.0",
-          "description": "",
+          "prerequisites": [
+            "Deadly Flowers Blooming",
+            "Seven Widows Venom"
+          ],
+          "page": "621",
+          "description": "Veins of pink-and-crimson Essence flash across Spring Razor’s edge as it makes a fateful cut, granting its target the gifts of beauty and death. After being successfully struck with this attack, flowers begin to slowly appear and blossom across the target’s body. On each of the target’s subsequent turns, these flowers lessen the duration of all poisons afflicting the target by 1, and grow closer to achieving full bloom. After consuming four intervals of poison, the flowers unfurl and flood the victim’s system with concentrated, Essence-enriched toxins, immediately inflicting poison damage equal to twice the damage they prevented by consuming intervals of active poisons. If the victim has no poison intervals in his system for the flowers to consume, their growth stalls. In either case, they sublimate into Essence at the end of the scene. This Evocation can’t be directed against the same target twice in a scene.\nSpecial activation rules: purchased by non-hideous (p. 162) characters with two of the following traits: Dexterity 4+, Appearance 4+, or a specialty in an elegant fighting style applicable to Spring Razor.",
           "formsOrAlternates": []
         }
       ]
     },
     "Freedom's Cadence": {
-      "rating": null,
-      "material": null,
-      "type": null,
-      "attunement": 5,
-      "description": "",
+      "rating": 4,
+      "material": "Starmetal",
+      "type": "Chain Shirt",
+      "attunement": 4,
+      "description": "So it was said, at the end of sixteen cycles, Gu-Shaiyen, Celestial Daimyo of the Drums of War, poured the last of his spirit into a masterwork of starmetal, creating the hauberk called Freedom’s Cadence. To honor the inevitable march of Mars and Mercury, the hauberk was crafted into a sleeveless tunic of mail and pale yellow silk, its threads interwoven with strands spun from the itinerant Essence of a Sidereal Exalted. The chain rings shimmer in the light even if their wearer is perfectly still, and whenever it is worn into battle, those who are close may hear the distant pounding of drums. This armor lends its wearer the power of momentum and forward motion, ensuring that the Exalt will finish what she started. It possesses a single hearthstone socket.\nEvocations of Freedom’s Cadence The lamellar pauldrons, vambraces and fist-guards that come with the armor allow for dramatic blocks and parries against hard-striking heavy weaponry, but do not count as actual armor. A Sidereal, Solar, or Getimian Exalted may pay three extra motes when attuning this armor to loosen the substance of its Essence, causing it to no longer count as armor. This part of the attunement is cancelled if the wearer suffers crash.",
       "evocations": [
         {
           "id": "stepping-through-strife",
@@ -427,8 +455,8 @@
           },
           "aspect": null,
           "prerequisites": [],
-          "page": "621.0",
-          "description": "",
+          "page": "621",
+          "description": "The Exalt who dons this armor becomes aware that battle is only a means to progress along a path, not an end unto itself. Once she takes one step toward the end of the fight, the next follows easily, so long as she does not falter. The first Evocation of Freedom’s Cadence grants the wearer (greater of Essence or three, maximum five) bonus dice on any attack or social influence action she takes against an opponent that she gained Initiative Break for Crashing, as long as that opponent is still in Initiative Crash. However, if the opponent achieves an Initiative Shift on the Exalt, she instead takes a penalty of (Essence) dice on any such action she takes against that opponent while she is in Initiative Crash.",
           "formsOrAlternates": []
         },
         {
@@ -449,8 +477,8 @@
           },
           "aspect": null,
           "prerequisites": [],
-          "page": "622.0",
-          "description": "",
+          "page": "622",
+          "description": "The more snow accumulates in an avalanche, the more unstoppable its course down the mountain. Likewise does this armor carry the Exalt forward to her destiny, regardless of what lies in her path; the more momentum she builds, the more advantage she gains. Whenever the wearer successfully uses her Evasion to avoid an attack, she may activate the second Evocation of Freedom’s Cadence to add one to the armor’s soak for the rest of the scene. She may stack one additional use of this effect, for a maximum of +2 soak.",
           "formsOrAlternates": []
         },
         {
@@ -468,9 +496,11 @@
             "essence": 2
           },
           "aspect": null,
-          "prerequisites": [],
-          "page": "622.0",
-          "description": "",
+          "prerequisites": [
+            "Stepping Through Strife"
+          ],
+          "page": "622",
+          "description": "The mercurial Essence flowing through this armor is at its most potent when pushing its wearer on to her fated destination. With this power, once the Exalt has succeeded at one rush action, each additional one she takes in the scene gains one bonus success, even if she takes other actions in between. These successes are cumulative so long as the rush actions are successful; if she fails one, the bonus success count resets to zero. This bonus cannot exceed five automatic successes. This effect is cancelled immediately if the wearer is crashed and must be reactivated if it is to be used again.",
           "formsOrAlternates": []
         },
         {
@@ -488,9 +518,11 @@
             "essence": 2
           },
           "aspect": null,
-          "prerequisites": [],
-          "page": "622.0",
-          "description": "",
+          "prerequisites": [
+            "Snow-Gathering Elusion"
+          ],
+          "page": "622",
+          "description": "The more time a single Exalt spends with Freedom’s Cadence, the more accustomed the armor becomes to the obstacles that stand in her way, and thus accustomed to nudging her out of alignment with them. When the Exalt awakens this Evocation, the armor gains a permanent +1 increase to its soak.",
           "formsOrAlternates": []
         },
         {
@@ -508,19 +540,22 @@
             "essence": 3
           },
           "aspect": null,
-          "prerequisites": [],
-          "page": "622.0",
-          "description": "",
+          "prerequisites": [
+            "Clear Path Defense",
+            "Destination-Hunting Impulse"
+          ],
+          "page": "622",
+          "description": "Tapping into the spirit energies lingering in the starmetal she wears, the Exalt may harness a yet-smoldering shard of Gu-Shaiyen’s power and share it with those who fight at her side. As she invests her Essence in the armor, the faint sound of drums grows louder and louder, until it rings out vigorously across the battlefield. This effect creates an automatically successful inspire action that affects the wearer and her allies. Those affected feel their hearts pound in time with the exhilarating drumbeat, and each gains one Initiative at the end of the round as long as they’re within short range or closer of the Exalt and have not been struck with an attack that round.To maintain this effect round to round, the Exalt must flurry a miscellaneous action in which she dances along with the battle rhythm in each round. This effect ends if the Exalt is crashed, knocked down, or successfully grappled.",
           "formsOrAlternates": []
         }
       ]
     },
     "Orichalcum Hunting Hawk": {
-      "rating": null,
-      "material": null,
-      "type": null,
+      "rating": 4,
+      "material": "Orichalcum",
+      "type": "Powerbow",
       "attunement": 5,
-      "description": "",
+      "description": "Though few records speak of it today, there once stood a forge-manse called Skyfire, built upon the peak of the highest mountain in the West. Its master, the artisan Shan Irrak of the Golden Forge, was renowned among those who worked orichalcum. In time, he fell in love with a predator-spirit of the skies named Red Wing, and forged a magnificent weapon in her honor: a powerbow carved in the likeness of a hawk, with perfect rubies for eyes, glittering orichalcum claws, and flawlessly carved and polished wings. It was a weapon of devotion, and a pure expression of the aerial predator. He made Hunting Hawk a gift of his love, but that love survived the ages no more than did Shan Irrak or his fantastic manse. Red Wing was torn asunder when the Fair Folk invaded Creation, and the magnificent bow fell from the pages of history, lost in the tumult of the Wyld Crusade. Orichalcum Hunting Hawk possesses a single hearthstone socket on its ‘back,’ where its wings meet.\nEvocations of Hunting Hawk A Solar who attunes to Orichalcum Hunting Hawk may close his eyes and see with the glittering cut-ruby clarity of the bow, piercing through all earthly haze and distraction. Any attack made with the bow which benefits from an aim bonus ignores all penalties due to poor visibility—up to and including being able to instinctively sight and target in pitch blackness, or when blind.",
       "evocations": [
         {
           "id": "orichalcum-wings-elevation",
@@ -537,9 +572,11 @@
             "essence": 1
           },
           "aspect": null,
-          "prerequisites": [],
-          "page": "623.0",
-          "description": "",
+          "prerequisites": [
+            "Monkey Leap Technique"
+          ],
+          "page": "623",
+          "description": "Hunting Hawk’s wings brace against the air, and the force of its attacks may carry its wielder into the heavens. If this Evocation is used to supplement an attack made from the apex of a Monkey Leap, the Solar is carried up one additional range band.",
           "formsOrAlternates": []
         },
         {
@@ -556,8 +593,8 @@
           },
           "aspect": null,
           "prerequisites": [],
-          "page": "623.0",
-          "description": "",
+          "page": "623",
+          "description": "As the Solar meditates on the stillness of the predator, the color leeches out of Hunting Hawk’s brilliant orichalcum limbs, and thence out of the Solar herself, until she vanishes into the network of sky and leaves. The Solar rolls (Wits + Survival) to establish stealth, and may re-roll up to (Archery / 2, round up) failed dice. This Evocation only functions if the Solar is elevated above those she wishes to conceal herself from—such as crouching on a tree branch, standing on a flying carpet, or otherwise lurking somewhere off the ground. Any elevated position counts as sufficient concealment to attempt to use this Evocation.\nSpecial activation rules: This Evocation awakens at no experience cost once the Solar has used Hunting Hawk to stalk and slay a beast or monster fearsome enough to challenge even her own Exalted prowess.",
           "formsOrAlternates": []
         },
         {
@@ -575,9 +612,11 @@
             "essence": 2
           },
           "aspect": null,
-          "prerequisites": [],
-          "page": "623.0",
-          "description": "",
+          "prerequisites": [
+            "Orichalcum Wings Elevation"
+          ],
+          "page": "623",
+          "description": "Hunting Hawk’s wings burn with lambent Essence as the Solar unleashes a barrage of midair attacks, their force suspending her aloft so that she does not fall. The Solar may pay two motes to use this Evocation whenever she deploys a storm of rapid Archery attacks while in midair, such as with Revolving Bow Discipline or Arrow Storm Technique, so long as the majority of the shots target individuals somewhere below her. For an additional point of Willpower, the Solar may drift one range band away from her targets once her attack resolves, even if she has already used her movement action.",
           "formsOrAlternates": []
         },
         {
@@ -595,9 +634,12 @@
             "essence": 2
           },
           "aspect": null,
-          "prerequisites": [],
-          "page": "623.0",
-          "description": "",
+          "prerequisites": [
+            "Cloud-Blending Camouflage",
+            "Drifting Hawk Tactics"
+          ],
+          "page": "623",
+          "description": "Merciless Essence streaks from Hunting Hawk’s taut string to the gleaming tip of an arrow, and thence into its target. This Evocation supplements an attack made from an elevated position above the target, allowing the Solar to re-roll a number of failed dice equal to her range bands of elevation above the target. If the attack succeeds, the Solar gains one point of Willpower, though this cannot raise her above her permanent Willpower rating.\nSpecial activation rules: awakened after the Solar has mastered at least 10 Archery Charms.",
           "formsOrAlternates": []
         },
         {
@@ -613,19 +655,21 @@
             "essence": 3
           },
           "aspect": null,
-          "prerequisites": [],
-          "page": "624.0",
-          "description": "",
+          "prerequisites": [
+            "Golden Talon Strike"
+          ],
+          "page": "624",
+          "description": "Bringing together a union of bow, Essence, will, and spirit, the Exalt raises Hunting Hawk with a triumphant cry, and her anima flies free as an enormous, brilliant golden hawk, which joins the Exalt in battle. This avatar of the powerbow immediately rolls Join Battle and gains its own Initiative pool. It has the traits of an eagle (p. 563), and is in all ways considered the Solar’s familiar—including being a valid subject for Survival Charms, even those that permanently empower a familiar. At Essence 4+, the Solar may pay for Hunting Hawk’s instant-duration Evocations by spending points of the anima hawk’s Initiative in place of motes on a two-for-one basis. If the anima hawk is incapacitated, it vanishes and cannot be called forth again until the Solar uses the powerbow to successfully hunt and slays a deadly beast or monster that challenges her skills as a hunter. During that time, the cost of all of Orichalcum Hunting Hawk’s Evocations rise by one mote, as the powerbow’s wounded spirit strives to mend itself.",
           "formsOrAlternates": []
         }
       ]
     },
     "Dauntless": {
-      "rating": null,
-      "material": null,
-      "type": null,
+      "rating": 5,
+      "material": "Orichalcum",
+      "type": "Lamellar Armor",
       "attunement": 5,
-      "description": "",
+      "description": "When Zan the Invincible, Sword of Heaven, stood alone against an army of thirty men, his Circlemates worried. When he stood alone against an army of sixty men, they asked him to wait for them next time. Finally, when he stood alone against an army of one hundred men, they knew they must act. While the Dawn’s back was turned, Arem Bear-Arms, the silent Nightbringer, collected strands of hair from every soldier in the single-handedly crushed battalion in the blink of an eye. He gave them to Zhui the Traveler, the industrious Copper Spider, who used them to fashion arcane fibers that would lash together orichalcum plates in a suit of shining lamellar armor, enchanted with a blessing from the spirit of zeal for the challenge of battle. To this, Zhui added great domed pauldrons etched with Old Realm runes depicting tales of grand triumph, and a hauberk of orichalcum to wear beneath the plates.\nFrom then on, Zan’s Circlemates were assured that though he would continue to leap headfirst into overwhelming odds, he would have their aid even in their absence. An Exalt who revels in the thrill of combat and possesses unparalleled valor finds that this armor amplifies her natural ability to throw herself wholly into strife and emerge victorious. Dauntless possesses two hearthstone sockets, one on each shoulder.\nEvocations of Dauntless\nBy paying four extra motes at attunement, Dauntless grants the Solar great strength and ferocity, adding one non-Charm automatic success to any attempt to lift or break an object and treating his Strength as if it were three higher for all such attempts. It also loves to absorb punishment: any decisive damage roll that has at least a single 1 in the result is reduced by a single success; while in full defense, the armor absorbs all the 1s and 2s of attack rolls made by battle groups, adding them to the Solar’s Initiative. The Exalt may gain no more than five Initiative per round in this fashion.",
       "evocations": [
         {
           "id": "pounding-heart-triumph",
@@ -643,15 +687,15 @@
           },
           "aspect": null,
           "prerequisites": [],
-          "page": "624.0",
-          "description": "",
+          "page": "624",
+          "description": "Those who risk nothing gain nothing in return, while those who risk everything win the chance to prove it was all worth it. With this Evocation the Exalt can push past her normal limits by drawing strength from Dauntless’ innate encouragement. If activated while the Exalt is in crash, the cost simply drops her Initiative further into the negative. The armor’s soak is reduced by three points, but gains one non-Charm success on a withering attack made with Melee, Brawl or Martial Arts for the rest of the scene. In addition, successfully gaining the upper hand over her opponent reinforces the Exalt’s confidence and drive to press her advantage as far as possible. Each time she successfully hits a target with a withering attack made with Melee, Brawl or Martial Arts, she may increase the armor’s soak by 1. The armor’s soak cannot be increased past its soak value.\nSpecial activation rules: Rather than being bought with experience, Pounding Heart Triumph is unlocked when the Solar defeats an opponent or battlegroup that represents a Major or Defining threat.",
           "formsOrAlternates": []
         },
         {
           "id": "taste-of-victory-rhythm",
           "name": "Taste of Victory Rhythm",
           "group": "Dauntless",
-          "cost": "3m/successful attack",
+          "cost": "3m per successful attack",
           "type": "Reflexive",
           "keywords": [
             "Withering-only"
@@ -662,16 +706,18 @@
             "essence": 2
           },
           "aspect": null,
-          "prerequisites": [],
-          "page": "625.0",
-          "description": "",
+          "prerequisites": [
+            "Pounding Heart Triumph"
+          ],
+          "page": "625",
+          "description": "Like a boulder rolling down a mountainside, the Exalt who gets one taste of victory cannot help but crave more. Dealing a blow to her enemy creates a positive feedback loop of adrenaline with her armor, pushing her onward through even the most overwhelming barrage unscathed. Whenever the wearer successfully hits an opponent with a withering attack made with Melee, Brawl or Martial Arts, she may activate this Evocation to reduce her onslaught penalty by 2. This reduction is proactive: if she is struck after activating the Charm, her Defense remains unchanged. If her Defense is at maximum, she would have to take three attacks that round before she got a single point of onslaught penalty.",
           "formsOrAlternates": []
         },
         {
           "id": "champions-fatal-strike",
           "name": "Champion's Fatal Strike",
           "group": "Dauntless",
-          "cost": "--",
+          "cost": "-",
           "type": "Supplemental",
           "keywords": [
             "Decisive-only"
@@ -682,9 +728,11 @@
             "essence": 3
           },
           "aspect": null,
-          "prerequisites": [],
-          "page": "625.0",
-          "description": "",
+          "prerequisites": [
+            "Taste of Victory Rhythm"
+          ],
+          "page": "625",
+          "description": "The Evocation for which this armor got its name, Dauntless floods the Solar with purpose and removes any obstacles to delivering the finishing blow. This Evocation allows the wearer to ignore all wound and illness penalties on one attack against a crashed opponent. If she brings that opponent down to his Incapacitated health level or lower with this attack, she gains one temporary point of Willpower.\nThis Evocation may be used once per day, but may be reset by surviving a 15+ dice decisive damage roll.",
           "formsOrAlternates": []
         },
         {
@@ -702,19 +750,21 @@
             "essence": 3
           },
           "aspect": null,
-          "prerequisites": [],
-          "page": "625.0",
-          "description": "",
+          "prerequisites": [
+            "Champion's Fatal Strike"
+          ],
+          "page": "625",
+          "description": "This Evocation feeds upon the Solar’s thrill of battle to increase the armor’s defensive power. To activate this power, Pounding Heart Triumph must be active and the Lawgiver has to have paid the extra attunement cost to gain the full power of Dauntless. Using this Evocation drops the armor by another 3 soak and also lowers its hardness by 5 so long as Pounding Heart Triumph remains active. However, the moment this Evocation is channeled, it can convert up to five decisive damage successes into non-successes, converting 1s in the damage roll into an equal number of damage levels reduced.\nIf the Exalt knows the Solar Charm Adamant Skin Technique and activates it the moment she uses this power, she reduces the cost of that Charm by three.\nDauntless’s hardness does not decrease on any use after the first channeling of this Evocation. However its soak will continue to lower with each successive use.",
           "formsOrAlternates": []
         }
       ]
     },
     "Black Wind": {
-      "rating": null,
-      "material": null,
-      "type": null,
+      "rating": 5,
+      "material": "Soulsteel",
+      "type": "Skycutter",
       "attunement": 5,
-      "description": "",
+      "description": "Forged in the early days of the First Age to bring death and terror to traitors and outlaws, this soulsteel skycutter’s killing edge spans nearly a yard, and gleams red when it catches the light of the sun. It possesses a single hearthstone socket on the left side of the blade. Black Wind’s surface is glossy, almost featureless for soulsteel, until blood graces its edge. Then the faces of one hundred murderers whose souls were forged into its substance may sometimes be glimpsed, mouths open soundlessly somewhere beneath the crimson and black.\nBlack Wind was first carried by Shih Azen, Night Caste and veteran of the Niobraran conflict, in those days when the Solars were still consolidating their rule over an untamed Creation. Many were the meetings of saboteurs or the revels of professional killers which fell silent as a low keening cut through the night—followed, always, by blood and screams. Shih Azen hunted mortal conspirators, traitorous gods, prehuman cannibal-cults, and Exalted murderers alike, and those who carried Black Wind after him continued this tradition of deadly justice until the night of the Usurpation. Since then, the skycutter has been an assassin’s tool.\nBlack Wind was sealed away 110 years ago by the master assassin Sesus Choran. He hid it in a cave located deep within a demesne in the frozen wastes of the North, behind ropes washed with sacred oils and hung with prayer strips. Choran had become convinced the skycutter wished him dead, that it resented being wielded by those who had cut down its former masters. He could no longer bring himself to hurl it, certain that it would swing back seeking his life.\nEvocations of Black Wind A Solar who attunes Black Wind gains the following power: When the skycutter tears through an opponent’s flesh (inflicting lethal damage with a decisive attack), the arc of blood that trails behind it freezes into a gleaming blade that arcs along after Black Wind. Each such blade adds +1 to the raw damage of all withering attacks made with Black Wind. All blood blades evanesce into motes of red-black Essence after the skycutter isn’t thrown for two consecutive turns, and the weapon can sustain no more than five blades at once. This power is ineffective against bloodless foes.",
       "evocations": [
         {
           "id": "life-drinking-resurgence",
@@ -732,8 +782,8 @@
           },
           "aspect": null,
           "prerequisites": [],
-          "page": "626.0",
-          "description": "",
+          "page": "626",
+          "description": "Black Wind’s spirit speaks only in the moment of death, and has nothing to say to those who kill for passion or profit—its soul opens only to those who kill for an ideal. For such an individual, death becomes power. Once this Evocation has been awakened, Black Wind creates two blood blades when it slays a non-trivial opponent with a decisive attack, rather than one.\nSpecial activation rules: purchased with experience. It awakens after the skycutter’s master uses it to kill a non-trivial opponent in direct support of a Major or Defining Principle.",
           "formsOrAlternates": []
         },
         {
@@ -752,8 +802,8 @@
           },
           "aspect": null,
           "prerequisites": [],
-          "page": "626.0",
-          "description": "",
+          "page": "626",
+          "description": "Carrying 100 murderers upon her back or in her hand, the Solar gains a keen sense for hunting killers. Wielding Shih Azen’s weapon grants her one automatic success on Awareness rolls to detect the main target of an investigation she’s undertaking, as established by successful evidence-gathering actions. It also gives her one die on Investigation rolls to examine or discover evidence produced by a serial murderer, as established by the Storyteller. This doesn’t confer knowledge of the crime or the criminal’s identity or the fact that they are a murderer to the wielder, it only enhances her chances of discovering a pattern.\nSpecial activation rules: This Evocation awakens at no cost once the Solar has successfully investigated a killer and slain them with Black Wind.",
           "formsOrAlternates": []
         },
         {
@@ -771,9 +821,11 @@
             "essence": 2
           },
           "aspect": null,
-          "prerequisites": [],
-          "page": "626.0",
-          "description": "",
+          "prerequisites": [
+            "Life-Drinking Resurgence"
+          ],
+          "page": "626",
+          "description": "Hardening her blood blades with killing Essence, Black Wind’s master returns her sanguine projectiles to their source with deadly results. Each blood blade expended to power this Evocation raises the base damage of a decisive attack by two dice, and causes the attack to ignore one point of Hardness.\nSpecial activation rules: Rather than being bought with experience, Seven Traumas Technique awakens at no cost once the Solar has used the skycutter to slay a target whose death satisfies both a Defining Principle and a Defining Tie at once.",
           "formsOrAlternates": []
         },
         {
@@ -792,8 +844,8 @@
           },
           "aspect": null,
           "prerequisites": [],
-          "page": "626.0",
-          "description": "",
+          "page": "626",
+          "description": "The Solar takes Black Wind’s power to hand, and the skycutter yields its killing blades to her masterful technique. She hurls its blood blades out on independent missions of destruction, making a number of withering attacks equal to the number of blades expended, to a maximum of (Essence or 5, whichever is lower) attacks. These attacks may be directed at multiple opponents or at a single opponent; each grants Initiative equal to half the amount of damage inflicted on its target (round up).\nSpecial activation rules: purchased with experience. It awakens after the first time the Solar accumulates five blood blades at once, after gaining Essence 3+.",
           "formsOrAlternates": []
         },
         {
@@ -811,19 +863,23 @@
             "essence": 4
           },
           "aspect": null,
-          "prerequisites": [],
-          "page": "627.0",
-          "description": "",
+          "prerequisites": [
+            "Dark Life Detection",
+            "Errant Orbit Scythe",
+            "Seven Traumas Technique"
+          ],
+          "page": "627",
+          "description": "Having concluded a murder investigation and identified the culprit to her own complete certainty, the Solar hurls Black Wind into the sky. If the culprit is within 10 miles, the skycutter will attempt to strike him down. If the target is a trivial opponent and outdoors, the skycutter likely returns bearing some blood blades and the criminal’s severed body parts (generally including the head) in its wake. If it fails to kill with its single attack, it either returns with only blood blades and perhaps a severed limb, or empty-handed. If the target is well-guarded, indoors, or otherwise inaccessible, the skycutter returns bearing some evidence of his location—green roof tiles struck from a building, a signpost ripped off a teahouse, a branch severed from a cherry tree, or the like. This is largely a matter of narrative and need not be rolled. If a player or very important Storyteller character is the target of this Evocation, treat Black Wind’s strike as a decisive surprise attack following a standard Join Battle roll.\nAt Essence 5+, if the Solar knows her target to be a powerful supernatural being, hidden behind sturdy fortifications, or well-guarded against her attack, the Solar may draw out the souls of all 100 murderers within the skycutter as she hurls it into the air. These manifest as 100 blood blades screaming in Black Wind’s wake like a dark comet scarring the sky. The blades expend themselves smashing down walls and ceilings, cutting down defenders, and otherwise clearing a path for the skycutter and whatever blades remain to destroy the murderer. Treat this as a decisive ambush attack following a Join Battle roll based on (Dexterity + [Awareness or Thrown]) and enjoying double 7s. The Solar must slay 100 murderers with Black Wind before she can use this ultimate form of Soul-Reaving Release again (this can’t be quickened with the Dawn anima power).\nSpecial activation rules: Rather than being bought with experience, this Evocation awakens after the Solar uses Black Wind to slay a serial murderer whose killings directly offend or defy one of her Major or Defining Principles, such as murdering someone in a land she has sworn to protect, or sowing fear in a land where the Solar has sworn that she will be the only object of fear. It can only be activated at the definitive conclusion of a successful investigation.",
           "formsOrAlternates": []
         }
       ]
     },
     "Volcano Cutter": {
-      "rating": null,
-      "material": null,
-      "type": null,
+      "rating": 5,
+      "material": "Red Jade",
+      "type": "Grand Daiklave",
       "attunement": 5,
-      "description": "",
+      "description": "Long did the Twilight lord Urashni contemplate the battle-virtues of the Solar Exalted. He concluded that his companions were without peer in their speed, precision of force, balance of defense, surety of footing, and tireless stamina. And yet in those days countless were the primal monsters who would grow two limbs for each one severed, or dream-conjured armies whose each drop of spilled blood would give forth two new soldiers. Skill alone struggled to prevail against such foes. And so Urashni cultivated a powerful demesne in the remote East. Situated at the bottom of a natural bore, he built at its nadir a low-domed manse of sun-heated metal and smoking stones, focusing and channeling the elemental glory of fire down and down to a forge built for only one purpose. Urashni warded himself with efficacious spells and lesser protective artifacts as he worked, so that the superheated air would not scald his flesh from his bones, nor the furnace-glowing walls and floors roast him alive. In this artificial, inverted volcano-manse, he forged one of the most destructive fire daiklaves to grace the battlefields of the First Age—a final answer to monsters. When the blade was complete, Urashni dismantled the forge and reconfigured the room into a temple to house and nourish the destructive magnificence of his creation.\nThe weapon he forged burned a path across the pages of history and the face of Creation, spoken of with admiration and trepidation. Volcano Cutter proved a wild daiklave, unruly in the hands of any but a Solar swordsman; even then, it yielded up the totality of its power only to those whose technique and skill equaled its joy in destruction. After it reduced one hundred battlefields to ash in the course of taming Creation and destroying the enemies of the Solar Exalted, Volcano Cutter was returned to its temple-manse, and there it rests today. Only one being dwells within the artificial volcano-palace—Javarajati, a conjured spirit of earth and flame, who tends Volcano Cutter in its slumber and seeks the blade out to return it to its cradle when she senses that its current wielder has fallen. She has performed this service five times since the Solar Exalted passed from Creation, for none who have braved the temple during the Second Age have proved the equal of the weapon they claimed.\nVolcano Cutter’s hilt features a core of polished white jade striped with orichalcum bands, while the massive red jade blade itself is single-edged, tapering to a curved point, with a second grip mounted at the back of the blade for better control when stabbing or slashing in close-quarters, or to more easily plunge the daiklave into the earth and draw it back out. It has two hearthstone sockets, one mounted on each of its grips.\nEvocations of Volcano Cutter A Solar who attunes to Volcano Cutter awakens Grand Eruption at no experience cost. By paying an extra three motes when attuning the grand daiklave, the Solar gains an additional point of Initiative on any successful withering attack made with Volcano Cutter which rolls no 1s.",
       "evocations": [
         {
           "id": "grand-eruption",
@@ -841,8 +897,8 @@
           },
           "aspect": null,
           "prerequisites": [],
-          "page": "628.0",
-          "description": "",
+          "page": "628",
+          "description": "Its red blade livid with burning power, the Solar drives the point of Volcano Cutter into the ground and forces a massive pulse of elemental Essence through the earth, provoking a fiery eruption beneath her opponent’s feet. Grand Eruption is an unblockable withering or decisive attack which can strike a single target at out to medium range. Any opponent struck by Grand Eruption is knocked prone. Grand Eruption can only be used if the Solar and her target both stand upon the earth or at least a building’s first floor—it can’t be used on the second story of a palace, the deck of a Haslanti airboat, or the back of a rampaging Behemoth.\nWhere Grand Eruption strikes, it leaves behind a field of steaming, burning, volatile ground encompassing one whole range band—an eruption point, which lasts for the rest of the scene. Eruption points build Initiative as the Solar continues to fight. Each time the Solar makes a successful withering attack with Volcano Cutter, roll (the Solar’s Essence + 5) dice and add the resulting successes to all eruption points’ Initiative value. An eruption point can hold no more than 25 Initiative at once. Anyone who enters an eruption point that holds 5 or more Initiative immediately takes the full current Initiative value of the eruption point as decisive lethal damage, as the roiling geomantic Essence detonates in a massive pillar of flame, resetting the eruption point to a base of 3 Initiative.\nEruption points burn incidental scenery above them (furniture, saplings, and the like) without detonating, and may detonate to damage tactically important scenery like walls and cover-providing trees if placed under them with Evocations such as Caldera Reconfiguration Stance.\nSpecial activation rules: Each time the Solar makes an attack with Volcano Cutter, she gains one mote for each 10 in her roll, and 2 motes for each set of 7, 8, 9, and 10. These motes are stored outside of her Essence pool, in Volcano Cutter itself. No more than 10 such motes can be held at once. They can be used only to trigger Grand Eruption, and Grand Eruption can only be paid for with these special motes.",
           "formsOrAlternates": []
         },
         {
@@ -860,9 +916,11 @@
             "essence": 2
           },
           "aspect": null,
-          "prerequisites": [],
-          "page": "628.0",
-          "description": "",
+          "prerequisites": [
+            "Grand Eruption"
+          ],
+          "page": "628",
+          "description": "The Solar sweeps Volcano Cutter across the boiling earth, gathering up its searing Essence into the blade, then unleashing it in a catastrophic blast of flames when she next strikes down an enemy. This Evocation may be used as soon as the Solar steps into an eruption point, drawing the eruption point into Volcano Cutter before it can detonate under her feet and thereby removing it from the battlefield. Her next successful decisive attack adds two dice of damage per 5 points of Initiative held in the eruption point. Volcano Cutter can only hold one eruption point at a time.",
           "formsOrAlternates": []
         },
         {
@@ -881,9 +939,11 @@
             "essence": 2
           },
           "aspect": null,
-          "prerequisites": [],
-          "page": "629.0",
-          "description": "",
+          "prerequisites": [
+            "Grand Eruption"
+          ],
+          "page": "629",
+          "description": "The Solar strikes the roiling ground of an eruption point with Volcano Cutter’s tip, provoking a controlled geyser of Essence that wreathes the blade and propels her through the air toward her enemies. This Evocation may be used as soon as the Solar steps into an eruption point, preventing it from detonating beneath her, and instead flying up to two range bands away to make a decisive attack at a target of her choice upon landing (if there are any targets at that point)—if successful, this attack knocks the target prone. The Solar touches Volcano Cutter to the ground upon landing, discharging the corona of steam and boiling Essence back into the earth—effectively moving the eruption point to a new location. The point takes a moment to re-stabilize, and won’t detonate in response to someone standing on it until after the Solar’s next turn.\nIf the Solar uses this Evocation on an eruption point with 15+ Initiative, then she resets the old eruption point to Initiative 3 and leaves it behind, creating a new eruption point with 3 Initiative where she lands.",
           "formsOrAlternates": []
         },
         {
@@ -902,9 +962,12 @@
             "essence": 3
           },
           "aspect": null,
-          "prerequisites": [],
-          "page": "629.0",
-          "description": "",
+          "prerequisites": [
+            "Magma Burial",
+            "Pregnant Flame Exhumation"
+          ],
+          "page": "629",
+          "description": "Incandescent streamers of orange-white burning Essence swirl about the battlefield as the Solar swings Volcano Cutter around her, pulling the grinding Essence of the heaving earth in its wake. The Solar rolls (Dexterity + Melee), and then may shift any eruption points within six range bands of herself by up to two range bands in any direction. Characters caught beneath the new resting places of the eruption points must make a reflexive (Dexterity + Dodge) roll against the Solar’s successes to avoid the incoming eruption points—this counts as a disengage action, but may be taken even if the target has already moved. Caldera Reconfiguration Stance also allows the Solar to create one new eruption point with 0 Initiative, splitting it off from one of the other eruption points she’s relocating.\nSpecial activation rules: used when there are two or more eruption points on the battlefield. It can only be used once per scene.",
           "formsOrAlternates": []
         },
         {
@@ -923,9 +986,127 @@
             "essence": 4
           },
           "aspect": null,
+          "prerequisites": [
+            "Caldera Reconfiguration Stance"
+          ],
+          "page": "629",
+          "description": "Summoning the total power of Volcano Cutter’s distant temple-manse, the impregnated Essence of the heaving battlefield, and her own fighting spirit into a single act of apocalyptic destruction, the Solar plunges her daiklave into the earth. The ground shines for a moment beneath each eruption point on the battlefield, as though trying to birth a pantheon of new suns from Creation’s tortured depths, and then explodes into a cataclysm of unbound flames.\nEach affected eruption point explodes, hurling fire and molten stone four range bands into the sky. The explosion encompasses everything out to short range in every direction around each detonating eruption point, as well as all of the range bands between the affected eruption points. Trivial opponents and incidental scenery are obliterated by the explosion. Mighty foes such as gods, behemoths, un-Exalted heroes, and magical structures take 40 dice of lethal damage. Exalted caught in the blast take 25 dice of lethal damage.\nThe sheer violent power drain of this pinnacle Evocation damages Volcano Cutter’s temple-manse, disabling further uses of Pyroclastic Holocaust Judgment until the manse is repaired. Left to work alone, Javarajati can complete these repairs in the span of one season, though if a geomantic architect helps repair the manse (see repair rules on p. 242) it could be restored significantly faster.\nSpecial activation rules: In order to ignite this Evocation, there must be at least five eruption points at the battlefield with 25 Initiative stored in them, with no more than 2 range bands separating them (whether they’re arrayed in a line, a circle, or any other configuration is of no consequence), and the Solar must be within at least medium range of one of those eruption points. If more 25-Initiative eruption points exist within 2 range bands of the primary detonation chain, they too are set off by Pyroclastic Holocaust Judgment.",
+          "formsOrAlternates": []
+        }
+      ]
+    },
+    "Candent Carbuncle": {
+      "rating": 4,
+      "material": "Fire",
+      "type": "Greater Hearthstone",
+      "attunement": 0,
+      "description": "Keywords: None\nThis irregularly rounded stone looks like a glowing coal, and is always warm to the touch. When socketed into armor or a decorative artifact such as a hearthstone amulet or bracer, the Candent Carbuncle grants the opportunity to awaken the following Evocations:",
+      "evocations": [
+        {
+          "id": "burning-coal-fist",
+          "name": "Burning Coal Fist",
+          "group": "Candent Carbuncle",
+          "cost": "3m",
+          "type": "Supplemental",
+          "keywords": [
+            "Dual"
+          ],
+          "duration": "Instant",
+          "mins": {
+            "trait": null,
+            "essence": 1
+          },
+          "aspect": null,
           "prerequisites": [],
-          "page": "629.0",
-          "description": "",
+          "page": "607",
+          "description": "The Exalt may draw the illimitable heat of Creation into her body, momentarily wreathing an attacking fist or leg in flame. This Evocation supplements an unarmed attack, granting (lower of Essence or 3) additional raw damage to withering attacks, and permitting decisive attacks to re-roll up to (lower of Essence or 3) 10s.",
+          "formsOrAlternates": []
+        },
+        {
+          "id": "incandescent-lance",
+          "name": "Incandescent Lance",
+          "group": "Candent Carbuncle",
+          "cost": "7m, 3i, 1wp",
+          "type": "Simple",
+          "keywords": [
+            "Dual"
+          ],
+          "duration": "Instant",
+          "mins": {
+            "trait": null,
+            "essence": 2
+          },
+          "aspect": null,
+          "prerequisites": [
+            "Burning Coal Fist"
+          ],
+          "page": "607",
+          "description": "Drawing on the geomantic power seething in the hearthstone, the Exalt sets her Essence ablaze and hurls it at a foe. This may take the form of a searing fireball or a roaring plume of flame, as desired. The character makes a (Dexterity + [Brawl or Martial Arts])-based unarmed attack at a target out to short range, with the benefits of Burning Coal Fist attached.",
+          "formsOrAlternates": []
+        }
+      ]
+    },
+    "The Freedom Stone": {
+      "rating": 4,
+      "material": "Water",
+      "type": "Greater Hearthstone",
+      "attunement": 0,
+      "description": "Keywords: Manse-born\nThis hearthstone is a murky blue-black, full of shifting shades. When mounted in an attuned hearthstone socket, the Freedom Stone grants the opportunity to awaken the following Evocations:",
+      "evocations": [
+        {
+          "id": "chains-cast-into-water",
+          "name": "Chains Cast Into Water",
+          "group": "The Freedom Stone",
+          "cost": "-",
+          "type": "Permanent",
+          "keywords": [],
+          "duration": "Permanent",
+          "mins": {
+            "trait": null,
+            "essence": 1
+          },
+          "aspect": null,
+          "prerequisites": [],
+          "page": "607",
+          "description": "The Exalt permanently gains two automatic successes on attempts to escape from inanimate bonds, such as ropes, chains, or binding cuffs; they slide across her skin as though it were slick with water. This Evocation doesn’t help with escaping from more general restraint, such as a dungeon cell, though it could get the Exalt free of a leg manacle within the cell.",
+          "formsOrAlternates": []
+        },
+        {
+          "id": "rain-grasping-evasion",
+          "name": "Rain-Grasping Evasion",
+          "group": "The Freedom Stone",
+          "cost": "1m, 1wp",
+          "type": "Reflexive",
+          "keywords": [],
+          "duration": "Instant",
+          "mins": {
+            "trait": null,
+            "essence": 1
+          },
+          "aspect": null,
+          "prerequisites": [],
+          "page": "608",
+          "description": "If the Exalt manages to roll more successes than his attacker during the control roll of a grapple, she may activate this Evocation to immediately slip free and end the grapple before she can be savaged, restrained, thrown, or otherwise affected.",
+          "formsOrAlternates": []
+        },
+        {
+          "id": "sinuous-liquid-escape",
+          "name": "Sinuous Liquid Escape",
+          "group": "The Freedom Stone",
+          "cost": "2m",
+          "type": "Reflexive",
+          "keywords": [],
+          "duration": "Instant",
+          "mins": {
+            "trait": null,
+            "essence": 2
+          },
+          "aspect": null,
+          "prerequisites": [
+            "Rain-Grasping Evasion"
+          ],
+          "page": "608",
+          "description": "The Exalt is slippery indeed, and can be nigh-impossible to hold once caught. This Evocation allows the character to use (Dexterity + Dodge) in a hostile grapple’s control roll.",
           "formsOrAlternates": []
         }
       ]
