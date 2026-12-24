@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Exalted 3e — Character Sheet &amp; Compendium</title>
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="brand">
+      <span class="brand-sigil" aria-hidden="true">☀</span>
+      <div>
+        <h1>Exalted 3e</h1>
+        <span class="brand-sub">Character Sheet &amp; Modular Compendium</span>
+      </div>
+    </div>
+
+    <nav class="main-nav" role="tablist" aria-label="Primary sections">
+      <button class="nav-tab" data-tab="sheet" role="tab" aria-selected="false">
+        Character Sheet
+      </button>
+      <button class="nav-tab" data-tab="combat" role="tab" aria-selected="false">
+        Combat &amp; Motes
+      </button>
+      <button class="nav-tab active" data-tab="database" role="tab" aria-selected="true">
+        Database
+      </button>
+      <button class="nav-tab" data-tab="data-manager" role="tab" aria-selected="false">
+        Data Manager <span id="custom-count-badge" class="badge hidden">0</span>
+      </button>
+    </nav>
+  </header>
+
+  <div id="cors-warning" class="banner banner-warning hidden">
+    <strong>Local file mode detected:</strong> Browsers block <code>fetch()</code> when opening <code>index.html</code> directly via <code>file://</code>.
+    Run a local server (e.g. VS Code <em>Live Server</em> or <code>python -m http.server</code>) or view on GitHub Pages to load built-in <code>data/</code> JSONs.
+    Custom JSON uploads in the <strong>Data Manager</strong> still work offline.
+  </div>
+
+  <main class="app-main">
+    <!-- TAB 1: CHARACTER SHEET (Phase 3) -->
+    <section id="tab-sheet" class="tab-panel" role="tabpanel">
+      <div class="placeholder-card">
+        <h2>Character Sheet (Phase 3)</h2>
+        <p>Freeform character creation with live chargen budget tracking, Attributes, Abilities, Merits, Specialties, and Charm picker will plug in here.</p>
+        <p class="muted">Use the <strong>Database</strong> and <strong>Data Manager</strong> tabs now to verify your built-in splats and upload custom JSON packs.</p>
+      </div>
+    </section>
+
+    <!-- TAB 2: COMBAT & MOTES (Phase 4) -->
+    <section id="tab-combat" class="tab-panel" role="tabpanel">
+      <div class="placeholder-card">
+        <h2>Combat &amp; Mote Tracker (Phase 4)</h2>
+        <p>Live Personal/Peripheral Essence pools, Committed motes, Willpower, Anima banner, clickable Health levels, and Defense/Initiative tracking will plug in here.</p>
+      </div>
+    </section>
+
+    <!-- TAB 3: DATABASE BROWSER (Phase 2) -->
+    <section id="tab-database" class="tab-panel active" role="tabpanel">
+      <div class="db-layout">
+        <aside class="db-sidebar card">
+          <h3>Sources</h3>
+          <div class="source-group">
+            <div class="source-group-label">Exalt Types</div>
+            <ul id="source-list-exalts" class="source-list"></ul>
+          </div>
+          <div class="source-group">
+            <div class="source-group-label">Martial Arts, Artifacts &amp; Spells</div>
+            <ul id="source-list-packs" class="source-list"></ul>
+          </div>
+          <div class="source-group" id="source-group-custom">
+            <div class="source-group-label">Custom Uploaded</div>
+            <ul id="source-list-custom" class="source-list"></ul>
+          </div>
+        </aside>
+
+        <div class="db-content">
+          <div class="db-toolbar card">
+            <div class="toolbar-header">
+              <div>
+                <h2 id="db-active-title">Select a Source</h2>
+                <div id="db-active-meta" class="muted small"></div>
+              </div>
+              <button id="btn-toggle-splat-info" class="btn btn-secondary btn-sm hidden">
+                Splat Rules &amp; Chargen Info
+              </button>
+            </div>
+
+            <div id="splat-info-drawer" class="splat-info-drawer hidden"></div>
+
+            <div class="filter-row">
+              <input
+                type="search"
+                id="db-search"
+                class="input"
+                placeholder="Search by name, keyword, prerequisite, or text..."
+                autocomplete="off"
+              />
+              <select id="db-group-filter" class="select">
+                <option value="ALL">All Groups</option>
+              </select>
+              <select id="db-essence-filter" class="select">
+                <option value="ALL">Any Essence</option>
+                <option value="1">Essence 1</option>
+                <option value="2">Essence 2</option>
+                <option value="3">Essence 3</option>
+                <option value="4">Essence 4</option>
+                <option value="5">Essence 5+</option>
+              </select>
+            </div>
+            <div id="db-result-count" class="muted small"></div>
+          </div>
+
+          <div id="db-entries" class="entry-list">
+            <div class="empty-state">Choose an Exalt type or pack from the left to browse.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: DATA MANAGER (Phase 2) -->
+    <section id="tab-data-manager" class="tab-panel" role="tabpanel">
+      <div class="dm-grid">
+        <!-- Upload Card -->
+        <div class="card">
+          <h2>Upload Custom JSON</h2>
+          <p class="muted">
+            Add custom Exalt types, Martial Arts, Sidereal Martial Arts, Artifacts/Evocations, or Spell packs.
+            Files are stored locally in your browser's IndexedDB.
+          </p>
+
+          <div id="dropzone" class="dropzone" tabindex="0" role="button" aria-label="Upload JSON files">
+            <div class="dropzone-icon">⬆</div>
+            <p><strong>Drag &amp; drop</strong> one or more <code>.json</code> files here</p>
+            <p class="muted small">or click to browse your device</p>
+            <input type="file" id="json-file-input" accept=".json,application/json" multiple hidden />
+          </div>
+
+          <div id="upload-status" class="upload-status hidden"></div>
+
+          <div class="template-section">
+            <h3>Download Starter Templates</h3>
+            <p class="muted small">Grab a valid blank schema file to build your own homebrew or custom pack:</p>
+            <div class="template-buttons">
+              <button class="btn btn-secondary btn-sm" data-template="exaltType">Exalt Type</button>
+              <button class="btn btn-secondary btn-sm" data-template="martialArt">Martial Art</button>
+              <button class="btn btn-secondary btn-sm" data-template="sma">Sidereal MA</button>
+              <button class="btn btn-secondary btn-sm" data-template="artifact">Artifact / Evocations</button>
+              <button class="btn btn-secondary btn-sm" data-template="spellPack">Spell Pack</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Installed Packs Card -->
+        <div class="card">
+          <div class="card-title-row">
+            <h2>Custom Packs in Browser Storage</h2>
+            <button id="btn-clear-custom" class="btn btn-danger btn-sm hidden">Clear All Custom</button>
+          </div>
+          <div id="storage-summary" class="muted small">Checking IndexedDB...</div>
+          <div id="custom-packs-list" class="pack-list">
+            <div class="empty-state">No custom JSON files uploaded yet.</div>
+          </div>
+
+          <hr class="divider" />
+
+          <h3>Built-in Repository Data (<code>data/manifest.json</code>)</h3>
+          <div id="builtin-packs-list" class="pack-list">
+            <div class="empty-state">Loading manifest...</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
