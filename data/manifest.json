@@ -30,7 +30,12 @@
       "id": "infernal",
       "name": "Infernal",
       "file": "./data/splats/infernal.json"
-    }
+    },
+	{
+		"id": "liminal",
+		"name": "Liminal",
+		"file": "./data/splats/liminal.json"
+	}
   ],
   "packs": [
     {
