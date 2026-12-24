@@ -2238,3 +2238,37 @@ code {
   max-height: 30vh !important;
   object-fit: contain !important;
 }
+
+
+/* Fix duplicate logo rendering & center caption strictly underneath */
+#app-loading-overlay,
+#app-loading-overlay .brand-logo-card,
+.placeholder-card,
+.placeholder-card .brand-logo-card {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  text-align: center !important;
+}
+
+#app-loading-overlay .brand-logo-img,
+.placeholder-card .brand-logo-img {
+  display: block !important;
+  margin: 0 auto !important;
+  float: none !important;
+  position: static !important;
+  width: 160px !important;
+  height: 160px !important;
+  max-width: 45vw !important;
+  max-height: 30vh !important;
+  object-fit: contain !important;
+}
+
+#app-loading-overlay .brand-logo-caption,
+.placeholder-card .brand-logo-caption {
+  display: block !important;
+  width: 100% !important;
+  text-align: center !important;
+  margin-top: 0.5rem !important;
+}
