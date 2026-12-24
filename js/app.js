@@ -26,7 +26,7 @@ const state = {
 };
 
 // DOM References
-const navTabs = document.querySelectorAll(".nav-tab");
+const navTabs = document.querySelectorAll(".nav-tab[data-tab]");
 const tabPanels = document.querySelectorAll(".tab-panel");
 const corsWarning = document.getElementById("cors-warning");
 const customCountBadge = document.getElementById("custom-count-badge");
@@ -75,6 +75,7 @@ function showToast(message, isError = false) {
 
 // ---- Tab Navigation ----
 function switchTab(tabId) {
+  if (!tabId) return;
   state.activeTab = tabId;
   navTabs.forEach((btn) => {
     const isActive = btn.dataset.tab === tabId;
