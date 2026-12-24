@@ -1,102 +1,58 @@
 {
   "schemaVersion": 1,
   "category": "sma",
-  "id": "sma-core",
+  "id": "sidereal-martial-arts-core",
   "name": "Sidereal Martial Arts",
   "styles": {
     "Charcoal March of Spiders": {
-      "weapons": "",
-      "armor": "",
-      "complementaryAbilities": [],
+      "weapons": "This style’s unarmed attacks are sweeping rapid kicks and four-fingered strikes that can jab pressure points as easily as they gouge eyes. It’s also compatible with fighting chains, knives, meteor hammers, nunchaku, rope darts, seven-section staffs, and whips. Unarmed attacks enhanced with this style’s Charms can be stunted to deal lethal damage.",
+      "armor": "This style is incompatible with armor.",
+      "complementaryAbilities": [
+        "Athletics"
+      ],
       "isHomebrew": false,
+      "description": "It’s said this style was created when an ancient Sidereal witnessed Asna Firstborn, mother of pattern spiders, kill and consume her mate. Enlightened by the sublime horror-beauty of the act, they attained an understanding of the cosmic principles of consumption. Its practitioners emulate the movements of pattern spiders, striking with venomous techniques that devour Essence, dissolve souls, and reweave reality. Students fast throughout their training as they undergo grueling regimens that hone their body and guide them to this style’s enlightenment: elaborate footwork drills, aerial contortions while dangling upside-down from silken threads, striking the surface of vats of poison and acid, and meditating while surrounded with heaping platters of delicacies.",
       "charms": [
         {
           "id": "rain-of-unseen-threads",
           "name": "Rain of Unseen Threads",
           "group": "Charcoal March of Spiders",
-          "cost": "5m (1m)",
+          "cost": "5m",
           "type": "Reflexive",
           "keywords": [
             "Mute"
           ],
           "duration": "One scene",
           "mins": {
-            "trait": 3,
+            "trait": 1,
             "essence": 3
           },
           "aspect": null,
           "prerequisites": [],
-          "page": "",
-          "description": "",
+          "page": "Sid 325",
+          "description": "The martial artist casts strands of fate from her sleeves or fingertips, spinning reality itself into hair-fine threads. The stylist may create threads of Essence, with the following benefits:\n• She can use thr eads to take actions out to medium range: attacking with weapons, picking up or otherwise interacting with objects, or performing simple tasks that could be done with one hand. The threads are exceptional equipment (Exalted, p. 580) for weaving, climbing, laying snares, swinging between handholds, etc. They’re also exceptional equipment for lifting or suspending heavy objects — a feat of strength rolled with (Wits + Martial Arts), using (Essence + Wits) instead of Strength to determine if the feat can be attempted.\n• The s tylist can attack with the threads. They’re light weapons with the Bashing, Martial Arts, Thrown (Medium), Disarming, Flexible, and Grappling tags. They count as style weapons.\n• The s tylist can still flurry while grappling an enemy with a thread and suffers no Defense penalty. If the stylist grapples an enemy from beyond close range, she can only take restrain or drag actions, and a character can sever the thread — ending the grapple — with a difficulty (stylist’s rounds of control) gambit. The stylist can have up to a total of (Wits) enemies grappled at a time. While grappling multiple enemies, on each, she may either restrain them all, expending two rounds of control over each of them; make a savaging attack against them; or release them. Withering savaging attacks use a single attack roll but roll damage separately against each grappled foe. Only the single highest withering damage roll awards Initiative. Decisive savaging attacks divide her Initiative evenly among all foes (rounded up) to determine the damage rolled against them, ignoring Hardness.",
           "formsOrAlternates": []
         },
         {
           "id": "nest-of-living-strands",
           "name": "Nest of Living Strands",
           "group": "Charcoal March of Spiders",
-          "cost": "- (+1wp)",
+          "cost": "—(+1wp)",
           "type": "Permanent",
           "keywords": [
             "Enlightenment"
           ],
           "duration": "Permanent",
           "mins": {
-            "trait": 4,
+            "trait": 2,
             "essence": 3
           },
           "aspect": null,
           "prerequisites": [
             "Rain of Unseen Threads"
           ],
-          "page": "",
-          "description": "",
-          "formsOrAlternates": []
-        },
-        {
-          "id": "unnatural-many-step-stride",
-          "name": "Unnatural Many-Step Stride",
-          "group": "Charcoal March of Spiders",
-          "cost": "5m (+1wp)",
-          "type": "Reflexive",
-          "keywords": [
-            "Enlightenment",
-            "Mute",
-            "Perilous"
-          ],
-          "duration": "Until next turn",
-          "mins": {
-            "trait": 4,
-            "essence": 3
-          },
-          "aspect": null,
-          "prerequisites": [
-            "Rain of Unseen Threads"
-          ],
-          "page": "",
-          "description": "",
-          "formsOrAlternates": []
-        },
-        {
-          "id": "dance-of-the-hungry-spider",
-          "name": "Dance of the Hungry Spider",
-          "group": "Charcoal March of Spiders",
-          "cost": "5m, 1wp",
-          "type": "Reflexive",
-          "keywords": [
-            "Enlightenment",
-            "Uniform"
-          ],
-          "duration": "One scene",
-          "mins": {
-            "trait": 5,
-            "essence": 3
-          },
-          "aspect": null,
-          "prerequisites": [
-            "Unnatural Many-Step Stride"
-          ],
-          "page": "",
-          "description": "",
+          "page": "Sid 325",
+          "description": "Hundreds of nearly invisible threads spit from the stylist’s hands, whipping around physical and spiritual leverage points to weave the world into her web. The stylist may pay a one-Willpower surcharge when she uses Rain of Unseen Threads to weave a web extending out to short range. At the start of each of her turns, it extends another range band outward horizontally, maximum long range. The web has the following effects:\n• The s tylist’s enemies treat the web as difficult terrain (Exalted, p. 199). Its −3 penalty applies on all physical actions rolled while in the web.\n• The s tylist receives light cover ( Exalted, p. 198) from her web. Once her web reaches long range, this becomes heavy cover. At five range bands, it affords full cover against enemies at long range or further from the stylist. This cover extends to any character she protects with a defend other action.\n• While in the w eb, the stylist waives the mote cost to create threads with Rain of Unseen Threads. An enemy can clear their location of webbing with a difficulty 7 feat of strength that requires Strength 3, or a difficulty 4 gambit using a cutting weapon, firewand, or the like, rolled against Defense (stylist’s Essence). However, the damaged web regrows on the stylist’s next turn unless she’s crashed. If the stylist moves from her location, the built-up webbing fades away. A new web forms out to short NUNCHAKUNUNCHAKU Light (Accuracy +4, Damage +7, Defense +0, Light (Accuracy +4, Damage +7, Defense +0, Overwhelming 1) Overwhelming 1) Tags: Tags: Bashing, Martial Arts, Disarming, FlexibleBashing, Martial Arts, Disarming, Flexible range at the start of her next turn. Otherwise, it continues to build, filling the air with strands of cobweb that eventually grow into an opaque forest of webbing surrounding the stylist, thick as stone.\nEnlightenment: Once per session, the stylist may pay three levels of anima when she uses this Charm to have her web initially form out to long range. It can grow out to a maximum of two bands of extreme range. Spiders of anima scuttle through the web; their radiance extends the web’s difficult terrain penalty to enemies’ Stealth rolls.",
           "formsOrAlternates": []
         },
         {
@@ -111,15 +67,61 @@
           ],
           "duration": "Instant",
           "mins": {
-            "trait": 5,
+            "trait": 3,
             "essence": 3
           },
           "aspect": null,
           "prerequisites": [
             "Rain of Unseen Threads"
           ],
-          "page": "",
-          "description": "",
+          "page": "Sid 326",
+          "description": "The martial artist strikes her foe like a thousand venomous fangs, tainting her victim’s Essence and dissolving his soul from the inside out. To use this Charm, the stylist must have Initiative 15+. She makes a decisive attack. A damaged enemy suffers a poison with Duration (stylist’s Essence + levels of damage inflicted) rounds and a −3 penalty. Instead of taking damage, at each interval, he rolls (Sidereal’s Essence, maximum 5) dice and loses motes equal to his successes. If he doesn’t have enough motes, excess successes instead inflict that many levels of aggravated damage. If this poison incapacitates a character, he falls comatose. The stylist may touch him to devour his soul, killing him instantly and permanently and granting her (his Essence ×10) motes. Human souls devoured this way don’t pass on to Lethe.\nEnlightenment: When the martial artist devours a victim’s soul, she may absorb his memories. She can’t eidetically recall every moment of his life, remembering only to the extent that he did. This only conveys memories of events, not skills, though she may rely on his memories as a mentor for mundane traits (Exalted, p. 178). However, in doing so, she gains one of the target’s Intimacies, chosen by the Storyteller, at the same intensity he had it at. She can’t willingly erode this Intimacy for the rest of the story.",
+          "formsOrAlternates": []
+        },
+        {
+          "id": "unnatural-many-step-stride",
+          "name": "Unnatural Many-Step Stride",
+          "group": "Charcoal March of Spiders",
+          "cost": "5m, 1wp",
+          "type": "Simple",
+          "keywords": [
+            "Enlightenment",
+            "Perilous"
+          ],
+          "duration": "One scene",
+          "mins": {
+            "trait": 3,
+            "essence": 3
+          },
+          "aspect": null,
+          "prerequisites": [
+            "Rain of Unseen Threads"
+          ],
+          "page": "Sid 327",
+          "description": "The martial artist scurries along the strands of fate like a pattern spider, moving with disturbingly inhuman grace. The stylist can stand on thin air, finding footholds in the weave of fate, and can move vertically by running upward. Successful movement rolls she makes also count as threaten rolls against all enemies and bystanders — the way she moves is wrong, not at all how human limbs should move. Affected enemies flee the stylist or otherwise seek safety. This Charm ends if the stylist is crashed. She glides gracefully downward, taking no falling damage.\nEnlightenment: The stylist can pay one Willpower reflexively on her turn to dematerialize until her next turn. While dematerialized, she’s unable to physically interact with the material world and can’t be perceived by material characters without the use of magic.",
+          "formsOrAlternates": []
+        },
+        {
+          "id": "dance-of-the-hungry-spider",
+          "name": "Dance of the Hungry Spider",
+          "group": "Charcoal March of Spiders",
+          "cost": "5m, 1wp",
+          "type": "Reflexive",
+          "keywords": [
+            "Enlightenment",
+            "Uniform"
+          ],
+          "duration": "One scene",
+          "mins": {
+            "trait": 4,
+            "essence": 3
+          },
+          "aspect": null,
+          "prerequisites": [
+            "Unnatural Many-Step Stride"
+          ],
+          "page": "Sid 327",
+          "description": "The martial artist moves with shifting and shuffling footwork, keeping her feet constantly in motion to emulate the spider, balanced on six legs and striking with two. The stylist gains the following benefits:\n• She’ s immune to grapple gambits, effects that would knock her prone or forcibly move her, or effects that specifically affect her lower body. This defense can be overwhelmed — after negating two such effects, the stylist becomes vulnerable to the third, after which this defense resets.\n• Once per r ound, she can either reflexively glide one range band toward an enemy before attacking him or reflexively move one range band in any direction after an attack against her. This doesn’t count as her movement action for the round. THE SCRIPTURE OF CONSUMPTIONTHE SCRIPTURE OF CONSUMPTION Once, there was a small maiden…Once, there was a small maiden… who climbed a whirlwind over water,who climbed a whirlwind over water, over and over, until she reached the topover and over, until she reached the top and became a mother. and became a mother. To one child, she said “I have many things to show To one child, she said “I have many things to show you.”you.” And to another, she said “You may rest within my And to another, she said “You may rest within my home and eat, no need to fly.”home and eat, no need to fly.” And to a third, she said “How beautiful you are.”And to a third, she said “How beautiful you are.” And as each heard her words and came to the And as each heard her words and came to the center of the web,center of the web, she ate them.she ate them.\n• When she thr eatens characters with a movement roll using Unnatural Many-Step Stride, they’re treated as having a Major Intimacy supporting the influence. As long as she beats any nontrivial target’s Resolve, she gains one Initiative.\nEnlightenment: The stylist waives the Willpower cost to dematerialize with Unnatural Many-Step Stride.",
           "formsOrAlternates": []
         },
         {
@@ -134,16 +136,17 @@
           ],
           "duration": "One scene",
           "mins": {
-            "trait": 5,
+            "trait": 4,
             "essence": 4
           },
           "aspect": null,
           "prerequisites": [
             "Dance of the Hungry Spider",
-            "Maw of Dripping Venom"
+            "Maw of Dripping Venom",
+            "Nest of Living Strands"
           ],
-          "page": "",
-          "description": "",
+          "page": "Sid 327",
+          "description": "The martial artist shifts languidly through interwoven stances meant for eight legs, acting with grace and precision beyond humanity. The stylist rolls Join Battle twice, using each roll to establish a new Initiative track. She still only takes one turn each round, but at any point where the martial artist’s Initiative is relevant — determining her turn order, paying an Initiative cost, determining a decisive attack’s damage, resetting to base — she chooses which of her three Initiative tracks she wants to use in that instant. If she resets to base Initiative after a successful decisive attack or the like, she must reset the Initiative track used for that effect. The only exception is that when she resets to base Initiative, if one of her Initiative tracks is at or below base Initiative, she can’t choose to reset that one unless all of them are that low. If one of the martial artist’s Initiative tracks is crashed, it’s permanently lost unless it’s her last remaining track. If this Charm ends, the stylist chooses which Initiative track she keeps. Her player should note the other two, which she reuses instead of rolling if she reenters this Form that scene. Tracks lost to crash don’t return for the rest of the scene, even if this Charm is reused.\nSpecial activation rules: When the stylist lands a decisive attack against a nontrivial enemy on the same turn she moves into or out of close range with him, she may reflexively enter this Form.",
           "formsOrAlternates": []
         },
         {
@@ -158,15 +161,15 @@
           ],
           "duration": "Instant",
           "mins": {
-            "trait": 5,
+            "trait": 4,
             "essence": 4
           },
           "aspect": null,
           "prerequisites": [
             "Charcoal March of Spiders Form"
           ],
-          "page": "",
-          "description": "",
+          "page": "Sid 328",
+          "description": "The martial artist moves her hands in swirling motions, creating a hungry vortex of whirling cobwebs and spiritual pressure to devour an enemy’s attack. To use this Charm, the stylist must have Initiative 20+. She reflexively clashes an attack against her with this vortex as a decisive attack. She can do so against attacks made from any range, but she only rolls damage on a successful clash if her attacker is within close range — or, if Rain of Unseen Threads is active, medium range. If the stylist wins the clash, the vortex engulfs and consumes her attacker’s weapon or projectile. Mundane hand-to-hand weapons are destroyed entirely, while artifacts are corroded and damaged to the point of being unusable until repaired (Exalted, p. 242). If her attacker was unarmed, he must instead choose between accepting a crippling injury (Exalted, p. 201) to the limb used to attack or adding his attack roll successes as damage dice to the stylist’s clash. If he takes a crippling injury, it doesn’t count against the once-per-story limit on doing so. If Charcoal March of Spiders Form is active, the stylist may choose to combine more than one of her multiple Initiative tracks to determine her clash’s damage. She chooses one track to keep, resetting if she succeeds or losing Initiative if she misses; the other tracks she used are expended as if crashed.",
           "formsOrAlternates": []
         },
         {
@@ -181,15 +184,15 @@
           ],
           "duration": "Instant",
           "mins": {
-            "trait": 5,
+            "trait": 4,
             "essence": 4
           },
           "aspect": null,
           "prerequisites": [
             "Charcoal March of Spiders Form"
           ],
-          "page": "",
-          "description": "",
+          "page": "Sid 328",
+          "description": "The martial artist bounds forward to strike a distant foe with impossible speed and force, as if all the tension of fate’s tapestry had been released through her. The stylist makes an unblockable decisive attack against any enemy she can perceive regardless of distance, even out to extreme range, leaping to whatever range she wishes to attack from in a single, monstrous bound. She must have an unobstructed path along which to leap. She strikes with terrible force, adding two dice of damage per range band crossed, maximum 10 dice. An enemy incapacitated by this attack is reduced to nothing but blood and dust. If the stylist uses this Charm from concealment or from extreme range, her target rolls (Perception + Awareness) opposing her attack roll. If he fails, her attack is an ambush (Exalted, p. 203). The stylist can use this Charm outside of combat, prompting a Join Battle roll for all involved parties. She can also use it against inanimate objects and structures, in which case she treats the attack as a feat of demolition with effective Strength 10, rolling (Strength + Martial Arts) with (Essence + range bands, maximum 10) non-Charm successes. Feats that would normally take an extended amount of time are completed instantly.\nEnlightenment: The stylist may use this Charm to mediate on a character for whom she holds a negative Major or Defining Tie, committing its mote cost indefinitely while she meditates. If that character comes within (Essence) range bands of her, she automatically and reflexively attacks him as above, without needing to perceive him. This is an ambush ( Exalted, p. 203) unless the enemy was already aware of the Sidereal’s location.\nReset: Once per scene unless reset by successfully defending against an attack from long or extreme range by a nontrivial enemy.",
           "formsOrAlternates": []
         },
         {
@@ -211,19 +214,18 @@
           "prerequisites": [
             "Jumping Spider Strike"
           ],
-          "page": "",
-          "description": "",
+          "page": "Sid 329",
+          "description": "The martial artist sweeps across the battlefield like the East’s migrating thumbnail spiders, striking like thousands or millions of tiny, hungry spiders devouring all they swarm over. The stylist moves up to two range bands, or three range bands if Dance of the Hungry Spider is active. At the conclusion of her movement, she makes a single undodgeable decisive attack roll against each enemy who came within her weapon’s range at any point during her movement. She rolls damage separately for each; each attack has (Initiative/2, rounded up) damage dice. This attack can’t be clashed, nor can counterattacks be used against it; the death of a single spider doesn’t harm the swarm. This counts as the stylist’s movement action for the turn.\nEnlightenment: The stylist’s attacks can strike dematerialized enemies. Once per scene, if the stylist is dematerialized — using Unnatural Many-Step Stride or other magic — she can pay a one-Willpower surcharge to strike materialized targets with this attack.\nReset: Once per scene unless reset when the stylist takes a movement action to come within close range of at least three nontrivial enemies while she has Initiative 20+.",
           "formsOrAlternates": []
         },
         {
           "id": "water-spider-bite",
           "name": "Water Spider Bite",
           "group": "Charcoal March of Spiders",
-          "cost": "- (+5m)",
+          "cost": "—(+5m)",
           "type": "Permanent",
           "keywords": [
-            "Enlightenment",
-            "Shaping (Soul)"
+            "Enlightenment"
           ],
           "duration": "Permanent",
           "mins": {
@@ -234,8 +236,8 @@
           "prerequisites": [
             "Charcoal March of Spiders Form"
           ],
-          "page": "",
-          "description": "",
+          "page": "Sid 329",
+          "description": "The martial artist’s venomous touch paralyzes her victim’s Essence, numbing his inner power that she might feast on it. The stylist can pay a five-mote surcharge when she uses Maw of Dripping Venom to enhance its venom with the following effects:\n• An y motes the victim loses to the poison are granted to the stylist. She can’t gain more than (Essence) motes per round total, no matter how many victims she has.\n• N o matter how many successes the poison’s victim rolls, its duration can’t be reduced below one round.\n• While the victim’ s poisoned, the stylist’s attacks against him steal motes equal to the damage roll’s 10s. If she crashes him or deals enough decisive damage to increase his wound penalty, she steals motes for 9s as well.\n• The s tylist can use the victim’s anima banner to pay the anima costs of her own Charms.\nEnlightenment: When an enemy takes aggravated damage from the poison, the stylist’s player chooses one of that character’s ongoing Charms or other effects to end, awarding the stylist any motes that were committed to that effect as above. Permanent effects can’t be negated.",
           "formsOrAlternates": []
         },
         {
@@ -247,9 +249,7 @@
           "keywords": [
             "Decisive-only",
             "Psyche",
-            "Shaping (Body",
-            "Fate",
-            "Mind)"
+            "Shaping (Body, Fate, Mind)"
           ],
           "duration": "Instant",
           "mins": {
@@ -258,26 +258,17 @@
           },
           "aspect": null,
           "prerequisites": [
-            "Cannibalistic Heritage Technique",
-            "Jumping Spider"
+            "Cannibalistic Heritage"
           ],
-          "page": "",
-          "description": "",
+          "page": "Sid 329",
+          "description": "Technique, Thumbnail Spider March, Water Spider Bite The martial artist has studied the eight secret motions for weaving the Loom that Asna Firstborn taught her teeming young; through them, she reweaves her enemies’ fates. The stylist makes a gambit against a crashed enemy. Its difficulty is (victim’s Essence + Resolve, minimum 6). Success lets her inflict one of the following transformations: Another Life Venom: The stylist transforms her target into a human of any appearance, though not a duplicate of an existing individual. She can alternatively give him the appearance of a god, demon, elemental, ghost, or other supernatural creature, though this doesn’t grant any actual power beyond cosmetic supernatural displays. The stylist’s player may briefly describe a backstory and social role for this new person — “a coal-hauler in the city’s industrial district,” “a notorious local gossip,” “god of this cairn.” The stylist’s will shapes reality through subtle manipulations of probability and alterations to the memories of trivial characters to bring the victim into that role or the nearest feasible equivalent. His memories are suppressed and replaced by constructed memories suitable to his role and backstory that will hold up to at least modest scrutiny. His Intimacies are unchanged, though he may not be able to understand them immediately. If the victim finds evidence his memories have been compromised, he can pay one Willpower to either regain his memory of one scene or regain all memories associated with one of his Intimacies. Once he’s spent a total of (stylist’s Essence) Willpower this way, his memories are restored in full. Inner Beast Awakening Venom: The stylist transforms her victim into an animal. His actions use the lower of his or the animal’s dice pool (3 dice if it has no listed pool). He also uses its Evasion, Parry, and natural soak if they’re worse than his own. He can attack with his animal form’s natural weapons and make use of its non-latent special abilities and Merits, subject to the above restriction, but any dice added are Charm dice. His consciousness and intellect become typical for that animal. His memories and Intimacies are unaltered, but he typically loses his understanding of language, and his capacity for higher reasoning may be diminished, among other potential effects. He can pay one Willpower to restore his mind for one scene; once he’s spent a total of (stylist’s Essence) Willpower this way, it’s restored for the remainder of his transformation. People-as-Things Venom: The stylist transforms her victim into an object or other inanimate natural phenomenon with roughly the same mass as her victim. A victim typically becomes an object that has a similar appearance in some way: a statue, an oak tree that resembles him from a certain perspective, an empty suit of armor, etc. Victims remain conscious and aware of their surroundings but are typically unable to act. Exalted and other puissant beings may find ways to take actions as objects with stunts or clever use of Charms, facing penalties appropriate to their form. If the object is destroyed, the victim lapses into a coma-like state, but they can potentially be brought back if it’s repaired. By default, these transformations are permanent, persisting until undone by magic like Order-Affirming Blow (Exalted, p. 334). The stylist may choose to set a limited duration for it as well as one or more conditional triggers her victim can satisfy to end the transformation. Charms that let a character protect themselves from poison, like Immunity to Everything Technique (Exalted, p. 379), can be used against Pattern Spider Touch. However, magic that treats poison can’t undo these transformations.\nReset: Once per story unless reset by devouring the soul of an Exalt or Essence 6+ being with Maw of Dripping Venom. If the stylist fails to transform her target, it doesn’t need to be reset, though she can’t use it again for the rest of the scene. This can’t be reset by the Dawn Caste anima or similar effects.",
           "formsOrAlternates": []
-        }
-      ]
-    },
-    "Citrine Pox of Contagion": {
-      "weapons": "",
-      "armor": "",
-      "complementaryAbilities": [],
-      "isHomebrew": false,
-      "charms": [
+        },
         {
           "id": "grandmother-spider-mastery",
           "name": "Grandmother Spider Mastery",
-          "group": "Citrine Pox of Contagion",
-          "cost": "- (+15m, 1wp)",
+          "group": "Charcoal March of Spiders",
+          "cost": "—(+15m, 1wp)",
           "type": "Permanent",
           "keywords": [
             "Enlightenment"
@@ -291,55 +282,26 @@
           "prerequisites": [
             "Pattern Spider Touch"
           ],
-          "page": "",
-          "description": "",
+          "page": "Sid 330",
+          "description": "A web of endless, invisible filaments surrounds the martial artist as she enters a stance of eightfold victory, seeming to split into many selves as she moves with a speed that transcends space and time. The stylist can pay a 15-mote, one-Willpower surcharge when she uses this style’s Form to gain the following benefits:\n• H er extra Initiative tracks can be crashed normally rather than being lost completely upon crash. The stylist only counts as being crashed for Perilous Charms and other effects if all three tracks are crashed.\n• She can flurry this s tyle’s Simple Charms with each other and other actions. This includes flurrying Charms that let her make attacks, but she must use a different Initiative track for each Charm’s attacks.\n• When she mak es an attack, she may treat herself as being at any point within short range of her actual location for all purposes, including ranged attacks’ Accuracy bonuses, the applicability of cover, whether she is within range for a clash or counterattack, etc. This doesn’t let her attack at extreme range.\n• When an enem y makes an attack against her, she may treat herself as being at any point within short range of her actual location for all purposes, including ranged attacks’ Accuracy bonuses, the applicability of cover, whether she is within range for a clash or counterattack, etc. However, she can’t negate an attack outright by “moving” her location to a point beyond its range — in such cases, the attack is still rolled normally.\nEnlightenment: In addition to the above effects, the stylist waives the Willpower cost of this style’s Charms.",
           "formsOrAlternates": []
-        },
-        {
-          "id": "perfect-reconstruction-method",
-          "name": "Perfect Reconstruction Method",
-          "group": "Citrine Pox of Contagion",
-          "cost": "5m, 1wp",
-          "type": "Simple",
-          "keywords": [
-            "Decisive-only",
-            "Enlightenment"
-          ],
-          "duration": "Instant",
-          "mins": {
-            "trait": 3,
-            "essence": 3
-          },
-          "aspect": null,
-          "prerequisites": [],
-          "page": "",
-          "description": "",
-          "formsOrAlternates": []
-        },
-        {
-          "id": "spirit-and-body-purification-touch",
-          "name": "Spirit-and-Body Purification Touch",
-          "group": "Citrine Pox of Contagion",
-          "cost": "- (Varies)",
-          "type": "Permanent",
-          "keywords": [],
-          "duration": "Permanent",
-          "mins": {
-            "trait": 5,
-            "essence": 3
-          },
-          "aspect": null,
-          "prerequisites": [
-            "Perfect Reconstruction Method"
-          ],
-          "page": "",
-          "description": "",
-          "formsOrAlternates": []
-        },
+        }
+      ]
+    },
+    "Citrine Poxes of Contagion": {
+      "weapons": "This style’s unarmed strikes target multiple pressure points in rapid succession or twist an enemy’s limbs to wrench their bones and spine into or out of alignment. It’s also compatible with darts, kakute, and needles.",
+      "armor": "This style is incompatible with armor.",
+      "complementaryAbilities": [
+        "Martial Arts",
+        "Medicine"
+      ],
+      "isHomebrew": false,
+      "description": "This style is a contemplation on decay, both causing and reversing it. It was created long ago by the Joybringer and physician Perdurance of Blossoms, who sought aid from the Three Supreme Plagues, Heaven’s foremost gods of disease. She seduced languid Kel-Aina, ruler of drunken moth sickness. Sylvi, the Crone of Fire, god of white sun fever, was won over by appeals to her storied pride. The nameless god of the uttermost West who presides over jigsaw organ condition forbade Perdurance of Blossoms from ever speaking of the favor they demanded, and so it remains unknown. Understanding disease, injury, and similar ailments as stemming from imbalances in one’s Essence, this style’s students inflict strange, terrible diseases by imbalancing enemies’ Essence and curing maladies by resolving the underlying imbalance from which they arise. Students study anatomy and memorize catalogs of diseases and their cures. This foundation undergirds esoteric regimens that hone a stylist’s awareness and control of the flow of Essence through their body until they can exert its full force through a fingertip or a needle’s point.",
+      "charms": [
         {
           "id": "feverish-essence-infection",
           "name": "Feverish Essence Infection",
-          "group": "Citrine Pox of Contagion",
+          "group": "Citrine Poxes of Contagion",
           "cost": "10m, 1wp",
           "type": "Simple",
           "keywords": [
@@ -348,20 +310,20 @@
           ],
           "duration": "Instant",
           "mins": {
-            "trait": 3,
+            "trait": 1,
             "essence": 3
           },
           "aspect": null,
           "prerequisites": [],
-          "page": "",
-          "description": "",
+          "page": "Sid 331",
+          "description": "The martial artist has learned ten thousand subtle principles of infection and ten thousand ways in which each of them might be used. Upon purchasing this Charm, the stylist chooses a supernatural disease — one of the diseases presented with this style, puppeteer’s plague (Exalted, p. 235), cracked mirror blight (Arms of the Chosen , p. 61), or others. The Storyteller can veto disproportionately powerful diseases like the Great Contagion. The sacred diseases of the Three Supreme Plagues — drunken moth sickness, jigsaw organ condition, and white sun fever — are so closely entwined with this style’s Essence that any stylist can master them. For other ailments, the stylist must first encounter the disease — either directly or through close interaction with a victim. When the stylist uses this Charm, she makes a difficulty 3 gambit. Success exposes her victim to the disease. Mortals and trivial characters don’t receive a roll against it. Others suffer infection even if their roll succeeds, but success on the virulence roll lets them automatically succeed on their first roll against the disease’s morbidity. The stylist can add new diseases to this Charm’s repertoire for eight experience points each.\nEnlightenment: The stylist may make a damaging decisive attack instead of a gambit, inflicting the disease if she deals 3+ levels of damage.",
           "formsOrAlternates": []
         },
         {
           "id": "spiritual-decay",
           "name": "Spiritual Decay",
-          "group": "Citrine Pox of Contagion",
-          "cost": "-",
+          "group": "Citrine Poxes of Contagion",
+          "cost": "—",
           "type": "Permanent",
           "keywords": [
             "Enlightenment",
@@ -369,30 +331,72 @@
           ],
           "duration": "Permanent",
           "mins": {
-            "trait": 4,
+            "trait": 2,
             "essence": 3
           },
           "aspect": null,
           "prerequisites": [
             "Feverish Essence Infection"
           ],
-          "page": "",
-          "description": "",
+          "page": "Sid 331",
+          "description": "The martial artist understands the true nature of disease — not a malady of blood and flesh, but a disruption in the patterns and flows of Essence. HAND NEEDLE/KAKUTEHAND NEEDLE/KAKUTE A handle needle is a ring worn on the wielder’s A handle needle is a ring worn on the wielder’s finger, with thick metal spikes on one side for finger, with thick metal spikes on one side for punching. The spiked side is often worn on the in-punching. The spiked side is often worn on the inside of the hand, concealing it from view.side of the hand, concealing it from view. Light (Accuracy +4, Damage +7, Defense +0, Light (Accuracy +4, Damage +7, Defense +0, Overwhelming 1)Overwhelming 1) Tags: Tags: Lethal, Martial Arts, Concealable, Grap -Lethal, Martial Arts, Concealable, Grappling, Worn pling, Worn When the stylist uses Feverish Essence Infection or other magic that transmits diseases, a victim who fails his opposed roll loses motes equal to his 1s and 2s. Characters without motes lose Willpower instead. Additionally, the stylist can infect automata, undead, and other beings who’re intrinsically immune to disease. This doesn’t overcome magic like Immunity to Everything Technique (Exalted, p. 379).\nEnlightenment: Victims also lose Initiative for their 1s and 2s, which the stylist doesn’t gain. If this crashes an enemy, he contracts the disease at Major Intensity.",
+          "formsOrAlternates": []
+        },
+        {
+          "id": "perfect-reconstruction-method",
+          "name": "Perfect Reconstruction Method",
+          "group": "Citrine Poxes of Contagion",
+          "cost": "5m, 1wp (2m or 1i per extra success)",
+          "type": "Simple",
+          "keywords": [
+            "Decisive-only"
+          ],
+          "duration": "Instant",
+          "mins": {
+            "trait": 2,
+            "essence": 3
+          },
+          "aspect": null,
+          "prerequisites": [],
+          "page": "Sid 332",
+          "description": "Manipulating pressure points and adjusting limbs, the martial artist brings her patient’s body back into alignment with the patterns of his Essence. The stylist rolls (Intelligence + Medicine) to heal herself or another willing character, requiring only the briefest of treatments. The difficulty equals the total levels of damage in that patient’s health track, maximum 7 . In combat, she can roll her Initiative instead if it’s higher, which doesn’t prevent her from enhancing it with Medicine Charms and similar effects. A successful roll lets her heal one level of non-aggravated damage or convert a level of aggravated damage to lethal. For each extra success, she may pay two motes or one Initiative to heal or convert an additional level of damage.\nSpecial activation rules: If the stylist knows other Charms that can be used in combat to heal damage or grant temporary health levels to other characters, she may use them reflexively with this Charm, waiving their Willpower costs, to extend their benefits to her target as well. If they require a roll, they use this Charm’s roll instead. The stylist likewise waives the Willpower cost of Charms like Instant Treatment Methodology that let her use such Charms in combat.",
+          "formsOrAlternates": []
+        },
+        {
+          "id": "spirit-and-body-purification-touch",
+          "name": "Spirit-and-Body Purification Touch",
+          "group": "Citrine Poxes of Contagion",
+          "cost": "—(Varies)",
+          "type": "Permanent",
+          "keywords": [
+            "Enlightenment"
+          ],
+          "duration": "Permanent",
+          "mins": {
+            "trait": 3,
+            "essence": 3
+          },
+          "aspect": null,
+          "prerequisites": [
+            "Perfect Reconstruction Method"
+          ],
+          "page": "Sid 332",
+          "description": "The martial artist cleanses a patient’s body and spirit, striking away afflictions as cool rain washes away blood and tears. Upon purchasing this Charm, the stylist expands Perfect Reconstruction Method with two of the following techniques, letting her forgo healing from a successful roll or extra successes to treat other ailments or empower her patient in other ways. She must still pay Perfect Reconstruction Method’s costs normally unless otherwise noted. If the stylist fails a roll to cure a patient of a malady, like a crippling effect or Derangement, she can’t reuse this Charm on that effect for him. The stylist can use multiple techniques together. Some techniques require her to pay a surcharge; others require prerequisite techniques. Essence-Aligning Touch: The stylist can forgo one level of healing to grant her patient four motes. She can also transfer her own motes to her patient by foregoing additional levels at a rate of four motes per level. She doesn’t need to pay a mote or Initiative cost for extra successes used on this technique. Will-Tempering Touch (Requires Essence-Aligning Touch): The stylist can forgo one level of healing to grant her patient one Willpower. She can also transfer her own Willpower to her patient by foregoing additional levels, at a rate of one Willpower per level. She doesn’t need to pay a mote or Initiative cost for extra successes used on this technique. Forgotten Wound Remedy (Requires Will-Tempering Touch): The stylist can forgo one level of healing to erase a scene’s worth of memories that are painful or a source of grief or regret. A character presented with evidence of his erased memories may pay three Willpower to restore a single scene’s worth of them. Impurity-Purging Flow: The stylist can completely purge a disease or poison from her patient’s system by forgoing levels of healing equal to its morbidity. She can reduce the duration of poisons for one level of healing per interval. Wound Negation Touch (Requires Impurity-Purging Flow): The stylist can reduce crippling penalties from temporary injures by one point per level of healing she forgoes. Reducing an effect’s penalty to zero negates it completely. Spiritual Parasite Banishment : The stylist can banish a possessing spirit or other entity inhabiting her patient by forgoing (his Essence, maximum 5) levels of healing. If his Essence is lower than hers, she need only forgo a single level of healing. Hex Negation Technique (Requires Spiritual Parasite Banishment): The stylist can negate a sorcerous curse, like the spell Corrupted Words (Exalted, p. 472), or a Shaping effect by forgoing levels of healing equal to the Essence of the character responsible, maximum 5. The stylist can purchase additional techniques for eight experience points each.\nEnlightenment: The stylist can also learn the following techniques. Getimians can only use them while their Essence is Flowing. Essence Template Restoration (+25m, 2wp; requires Wound Negation Touch): The stylist can heal permanent crippling effects, forgoing two levels per point of penalty for missing digits, a lost eye, a mangled foot, etc.; three levels per point for a severed hand, congenital blindness, organ failure, etc.; or four levels per point for severed limbs, destroyed vital organs, and other grievous maiming. Psyche-Cleansing Technique (+25m, 2wp; requires Forgotten Wound Remedy): The stylist can lower a Derangement’s intensity one step, to a minimum of Minor, by forgoing (its intensity) levels of healing. She can negate a Psyche effect by forgoing levels of healing equal to the Essence of the character responsible, maximum 5.",
           "formsOrAlternates": []
         },
         {
           "id": "citrine-poxes-of-contagion-form",
           "name": "Citrine Poxes of Contagion Form",
-          "group": "Citrine Pox of Contagion",
+          "group": "Citrine Poxes of Contagion",
           "cost": "20m, 1wp",
           "type": "Simple",
           "keywords": [
             "Form",
-            "Withering-only"
+            "Uniform"
           ],
           "duration": "One scene",
           "mins": {
-            "trait": 5,
+            "trait": 4,
             "essence": 4
           },
           "aspect": null,
@@ -400,14 +404,14 @@
             "Spirit-and-Body Purification Touch",
             "Spiritual Decay"
           ],
-          "page": "",
-          "description": "",
+          "page": "Sid 333",
+          "description": "The martial artist corrupts and scars the world’s Essence; a latticework of iron appears above her like scar tissue in the sky, drenched with blood and seawater as she brings forth Iphimedeia, the Revel Outside the Sealing of the Gates. The stylist gains the following benefits:\n• When an enem y comes within short range of her, he must roll against Iphimedeia (p. XX). Success renders him immune to this effect for the scene. Mortals and trivial characters fail automatically.\n• When she cr ashes a diseased enemy, she may increase the intensity of one disease, maximum Defining. Incapacitating an enemy lets her raise a disease’s intensity any amount.\n• Diseased char acters suffer a penalty equal to the highest intensity among diseases on rolls against her.\n• She’ s immune to mundane poison and disease and adds (Essence) non-Charm dice on rolls against supernatural ailments. If a disease wouldn’t normally allow a roll against it, she rolls at difficulty 5. Upon learning this form, the stylist adds Iphimedeia to the repertoire of diseases she can inflict with Feverish Essence Infection.\nSpecial activation rules: When the stylist successfully infects an enemy capable of posing a significant challenge to her with a disease, she may reflexively enter this Form.",
           "formsOrAlternates": []
         },
         {
           "id": "gentle-touch-of-the-wicked-hand",
           "name": "Gentle Touch of the Wicked Hand",
-          "group": "Citrine Pox of Contagion",
+          "group": "Citrine Poxes of Contagion",
           "cost": "10m, 1wp",
           "type": "Simple",
           "keywords": [
@@ -416,21 +420,21 @@
           ],
           "duration": "Instant",
           "mins": {
-            "trait": 5,
+            "trait": 4,
             "essence": 4
           },
           "aspect": null,
           "prerequisites": [
             "Citrine Poxes of Contagion Form"
           ],
-          "page": "",
-          "description": "",
+          "page": "Sid 333",
+          "description": "Infusing Essence into pressure points and meridians corrupted by disease, the stylist ignites a conflagration of decay that consumes her victim from within. The stylist makes a decisive attack against a diseased enemy with base damage ([Essence × Intensity] + attack roll extra successes), ignoring Hardness. This doesn’t include or reset her Initiative. The stylist need only touch her victim; noticing the attack requires a THE SCRIPTURE OF DECAYTHE SCRIPTURE OF DECAY Once, there was a sickly maiden…Once, there was a sickly maiden… who told me this: “You shall know your enemies who told me this: “You shall know your enemies when they teach you to forgetwhen they teach you to forget what is wholewhat is whole and what is diseased.”and what is diseased.” (Perception + Medicine) roll against a difficulty of her (Manipulation + Medicine). She can make an ambush (Exalted, p. 203) without needing to establish concealment as long as her victim is willing to let her touch him.\nEnlightenment: The stylist may add her Initiative to the attack’s damage, resetting if she hits.\nReset: Once per scene, unless reset by landing a decisive attack that resets the stylist’s Initiative and then crashing a diseased enemy.",
           "formsOrAlternates": []
         },
         {
           "id": "spiritual-perfection",
           "name": "Spiritual Perfection",
-          "group": "Citrine Pox of Contagion",
+          "group": "Citrine Poxes of Contagion",
           "cost": "10m, 1wp",
           "type": "Reflexive",
           "keywords": [
@@ -439,21 +443,21 @@
           ],
           "duration": "Instant",
           "mins": {
-            "trait": 5,
+            "trait": 4,
             "essence": 4
           },
           "aspect": null,
           "prerequisites": [
             "Citrine Poxes of Contagion Form"
           ],
-          "page": "",
-          "description": "",
+          "page": "Sid 334",
+          "description": "The martial artist’s understanding of the many vectors by which her Essence might be corrupted shields her from such afflictions. The stylist clashes an enemy’s attempt to inflict a poison, disease, crippling effect, Shaping effect, Psyche effect, possession, or sorcerous curse on her. She rolls (Wits + Medicine), adding a free full Excellency, opposing his attack or other roll. If the effect is normally unrolled, her enemy makes an appropriate (Attribute + Ability) roll. Success negates that effect and renders her immune to all further effects of that type for the scene.\nEnlightenment: Success also ends any such unwanted effects already afflicting the stylist.",
           "formsOrAlternates": []
         },
         {
           "id": "glorious-citrine-protection",
           "name": "Glorious Citrine Protection",
-          "group": "Citrine Pox of Contagion",
+          "group": "Citrine Poxes of Contagion",
           "cost": "3m, 1wp",
           "type": "Reflexive",
           "keywords": [
@@ -468,14 +472,14 @@
           "prerequisites": [
             "Spiritual Perfection"
           ],
-          "page": "",
-          "description": "",
+          "page": "Sid 334",
+          "description": "The martial artist channels the flow of her Essence into a tenfold pattern of harmonious completion. The stylist can use this Charm after being hit by an attack but before the damage roll, halving the damage she suffers, rounded down. If she uses Glorious Citrine Protection after clashing an attack with Spiritual Perfection, this Charm’s Willpower cost is waived, and she still gains the benefits of a successful clash if she doesn’t take damage.\nReset: This Charm can only be used against decisive damage once per scene unless reset by going a round without suffering any damage or harmful effects.",
           "formsOrAlternates": []
         },
         {
           "id": "inner-dragon-unbinding",
           "name": "Inner Dragon Unbinding",
-          "group": "Citrine Pox of Contagion",
+          "group": "Citrine Poxes of Contagion",
           "cost": "15m, 1wp",
           "type": "Simple",
           "keywords": [
@@ -491,14 +495,14 @@
           "prerequisites": [
             "Spiritual Perfection"
           ],
-          "page": "",
-          "description": "",
+          "page": "Sid 334",
+          "description": "The stylist acts in accordance with the quadrumvirate of redress: four patterns of Essence that overcome restraints on the heart, mind, body, and soul. The stylist rolls (Stamina + Medicine) to negate any effect she suffers that she could heal with Spirit-and-Body Purification Touch. The roll’s difficulty is the Essence of the character responsible, or a 1-5 difficulty for effects not used by a character. Success negates the effect; on failure, she can’t use this Charm against that affliction again. In combat, this also counts as a Join Battle roll.\nEnlightenment: This roll applies to all such effects the stylist suffers, even those she’s not aware of.\nReset: Once per story, unless reset by upholding a Major or Defining Intimacy using this style or Medicine. This Charm can’t be reset by the Dawn Caste anima or similar effects.",
           "formsOrAlternates": []
         },
         {
           "id": "flare-of-invulnerability",
           "name": "Flare of Invulnerability",
-          "group": "Citrine Pox of Contagion",
+          "group": "Citrine Poxes of Contagion",
           "cost": "5m",
           "type": "Reflexive",
           "keywords": [
@@ -514,14 +518,14 @@
           "prerequisites": [
             "Glorious Citrine Protection"
           ],
-          "page": "",
-          "description": "",
+          "page": "Sid 334",
+          "description": "The martial artist stirs her Essence into a furious conflagration of life and energy. The stylist gains (Essence + Stamina + Medicine) Hardness and may use it in place of her soak if it’s higher. When determining if her Hardness prevents decisive damage, her attacker uses only his Initiative, not damage dice from other sources. Against magical attacks that don’t include an attacker’s Initiative, he uses the lower of his Initiative or the attack’s base damage. This Charm ends if the stylist is crashed or goes a round without spending at least 10 motes. In Citrine Poxes of Contagion Form, she need only spend five motes per round.\nReset: Once per scene.",
           "formsOrAlternates": []
         },
         {
           "id": "essence-shattering-typhoon",
           "name": "Essence-Shattering Typhoon",
-          "group": "Citrine Pox of Contagion",
+          "group": "Citrine Poxes of Contagion",
           "cost": "20m, 1wp",
           "type": "Simple",
           "keywords": [
@@ -537,63 +541,24 @@
           "aspect": null,
           "prerequisites": [
             "Flare of Invulnerability",
-            "Gentle Touch of the Wicked"
+            "Gentle Touch of the Wicked Hand",
+            "Inner Dragon Unbinding"
           ],
-          "page": "",
-          "description": "",
+          "page": "Sid 335",
+          "description": "The martial artist’s fists blur as she pounds them against the air, infecting and shattering reality to unleash a storm of tainted Essence. The stylist creates a miasma of spiritual decay, an environmental hazard imbued with a disease from Feverish Essence Infection’s repertoire, with difficulty 5 and damage 4A/round. It must be resisted with (Stamina + Resistance), and damaged characters are exposed to the disease. Even inanimate matter is infected, with effects determined by the Storyteller. It extends out to short range; at the end of each turn after the one she used this Charm on, the hazard’s range increases by one band. This Charm ends if the stylist takes a non-reflexive action, moves or is moved, or is crashed. If left uninterrupted, the environmental hazard expands by one mile per hour, maximum (Essence) miles. At this point, the Storyteller need not make individual rolls for trivial characters caught in the storm; he can simply narrate the mass deaths and panic that result. A difficulty 2 (Perception + Occult) roll lets a character discern the storm is actively emanating from a source at its center.\nEnlightenment: While using this Charm, the stylist can sustain Flare of Invulnerability without needing to spend motes and waives the Willpower costs of Glorious Citrine Protection and Spiritual Perfection.\nReset: Once per story, unless reset by accomplishing a major character or story goal using this style or Medicine. This Charm can’t be reset by the Dawn Caste anima or similar effects. Supernatural Diseases The following are among the maladies that Citrine Poxes stylists might wield. Drunken Moth Sickness Those who consume food or drink within which a spirit’s been bound risk contracting drunken moth sickness. The spirit’s thoughts — or those of a Citrine Poxes stylist — infect the victim’s mind with one of the spirit’s Principles or one of a Citrine Poxes stylist’s. The victim counts as having that Principle at this disease’s intensity. Drunken moth sickness has virulence and morbidity (spirit or stylist’s Essence + 2) and an interval of one day. It’s a Psyche effect as well as a disease; rolls against it use (Wits + Integrity) instead of (Stamina + Resistance). It can also be cured by exorcism, using the spirit or stylist’s Resolve. Medical treatment is useless unless enhanced by magic. Minor: The victim can’t regain Willpower from sleep if she’s acted against the Principle the day before. Major: As above, and when the victim has the opportunity to act on the Principle, the Storyteller may force him to do so unless he enters a Decision Point and cites an Intimacy of equal or greater intensity to spend one Willpower. This counts as a botch toward the limit the disease can inflict (Exalted, p. 234). Defining: As above, and when the victim acts in a way that aligns with the Principle, the Storyteller chooses one of his Intimacies to weaken by one step. He can spend one Willpower to resist a Defining Intimacy being weakened. Death: The victim’s mind is emptied of all but the disease’s Principle, suppressing his other Intimacies and preventing him from taking any action that doesn’t directly advance the Principle. Death typically results from dehydration or similar self-neglect. This can kill even the Exalted, though they may be more resilient to deprivation than mortal victims. Jigsaw Organ Condition This bizarre disease occurs in nature, but it’s vanishingly rare. The Convention on Pestilence has documented a total of 40 cases in the Second Age and has no conclusive theory as to its cause. It fractures the victim’s Essence, weakening his body’s physical integrity and coherence. The least harm can sever limbs or cut loose organs, but such wounds are trifling concerns. A severed limb stuck back on its stump will regrow and reattach; a swallowed organ slides back into place. A detached body part doesn’t bleed, deteriorate, or decay; neither does the flesh from which it was expelled. Reattaching it is a miscellaneous action. While characters suffer ill effects from losing vital organs like hearts and lungs, this isn’t fatal as long as the organ remains intact. Attacking a detached body part is treated as attacking the victim for all purposes, including him being able to use his Charms to defend. Jigsaw organ condition has virulence 5, morbidity 4, and an interval of one day. Medical treatment is useless unless enhanced by magic. It’s a Shaping effect that alters the body as well as a disease. Minor: The first time the victim takes decisive damage each scene, he suffers a crippling injury ( Exalted, p. 201) commensurate to the damage dealt, though it doesn’t reduce damage. Injuries inflicted by this disease don’t count against the once-per-scene limit. Detached body parts heal instantly upon being reattached. Major: As above, and when the victim suffers enough decisive damage to increase his wound penalty, he suffers a commensurate crippling injury. Reattached body parts don’t heal until the current scene ends. Defining: As above, and the victim suffers a crippling injury when he’s crashed. Use half the withering damage, rounded up, instead of decisive damage to determine the injury’s severity. Reattached body parts don’t heal until the victim has received a full night’s rest. Death: The victim loses all physical coherence, sloughing off skin, muscle, organs, and bone until his body has fallen apart completely. This incapacitates him, but it isn’t fatal: his tissues remain alive and capable of reattachment, but no amount of care can keep up with the pace of his deterioration. The Exalted and similarly resilient beings never reach this stage. White Sun Fever Those who spend too long meditating on the numinous, the transcendent, and the infinite are at risk of this rare fever of the soul. It festers in its victim’s Essence, posing the greatest threat to the most powerful. The hallucinations, disorientation, and spiritual malaise it causes grow stronger as its victim spends Essence, seeping deeper into their soul. White sun fever has virulence and morbidity (victim’s Essence + 2, maximum 7) and a one-day interval. Medical treatment is useless unless enhanced by magic. Minor: Once per day, the victim loses one Willpower when he spends five or more motes in an instant, suffering exacerbated symptoms. Major: As above, and hallucinations at the edge of the victim’s peripheral vision inflict a −1 penalty on rolls requiring intense focus, concentration, or attention to detail and −1 Resolve. Spending five or motes in an instant exacerbates this, increasing both penalties by one for the rest of the scene, maximum (lower of victim’s Essence or 5). Defining: As above, and the victim’s penalty is added to the mote cost of all magic he uses. Effects without mote costs are unaffected. Death: The victim’s Essence rages unrestrained, destroying his body from within while his mind is locked in a ceaseless hallucination, a fever dream that lasts until his Essence has fully consumed him. This can kill even the Exalted, but mortals never reach this stage. Iphimedeia, the Revel Outside the Sealing of the Gates. Iphimedeia’s only known vector in the modern age is Citrine Poxes of Contagion style. Sidereals debate its nature. Evidence of a mysterious Fourth Supreme Plague? A weapon of the enemies of the gods? A terrible secret hidden in the Essence of all things? It warps and melts its victim’s flesh and drives them to feverish dancing. If someone who wishes to have a child is infected and subsequently recovers, his player may choose to have him become pregnant, regardless of whether he could normally bear children. Iphimedeia’s virulence and morbidity is equal to its victim’s Resolve; the greater his composure and self-restraint, the harder the sickness is to resist. It has a one-day interval. Medical treatment is useless unless enhanced by magic. Its flesh-warping symptoms are a Shaping effect, while the compulsion to dance is a Psyche effect. Minor Symptom: The victim suffers one die of aggravated damage each day, ignoring Hardness, as her flesh distorts. She adds (Intensity) successes on dancebased Performance rolls. If he can dance without facing any meaningful risks or consequences, he must do so, requiring him to flurry to take any action other than dancing. He may pay one Willpower to resist for a day. Major Symptom: As above, but the victim’s flesh is noticeably warped, imposing a −1 crippling penalty on physical rolls. The damage it inflicts increases to (victim’s Resolve) dice; the first roll occurring upon reaching Major Intensity. The compulsion to dance now applies even when doing so is dangerous, including in combat. Defining Symptom: As above, but the victim’s body is half-melted and constantly deteriorating. The crippling penalty increases to −3, and the damage inflicted increases to (victim’s Resolve + 5) dice; the first roll occurring upon reaching Defining intensity. Spending Willpower only lets him reduce the urge to dance for a scene, not a day. Death: The victim’s warped and distorted flesh finally slips free as he completes one final dance, shaking off globs of skin and muscle until all that remains is his spasming skeleton.",
           "formsOrAlternates": []
         }
       ]
     },
     "Emerald Gyre of Aeons": {
-      "weapons": "",
-      "armor": "",
-      "complementaryAbilities": [],
+      "weapons": "This style specializes in striking while moving, using open-palm blows and spinning kicks whose force comes from the stylist’s spiraling body movements. It’s also compatible with kusarigama, meteor hammers (p. XX), nunchaku (p. XX), rope darts (p. XX), staffs, seven-section staffs, and wind-and-fire wheels.",
+      "armor": "This style is incompatible with armor.",
+      "complementaryAbilities": [
+        "Lore"
+      ],
       "isHomebrew": false,
+      "description": "Jehu Khoor aged a thousand years in a single blow from the Prince of Hours and glimpsed the shape of eternity thereby. He spent the remainder of his life both creating this style to express this understanding and authoring the Tractate of Eternity . The text is infamously impenetrable, equal parts metaphysical treatise, theory of history, and mystical allegory. It has no end and no beginning, endlessly recursive. Interpretations vary wildly: Raxevi Alzira views the Tractate as an allegory of the events of Creation’s history; Countervalent Raven sees it as a guide to escaping the prison of eternity. Students of this style consume heavy quantities of hashish, salvia, and other drugs that alter their perception of time before practicing circle walking, breathing exercises, and weapon drills. They also devote much time to the study of Khoor’s text, or at least their teacher’s explanation of it. One traditionally concludes their training by penning their own exegesis, creating a body of interpretation, critiques, and commentary as dense as the text itself.",
       "charms": [
-        {
-          "id": "futures-best-avoided",
-          "name": "Futures Best Avoided",
-          "group": "Emerald Gyre of Aeons",
-          "cost": "5m, 2i, 1wp",
-          "type": "Reflexive",
-          "keywords": [
-            "Clash",
-            "Perilous"
-          ],
-          "duration": "Instant",
-          "mins": {
-            "trait": 3,
-            "essence": 3
-          },
-          "aspect": null,
-          "prerequisites": [],
-          "page": "",
-          "description": "",
-          "formsOrAlternates": []
-        },
-        {
-          "id": "striking-through-eternity",
-          "name": "Striking Through Eternity",
-          "group": "Emerald Gyre of Aeons",
-          "cost": "15m, 1wp",
-          "type": "Simple",
-          "keywords": [
-            "Uniform"
-          ],
-          "duration": "Instant",
-          "mins": {
-            "trait": 5,
-            "essence": 3
-          },
-          "aspect": null,
-          "prerequisites": [
-            "Futures Best Avoided"
-          ],
-          "page": "",
-          "description": "",
-          "formsOrAlternates": []
-        },
         {
           "id": "then-is-now",
           "name": "Then Is Now",
@@ -606,13 +571,13 @@
           ],
           "duration": "Instant",
           "mins": {
-            "trait": 3,
+            "trait": 1,
             "essence": 3
           },
           "aspect": null,
           "prerequisites": [],
-          "page": "",
-          "description": "",
+          "page": "Sid 338",
+          "description": "All things revolve through eternity’s gyre, but the stylist has learned to spin back history. The stylist rolls (Intelligence + Lore) to revert an object within medium range to a state it held in the past. She could repair a broken weapon, rewind a door to a time before it was locked, or return an ancient skeleton to a fresh corpse to determine its cause of death. She can’t affect objects that are too large to fit within a single range band. If the object is being held, worn, or used by someone, the stylist must touch him (p. XX), using her Lore roll in place of the gambit’s attack roll. The amount of time the stylist can unwind, and the difficulty of doing so depends on whether the object is mundane or supernatural. For mundane objects, it’s difficulty 3 to undo up to a year, difficulty 5 for up to a decade, difficulty 7 for up to a century, or difficulty 10 for (Essence) centuries. The difficulty can’t exceed the difficulty to destroy the object with a feat of demolition. Artifacts and other supernatural objects are much more difficult to affect; they can’t be reverted back by more than one day. This can potentially repair an artifact that’s been destroyed without the need for the usual project, if it’s done in time. For artifacts and hearthstones, the difficulty is (2 + their Merit rating), or 10 if they’re N/A-level. The Storyteller should assign other supernatural objects comparable difficulties.\nEnlightenment: Once per day, the stylist can use this Charm on a group of objects or a structure that fits within three range bands.\nSpecial activation rules: When an enemy destroys an object with a feat of demolition or similar action, the stylist can use this Charm reflexively, waiving its Willpower cost, to revert that object to just before it was broken. Her roll is opposed by the enemy’s feat of demolition or other roll instead of the usual difficulty, unless his action was unrolled.",
           "formsOrAlternates": []
         },
         {
@@ -627,15 +592,58 @@
           ],
           "duration": "Instant",
           "mins": {
-            "trait": 5,
+            "trait": 3,
             "essence": 3
           },
           "aspect": null,
           "prerequisites": [
             "Then Is Now"
           ],
-          "page": "",
-          "description": "",
+          "page": "Sid 338",
+          "description": "The stylist slows time’s flow, trapping her enemy a halfstep behind her in eternity’s gyre. The stylist makes a decisive attack against a lower-Initiative enemy. If its damage equals or exceeds (target’s Integrity or Resistance), he suffers the following effects:\n• A cting on his turn requires him to flurry to take a single action. He can take actions that couldn’t normally be flurried, like using Simple Charms, but still suffers the penalties for flurrying.\n• All of his movement counts as being through difficult terrain.\n• His onslaught penalty doesn’ t refresh at the start of his turn — instead, it’s reduced by one. This effect ends at the end of the scene or if the target crashes or incapacitates the stylist. KUSARIGAMAKUSARIGAMA A kusarigama is a sickle with a weighted chain A kusarigama is a sickle with a weighted chain attached to the base of its handle or blade. The attached to the base of its handle or blade. The chain’s weighted end is held in one hand to strike chain’s weighted end is held in one hand to strike and entangle, while the sickle, held in the offhand, and entangle, while the sickle, held in the offhand, is used to deal killing blows to grappled enemies. is used to deal killing blows to grappled enemies. Medium (Accuracy +2, Damage +9, Defense +1, Medium (Accuracy +2, Damage +9, Defense +1, Overwhelming 1)Overwhelming 1) Tags: Tags: Lethal, Martial Arts, Disarming, Flexible, Lethal, Martial Arts, Disarming, Flexible, Grappling, Reaching, Two-HandedGrappling, Reaching, Two-Handed\nEnlightenment: The target’s onslaught penalty doesn’t refresh at all on his turn.",
+          "formsOrAlternates": []
+        },
+        {
+          "id": "futures-best-avoided",
+          "name": "Futures Best Avoided",
+          "group": "Emerald Gyre of Aeons",
+          "cost": "5m, 2i, 1wp",
+          "type": "Reflexive",
+          "keywords": [
+            "Clash",
+            "Perilous"
+          ],
+          "duration": "Instant",
+          "mins": {
+            "trait": 2,
+            "essence": 3
+          },
+          "aspect": null,
+          "prerequisites": [],
+          "page": "Sid 339",
+          "description": "Winding her mind through eternity’s gyre, the stylist remembers that which is yet to come, The stylist can use this Charm when she would be disadvantaged due to a surprising event or something she hasn’t noticed: facing a surprise attack, failing an Awareness roll to notice a trap, a thief sneaking past her bedchamber while she’s asleep, etc. It can be used against ambushes, though this doesn’t let the stylist use any other Charms or effects to enhance the roll. She rolls (Intelligence + Lore) against an enemy’s roll or a peril’s difficulty, adding a free full Excellency. Against attacks, this counts as a clash. If successful, she foresees — or rather, remembers — this eventuality in time to defend against it, as though she hadn’t been caught unaware. This Charm can also be used against threats that are more narrative in nature than an attack or trap, or threats that would disadvantage the stylist even if she succeeds on her roll or doesn’t get a chance to roll. In such cases, the stylist rolls as above, opposing an appropriate (Attribute + Ability) roll by the relevant character — or the character with the highest such pool, if there are multiple characters. Success lets her player reveal a preparation she’s taken, like waking everyone in her camp before a midnight raid by bandits or taking antivenin in anticipation of being poisoned. The preparation must be something she could have feasibly done in the last few minutes with the materials available to her.",
+          "formsOrAlternates": []
+        },
+        {
+          "id": "striking-through-eternity",
+          "name": "Striking Through Eternity",
+          "group": "Emerald Gyre of Aeons",
+          "cost": "15m, 1wp",
+          "type": "Simple",
+          "keywords": [
+            "Uniform"
+          ],
+          "duration": "Instant",
+          "mins": {
+            "trait": 2,
+            "essence": 3
+          },
+          "aspect": null,
+          "prerequisites": [
+            "Futures Best Avoided"
+          ],
+          "page": "Sid 339",
+          "description": "The stylist’s blow echoes through the future, striking at multiple points along her enemy’s progression through time. The stylist makes a withering or decisive attack against an enemy. If it hits, the attack is repeated at the end of the round as a surprise attack, inflicting a −2 Defense penalty. It benefits from all magic used to enhance the original attack, but the stylist can’t use additional effects to benefit it. Decisive attacks have the same base damage as the initial attack and don’t reset the stylist’s Initiative. She doesn’t need to still be within range of the enemy when the attack recurs.\nReset: Once per scene unless reset by landing a decisive attack at 12+ Initiative against a crashed enemy.",
           "formsOrAlternates": []
         },
         {
@@ -650,7 +658,7 @@
           ],
           "duration": "One scene",
           "mins": {
-            "trait": 5,
+            "trait": 4,
             "essence": 4
           },
           "aspect": null,
@@ -658,8 +666,8 @@
             "Striking Through Eternity",
             "The Perpetual Moment"
           ],
-          "page": "",
-          "description": "",
+          "page": "Sid 339",
+          "description": "The stylist circle walks in a pattern that seems to defy geometry, trailing echoes of her past and future selves as she traces out the shape that Jehu Khoor witnessed in the depths of time. The stylist gains the following benefits:\n• She ma y pay one Willpower to flurry two Simple Martial Arts Charms, or Charms that are compatible with martial arts attacks. If she flurries two Simple Charms that both let her make attacks, she can combine their effects in a single attack as long as they aren’t incompatible in any THE SCRIPTURE OF ETERNITYTHE SCRIPTURE OF ETERNITY One day, there’ll be a maiden... One day, there’ll be a maiden... Who’ll slip free of Time’s clutches Who’ll slip free of Time’s clutches and stand outside eternity.and stand outside eternity. But try as she might, But try as she might, she won’t be able to escapeshe won’t be able to escape her memories her memories or her hopes for the future.or her hopes for the future. Perceiving the nature of her prison,Perceiving the nature of her prison, She’ll see how many times she’s escapedShe’ll see how many times she’s escaped and how many times she failed.and how many times she failed. “Do you understand now?” asked Time, “Do you understand now?” asked Time, “There is no end and no beginning.” “There is no end and no beginning.” way. (This doesn’t apply to Charms that let her make multiple attacks or area-of-effect attacks).\n• She ignor es all penalties from flurries that include at least one Lore or Martial Arts action.\n• H er attacks add dice equal to her target’s onslaught penalty. If this exceeds her dice limit, the excess is added as dice of decisive or postsoak withering damage.\n• H er enemies’ onslaught penalties apply on movement actions opposed by her.\nSpecial activation rules: When the stylist increases an enemy’s onslaught penalty to −4 or higher, she may reflexively enter this Form.",
           "formsOrAlternates": []
         },
         {
@@ -674,15 +682,15 @@
           ],
           "duration": "Instant",
           "mins": {
-            "trait": 5,
+            "trait": 4,
             "essence": 4
           },
           "aspect": null,
           "prerequisites": [
             "Emerald Gyre of Aeons Form"
           ],
-          "page": "",
-          "description": "",
+          "page": "Sid 340",
+          "description": "The force of countless blows strike not as they land, but all at once, sending enemies spiraling away from the stylist as they impact. The stylist makes a withering or decisive attack. If she crashes her target or deals 3+ decisive damage, the impact of the blow is held in abeyance, as is that of subsequent attacks against him by any character. (The attacks still deal damage normally). At the end of the round, the enemy experiences each impact simultaneously, sending him one range band away from the stylist’s position when she used this Charm, plus an additional range band for each other attack that’s hit him since then, maximum long range. If the enemy collides with an object or surface, he suffers damage as per a fall of the same range ( Exalted, p. 232) — or, if only sent back to close range, suffers (Strength) dice of decisive damage, ignoring Hardness. This is normally bashing, although some objects may inflict lethal damage. The total damage successes also count as a feat of demolition to destroy the impacted object or surface, adding +1 to the stylist’s effective Strength to determine what feats she can accomplish for each range band the enemy was flung back. Alternatively, this Charm can be used purely for a feat of demolition, rolling (Strength + [Athletics or Martial Arts]) with a free full Excellency, adding +5 to her effective Strength to determine what feats she can accomplish. She can attempt feats of strength that would normally be impossible for her size and leverage, letting her target objects or portions of structures extending one range band beyond what she could normally accomplish. With Essence 5, this increases by one range band per five extra successes.\nEnlightenment: This can knock an enemy out to (Essence) range bands. Collision damage can’t exceed that for a long-range fall.",
           "formsOrAlternates": []
         },
         {
@@ -704,8 +712,8 @@
           "prerequisites": [
             "Emerald Gyre of Aeons Form"
           ],
-          "page": "",
-          "description": "",
+          "page": "Sid 340",
+          "description": "The stylist intertwines her enemy’s failures in the present with the mistakes to be made in his future. The stylist can use this Charm after someone she can perceive fails a roll, making a special (Intelligence + Lore) counterattack opposed by his (Wits + [Integrity or Resistance]). If successful, he must repeat that action on his next turn (or repeat it immediately, outside of combat). He must target the same character, use the same Charms, and so on — for instance, if he fails an attempt to seduce a merchant, he repeats the exact same words. He can still flurry the action normally. If changed circumstances make it impossible to repeat the action precisely, the enemy must repeat as much as possible. If the target of a failed attack has moved out of range, he may repeat the attack against a different enemy. If he can’t retry a social action because it needs to be reset, he might make other supporting influence rolls against the same target or take steps to reset the action. If the enemy no longer has enough motes to pay the cost of all Charms used on the first action, he must use as many as possible on the second.\nReset: This Charm can’t be used against the same character more than once per scene.",
           "formsOrAlternates": []
         },
         {
@@ -728,8 +736,8 @@
           "prerequisites": [
             "Doomed to Repeat"
           ],
-          "page": "",
-          "description": "",
+          "page": "Sid 340",
+          "description": "Revealing the endless coils of eternity, the stylist imprisons her foe in an endless succession of a single day. The stylist makes a gambit to impart a lesson unto an enemy, represented by an Intimacy of her choice. Its difficulty is her target’s (Essence + base Resolve), but it’s reduced by his onslaught penalty at the time she attacks. If successful, her enemy bears witness to the shape of eternity: in the time it takes him to blink, he relives the past day up until the moment of being struck, at which point he returns to the beginning of the day. If the enemy chooses to internalize the stylist’s lesson as a Defining Intimacy, he emerges from this unscathed. If he rejects it, the endless succession ends only when his will is broken, causing him to lose all Willpower and fall to Initiative 0. The stylist gains all Initiative he gains this way. Afterward, his memories of the repeated day fade, preventing him from recalling specific details about it. Alternatively, this Charm can be used to train a student, letting him incur experience debt (p. XX) to learn a single Charm or spell whose prerequisites he meets or up to (stylist’s Essence) dots of social or Mental Attributes, Abilities, or specialties. This can’t confer Charms, spells, or specialties the stylist doesn’t know or raise his traits above the stylist’s own. She can teach Charms she’s chosen for Histories Yet Unwritten without needing to use it.\nEnlightenment: When using this Charm for training, the stylist’s student can learn Charms, spells, and specialties that she doesn’t know and raise his trait minimums above hers. In order to learn a spell, he must have been able to feasibly access a teacher or record of it within the repeated span of time.",
           "formsOrAlternates": []
         },
         {
@@ -750,8 +758,8 @@
           "prerequisites": [
             "Lotus Labyrinth Durance"
           ],
-          "page": "",
-          "description": "",
+          "page": "Sid 341",
+          "description": "Contemplating who she is and who she may become, the stylist takes on the power and the pain of her future. Upon learning this Charm, the stylist’s player chooses five Martial Arts Charms or other Charms compatible with Martial Arts attacks or parries, like Versatile Charms. She must meet their prerequisites but can use the Charms she picks to meet the prerequisites for others chosen with this Charm. Using this Charm causes the stylist to experience a flood of memories and emotions from a possible future self, gaining access to up to (Essence) of these Charms for five motes each. However, this communion with her future self changes who she is in the present — she must change one of her Major or Defining Intimacies in a way that reflects a profound change that might happen in her future. For instance, she might change a Tie of love to a Circlemate to one of heartbreak. The stylist can go into experience debt (p. XX) to learn a Charm she’s chosen for Histories Yet Unwritten. The training time necessary is divided by her (Essence + Lore). If she learns one of the chosen — either by going into debt or paying experience normally — she chooses another Charm to replace it.\nEnlightenment: The stylist may choose her Exalt type’s native Charms for Histories Yet Unwritten, even if they aren’t compatible with Martial Arts. Once per story, she can use this Charm during downtime to access a qualifying Charm that she hasn’t chosen for it.",
           "formsOrAlternates": []
         },
         {
@@ -772,10 +780,11 @@
           },
           "aspect": null,
           "prerequisites": [
-            "Lotus Labyrinth Durance"
+            "Battered by Eternity’s Tides",
+            "Doomed to Repeat"
           ],
-          "page": "",
-          "description": "",
+          "page": "Sid 341",
+          "description": "Sighting along the flow of time, the stylist severs a course of events from its cause. The stylist can use this Charm after an enemy succeeds on an action, rolling (Intelligence + Lore) against his roll’s successes. If the action was unrolled, he rolls an appropriate (Attribute + Ability) pool. If the stylist succeeds, the consequences of that action are negated: an attack deals no damage, movement is reversed, a drawn weapon returns to its sheath, an influence roll has no effect, etc. The enemy isn’t refunded any costs he paid as part of that effect. This can’t be used against actions that affect no one but the enemy, like an Awareness roll to notice something, an introduce fact roll, or using a Simple Charm that confers a benefit on him without affecting others. Alternatively, the stylist can use this Charm to undo a similar occurrence that wasn’t caused by a character: a field catching flame, a building collapsing, Wyld mutation, etc. She rolls against the difficulty of an environmental hazard or similar effect, or the difficulty it would have taken to stop the event from occurring if there isn’t one associated with it, maximum 10. If the stylist uses Futures Best Avoided against an ambush, she can use this Charm to defend if the attack hits.\nEnlightenment: This Charm can be used to undo actions with no external effect.\nReset: Once per scene.",
           "formsOrAlternates": []
         },
         {
@@ -799,18 +808,19 @@
             "Histories Yet Unwritten",
             "The Unwinding Gyre"
           ],
-          "page": "",
-          "description": "",
+          "page": "Sid 342",
+          "description": "Walking the coiling path of time, the stylist puts the distance of seconds between herself and her foes. If the stylist is hit by an attack or suffers from another harmful power, its effect doesn’t take place immediately — instead, it’s delayed until the end of the round. This includes Psyche effects but not other social influence. She doesn’t suffer any effects used by characters she crashes or incapacitates before the end of the round. If the stylist crashes or incapacitates the enemy who used one of the delayed effects, that effect is negated entirely.\nEnlightenment: The stylist can negate a delayed effect by landing an attack that deals 5+ withering damage or 3+ decisive damage to the enemy who used it.\nReset: Once per scene, unless reset by negating a delayed effect used by an enemy whose strength is comparable to or greater than the stylist’s.",
           "formsOrAlternates": []
         },
         {
           "id": "the-moment-that-is-murder",
           "name": "The Moment That Is Murder",
           "group": "Emerald Gyre of Aeons",
-          "cost": "30m, 10i, 1wp",
+          "cost": "25m, 1wp",
           "type": "Simple",
           "keywords": [
-            "Decisive-only"
+            "Decisive-only",
+            "Enlightenment"
           ],
           "duration": "Instant",
           "mins": {
@@ -819,20 +829,22 @@
           },
           "aspect": null,
           "prerequisites": [
-            "Battered by Eternity’s Tides",
             "Today Is Tomorrow"
           ],
-          "page": "",
-          "description": "",
+          "page": "Sid 342",
+          "description": "Moving with a speed beyond that of time itself, the stylist enacts this style’s ultimate killing art, a technique that Jehu Khoor forbade his disciples to use. The stylist makes a single decisive attack against any number of enemies she can perceive within medium range, blurring between them all in a split second, ending her movement anywhere within medium range of her starting point. This has a base damage of (Initiative/2, rounded up) against each enemy. Each enemy also suffers additional dice of damage equal to their onslaught penalty, including the penalty inflicted by this attack. Against battle groups, this attack inflicts an onslaught penalty equal to their Size and rolls the stylist’s full Initiative. Trivial characters are hit automatically and slain instantly. This uses the stylist’s movement action for the round. Against enemies whose onslaught penalty equals or exceeds their Essence, this attack is unblockable and undodgeable. If it exceeds their Essence by three or more, the attack is an ambush. In Emerald Gyre of Aeons Form, this Charm’s range extends to long.\nEnlightenment: When the stylist wins Join Battle, she can use The Moment That Is Murder reflexively. This counts as her attack and movement action for the round.\nReset: Once per scene, unless reset by gaining 20+ Initiative in a single tick.",
           "formsOrAlternates": []
         }
       ]
     },
     "Obsidian Shards of Infinity": {
       "weapons": "",
-      "armor": "",
-      "complementaryAbilities": [],
+      "armor": "This style is incompatible with armor.",
+      "complementaryAbilities": [
+        "Stealth"
+      ],
       "isHomebrew": false,
+      "description": "One morning, as the philosopher-assassin Ei Zou trimmed his whiskers while waiting for his tea to steep, he saw himself in his mirror and was enlightened. He had no words with which to express his understanding of the infinite; rather, his teaching was shaped like a knife. This is Obsidian Shards of Infinity style. It is a contemplation of the interplay of choice and possibility, of reality and its reflections. It is thus a killer’s art, for every decision murders countless futures. The only way to learn this style is to face one of its practitioners; no student or victim of Ei Zou has ever surpassed him in that. Students cultivate insight, imagination, and Essence by contemplating koans, navigating mirror-filled labyrinths, and undergoing prolonged sensory deprivation. They must be ever vigilant, for their teacher might attack at any time. Some Sidereals follow Ei Zou’s practice of ambushing those in whom he saw potential, conferring enlightenment with a knife’s edge. damage. Armor: This style is incompatible with armor. Complementary Abilities: Stealth is a significant part of this style, befitting its creator. Nature: Still.",
       "charms": [
         {
           "id": "ripple-in-the-silvered-glass",
@@ -846,13 +858,36 @@
           ],
           "duration": "Instant",
           "mins": {
-            "trait": 3,
+            "trait": 1,
             "essence": 3
           },
           "aspect": null,
           "prerequisites": [],
-          "page": "",
-          "description": "",
+          "page": "Sid 343",
+          "description": "Perception is inextricable from reality; space and time are illusions obscuring the truth. The stylist can use this Charm on her turn to reveal that a character within medium range of her has actually been somewhere within short range of his apparent location all along. Any appearances to the contrary were but a trick of perspective. This can move characters into environmental hazards and other disadvantageous terrain, but it must leave them with a place to stand — the stylist can’t move them off a cliff, for instance. THE FIRST KOAN THE FIRST KOAN Ei Zou asked his shadow, “What is the shape of Ei Zou asked his shadow, “What is the shape of reality?” reality?” His shadow said, “I’m hungry. Why don’t you stop His shadow said, “I’m hungry. Why don’t you stop asking questions and find me something to eat?” asking questions and find me something to eat?” Ei Zou was struck by a realization.Ei Zou was struck by a realization. In battle, the Obsidian Shards stylist breathes with a steady rhythm, is constantly aware of all possible angles of attack, and makes no unnecessary movement. Every mirror is a weapon to them; thus, they keep their blades well-polished and choose the sites of their ambushes wisely. Obsidian Shards of Infinity Weapons: This style emphasizes knifehand strikes, often delivered two handed; rapid successions of kicks; and joint locks. It’s compatible with khatars, sai, and knives, which are traditionally dual wielded. Unarmed attacks enhanced with this style’s Charms can be stunted to deal lethal Against an unwilling character, the stylist must make a difficulty 3 gambit with (Perception + Martial Arts) opposed by her target’s (Manipulation + Integrity) roll to use this effect. This doesn’t count as her attack for the round. If the stylist can see a target in a reflective surface, she can use this Charm on him as long as he’s within (Essence) range bands.\nEnlightenment: Upon winning Join Battle, the stylist can use this Charm any number of times, waiving the Willpower cost of uses past the first. She doesn’t need to make gambits against unwilling targets unless she moves them into an environmental hazard or similar peril.\nReset: Once per turn.",
+          "formsOrAlternates": []
+        },
+        {
+          "id": "vanished-within-the-glass",
+          "name": "Vanished Within the Glass",
+          "group": "Obsidian Shards of Infinity",
+          "cost": "5m, 1wp",
+          "type": "Simple",
+          "keywords": [
+            "Decisive-only",
+            "Enlightenment"
+          ],
+          "duration": "Until the grapple is released",
+          "mins": {
+            "trait": 2,
+            "essence": 3
+          },
+          "aspect": null,
+          "prerequisites": [
+            "Ripple in the Silvered Glass"
+          ],
+          "page": "Sid 344",
+          "description": "There are no boundaries save those created by perception. The stylist makes a grapple gambit against an enemy within close range of a reflective surface that’s at least as large as he is. Charms that increase the distance the stylist can throw a grappled enemy increase the range from which she can trap him in a reflective surface. If successful, she traps him within that surface for the grapple’s duration. While trapped, he can perceive the outside world and speak with characters in it, but he has no physical presence. The stylist is capable of attacking him by striking the mirror. The stylist can’t take the usual special grapple actions, but she doesn’t suffer any of the usual penalties for grappling. She doesn’t lose rounds of control when she’s attacked or damaged. Each turn, the trapped enemy can attempt to escape the mirror, making a difficulty (stylist’s Essence) roll using (Mental Attribute + Occult) to find a way out or (Strength + Athletics) to make one. Success removes one round of grapple control, or two rounds with 3+ extra successes. He can also be freed by using a feat of demolition to destroy the mirror, but the difficulty to do so is increased by (Essence), even if it normally wouldn’t require a roll. Breaking the mirror from the outside causes him to suffer five dice of decisive lethal damage, ignoring Hardness — which the stylist and her allies are free to take advantage of.\nEnlightenment: Once per scene, the stylist can waive this Charm’s Willpower cost when trapping an enemy in a mirror that’s larger than he is.",
           "formsOrAlternates": []
         },
         {
@@ -869,15 +904,15 @@
           ],
           "duration": "Instant",
           "mins": {
-            "trait": 4,
+            "trait": 3,
             "essence": 3
           },
           "aspect": null,
           "prerequisites": [
             "Ripple in the Silvered Glass"
           ],
-          "page": "",
-          "description": "",
+          "page": "Sid 344",
+          "description": "Consider: There are many kinds of nothingness. After a decisive attack roll against her, but before the damage roll, the stylist can use this Charm to roll (Initiative + current temporary Willpower), negating levels of damage equal to her successes. Uncountable damage is negated without needing a roll. If the attack deals no damage, the stylist shatters into black glass as reality recognizes a new possibility for her location. She reappears somewhere within short range and may reflexively roll Stealth to establish concealment. This counts as defending against the attack. The reflective shards of glass are a one-time environmental hazard with difficulty (Perception) and damage (Essence, maximum 5) against all characters — friend or foe — within close range of the stylist’s original apparent location.\nEnlightenment: This Charm’s Willpower cost is waived against enemies who are currently suffering Derangements, Psyche effects, or visibility-based penalties.\nReset: Once per scene, unless reset by successfully establishing concealment against all enemies and then making a surprise attack that crashes or deals 3+ decisive damage to a nontrivial enemy.",
           "formsOrAlternates": []
         },
         {
@@ -892,37 +927,15 @@
           ],
           "duration": "Instant",
           "mins": {
-            "trait": 5,
+            "trait": 3,
             "essence": 3
           },
           "aspect": null,
           "prerequisites": [
             "A Likeness of Absence"
           ],
-          "page": "",
-          "description": "",
-          "formsOrAlternates": []
-        },
-        {
-          "id": "vanished-within-the-glass",
-          "name": "Vanished Within the Glass",
-          "group": "Obsidian Shards of Infinity",
-          "cost": "5m, 1wp",
-          "type": "Simple",
-          "keywords": [
-            "Decisive-only"
-          ],
-          "duration": "Until the grapple is released",
-          "mins": {
-            "trait": 4,
-            "essence": 3
-          },
-          "aspect": null,
-          "prerequisites": [
-            "Ripple in the Silvered Glass"
-          ],
-          "page": "",
-          "description": "",
+          "page": "Sid 344",
+          "description": "Every choice creates the future that follows it — but sometimes, all choices lead to the same inevitable outcome. The stylist seems to multiply into countless reflections that strike from every possible angle, making (Perception + 1) undodgeable decisive attacks against a single enemy. The stylist divides her Initiative evenly among the attacks, rounded up to determine their total damage, and ignores Hardness. If she has any bonus dots of Perception from this style’s Charms, she adds that many dice of damage on each attack. These attacks ignore Defense bonuses both from the full defense action and from cover. They can even bypass full cover if there’s any possible angle from which an enemy could be attacked, though he receives +3 non-Charm Defense against it. The defend other action and similar effects can’t protect characters from this attack unless they could protect against unblockable and undodgeable attacks. Once all attacks are complete, the stylist appears anywhere she chooses within close range of her target. This doesn’t count as her movement action for the round. Her reflections shatter into black glass, a onetime environmental hazard with difficulty (Perception) and damage (Essence, maximum 5) against all characters— friend or foe — within close range of her victim, except the stylist.\nEnlightenment: The stylist can direct her attacks against multiple foes instead of making them all against one enemy.",
           "formsOrAlternates": []
         },
         {
@@ -939,7 +952,7 @@
           ],
           "duration": "One scene",
           "mins": {
-            "trait": 5,
+            "trait": 4,
             "essence": 4
           },
           "aspect": null,
@@ -947,8 +960,32 @@
             "Black Shards Fall Like Ice",
             "Vanished Within the Glass"
           ],
-          "page": "",
-          "description": "",
+          "page": "Sid 345",
+          "description": "Look upon the infinite, and grasp enlightenment like a knife. The stylist gains the following benefits:\n• Once per r ound, she can clash an attack against her with a decisive attack. If she was in concealment, she can reflexively roll Stealth to reestablish it. She can’t clash unexpected attacks.\n• H er appearance is indistinct and amorphous, more reflection than flesh, inflicting a –3 penalty on attacks against her. This counts as a darkness-based penalty. THE SECOND KOANTHE SECOND KOAN One day, Ei Zou told his shadow, “I’m sick of you One day, Ei Zou told his shadow, “I’m sick of you watching me. I’m going to kill you.” watching me. I’m going to kill you.” His shadow asked, “How can you kill me when His shadow asked, “How can you kill me when you don’t even know how much I weigh?”you don’t even know how much I weigh?” Ei Zou agreed and went to find scales.Ei Zou agreed and went to find scales.\n• She can attack enemies within medium range by striking a surface in which they’re reflected. If there’s a reflective surface within close range of the enemy, she can instead attack him through any reflective surface within medium range. These become surprise attacks, inflicting −2 Defense.\n• H er eyes become black and glassy, granting a bonus dot of Perception, which can raise it above 5. Unlike with most bonus dots, this is counted by any Obsidian Shards Charms that use her Perception. She ignores penalties from darkness or excessive light and can’t be blinded by magic. Special Activation Rules: When the stylist establishes concealment against all enemies, she may reflexively enter this Form.",
+          "formsOrAlternates": []
+        },
+        {
+          "id": "glimpse-of-infinity",
+          "name": "Glimpse of Infinity",
+          "group": "Obsidian Shards of Infinity",
+          "cost": "15m, 1wp",
+          "type": "Simple",
+          "keywords": [
+            "Decisive-only",
+            "Enlightenment",
+            "Psyche"
+          ],
+          "duration": "Instant",
+          "mins": {
+            "trait": 4,
+            "essence": 4
+          },
+          "aspect": null,
+          "prerequisites": [
+            "Obsidian Shards of Infinity Form"
+          ],
+          "page": "Sid 345",
+          "description": "Those who cling to their selfhood blind themselves to infinity. The stylist strikes her target’s own perception of himself, a decisive attack against the higher of his Defense or Resolve. Appropriate Intimacies can bolster his Resolve against this. It ignores Hardness and does not deal damage; instead, each success on the damage roll causes the enemy to lose one Willpower. The stylist resets to base Initiative as usual. If the stylist’s damage roll successes beat her target’s Resolve or if he’s depleted of all temporary Willpower, his mind is flooded with visions of other lives he might have lived until he can no longer tell which life is real:\n• H e gains a Defining Principle of “I’m not sure who I am.” It supports all Psyche effects used against him. It can’t be weakened or altered by any means, except as below.\n• H e suffers a −3 penalty on mental rolls, social rolls that involve his identity or history, and Willpower rolls against Derangement.\n• Whene ver his memory of his past becomes relevant — meeting an old friend, recounting a story his mother told him, trying to remember who his spouse is — he must roll (Wits + Integrity) at difficulty (stylist’s Perception + 3). On a failed roll, he instead remembers the details of a possible life, determined by the Storyteller. Some characters are especially susceptible to this: Getimians, whose true lives never happened; people suffering Derangements, Psyche effects, or other magic that impedes their ability to tell what’s real; and the Fair Folk, whose identities are supremely mutable. Such characters halve their base Resolve, rounded down, against both against the attack roll and to determine if they suffer the Psyche effect. When a victim succeeds on a roll to remember his true past, learns something important about himself that he’d forgotten, or has some experience that affirms his true identity, he may pay three Willpower to weaken the instilled Principle by one step. Once this Principle has been fully eroded, the Psyche effect ends. He gradually regains any forgotten memories over the next few months, though he won’t forget memories of his other lives.\nEnlightenment: If the stylist is within close range of a reflective surface showing her target, she can use this Charm by striking at him, making the attack unblockable and undodgeable.",
           "formsOrAlternates": []
         },
         {
@@ -957,7 +994,9 @@
           "group": "Obsidian Shards of Infinity",
           "cost": "15m, 1wp",
           "type": "Simple",
-          "keywords": [],
+          "keywords": [
+            "Enlightenment"
+          ],
           "duration": "One scene",
           "mins": {
             "trait": 5,
@@ -967,31 +1006,8 @@
           "prerequisites": [
             "Glimpse of Infinity"
           ],
-          "page": "",
-          "description": "",
-          "formsOrAlternates": []
-        },
-        {
-          "id": "draw-forth-every-shard",
-          "name": "Draw Forth Every Shard",
-          "group": "Obsidian Shards of Infinity",
-          "cost": "- (+5m)",
-          "type": "Permanent",
-          "keywords": [
-            "Dual",
-            "Perilous"
-          ],
-          "duration": "Permanent",
-          "mins": {
-            "trait": 5,
-            "essence": 5
-          },
-          "aspect": null,
-          "prerequisites": [
-            "Shattered Self Duality"
-          ],
-          "page": "",
-          "description": "",
+          "page": "Sid 346",
+          "description": "Nothing exists in itself; reality is defined by its reflection. The stylist manifests her reflection within close range of herself. Its appearance is almost identical to hers, save for subtle evidence of it having lived a different life, such as a missing tattoo, a scar, or a lack of laugh lines. If there’s a reflective surface that’s at least as large as the stylist is within long range, she may have her reflection emerge from it instead. This has the following effects:\n• She and the r eflection are treated as a single character, sharing all traits except for their health track. The reflection has (Essence + 3) −0 levels.\n• H er player can take actions through either her or her reflection (or both, with a flurry), subject to the usual rules on how many actions she can take in a turn.\n• I f she flurries one of her actions with one of her reflection’s actions, she ignores flurry penalties and can combine two of the same action, except for attacks. She likewise doesn’t gain this benefit on Shape Sorcery rolls if another effect lets her flurry them.\n• I f she takes a reflexive move action, both she and her reflection can move.\n• She w aives Black Shards Fall Like Ice’s Willpower cost.\n• N either she nor her reflection appear in mirrors. If the stylist’s reflection is incapacitated, it shatters into black glass, reappearing after a day. Until then, the stylist can’t use this Charm.\nEnlightenment: The stylist can transfer any decisive damage her reflection takes to her own health track, or vice versa.\nSpecial activation rules: The stylist can use this Charm reflexively when she uses this style’s Form.",
           "formsOrAlternates": []
         },
         {
@@ -1007,14 +1023,60 @@
           "duration": "One scene",
           "mins": {
             "trait": 5,
+            "essence": 4
+          },
+          "aspect": null,
+          "prerequisites": [
+            "Shattered Self Duality"
+          ],
+          "page": "Sid 346",
+          "description": "Not all possibilities can coexist. Choose carefully which ones you let survive. The stylist rolls a (Perception + Martial Arts) gambit against an enemy within short range of a reflective surface that’s at least as large as he is. The gambit’s difficulty is the higher of her target’s Essence or base Resolve. If successful, she draws her enemy’s reflection forth from the mirror to fight him. Its appearance mirrors the target’s but has some subtle difference. The reflection’s traits are identical to the target’s (including how many motes, Initiative, Willpower, undamaged health levels, etc. it has). It has copies of all artifacts and other equipment the target possesses. It has a Defining Tie of hatred toward him, a Defining Tie of loyalty toward the stylist, and no other Intimacies. Its sole goal in combat is to kill the target — while it will act in self-preservation, it won’t attack other enemies, help the stylist or her allies, or the like. Once the scene ends, the reflection and its equipment shatter into reflective black glass. Equipment taken from it likewise shatters into glass unless retrieved by the next round’s end. The target doesn’t appear in mirrors until then. If the reflection is incapacitated, the target doesn’t regain it until the story ends. Mortals never regain them.\nEnlightenment: This Charm’s duration becomes indefinite. The stylist must pay one Willpower each subsequent day to maintain it. It counts as a sorcerous curse for magic capable of breaking them.\nReset: Once per scene.",
+          "formsOrAlternates": []
+        },
+        {
+          "id": "draw-forth-every-shard",
+          "name": "Draw Forth Every Shard",
+          "group": "Obsidian Shards of Infinity",
+          "cost": "—(+5m)",
+          "type": "Permanent",
+          "keywords": [
+            "Dual",
+            "Perilous"
+          ],
+          "duration": "Permanent",
+          "mins": {
+            "trait": 5,
             "essence": 5
           },
           "aspect": null,
           "prerequisites": [
             "Shattered Self Duality"
           ],
-          "page": "",
-          "description": "",
+          "page": "Sid 347",
+          "description": "Shatter what is and reveal all that could be. The stylist may pay a five-mote surcharge when she uses Shattered Self Duality to manifest countless reflections, forming a battle group of one. She gains the following benefits:\n• She gains Size (Essence/2 , round up) and Magnitude (10 + Size). She doesn’t have Drill or Might and can still use Charms.\n• She adds (Size) dice on attack r olls and withering damage rolls.\n• She adds +(Size) soak.\n• She can mak e both withering and decisive area attacks and engage gambits ( Exalted, pp. 208-209). On withering attacks, only the highest damage roll awards Initiative. On decisive attacks, she divides her Initiative evenly among all hit enemies (rounding up) to determine the damage rolled against them. Area attacks are incompatible with Simple Charms.\n• She has (10 + Size) M agnitude. This is separate from her health track, representing the destruction of her reflections. Each time she loses a dot of Size, she makes a (Wits + Martial Arts) roll at a difficulty equal to the rout check a normal battle group would face (Exalted, p. 209). On a failed roll, this Charm ends, and she suffers a level of unpreventable lethal damage.\n• She can’ t benefit from command actions or Charms that specifically enhance battle groups. The stylist still waives Black Shards Fall Like Ice’s Willpower cost and doesn’t appear in mirrors, but she doesn’t gain any other benefits of Shattered Self Duality’s base effect. This Charm isn’t compatible with other effects that grant battle group traits.\nReset: Once per scene.",
+          "formsOrAlternates": []
+        },
+        {
+          "id": "echoes-of-infinity",
+          "name": "Echoes of Infinity",
+          "group": "Obsidian Shards of Infinity",
+          "cost": "—(+5m, 1wp)",
+          "type": "Permanent",
+          "keywords": [
+            "Mute"
+          ],
+          "duration": "Permanent",
+          "mins": {
+            "trait": 5,
+            "essence": 5
+          },
+          "aspect": null,
+          "prerequisites": [
+            "Draw Forth Every Shard",
+            "Splintered Ego Nemesis"
+          ],
+          "page": "Sid 347",
+          "description": "Embody all possibilities, commit to none. The stylist may pay a five-mote, one-Willpower surcharge when she uses this style’s Form to gain the following benefits:\n• She gains a second bonus dot of P erception.\n• When attacking enemies thr ough their reflection, she can strike out to extreme range, up to (Essence) range bands away.\n• The F orm and this style’s other Charms are Mute.\n• When she uses the Form to clash an attack, she may reflexively use Glimpse of Infinity, Splintered Ego Nemesis, or Vanished Within the Glass instead of making a normal attack, waiving their Willpower cost.",
           "formsOrAlternates": []
         },
         {
@@ -1035,17 +1097,22 @@
           "prerequisites": [
             "Echoes of Infinity"
           ],
-          "page": "",
-          "description": "",
+          "page": "Sid 348",
+          "description": "Reality is a lie. Perception is a lie. The only truth is that which you choose. The stylist rolls her Initiative at a difficulty equal to the highest number of undamaged health levels possessed by any enemy. If she succeeds, combat ends as the crossroads of possibility unfold before her. When used by a player character, the Storyteller and each other player can propose a plausible outcome for the battle that relates to one of the stylist’s Intimacies, or another character’s Intimacy that’s directly relevant to the battle. When used by a Storyteller character, each of the players proposes an outcome, which doesn’t need to be based on the stylist’s Intimacies, and the Storyteller chooses one of them. Each proposed outcome must carry some meaningful consequence or cost the stylist must accept, rather than giving an unconditional victory — except for the Storyteller, who can offer a player character an unconditional victory. Conversely, proposals in which the stylist is defeated or is unable to accomplish his goals must bring some benefit or reward commensurate to that setback. Either way, the outcome should leave the stylist in an advantageous position compared to her foes. Example outcomes include:\n• J ust as the stylist seems to be on the brink of defeat, the tide is turned by the arrival of her beloved son and his reinforcements — but he’ll suffer a grievous, life-threatening injury.\n• The fight ends in a dr aw as an even greater danger appears. The stylist and her enemies join forces against it, in accordance with her Principle of “The enemy of my enemy is my friend.”\n• As she pursues her foe through his fortress-manse, the stylist comes across her trusted Circlemate, whom she came to rescue — but in the time it takes to free them, her foe will escape. A nontrivial character’s player can veto him being incapacitated, killed, or harmed in a way that has long-lasting personal consequences, like suffering a crippling injury. Likewise, courses of action opposed to a Major or Defining Intimacy can be vetoed. Once everyone who wants to make a proposal has, the stylist’s player chooses one and briefly narrates how it unfolds — or can have the player who proposed it narrate it. This experience is indescribable for those present in the scene. As the stylist contemplates the possibilities that lie before her, they all seem to exist simultaneously. Witness’ understanding of reality begins to crack under the strain until the stylist finally makes her choice, and they shatter. Enemies with Resolve lower than the successes on the stylist’s Initiative roll suffer the effects of Glimpse of Infinity. If the stylist doesn’t choose any of the options above, combat resumes, but her moment of indecision causes her to suffer from Glimpse of Infinity along with the affected enemies.\nReset: Once per story. This Charm can’t be reset by the Dawn Caste anima or similar effects.",
           "formsOrAlternates": []
         }
       ]
     },
     "Prismatic Arrangement of Creation": {
-      "weapons": "",
-      "armor": "",
-      "complementaryAbilities": [],
+      "weapons": "This style’s unarmed strikes are primarily pushing blows that disrupt enemies’ balance and footing, along with offensive elbow and shoulder strikes. It’s incompatible with weaponry.",
+      "armor": "This style is incompatible with armor.",
+      "complementaryAbilities": [
+        "Lore",
+        "Occult",
+        "Performance"
+      ],
       "isHomebrew": false,
+      "description": "Essence is immanent in all things, even the least grain of sand. It is both primal substrate of reality and the grand cosmology of worlds raised upon it. The flow of Essence is the dance of all things. Prismatic Arrangement of Creation style is a meditation on the world’s Essence. Drawing from the primal force that gave rise to all things, it’s considered the most foundational Sidereal Martial Art and is among the most commonly practiced within the Bureau of Destiny. THE THIRD KOANTHE THIRD KOAN A lifetime later, as Ei Zou lay on his deathbed, A lifetime later, as Ei Zou lay on his deathbed, his shadow rose up, leering. “Do you concede?” his shadow rose up, leering. “Do you concede?” it asked. it asked. Ei Zou said, “I know you now,” and shattered his Ei Zou said, “I know you now,” and shattered his shadow with a single strike.shadow with a single strike. “Now you are gone forever,” he said, and he “Now you are gone forever,” he said, and he stepped into his shadow’s place.stepped into his shadow’s place. The style’s creator is thought to have trained under many martial artists among the Exalted and the spirits of the world, studying the nature of each master’s Essence to attain understanding of another facet of reality. Learning the style requires refining one’s control over Essence through breathing exercises, secluded meditation, and cyclically expending and respiring Essence. Students also seek out spirits, other Exalted, places of geomantic power, and other manifestations of Essence to expand their understanding of Essence beyond their own.",
       "charms": [
         {
           "id": "deadly-starmetal-offensive",
@@ -1054,17 +1121,17 @@
           "cost": "5m",
           "type": "Supplemental",
           "keywords": [
-            "Uniform"
+            "Dual"
           ],
           "duration": "Instant",
           "mins": {
-            "trait": 3,
+            "trait": 1,
             "essence": 3
           },
           "aspect": null,
           "prerequisites": [],
-          "page": "",
-          "description": "",
+          "page": "Sid 349",
+          "description": "The stylist’s fingernails sharpen, elongate, and harden, flashing with the rainbow sheen of starmetal to strike along an auspicious path. The stylist adds a free full Excellency on an attack roll. She can deal decisive damage with an unarmed attack.\nReset: Once per scene unless reset by using a Form Charm.",
           "formsOrAlternates": []
         },
         {
@@ -1079,13 +1146,13 @@
           ],
           "duration": "Instant",
           "mins": {
-            "trait": 3,
+            "trait": 1,
             "essence": 3
           },
           "aspect": null,
           "prerequisites": [],
-          "page": "",
-          "description": "",
+          "page": "Sid 349",
+          "description": "A halo of elemental power radiates from the stylist’s blow, her Essence embodying the rarefied substance of Creation. The stylist’s attack gains one of the following benefits: Black Jade (Water): Moving with the fluidity of black jade, the attack inflicts its onslaught penalty before the attack roll and ignores Defense bonuses from light and heavy cover and the full defense action. Blue Jade (Air): Striking with the swiftness and precision of blue jade, the stylist adds (Lore or Occult) dice on an attack roll. Its onslaught penalty is increased by one. Green Jade (Wood): Imbuing her attack with the vitality of green jade, the stylist heals a level of non-aggravated damage if she crashes or deals 3+ levels of decisive damage to an enemy. Red Jade (Fire): Channeling the destructive power of red jade, the stylist adds (Lore or Occult) to the raw damage and Overwhelming of a withering attack or adds up to (Essence) attack roll extra successes as decisive damage dice. White Jade (Earth): Embodying the stability of white jade, the stylist adds (Essence, maximum 5) to the Initiative awarded for crashing an enemy with a withering attack or adds half that value, rounded up, to her base Initiative after a decisive attack. The stylist can use this Charm multiple times to enhance the same attack with different effects.",
           "formsOrAlternates": []
         },
         {
@@ -1100,13 +1167,13 @@
           ],
           "duration": "Instant",
           "mins": {
-            "trait": 3,
+            "trait": 1,
             "essence": 3
           },
           "aspect": null,
           "prerequisites": [],
-          "page": "",
-          "description": "",
+          "page": "Sid 349",
+          "description": "Golden Essence limns the stylist’s skin, girding her with orichalcum’s invincibility. The stylist can use this Charm after an attack roll against her to gain (Essence + [Lore or Occult]) armored soak against a withering attack or (Essence + [Lore or Occult]) Hardness against a decisive attack. If the stylist doesn’t take damage, she channels the attack’s force inward, gaining motes equal to the damage roll’s 10s. She can’t gain more than (Essence ×2, maximum 10) motes per round this way.",
           "formsOrAlternates": []
         },
         {
@@ -1120,53 +1187,81 @@
           ],
           "duration": "Instant",
           "mins": {
-            "trait": 3,
+            "trait": 1,
             "essence": 3
           },
           "aspect": null,
           "prerequisites": [],
-          "page": "",
-          "description": "",
+          "page": "Sid 349",
+          "description": "The stylist’s movements emulate moonsilver’s fluid and mutable nature, rendering her location indeterminate until she strikes. The stylist makes a withering or decisive attack against an enemy within medium range, appearing within close range of him as she strikes. He rolls (Perception + Awareness) against her attack roll; if he fails, it becomes a surprise attack ( Exalted, p. 203). The stylist doesn’t move through the space she crosses, letting her bypass obstacles and hazards. This counts as her movement action.",
+          "formsOrAlternates": []
+        },
+        {
+          "id": "four-magical-materials-form",
+          "name": "Four Magical Materials Form",
+          "group": "Prismatic Arrangement of Creation",
+          "cost": "10m, 1wp",
+          "type": "Simple",
+          "keywords": [
+            "Enlightenment",
+            "Form"
+          ],
+          "duration": "One scene",
+          "mins": {
+            "trait": 4,
+            "essence": 4
+          },
+          "aspect": null,
+          "prerequisites": [
+            "Deadly Starmetal Offensive",
+            "Five Jade Fury",
+            "Flickering Moonsilver Approach",
+            "Orichalcum Sheathing Stance"
+          ],
+          "page": "Sid 350",
+          "description": "The martial artist’s stance, breathing, footwork, and Essence embody the magical materials, transforming her into a living artifact. The stylist gains the following benefits:\n• H er unarmed attacks gain artifact traits (Accuracy +5, Damage +10B/3).\n• She r educes the cost of this Charm’s prerequisites by two motes.\n• She’ s immune to crippling effects and ignores crippling penalties.\n• She can use Evocations she’s awakened from a jade, orichalcum, moonsilver, or starmetal artifact without needing that artifact, letting her use weapon Evocations through unarmed attacks. She can’t use Evocations whose effect requires the artifact.\nEnlightenment: The stylist becomes resonant with jade, moonsilver, orichalcum, and starmetal.\nSpecial activation rules: The stylist can reflexively enter this Form when she uses all four of its prerequisite Charms in a round.",
           "formsOrAlternates": []
         },
         {
           "id": "astrology-interruption-method",
           "name": "Astrology Interruption Method",
           "group": "Prismatic Arrangement of Creation",
-          "cost": "1m, 1wp",
-          "type": "Reflexive",
-          "keywords": [],
+          "cost": "3m, 1wp",
+          "type": "Simple",
+          "keywords": [
+            "Enlightenment"
+          ],
           "duration": "Instant",
           "mins": {
-            "trait": 3,
+            "trait": 1,
             "essence": 3
           },
           "aspect": null,
           "prerequisites": [],
-          "page": "",
-          "description": "",
+          "page": "Sid 350",
+          "description": "Strumming the threads of fate, the stylist shakes loose curses and predictions. The stylist attempts to undo a fate-altering Shaping effect on herself or another touched character (p. XX). She and the character responsible for the effect make opposed (Intelligence + [Lore or Occult]) rolls. Against environmental effects and the like, the Storyteller sets a difficulty. If the stylist fails, she can’t reuse this Charm on that effect. This Charm can also unravel a Sidereal’s resplendent destinies. If the stylist succeeds on her roll, she may fray one of a target’s resplendent destinies (p. XX) or destroy a destiny that’s already been frayed.\nEnlightenment: With Martial Arts 5, Essence 4, the stylist permanently gains the ability to sense prophecies (p. XX), becoming aware of their presence whenever they alter a roll’s target number in a scene that she’s in. This doesn’t reveal any additional information, like the prophecy’s nature or purpose. The stylist can use this Charm to negate prophecies by touching an affected nontrivial character. The Sidereal who created the prophecy adds non-Charm successes on his opposing roll equal to the prophecy’s highest Ambition Factor. OTHER MAGICAL MATERIALSOTHER MAGICAL MATERIALS This style has no Charm for soulsteel, but the po-This style has no Charm for soulsteel, but the potential exists. Sidereals lack the affinity for death’s tential exists. Sidereals lack the affinity for death’s Essence necessary to create such a Charm them-Essence necessary to create such a Charm themselves, but a Sidereal who’s learned all this style’s selves, but a Sidereal who’s learned all this style’s Charms could do so with an Abyssal’s aid, as Charms could do so with an Abyssal’s aid, as could an Abyssal who’s mastered this style. could an Abyssal who’s mastered this style. Similarly, a Sidereal would need the aid of a char-Similarly, a Sidereal would need the aid of a character who’s resonant with adamant, like an Ad -acter who’s resonant with adamant, like an Adamant Caste Alchemical, to create a Charm for amant Caste Alchemical, to create a Charm for Adamant.Adamant. In Four Magical Materials Form, such Charms In Four Magical Materials Form, such Charms would receive its discount, and the stylist could would receive its discount, and the stylist could use Evocations of weapons made from their ma -use Evocations of weapons made from their materials. With Enlightenment, she’d gain resonance terials. With Enlightenment, she’d gain resonance with them. with them.",
           "formsOrAlternates": []
         },
         {
           "id": "sequential-essence-disruption",
           "name": "Sequential Essence Disruption",
           "group": "Prismatic Arrangement of Creation",
-          "cost": "1m, 1wp",
+          "cost": "3m, 1wp",
           "type": "Supplemental",
           "keywords": [
             "Decisive-only"
           ],
           "duration": "Instant",
           "mins": {
-            "trait": 5,
+            "trait": 2,
             "essence": 3
           },
           "aspect": null,
           "prerequisites": [
             "Astrology Interruption Method"
           ],
-          "page": "",
-          "description": "",
+          "page": "Sid 351",
+          "description": "Striking at the pattern of her foe’s Essence, the stylist impedes and redirects its flow. To use this Charm, the stylist must have Initiative 10+. If a decisive attack deals at least 3+ damage, she may forgo one level of damage to negate one of her target’s ongoing magical effects. This doesn’t affect Permanent Charms. Against enemies with higher Essence, she must forgo two levels of damage. This Charm can also enhance a grapple control roll. If the stylist succeeds, she can forgo (enemy’s Essence) rounds of control to negate one of his ongoing effects. She must have at least one round of control left over after paying the cost to do so.",
           "formsOrAlternates": []
         },
         {
@@ -1182,15 +1277,15 @@
           ],
           "duration": "Instant",
           "mins": {
-            "trait": 5,
+            "trait": 3,
             "essence": 3
           },
           "aspect": null,
           "prerequisites": [
             "Sequential Essence Disruption"
           ],
-          "page": "",
-          "description": "",
+          "page": "Sid 351",
+          "description": "Using gentle touches to divert the Essence flowing through an attack, the stylist channels its power into her own. When a lower-Initiative enemy attacks the stylist, she may cancel a single Supplemental or Reflexive Charm with an Instant duration or a similar magical effect enhancing the attack. This Charm must ordinarily be declared before the attack is rolled, but it can be used after the attack roll to negate a Charm declared after the roll. If the stylist clashes the attack or makes a counterattack against it, she can pay the negated effect’s cost to apply it to her clash or counterattack. She can do so even if that effect isn’t normally compatible with Martial Arts, but it must otherwise make sense for it to enhance her attack.\nEnlightenment: The stylist doesn’t need to pay the cost of the negated effect to apply it to her clash attack or counterattack.",
           "formsOrAlternates": []
         },
         {
@@ -1206,33 +1301,39 @@
           ],
           "duration": "Instant",
           "mins": {
-            "trait": 5,
+            "trait": 2,
             "essence": 3
           },
           "aspect": null,
           "prerequisites": [
             "Sequential Essence Disruption"
           ],
-          "page": "",
-          "description": "",
+          "page": "Sid 352",
+          "description": "Delicate threads of spellcraft unravel as the stylist yanks and pulls at them. When a character the stylist can perceive casts a spell that targets her, she clashes the final Shape Sorcery roll with a decisive attack, rolling (Intelligence + [Lore or Occult]). If the caster gathered the final motes to cast the spell without a Shape Sorcery action or it was otherwise unrolled, he rolls (Intelligence + Occult) for the clash. Winning the clash negates the spell’s effect, including its effects on other characters. The stylist doesn’t make a damage roll or reset her Initiative. If the stylist isn’t a sorcerer, or if she’s not initiated into the Circle of the spell she clashes, she must pay a surcharge of one Willpower per circle she falls short — e.g., a Terrestrial Circle sorcerer would need to pay a two-Willpower surcharge to clash Solar Circle sorcery. Sorcerous initiation doesn’t aid in clashing necromantic spells or vice versa.\nEnlightenment: The stylist can channel and redirect a clashed spell’s Essence back at the caster, dealing (spell’s Circle ×2) dice of lethal damage, ignoring Hardness. This doesn’t reset her Initiative.",
           "formsOrAlternates": []
         },
         {
-          "id": "demesne-emulation-practice",
-          "name": "Demesne Emulation Practice",
+          "id": "soul-fire-shaper-form",
+          "name": "Soul-Fire Shaper Form",
           "group": "Prismatic Arrangement of Creation",
-          "cost": "- (2m or 4m)",
-          "type": "Permanent",
-          "keywords": [],
-          "duration": "Permanent",
+          "cost": "10m, 1wp",
+          "type": "Simple",
+          "keywords": [
+            "Enlightenment",
+            "Form"
+          ],
+          "duration": "One scene",
           "mins": {
-            "trait": 3,
-            "essence": 3
+            "trait": 4,
+            "essence": 4
           },
           "aspect": null,
-          "prerequisites": [],
-          "page": "",
-          "description": "",
+          "prerequisites": [
+            "Essence Redirection Technique",
+            "Spell-Shattering Palm"
+          ],
+          "page": "Sid 352",
+          "description": "The Sidereal acts in perfect balance with the cosmos, bringing the world around her into alignment with her victory.\n• She adds +2 effectiv e Essence, maximum 10, for magic that uses Essence ratings in calculations (but not for any other purpose).\n• Once per round, she may reduce the Willpower cost of Astrology Interruption Method, Essence Redirection Technique, Sequential Essence Disruption, or Spell-Shattering Palm by one.\n• When she w ould gain Initiative, she may exchange some or all of it for that many motes instead. She can’t do so when resetting Initiative.\n• When pa ying Willpower, she may spend five motes in place of a point of Willpower.\nEnlightenment: In combat, the stylist gains (Essence) Initiative when she successfully negates an effect with Astrology Interruption Method, Essence Redirection Technique, Sequential Essence Disruption, or SpellShattering Palm, maximum once per round.\nSpecial activation rules: The stylist can reflexively enter this Form when she goes from dim anima to bonfire in a single instant.",
           "formsOrAlternates": []
         },
         {
@@ -1251,8 +1352,8 @@
           },
           "aspect": null,
           "prerequisites": [],
-          "page": "",
-          "description": "",
+          "page": "Sid 352",
+          "description": "The martial artist strikes her throat, abdomen, spine, brow, and crown in a lightning-swift blur, altering the pattern of her Essence to conceal her Exaltation. The stylist chooses an Exalt type she’s familiar with and a Caste or Aspect, causing her anima banner and Caste Mark to take on an appropriate appearance and mimicking effects like the anima flux of the DragonBlooded. If she uses native Charms with overtly supernatural effects, they change to resemble the mimicked Exalt type’s magic. The stylist adds (Anima) dice on rolls with chosen Caste or Aspect’s Attributes or Abilities and adds THE SCRIPTURE OF ESSENCETHE SCRIPTURE OF ESSENCE Once, there were maidens…Once, there were maidens… and their names were Treasureand their names were Treasure and Power, and Power, and Heaven and Earth.and Heaven and Earth. The last maiden’s name was Divinity.The last maiden’s name was Divinity. These were their names, but they knew them not. These were their names, but they knew them not. (Anima/2, rounded up) to static values based on them. (Martial Arts doesn’t count as a Sidereal Caste Ability for this purpose). If a Caste or Aspect requires selecting from a list of Abilities or Attributes, like Solar Castes, the stylist must do so when she uses this Charm. If the stylist mimics an Exalt type that doesn’t have Castes, Aspects, or the other relevant traits, her player should work with the Storyteller to determine an equivalent set of rolls she receives bonuses on. If the martial artist uses this Charm to emulate a Dragon-Blood, she can enter Elemental Aura using the Immaculate Dragon styles’ Charms or Five Jade Fury, letting her access the Immaculate Charms’ Aura benefits.\nEnlightenment: While emulating a different Caste of the stylist’s Exalt type, the stylist gains that Caste’s anima powers in addition to her own. If she uses a power with a reset, like a Greater Sign’s once-per-story limit, she can’t use any other anima powers with the same duration restriction until the initial power is reset.",
           "formsOrAlternates": []
         },
         {
@@ -1267,64 +1368,57 @@
           ],
           "duration": "(Essence) turns",
           "mins": {
-            "trait": 5,
+            "trait": 3,
             "essence": 3
           },
           "aspect": null,
           "prerequisites": [
             "Ways of Exaltation"
           ],
-          "page": "",
-          "description": "",
+          "page": "Sid 353",
+          "description": "The martial artist dissolves into pure spirit, coiling around a victim’s soul or pouring her Essence into an object. The stylist makes a ([Charisma or Manipulation] + [Lore or Occult]) gambit against the Resolve of an enemy within short range. Its difficulty is 5 against mortals and trivial characters and (higher of Willpower or 7) for others. If successful, the stylist dematerializes and possesses that character. She can’t take actions herself, but instead dictates her target’s actions, including spending his motes and Willpower on Charms or other magic. This lasts until the Sidereal has taken (Essence) turns while possessing him. If she tries to force a character to violate one of his Major or Defining Intimacies, he regains control of his own actions until his next turn. If the martial artist’s anima flares, it shines through her host, making him seem to be Exalted. Alternatively, the martial artist can possess a mundane object, rolling ([Charisma or Manipulation] + [Lore or Occult]) against difficulty 1 for objects that could be held in one hand, 3 for objects the size of a person, or 5 for objects the size of a wagon. Anything larger can’t be possessed. Success lets her dematerialize and inhabit it. She can still act using her own traits, lending the object whatever animation and flexibility is necessary to do so. This lasts until she’s taken (Essence) turns or (Essence) non-reflexive actions outside of combat. Any damage or harmful effects that befall a possessed character or object don’t apply to the martial artist; magic capable of attacking dematerialized characters is necessary to harm her.\nEnlightenment: The martial artist can use this Charm to dematerialize for one scene without possessing anything.",
           "formsOrAlternates": []
         },
         {
-          "id": "four-magical-materials-form",
-          "name": "Four Magical Materials Form",
+          "id": "games-of-divinity-form",
+          "name": "Games of Divinity Form",
           "group": "Prismatic Arrangement of Creation",
           "cost": "10m, 1wp",
           "type": "Simple",
           "keywords": [
-            "Enlightenment",
             "Form"
           ],
           "duration": "One scene",
           "mins": {
-            "trait": 5,
+            "trait": 4,
             "essence": 4
           },
           "aspect": null,
           "prerequisites": [
-            "Deadly Starmetal Offensive",
-            "Five Jade Fury",
-            "Flickering"
+            "God Ways"
           ],
-          "page": "",
-          "description": "",
+          "page": "Sid 353",
+          "description": "Moving with infinitely baroque complexity, the martial artist comes as close to perfect beauty as any imperfect being can. The stylist gains the following benefits:\n• H er Appearance adds bonus dice ( Exalted, p. 218) on all opposed physical rolls against enemies who can perceive her. Unlike most dice added by Appearance, these count as a bonus from Charms when added to attack rolls.\n• She gains +1 E vasion against characters with Resolve lower than her Appearance (including bonus dots).\n• Enemies can’ t attack her or take harmful actions against her unless they spend one Willpower to resist for the scene. Characters whose Resolve is lower than her Appearance or who have positive Ties toward her must pay two Willpower instead.\n• An y character — friend or foe — who witnesses the martial artist in this Form must succeed on a (Wits + Integrity) roll at a difficulty of the stylist’s Appearance (including bonus dots) or become addicted to viewing this Form, with −3 withdrawal penalty ( Exalted, p. 167). Other depictions of the Games of Divinity, like dreamstones (p. XX), can substitute for the Form.\nEnlightenment: Characters addicted to this Form count as having a Major Tie of Obsession toward the stylist.\nSpecial activation rules: The stylist can reflexively enter this Form when she succeeds on an Appearancebased influence roll or a dance-based Performance roll with 5+ successes.",
           "formsOrAlternates": []
         },
         {
-          "id": "soul-fire-shaper-form",
-          "name": "Soul-Fire Shaper Form",
+          "id": "demesne-emulation-practice",
+          "name": "Demesne Emulation Practice",
           "group": "Prismatic Arrangement of Creation",
-          "cost": "10m, 1wp",
-          "type": "Simple",
+          "cost": "—(2m or 4m)",
+          "type": "Permanent",
           "keywords": [
-            "Enlightenment",
-            "Form"
+            "Dual"
           ],
-          "duration": "One scene",
+          "duration": "Permanent",
           "mins": {
-            "trait": 5,
-            "essence": 4
+            "trait": 1,
+            "essence": 3
           },
           "aspect": null,
-          "prerequisites": [
-            "Essence Redirection Technique",
-            "Spell-Shattering Palm"
-          ],
-          "page": "",
-          "description": "",
+          "prerequisites": [],
+          "page": "Sid 354",
+          "description": "The martial artist’s stance bends the flows of Essence around her, becoming a nexus through which the world’s breath flows. Upon purchasing this Charm, the stylist chooses (Lore or Occult) hearthstones. She can reflexively manifest one of these hearthstones as a jewel upon her brow, committing two motes for a lesser hearthstone or four motes for a greater hearthstone. Doing so confers that hearthstone’s benefits as though it were socketed in an attuned artifact. Hearthstones that enhance weapons benefit the stylist’s unarmed attacks, while hearthstones that enhance armor apply to her natural soak. The stylist can manifest Linked hearthstones this way, and she gains the benefits of Dependent hearthstones if she has another hearthstone socketed in any artifact she’s attuned to. Manifested hearthstones are indestructible but don’t survive the stylist’s death. The Storyteller should veto hearthstone choices that are overpowered if made permanent, like the Gem of Incomparable Wellness. While using a Form Charm, if the stylist makes an attack that benefits from the manifested hearthstone, she adds one die of post-soak withering or decisive damage for a lesser stone or two dice for a greater stone.",
           "formsOrAlternates": []
         },
         {
@@ -1341,37 +1435,15 @@
           ],
           "duration": "One scene",
           "mins": {
-            "trait": 5,
+            "trait": 4,
             "essence": 4
           },
           "aspect": null,
           "prerequisites": [
             "Demesne Emulation Practice"
           ],
-          "page": "",
-          "description": "",
-          "formsOrAlternates": []
-        },
-        {
-          "id": "games-of-divinity-form",
-          "name": "Games of Divinity Form",
-          "group": "Prismatic Arrangement of Creation",
-          "cost": "10m, 1wp",
-          "type": "Simple",
-          "keywords": [
-            "Form"
-          ],
-          "duration": "One scene",
-          "mins": {
-            "trait": 5,
-            "essence": 4
-          },
-          "aspect": null,
-          "prerequisites": [
-            "God Ways"
-          ],
-          "page": "",
-          "description": "",
+          "page": "Sid 354",
+          "description": "Adapting the stately grandeur of an ancient temple, the martial artist channels and directs Creation’s geomancy through her stance and movements. The stylist gains the following benefits:\n• She gains the benefits of an y number of hearthstones chosen with Demesne Emulation Practice, manifesting a unique stone in the colors of her anima on her brow.\n• Demesne Emulation Pr actice’s damage bonus increases to (Essence/2, rounded up) for lesser hearthstones and (Essence, maximum 5) for greater hearthstones. Her decisive attacks deal aggravated damage, blazing with raw Essence.\n• While fighting in a demesne or manse, she recovers an additional mote at the end of each round. She gains an additional mote if it’s a greater demesne or manse, and another mote if she’s attuned to it.\n• She adds (Essence/2 , rounded up) non-Charm successes on Lore and Occult rolls involving geomancy, including demesnes, manses, or hearthstones.\nEnlightenment: While fighting in a demesne or manse, the stylist adds ([Lore or Occult]/2, rounded up) to her base Initiative.\nSpecial activation rules: The stylist can reflexively enter this Form when she Joins Battle while her mote pools are full or while in a demesne or manse.",
           "formsOrAlternates": []
         },
         {
@@ -1381,6 +1453,7 @@
           "cost": "30m, 2wp",
           "type": "Simple",
           "keywords": [
+            "Enlightenment",
             "Form"
           ],
           "duration": "One scene",
@@ -1391,10 +1464,12 @@
           "aspect": null,
           "prerequisites": [
             "Demesne-and-Manse Form",
-            "Four Magical Materials"
+            "Four Magical Materials Form",
+            "Games of Divinity Form",
+            "Soul-Fire Shaper Form"
           ],
-          "page": "",
-          "description": "",
+          "page": "Sid 354",
+          "description": "The martial artist vanishes into the world’s Essence, dancing the dance of all things before returning to the world, at one with it. The stylist gains either the benefits of all this style’s other Forms or up to three other Form Charms she knows. If she chooses the latter option, she can only include one Form from a Sidereal Martial Art. She can use Charms that enhance any of the combined Forms, like Conclusion-Pursuing Approach. Combining Forms of different styles lets the stylist use each style’s weapons and the best of their armor compatibility with each of the other styles. This doesn’t apply to Forms from Abilities other than Martial Arts. When the stylist satisfies the special activation rules of a Form she knows, she may swap it for one of the chosen Forms as long as it’s still a permissible combination. The stylist can use this Charm while wearing any kind of armor.\nEnlightenment: Upon entering this Form, the stylist gains one Initiative for each style she’s learned all Charms for (including this one), maximum (Essence + [Lore or Occult]). Sidereals count Archery, Brawl, Melee, and Thrown as completed styles if they’ve learned their prayer strip Charm.\nSpecial activation rules: When the stylist satisfies a Form Charm’s special activation rules while already in a Form, she can reflexively enter this Form instead. She must include both the initial Form and the one whose condition she met in the Forms she combines.",
           "formsOrAlternates": []
         }
       ]

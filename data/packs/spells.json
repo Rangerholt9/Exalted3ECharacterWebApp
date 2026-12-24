@@ -537,40 +537,74 @@
         {
           "id": "hidden-judges-of-the-secret-flame",
           "name": "Hidden Judges of the Secret Flame",
+          "group": "Tier 2: Celestial Circle",
           "cost": "20sm, 1wp",
+          "type": "Spell",
           "keywords": [],
           "duration": "Varies",
-          "page": "",
-          "description": ""
+          "mins": {
+            "trait": null,
+            "essence": 3
+          },
+          "aspect": null,
+          "prerequisites": [],
+          "page": "Sid 356",
+          "description": "The Hidden Judges of the Secret Flame swore themselves to the Unconquered Sun shortly after his Creation. Offering up a sacred vow, the sorcerer entreats them to punish the wicked. The sorcerer summons a hidden judge, a wraithsome figure of blue flame clothed in uttermost black. She rolls (Charisma + Occult) to entreat them to punish someone who’s grievously wronged her or another, or who’s willfully broken Heaven’s law. The difficulty depends on the severity of the offense: difficulty 3 for the most severe; difficulty 5 for less severe offenses that still involve violence, significant corruption, or the like; and difficulty 7 for lesser offenses. The sorcerer is incapable of lying to the summoned judge. If successful, the judge sets out to tirelessly pursue the wrongdoer until he’s imposed a fitting punishment. If the sorcerer summons the judge to the site of an injustice in progress, it may be that no roll is necessary. Alternatively, a judge may be summoned at difficulty 3 to advise the sorcerers in legal matters for either a season or for the duration of a specific legal matter. The sorcerer remains incapable of lying to them. Judges may perform similar duties if convinced of their righteousness. The sorcerer can only summon a single judge for each culprit or legal matter and a single judge to provide general legal counsel.\nControl: When the sorcerer realizes someone is lying, she may cause her eyes to flash brilliantly with a hidden judge’s blue balefire. Those who see this add (her Essence) successes on rolls to see through the same lie for the rest of the scene. Trivial characters gain a Minor Tie of suspicion toward the liar from witnessing this.\nDistortion (15): Distorting this spell lets the opposing sorcerer beguile the judge, causing them to pursue someone else he truly believes has committed an offense of equal severity to that which the judge was summoned to punish. HIDDEN JUDGE Essence: 5; Willpower: 8; Join Battle: 12 dice Personal: 100 Health Levels: −0×6/−1×2/−2×2/−4×2/Incap. Actions: Bureaucracy: 11 dice (see Learned Hand of Justice); Investigation: 14 dice; Legal Knowledge: 11 dice (see Learned Hand of Justice); Read Intentions: 12 dice; Resist Poison/Disease: 8 dice; Senses: 12 dice; Social Influence: 10 dice; Stealth: 8 dice; Tracking: 12 dice Appearance 3 (Hideous), Resolve 7 , Guile 7 COMBAT Attack (Daiklave): 14 dice (Damage 12L/4) Attack (Grapple): 10 dice (8 dice to control) Combat Movement: 10 dice Evasion: 3; Parry: 6 Soak/Hardness: 10/10 INTIMACIES Defining Principle: Justice must come to the wicked. Defining Principle: Punishment must be proportionate and purposeful. Defining Tie: The Unconquered Sun (Loyalty) Major Tie: Victims of Crime (Protection) MERITS Learned Hand of Justice: Judges double 8s on Bureaucracy and Legal Knowledge rolls involving the Celestial Bureaucracy and double 9s on rolls involving other legal systems they’re familiar with. A scene spent observing, studying, or interacting with a legal system is sufficient familiarity for the judge. Sworn to the Unconquered Sun: A judge’s attacks deal aggravated damage against creatures of darkness. OFFENSIVE CHARMS Sacred Blade Summoning (2m; Reflexive; Instant; Essence 1): The judge’s daiklave bursts into blue flame and reappears in their hand. Alternatively, it can be banished to Elsewhere or called back in a burst of flame. Sword of Heaven’s Verdict (8m; Supplemental; Instant; Decisive-only; Essence 3): The judge adds up to five attack roll extra successes as dice of decisive damage. Against the wrongdoer they’ve been summoned to pursue or someone who’s grievously wronged another in the judge’s presence, they add all extra successes instead. DEFENSIVE CHARMS Wreathed in Righteousness (10m, 1wp; Reflexive; Until next turn; Counterattack, Decisive-only, Perilous; Essence 5): The judge gains +2 Parry and can make decisive counterattacks in response to each attack made against them. Counterattacks against the wrongdoer they’ve been summoned to pursue or those who’ve grievously wronged another in the judge’s presence add +5 dice of damage. MOBILITY CHARMS Implacable Justiciar (10m, 1wp; Simple; Indefinite; Essence 5): As long as the judge is pursuing the wrongdoer, they can move up to 50 miles per hour and pass through all mundane obstacles and barriers as if dematerialized. If the wrongdoer can travel faster than that, the judge matches his speed. SOCIAL CHARMS Come Forth to Justice (10m, 1wp; Supplemental; Instant; Essence 3): Double 8s on an influence roll to inspire remorse or convince someone to accept punishment. Double 7s against creatures of darkness. Resisting requires citing a Major or Defining Intimacy in a Decision Point and costs two Willpower. Perjury-Abjuring Charge (5m; Supplemental; Instant): When the judge makes an influence roll to convince someone to tell the truth or reveal something he’s hidden, he can’t use Intimacies based on self-interest, fear, or disregard for law or negative Ties toward the judge or their summoner to defend against that influence. Even if they fail, the judge can tell if their target’s response is a lie. Weight the Scales (10m; Simple; Instant; Essence 2; Eclipse): Roll Read Intentions against everyone the judge can see. Success reveals what each character would consider a just punishment for a given act or for a given individual based on what he knows of her misdeeds. The judge can leverage information revealed this way as though it were a Minor Intimacy. MISCELLANEOUS CHARMS Scheme-Unveiling Contemplation (10m, 1wp; Supplemental; Instant): Double 8s on an Investigation or tracking roll, succeeding automatically unless opposed by magic. Double 7s against creatures of darkness. Every three extra successes reveal a clue about a character’s identity, motives, past crimes, or countermeasures taken against pursuers. This can oppose magic like Traceless Passage.",
+          "formsOrAlternates": []
         },
         {
           "id": "mirror-nemesis-vizier",
           "name": "Mirror Nemesis Vizier",
+          "group": "Tier 2: Celestial Circle",
           "cost": "Ritual, 2wp",
+          "type": "Spell",
           "keywords": [],
           "duration": "One week",
-          "page": "",
-          "description": ""
+          "mins": {
+            "trait": null,
+            "essence": 3
+          },
+          "aspect": null,
+          "prerequisites": [],
+          "page": "Sid 358",
+          "description": "Tracing a foe’s name in her blood or spittle upon a mirror, the sorcerer binds his reflection to bear witness against him. The sorcerer performs a ritual to bind the reflection of someone she has a negative Tie toward. This takes a few minutes and requires her to wear some symbolic link to him — a piece of his clothing, a piece of his hair worn in a locket, etc. She rolls (Wits + Occult) against his Guile, adding (Intimacy) non-Charm dice. Success changes her reflection into the target’s own, leaving him without a reflection. The reflection advises her on the target’s weaknesses and plots — although it is a willful, chaotic, and frustrating advisor. For other characters, noticing the sorcerer’s altered reflection is a ([Wits or Perception] + Awareness) roll against the sorcerer’s (Essence), which fails automatically unless enhanced by magic. The sorcerer may spend one Willpower to ask the reflection a question about her target, rolling (Manipulation + Occult) against a difficulty of the target’s Guile and adding (Intimacy) bonus dice. If successful, she’s able to outwit it into giving a useful answer. It has extensive knowledge of the target’s habits, instincts, skills, vulnerabilities, and Intimacies, and may be aware of other aspects of his life, though it’s not aware of his current activities while it’s bound. Casting this spell consumes the symbolic link to its target, requiring the sorcerer to procure another before she can cast it again.\nControl: The reflections of those the sorcerer previously used this spell on occasionally appear in mirrors alongside her own. She may cast it without a link if she’s previously interacted with her target in person. Once she does, she must meet him in person again before she can cast this spell on him without a link again.\nDistortion (15): A rival sorcerer may twist the spell to empower the reflection, granting it +3 Guile. He may do so from afar if it’s his own reflection. If the casting sorcerer fails a roll to interrogate the reflection, it disgorges convincing lies that seem true but that ultimately serve the original target.",
+          "formsOrAlternates": []
         },
         {
           "id": "masquerade-of-coquelicot-veils",
           "name": "Masquerade of Coquelicot Veils",
-          "cost": "20m, 2wp",
-          "keywords": [
-            "Psyche"
-          ],
+          "group": "Tier 2: Celestial Circle",
+          "cost": "20sm, 2wp",
+          "type": "Spell",
+          "keywords": [],
           "duration": "(Essence) days",
-          "page": "",
-          "description": ""
+          "mins": {
+            "trait": null,
+            "essence": 3
+          },
+          "aspect": null,
+          "prerequisites": [],
+          "page": "Sid 359",
+          "description": "A crimson haze fills her surroundings as the sorcerer issues a mandatory invitation to the Court of Coquelicot Veils, a numinous presence that costumes all in its penumbra with masks and cloaks of every shade of red. Standing within a structure, the sorcerer shrouds it in illusion, rolling (Manipulation + Occult). This enchantment encompasses not just the structure’s interior, but also its outdoor premises and any outbuildings, which must be within a mile of the sorcerer when she casts this spell. Anyone within the area is clothed in an illusory costume for as long as they remain there. Such guises are of random design; conceal the appearance, voice, and scent of those who wear them; and make it impossible to discern what kind of being they are. This includes distorting or altering the appearance of distinctive supernatural displays, like anima banners. This counts as a disguise, using the sorcerer’s successes. Rolls opposing the disguise automatically fail unless supplemented by magic, and even then suffer a (sorcerer’s Essence) penalty. Characters can spend two Willpower to tear off their illusory costume, reasserting their identity.\nControl: The sorcerer can clothe herself in an illusory costume. Such guises aren’t as flawless as the true spell, but they let her complete a roll to disguise herself instantly and ignore penalties for lacking equipment. However, she still has no control over the costume’s disguise, potentially limiting its utility and making it useless for impersonation. If this significantly inconveniences her, it awards her experience as if it were a Flaw (Exalted, p. 167).\nDistortion (15): A sorcerer within the masquerade may warp the spell so that its disguises no longer conceal one of the following features: voice, scent, or type of being.",
+          "formsOrAlternates": []
         },
         {
-          "id": "warden-of-the-nepenthean-gardens",
-          "name": "Warden of the Nepenthean Gardens",
+          "id": "warden-the-nepenthean-gardens",
+          "name": "Warden the Nepenthean Gardens",
+          "group": "Tier 2: Celestial Circle",
           "cost": "25sm, 2wp",
+          "type": "Spell",
           "keywords": [],
           "duration": "(Essence) hours",
-          "page": "",
-          "description": ""
+          "mins": {
+            "trait": null,
+            "essence": 3
+          },
+          "aspect": null,
+          "prerequisites": [],
+          "page": "Sid 360",
+          "description": "In the waning days of the Divine Revolution, war-weary ancients took to wrecking a Creation they thought they might soon lose, and thus were the wardens of the nepenthean gardens exiled beyond reality to a realm of smoke and loneliness. Through will and work, a sorcerer may loosen this exile, drawing a warden back into Creation to resume its benevolent work. These gentle beings speak no language but understand all, even the calls of animals. While they gain a Major Tie of loyalty and gratitude toward their summoner, they offer their healing gifts freely whenever safe to do so, even to the sorcerer’s foes.\nControl: The spell’s duration extends to one day. Once per story, the sorcerer may permanently release one of the wardens from their exile; while forever grateful, they never remain in her retinue for more than a story, instead venturing into the world to continue their healing work.\nDistortion (20): The sorcerer wracks a warden within medium range with visions of the prison-realm to which they will soon return, inflicting a (sorcerer’s Essence) penalty on their actions and removing the effects of Inviolate Purpose. WARDEN OF THE NEPENTHEAN GARDENS A warden of the nepenthean gardens is a pearlescent, many-armed being standing roughly 10 feet tall; their wrinkled flesh overflows with bountiful patches of healing fungi. Essence: 5; Willpower: 7; Join Battle: 5 dice Personal: 100 Health Levels: −0×4/−1×6/−2×6/−4×6/Incap. Actions: Comforting Influence: 12 dice; Feats of Strength: 9 dice (can attempt Strength 5 feats); Medicine: 14 dice; Read Intentions: 12 dice Appearance 1, Resolve 5, Guile 1 COMBAT Attack (Unarmed): 7 dice (Damage 10B) Attack (Grapple): 10 dice (10 dice to control) Combat Movement: 4 dice Evasion: 1; Parry: 3 Soak/Hardness: 12/5 INTIMACIES Defining Principle: All living beings deserve my gifts. Defining Tie: The wounded and ill (Devotion) Major Tie: The sorcerer (Gratitude) MERITS Inviolate Purpose: The warden treats any influence that would prevent them from attending to those in need of healing as unacceptable. DEFENSIVE CHARMS Who Strikes the Innocent? (5m; Reflexive; Instant): An attack against the warden removes one success for each 1 or 2 rolled. SOCIAL CHARMS A Plea for All Life (15m, 1wp; Supplemental; Instant): The warden releases a wordless, bone-vibrating plea, doubling 8s on a persuade roll to halt hostilities. This waives penalties for targeting multiple characters and can be understood without a shared language. Characters must spend an extra point of Willpower to resist in a Decision Point. Once per scene. MISCELLANEOUS CHARMS Pain Finds No Purchase (7m; Reflexive; One scene): Characters within short range reduce their total penalties from wounds, illness, and disease by 5. The warden may reflexively spend one Willpower to extend this to medium range until the start of their next turn. Merciful Resurgence (10m, 1wp; Simple; Instant): Allies within short range roll (their current wound penalty) dice, healing one level of non-aggravated damage for each success. The warden can reactivate this Charm on their next turn, paying a cumulative 10-mote surcharge — 20 motes for the second use, 30 for the third, etc. Characters who have intentionally maimed or killed in the scene cannot benefit from this Charm. Once per scene. Gentle Ministration (15m; Simple; One day): One resting character under the warden’s care doesn’t suffer damage or ill effects from ongoing poison or disease. Bountiful Pharmacy Flesh (4m; Simple; Instant): The warden metabolizes a remedy from their body’s fungi, removing the need for equipment when treating mundane afflictions.",
+          "formsOrAlternates": []
         },
         {
           "id": "banished-from-the-sunlit-realm",
@@ -689,6 +723,44 @@
           "duration": "Instant",
           "page": "334",
           "description": "It does what it does"
+        },
+        {
+          "id": "molten-shape-of-shifting-glass",
+          "name": "Molten Shape of Shifting Glass",
+          "group": "Tier 2: Celestial Circle",
+          "cost": "20sm, 2wp",
+          "type": "Spell",
+          "keywords": [],
+          "duration": "One scene",
+          "mins": {
+            "trait": null,
+            "essence": 3
+          },
+          "aspect": null,
+          "prerequisites": [],
+          "page": "Sid 356",
+          "description": "The Hyaline Bloom sought to shine like the sun, but it shattered beneath the weight of such magnificence. As the sorcerer recites an ode to it, she takes on its nature, becoming a thing of living, liquid glass that shimmers with molten heat. This transformation grants the sorcerer the following benefits:\n• She can ignite or melt mundane materials with a touch, requiring a miscellaneous action. Against an object that’s in use by someone, this requires a difficulty 3 unarmed gambit.\n• She can flo w through any opening that isn’t watertight. This always ignites or melts mundane materials surrounding the opening.\n• Gr apple gambits against her suffer a −4 penalty on the attack and control rolls. They fail automatically unless enhanced by magic.\n• An enem y who hits her with an unarmed attack or spends a round grappling her suffers (her Essence) dice of lethal damage, ignoring Hardness. The sorcerer also gains the following powers while transformed:\nJagged Shard Revenge (5m; Reflexive; Instant; Counterattack, Decisive-only): When the sorcerer is dealt lethal damage by an attack at close range, she may use this power to make a (Stamina + Occult) decisive counterattack as her shed blood turns to shards of glass. This deals (her Essence) dice of lethal damage, ignoring Hardness, and doesn’t reset her Initiative.\nUnseen in Stillness (3m; Supplemental; Indefinite): As the sorcerer makes a Stealth roll, she sheds all heat from her glassy form to become completely translucent, but immobile. 1s and 2s subtract successes on opposing Awareness rolls, and they fail automatically unless enhanced by magic. However, taking any physical action breaks this concealment.\nGlass-Bending Flourish (4m; Supplemental; Instant; Uniform): The sorcerer stretches her sinuous limbs of glass to take a physical action at short range.\nControl: The sorcerer’s hands glow from within with molten light, though this can be hidden with gloves or similar. They count as exceptional equipment for tasks involving smithing, cooking, glassblowing, etc. This spell’s duration becomes one day.\nDistortion (10): The sorcerer’s body cools and becomes brittle. She suffers a −2 penalty on Strength and Dexterity rolls and counts as being in difficult terrain.",
+          "formsOrAlternates": []
+        },
+        {
+          "id": "wheel-of-the-turning-heavens",
+          "name": "Wheel of the Turning Heavens",
+          "group": "Tier 2: Celestial Circle",
+          "cost": "15sm, 2wp",
+          "type": "Spell",
+          "keywords": [
+            "Psyche"
+          ],
+          "duration": "One hour",
+          "mins": {
+            "trait": null,
+            "essence": 3
+          },
+          "aspect": null,
+          "prerequisites": [],
+          "page": "Sid 361",
+          "description": "The sorcerer shapes a slender needle of prismatic light and looses it into the sky, where it explodes into a swarm of sparkling constellations. The false stars linger in the sky, tracing lazy orbits that entrance all who look upon them. The sorcerer makes a (Manipulation + Occult) roll, doubling 9s, against the Resolve of everyone within a mile who can see the open sky. Those overcome by the spell stare contentedly at the lights unless provoked or endangered, taking only reflexive actions. Characters can enter a Decision Point and cite a Major or Defining Intimacy that compels them to resist, allowing them to spend one Willpower to shake off the enchantment. Actions that don’t directly serve or flow from the cited Intimacy suffer a −2 penalty, as their minds return time and again to how pleasant it would be to look back up at the display. At the end of the spell, anyone entranced loses all memory of the spell and what happened during it, as per arcane fate (p. XX); some savants suggest, in half-remembered accounts, that this wasn’t always the case.\nControl: The sorcerer can shape dazzling displays of light that count as exceptional equipment to entertain, distract, or inspire feelings of joy and wonder. When using this to enhance social influence, she may spend anima to add one non-Charm success for each level spent.\nDistortion (15): The sorcerer may spend one Willpower to free up to (Essence) characters at short range from the spell’s entrancement. Characters freed this way must roll (Wits + Integrity) against the original caster’s (Manipulation) at the end of the spell, or else forget the events as normal.",
+          "formsOrAlternates": []
         }
       ]
     },
