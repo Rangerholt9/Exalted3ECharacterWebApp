@@ -2272,3 +2272,44 @@ code {
   text-align: center !important;
   margin-top: 0.5rem !important;
 }
+
+
+/* =========================================================
+   Mobile Charm Picker Filters Fix (Prevent Horizontal Clipping)
+   ========================================================= */
+
+.picker-filters > * {
+  min-width: 0;
+  max-width: 100%;
+}
+
+@media (max-width: 720px) {
+  .modal {
+    padding: 0.5rem;
+  }
+
+  .modal-dialog {
+    max-height: 92vh;
+    padding: 0.9rem;
+  }
+
+  .picker-filters {
+    grid-template-columns: 1fr !important;
+    gap: 0.45rem;
+  }
+
+  .picker-filters .input,
+  .picker-filters .select {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .picker-item {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .picker-add-btn {
+    width: 100%;
+  }
+}
