@@ -124,7 +124,7 @@ export function normalizeCharacter(raw) {
     specialties: Array.isArray(raw.specialties) ? raw.specialties : [],
     merits: Array.isArray(raw.merits) ? raw.merits : [],
     intimacies: Array.isArray(raw.intimacies) ? raw.intimacies : [],
-    charms: Array.isArray(raw.charms) ? raw.charms.map((ch) => ({ ...ch, formsOrAlternates: Array.isArray(ch.formsOrAlternates) ? ch.formsOrAlternates : [], purchasedAlternates: Array.isArray(ch.purchasedAlternates) ? ch.purchasedAlternates : [] })) : [],
+    charms: Array.isArray(raw.charms) ? raw.charms.map((ch) => ({ ...ch, isFavorite: Boolean(ch.isFavorite), formsOrAlternates: Array.isArray(ch.formsOrAlternates) ? ch.formsOrAlternates : [], purchasedAlternates: Array.isArray(ch.purchasedAlternates) ? ch.purchasedAlternates : [] })) : [],
     combat: { ...base.combat, ...(raw.combat || {}) },
   };
   if (!merged.id) merged.id = makeId("char");

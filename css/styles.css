@@ -1660,3 +1660,64 @@ code {
     grid-template-columns: repeat(2, 1fr);
   }
 }
+
+
+/* =========================================================
+   Tiered Health Rows & Charm Favorite Toggle
+   ========================================================= */
+
+.fav-btn {
+  background: var(--bg);
+  color: var(--text-muted);
+  border-color: var(--border);
+}
+
+.fav-btn:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+.fav-btn.is-fav {
+  background: rgba(224, 179, 84, 0.18);
+  border-color: var(--gold);
+  color: var(--gold);
+  font-weight: 600;
+}
+
+.health-tiers {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.health-tier-row {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  background: rgba(15, 17, 22, 0.45);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 0.4rem 0.6rem;
+}
+
+.health-tier-label {
+  width: 46px;
+  flex-shrink: 0;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--gold);
+  text-align: right;
+  padding-right: 0.35rem;
+  border-right: 1px solid var(--border);
+}
+
+.health-tier-boxes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.health-tier-boxes .health-cell {
+  width: 38px;
+  height: 38px;
+}

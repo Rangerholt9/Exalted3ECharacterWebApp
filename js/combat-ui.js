@@ -233,7 +233,8 @@ export class CombatController {
     const perAvailPct = stats.peripheralMax ? (stats.peripheralAvail / stats.peripheralMax) * 100 : 0;
     const perCommPct = stats.peripheralMax ? (stats.peripheralCommitted / stats.peripheralMax) * 100 : 0;
 
-    const filteredCharms = (c.charms || []).filter((ch) => {
+    const favoritedCharms = (c.charms || []).filter((ch) => Boolean(ch.isFavorite));
+    const filteredCharms = favoritedCharms.filter((ch) => {
       if (!this.charmFilter) return true;
       const q = this.charmFilter.toLowerCase();
       return (
@@ -243,6 +244,15 @@ export class CombatController {
         (ch.description || "").toLowerCase().includes(q)
       );
     });
+
+    // Group health levels into rows by tier (0, -1, -2, -4, Incap) while preserving original indices
+    const healthRowMap = new Map();
+    d.healthLevels.forEach((lvl, idx) => {
+      const key = String(lvl);
+      if (!healthRowMap.has(key)) healthRowMap.set(key, { label: lvl === "Incap" ? "Incap" : `${lvl}`, cells: [] });
+      healthRowMap.get(key).cells.push({ lvl, idx });
+    });
+    const healthRows = Array.from(healthRowMap.values());
 
     this.root.innerHTML = `
       <!-- Combat Top Bar -->
@@ -445,18 +455,28 @@ export class CombatController {
             <button type="button" class="btn btn-secondary btn-sm" id="btn-heal-one">Heal 1</button>
             <button type="button" class="btn btn-secondary btn-sm" id="btn-heal-all">Heal All</button>
           </div>
-          <div class="health-grid">
-            ${d.healthLevels
-              .map((lvl, idx) => {
-                const val = cb.healthDamage[idx] || "";
-                const symbol = val === "B" ? "/" : val === "L" ? "X" : val === "A" ? "✳" : "";
-                return `
-                  <button type="button" class="health-cell dmg-${val || "none"}" data-health-idx="${idx}" title="Level ${lvl}: ${val || "Undamaged"}">
-                    <span class="health-lvl">${lvl === "Incap" ? "INC" : lvl}</span>
-                    <span class="health-mark">${symbol}</span>
-                  </button>
-                `;
-              })
+          <div class="health-tiers">
+            ${healthRows
+              .map(
+                (row) => `
+              <div class="health-tier-row">
+                <div class="health-tier-label">${escapeHtml(row.label)}</div>
+                <div class="health-tier-boxes">
+                  ${row.cells
+                    .map(({ lvl, idx }) => {
+                      const val = cb.healthDamage[idx] || "";
+                      const symbol = val === "B" ? "/" : val === "L" ? "X" : val === "A" ? "✳" : "";
+                      return `
+                        <button type="button" class="health-cell dmg-${val || "none"}" data-health-idx="${idx}" title="Level ${lvl}: ${val || "Undamaged"}">
+                          <span class="health-mark">${symbol}</span>
+                        </button>
+                      `;
+                    })
+                    .join("")}
+                </div>
+              </div>
+            `
+              )
               .join("")}
           </div>
         </div>
@@ -520,13 +540,13 @@ export class CombatController {
       <div class="combat-grid-2" style="margin-top:1rem;">
         <div class="card">
           <div class="card-title-row">
-            <h2>Owned Charms Quick-Ref (${(c.charms || []).length})</h2>
-            <input type="search" id="combat-charm-search" class="input input-sm" style="max-width:240px;" value="${escapeHtml(this.charmFilter)}" placeholder="Filter owned charms..." />
+            <h2>Favorited Charms Quick-Ref (${favoritedCharms.length})</h2>
+            <input type="search" id="combat-charm-search" class="input input-sm" style="max-width:240px;" value="${escapeHtml(this.charmFilter)}" placeholder="Filter favorited charms..." />
           </div>
           <div class="combat-charm-list">
             ${
               filteredCharms.length === 0
-                ? `<div class="muted small">No matching owned charms. Add charms on the Character Sheet tab.</div>`
+                ? favoritedCharms.length === 0 ? `<div class="muted small">No favorited charms yet. Click <strong>☆ Favorite</strong> on any charm in the Character Sheet tab to pin it here.</div>` : `<div class="muted small">No favorited charms match your filter.</div>`
                 : filteredCharms
                     .map((ch) => {
                       const ownedAlts = ch.purchasedAlternates || [];

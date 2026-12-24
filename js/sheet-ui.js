@@ -733,7 +733,8 @@ export class SheetController {
                 <span class="min-badge ${check.met ? "met" : "unmet"}">${escapeHtml(check.reason)}</span>
                 ${ownedCount > 0 ? `<span class="keyword-pill">${ownedCount} ${escapeHtml(defaultAltLabel)}${ownedCount === 1 ? "" : "s"} Owned</span>` : ""}
               </div>
-              <div style="display:flex; gap:0.35rem; flex-wrap:wrap;">
+              <div style="display:flex; gap:0.35rem; flex-wrap:wrap; align-items:center;">
+                <button type="button" class="btn btn-sm fav-btn ${ch.isFavorite ? "is-fav" : ""}" data-fav-charm="${escapeHtml(ch.uid)}" title="${ch.isFavorite ? "Remove from Combat Quick-Ref" : "Favorite for Combat Quick-Ref"}" aria-pressed="${ch.isFavorite ? "true" : "false"}">${ch.isFavorite ? "★ Favorited" : "☆ Favorite"}</button>
                 <button type="button" class="btn btn-secondary btn-sm" data-add-custom-alt="${escapeHtml(ch.uid)}">+ Custom Key/Form</button>
                 <button type="button" class="btn btn-danger btn-sm" data-remove-charm="${escapeHtml(ch.uid)}">Remove</button>
               </div>
@@ -1102,6 +1103,8 @@ export class SheetController {
         page: "",
         description: desc.trim(),
         formsOrAlternates: [],
+        purchasedAlternates: [],
+        isFavorite: false,
         isExcellency: false,
       });
       this.scheduleSave();
@@ -1228,6 +1231,17 @@ export class SheetController {
   }
 
   bindCharmListEvents() {
+    // Toggle Favorite for Combat Quick-Ref
+    this.root.querySelectorAll("[data-fav-charm]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const ch = this.character.charms.find((x) => x.uid === btn.dataset.favCharm);
+        if (!ch) return;
+        ch.isFavorite = !ch.isFavorite;
+        this.scheduleSave();
+        this.render();
+      });
+    });
+
     // Remove base charm
     this.root.querySelectorAll("[data-remove-charm]").forEach((btn) => {
       btn.addEventListener("click", () => {
@@ -1333,6 +1347,7 @@ export class SheetController {
       uid: makeId("ch"),
       formsOrAlternates: Array.isArray(item.formsOrAlternates) ? item.formsOrAlternates : [],
       purchasedAlternates,
+      isFavorite: false,
       isExcellency: (item.keywords || []).includes("Excellency"),
     });
     this.scheduleSave();
