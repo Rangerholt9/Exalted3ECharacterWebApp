@@ -253,24 +253,16 @@ export function computeChargenBudget(character, splatData) {
   const meritDots = (character.merits || []).reduce((s, m) => s + (Number(m.rating) || 0), 0);
   const specialtyCount = (character.specialties || []).length;
 
-  // 5. Charms, Excellencies, and Purchased Keys / Alternate Forms
+  // 5. Charms, Excellencies, and Purchased Sub-Charms (each Sub-Charm counts as 1 Charm purchase in chargen)
   let charmCount = 0;
   let excellencyCount = 0;
-  let altFormsCount = 0;
-  let bpAltForms = 0;
   for (const c of character.charms || []) {
     if (c.isExcellency || (c.keywords || []).includes("Excellency")) {
       excellencyCount++;
     } else {
       charmCount++;
     }
-    for (const alt of c.purchasedAlternates || []) {
-      altFormsCount++;
-      const parsedBp = Number(alt.bpCost);
-      if (!Number.isNaN(parsedBp) && parsedBp > 0) {
-        bpAltForms += parsedBp;
-      }
-    }
+    charmCount += (c.purchasedAlternates || []).length;
   }
 
   // 6. Estimated Bonus Point (BP) overflow
@@ -287,7 +279,7 @@ export function computeChargenBudget(character, splatData) {
   const bpCharms = Math.max(0, charmCount - (pts.charms ?? 15)) * (bpCosts.favoredCharm ?? 4);
   const bpWillpower = Math.max(0, (character.willpower || 5) - 5) * (bpCosts.willpower ?? 2);
 
-  const estimatedBP = bpAttr + bpAbilOver + bpMerits + bpSpecs + bpCharms + bpWillpower + bpAltForms;
+  const estimatedBP = bpAttr + bpAbilOver + bpMerits + bpSpecs + bpCharms + bpWillpower;
 
   return {
     presetName: preset.name,
@@ -300,7 +292,6 @@ export function computeChargenBudget(character, splatData) {
     specialties: { spent: specialtyCount, target: pts.specialties ?? 4 },
     charms: { spent: charmCount, target: pts.charms ?? 15 },
     excellencies: { spent: excellencyCount, target: pts.excellencies ?? 0 },
-    altForms: altFormsCount,
     bonusPoints: { spent: estimatedBP, target: pts.bonusPoints ?? 15 },
   };
 }

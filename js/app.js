@@ -385,7 +385,7 @@ function buildEntryCardElement(item) {
   const altsHtml =
     item.formsOrAlternates && item.formsOrAlternates.length
       ? `<div class="entry-alternates">
-          <div class="alt-section-label">Keys / Alternate Forms (${item.formsOrAlternates.length})</div>
+          <div class="alt-section-label">Sub-Charms (${item.formsOrAlternates.length})</div>
           ${item.formsOrAlternates
             .map((alt) => {
               const metaBits = [];
@@ -395,7 +395,7 @@ function buildEntryCardElement(item) {
               return `
             <div class="alt-item">
               <div class="alt-item-head">
-                <strong>${escapeHtml(alt.label ? `${alt.label}: ` : "")}${escapeHtml(alt.name)}</strong>
+                <strong>Sub-Charm: ${escapeHtml(alt.name)}</strong>
                 ${metaBits.length ? `<span class="muted small"> · ${escapeHtml(metaBits.join(" · "))}</span>` : ""}
               </div>
               ${alt.description ? `<div class="alt-item-desc">${escapeHtml(alt.description)}</div>` : ""}

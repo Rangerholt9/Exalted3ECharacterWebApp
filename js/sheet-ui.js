@@ -572,7 +572,6 @@ export class SheetController {
         ${pill("Specialties", b.specialties.spent, b.specialties.target)}
         ${pill("Charms", b.charms.spent, b.charms.target)}
         ${b.excellencies.target > 0 ? pill("Excellencies", b.excellencies.spent, b.excellencies.target) : ""}
-        ${b.altForms > 0 ? `<div class="budget-pill"><span class="bp-label">Keys / Forms</span><span class="bp-val">${b.altForms}</span></div>` : ""}
         ${pill("Est. BP", b.bonusPoints.spent, b.bonusPoints.target)}
       </div>
     `;
@@ -847,8 +846,6 @@ export class SheetController {
       return `<div class="empty-state">No Charms, Spells, or Evocations added yet. Click <strong>+ Pick from Database</strong> above.</div>`;
     }
 
-    const defaultAltLabel = this.splatData?.exaltTypeInfo?.alternateFormLabel || "Key / Mode";
-
     return list
       .map((ch) => {
         const minsParts = [];
@@ -863,7 +860,7 @@ export class SheetController {
         const availableAlts = ch.formsOrAlternates || [];
         const purchasedAlts = ch.purchasedAlternates || [];
 
-        // Build rows for built-in alternates from the Charm JSON
+        // Build rows for built-in Sub-Charms from the Charm JSON
         const builtInAltRows = availableAlts
           .map((alt, idx) => {
             const owned = purchasedAlts.find((p) => p.name === alt.name);
@@ -876,7 +873,7 @@ export class SheetController {
               <div class="alt-sheet-row ${owned ? "alt-owned" : ""}">
                 <div class="alt-sheet-main">
                   <div class="alt-sheet-head">
-                    <strong>${escapeHtml(alt.label || defaultAltLabel)}: ${escapeHtml(alt.name)}</strong>
+                    <strong>Sub-Charm: ${escapeHtml(alt.name)}</strong>
                     ${metaBits.length ? `<span class="muted small"> · ${escapeHtml(metaBits.join(" · "))}</span>` : ""}
                   </div>
                   ${alt.description ? `<div class="alt-item-desc">${escapeHtml(alt.description)}</div>` : ""}
@@ -884,11 +881,8 @@ export class SheetController {
                 <div class="alt-sheet-actions">
                   ${
                     owned
-                      ? `<label class="alt-bp-label small muted">BP:
-                          <input type="number" min="0" max="20" class="input alt-cost-input" data-alt-bp-charm="${escapeHtml(ch.uid)}" data-alt-bp-uid="${escapeHtml(owned.uid)}" value="${owned.bpCost ?? ""}" placeholder="var" title="Optional custom BP cost (leave blank if variable/XP)" />
-                        </label>
-                        <button type="button" class="btn btn-danger btn-sm" data-alt-remove-charm="${escapeHtml(ch.uid)}" data-alt-remove-uid="${escapeHtml(owned.uid)}">Remove</button>`
-                      : `<button type="button" class="btn btn-secondary btn-sm" data-alt-buy-charm="${escapeHtml(ch.uid)}" data-alt-buy-idx="${idx}">+ Buy ${escapeHtml(alt.label || "Form")}</button>`
+                      ? `<button type="button" class="btn btn-danger btn-sm" data-alt-remove-charm="${escapeHtml(ch.uid)}" data-alt-remove-uid="${escapeHtml(owned.uid)}">Remove</button>`
+                      : `<button type="button" class="btn btn-secondary btn-sm" data-alt-buy-charm="${escapeHtml(ch.uid)}" data-alt-buy-idx="${idx}">+ Buy Sub-Charm</button>`
                   }
                 </div>
               </div>
@@ -896,7 +890,7 @@ export class SheetController {
           })
           .join("");
 
-        // Build rows for any user-added custom keys/modes not in availableAlts
+        // Build rows for any user-added custom Sub-Charms not in availableAlts
         const builtInNames = new Set(availableAlts.map((a) => a.name));
         const customOwnedRows = purchasedAlts
           .filter((p) => !builtInNames.has(p.name))
@@ -905,15 +899,12 @@ export class SheetController {
             <div class="alt-sheet-row alt-owned">
               <div class="alt-sheet-main">
                 <div class="alt-sheet-head">
-                  <strong>${escapeHtml(p.label || defaultAltLabel)}: ${escapeHtml(p.name)}</strong>
+                  <strong>Sub-Charm: ${escapeHtml(p.name)}</strong>
                   ${p.cost ? `<span class="muted small"> · Cost: ${escapeHtml(p.cost)}</span>` : ""}
                 </div>
                 ${p.description ? `<div class="alt-item-desc">${escapeHtml(p.description)}</div>` : ""}
               </div>
               <div class="alt-sheet-actions">
-                <label class="alt-bp-label small muted">BP:
-                  <input type="number" min="0" max="20" class="input alt-cost-input" data-alt-bp-charm="${escapeHtml(ch.uid)}" data-alt-bp-uid="${escapeHtml(p.uid)}" value="${p.bpCost ?? ""}" placeholder="var" title="Optional custom BP cost" />
-                </label>
                 <button type="button" class="btn btn-danger btn-sm" data-alt-remove-charm="${escapeHtml(ch.uid)}" data-alt-remove-uid="${escapeHtml(p.uid)}">Remove</button>
               </div>
             </div>
@@ -931,11 +922,11 @@ export class SheetController {
                 <h3 class="entry-title">${escapeHtml(ch.name)}</h3>
                 <span class="entry-group-pill">${escapeHtml(ch.group)}</span>
                 <span class="min-badge ${check.met ? "met" : "unmet"}">${escapeHtml(check.reason)}</span>
-                ${ownedCount > 0 ? `<span class="keyword-pill">${ownedCount} ${escapeHtml(defaultAltLabel)}${ownedCount === 1 ? "" : "s"} Owned</span>` : ""}
+                ${ownedCount > 0 ? `<span class="keyword-pill">${ownedCount} Sub-Charm${ownedCount === 1 ? "" : "s"} Owned</span>` : ""}
               </div>
               <div style="display:flex; gap:0.35rem; flex-wrap:wrap; align-items:center;">
                 <button type="button" class="btn btn-sm fav-btn ${ch.isFavorite ? "is-fav" : ""}" data-fav-charm="${escapeHtml(ch.uid)}" title="${ch.isFavorite ? "Remove from Combat Quick-Ref" : "Favorite for Combat Quick-Ref"}" aria-pressed="${ch.isFavorite ? "true" : "false"}">${ch.isFavorite ? "★ Favorited" : "☆ Favorite"}</button>
-                <button type="button" class="btn btn-secondary btn-sm" data-add-custom-alt="${escapeHtml(ch.uid)}">+ Custom Key/Form</button>
+                <button type="button" class="btn btn-secondary btn-sm" data-add-custom-alt="${escapeHtml(ch.uid)}">+ Custom Sub-Charm</button>
                 <button type="button" class="btn btn-danger btn-sm" data-remove-charm="${escapeHtml(ch.uid)}">Remove</button>
               </div>
             </div>
@@ -952,7 +943,7 @@ export class SheetController {
             ${
               hasAlts
                 ? `<div class="alt-sheet-list">
-                    <div class="alt-section-label">Available &amp; Purchased Keys / Alternate Forms</div>
+                    <div class="alt-section-label">Available &amp; Purchased Sub-Charms</div>
                     ${builtInAltRows}
                     ${customOwnedRows}
                   </div>`
@@ -1482,7 +1473,7 @@ export class SheetController {
     const p = poolRaw.trim().toLowerCase();
     const pool = p === "" || p.startsWith("reg") || p === "xp" ? "regular" : "splat";
     const note = prompt(
-      kind === "spend" ? "What did you purchase? (e.g., Bought Stone-Flayer Touch Key)" : "Session / source note (e.g., Session 4):",
+      kind === "spend" ? "What did you purchase? (e.g., Bought Stone-Flayer Touch Sub-Charm)" : "Session / source note (e.g., Session 4):",
       ""
     );
     if (note === null) return;
@@ -1616,7 +1607,7 @@ export class SheetController {
       });
     });
 
-    // Buy built-in Key / Alternate Form
+    // Buy built-in Sub-Charm
     this.root.querySelectorAll("[data-alt-buy-charm]").forEach((btn) => {
       btn.addEventListener("click", () => {
         const ch = this.character.charms.find((x) => x.uid === btn.dataset.altBuyCharm);
@@ -1627,19 +1618,18 @@ export class SheetController {
         ch.purchasedAlternates.push({
           uid: makeId("alt"),
           name: alt.name,
-          label: alt.label || "Key",
+          label: "Sub-Charm",
           cost: alt.cost || "",
           prerequisites: alt.prerequisites || "",
           description: alt.description || "",
-          bpCost: null,
         });
         this.scheduleSave();
         this.render();
-        this.showToast(`Added ${alt.label || "Form"}: "${alt.name}".`);
+        this.showToast(`Added Sub-Charm: "${alt.name}".`);
       });
     });
 
-    // Remove purchased Key / Alternate Form
+    // Remove purchased Sub-Charm
     this.root.querySelectorAll("[data-alt-remove-charm]").forEach((btn) => {
       btn.addEventListener("click", () => {
         const ch = this.character.charms.find((x) => x.uid === btn.dataset.altRemoveCharm);
@@ -1652,46 +1642,28 @@ export class SheetController {
       });
     });
 
-    // Edit variable BP cost on purchased Key / Alternate Form
-    this.root.querySelectorAll("[data-alt-bp-charm]").forEach((input) => {
-      input.addEventListener("input", () => {
-        const ch = this.character.charms.find((x) => x.uid === input.dataset.altBpCharm);
-        if (!ch) return;
-        const alt = (ch.purchasedAlternates || []).find((a) => a.uid === input.dataset.altBpUid);
-        if (!alt) return;
-        alt.bpCost = input.value === "" ? null : Number(input.value);
-        this.updateLiveCounters();
-        this.scheduleSave();
-      });
-    });
-
-    // Add custom Key / Mode / Alternate Form to any owned charm
+    // Add custom Sub-Charm to any owned charm
     this.root.querySelectorAll("[data-add-custom-alt]").forEach((btn) => {
       btn.addEventListener("click", () => {
         const ch = this.character.charms.find((x) => x.uid === btn.dataset.addCustomAlt);
         if (!ch) return;
-        const defaultLabel = this.splatData?.exaltTypeInfo?.alternateFormLabel || "Key / Mode";
-        const name = prompt(`Name of ${defaultLabel} for "${ch.name}":`);
+        const name = prompt(`Name of Sub-Charm for "${ch.name}":`);
         if (!name || !name.trim()) return;
-        const label = prompt("Type label (e.g., Key, Mode, Submodule):", defaultLabel) || defaultLabel;
         const moteCost = prompt("Mote / WP surcharge (optional, e.g. +2m):", "") || "";
-        const bpRaw = prompt("Optional BP cost (leave blank if variable / XP):", "");
-        const bpCost = bpRaw && !Number.isNaN(Number(bpRaw)) ? Number(bpRaw) : null;
         const desc = prompt("Effect description (optional):", "") || "";
 
         if (!Array.isArray(ch.purchasedAlternates)) ch.purchasedAlternates = [];
         ch.purchasedAlternates.push({
           uid: makeId("alt"),
           name: name.trim(),
-          label: label.trim(),
+          label: "Sub-Charm",
           cost: moteCost.trim(),
           prerequisites: "",
           description: desc.trim(),
-          bpCost,
         });
         this.scheduleSave();
         this.render();
-        this.showToast(`Added ${label.trim()}: "${name.trim()}".`);
+        this.showToast(`Added Sub-Charm: "${name.trim()}".`);
       });
     });
   }
@@ -1700,11 +1672,10 @@ export class SheetController {
     const purchasedAlternates = selectedAlts.map((alt) => ({
       uid: makeId("alt"),
       name: alt.name,
-      label: alt.label || "Key",
+      label: "Sub-Charm",
       cost: alt.cost || "",
       prerequisites: alt.prerequisites || "",
       description: alt.description || "",
-      bpCost: null,
     }));
 
     this.character.charms.push({
@@ -1723,7 +1694,7 @@ export class SheetController {
     this.bindCharmListEvents();
     this.updateLiveCounters();
     this.renderPickerResults();
-    const altNote = purchasedAlternates.length ? ` (+${purchasedAlternates.length} Key/Form)` : "";
+    const altNote = purchasedAlternates.length ? ` (+${purchasedAlternates.length} Sub-Charm${purchasedAlternates.length === 1 ? "" : "s"})` : "";
     this.showToast(`Added "${item.name}"${altNote}.`);
   }
 
@@ -1733,11 +1704,11 @@ export class SheetController {
     ).length;
     const check = checkCharmMinimums(item, this.character, this.splatData);
     const alts = item.formsOrAlternates || [];
-    const keyCount = alts.length;
+    const subCount = alts.length;
 
-    const altsPickerHtml = keyCount
+    const altsPickerHtml = subCount
       ? `<div class="picker-alts">
-          <div class="alt-section-label">Premade Keys / Alternate Forms (optional — check to include):</div>
+          <div class="alt-section-label">Premade Sub-Charms (optional — check to include):</div>
           ${alts
             .map((alt, idx) => {
               const meta = [];
@@ -1748,7 +1719,7 @@ export class SheetController {
                 <label class="picker-alt-option">
                   <input type="checkbox" class="picker-alt-cb" data-alt-idx="${idx}" />
                   <div>
-                    <strong>${escapeHtml(alt.label ? `${alt.label}: ` : "")}${escapeHtml(alt.name)}</strong>
+                    <strong>Sub-Charm: ${escapeHtml(alt.name)}</strong>
                     ${meta.length ? `<span class="muted small"> (${escapeHtml(meta.join(" · "))})</span>` : ""}
                     ${alt.description ? `<div class="muted small">${escapeHtml(alt.description.slice(0, 140))}${alt.description.length > 140 ? "…" : ""}</div>` : ""}
                   </div>
@@ -1767,7 +1738,7 @@ export class SheetController {
           <strong>${escapeHtml(item.name)}</strong>
           <span class="entry-group-pill">${escapeHtml(item.group)}</span>
           <span class="min-badge ${check.met ? "met" : "unmet"}">${escapeHtml(check.reason)}</span>
-          ${keyCount > 0 ? `<span class="keyword-pill">${keyCount} Key${keyCount === 1 ? "" : "s"}</span>` : ""}
+          ${subCount > 0 ? `<span class="keyword-pill">${subCount} Sub-Charm${subCount === 1 ? "" : "s"}</span>` : ""}
         </div>
         <div class="muted small">
           ${item.cost ? `Cost: ${escapeHtml(item.cost)} · ` : ""}

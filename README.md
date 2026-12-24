@@ -8,7 +8,7 @@ A zero-dependency, static HTML/CSS/JS web app for **Exalted 3rd Edition** charac
 - **Data Manager (Upload Custom JSON)**: Drag and drop your own Exalt types, Martial Arts, Artifacts/Evocations, or Spell packs (e.g., Necromancy, Alchemicals, homebrew) with live schema validation, starter templates, and full backup/restore.
 - **Freeform Character Sheet**:
   - Sticky live Chargen Budget Bar (Attributes P/S/T, Abilities, Caste/Favored, Merits, Specialties, Charms, Keys/Forms, and estimated Bonus Points) without locking you out of freeform edits.
-  - Supports **Keys, Modes & Alternate Forms** (e.g., Infernal Keys, Alchemical Modes) with optional variable BP costs and custom Key/Form additions.
+  - Supports **Sub-Charms** (e.g., Infernal Keys, Alchemical Modes/Submodules) that count directly as Charm purchases during character creation, plus custom Sub-Charm additions.
   - **Experience & Advancement** tracker for Standard XP and Splat XP with an advancement log.
   - **Print / Save-as-PDF** stylesheet (`🖨 Print / PDF`).
 - **Combat & Mote Tracker**:

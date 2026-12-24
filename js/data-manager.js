@@ -28,19 +28,18 @@ export const CATEGORY_LABELS = {
 
 
 /**
- * Runtime fallback parser: if a built-in or custom JSON has inline "Keys ..." or "Modes ..."
- * inside a Charm's description and formsOrAlternates is empty, split them cleanly on the fly.
+ * Runtime fallback parser: if a built-in or custom JSON has inline Sub-Charms
+ * (Keys, Modes, Submodules, Enhancements, Sub-Charms) inside a Charm's description
+ * and formsOrAlternates is empty, split them cleanly into Sub-Charms on the fly.
  */
-function parseInlineAlternates(entry, defaultLabel = "Key") {
+function parseInlineAlternates(entry) {
   if (Array.isArray(entry.formsOrAlternates) && entry.formsOrAlternates.length > 0) {
     return entry;
   }
   const desc = entry.description || "";
-  const startMatch = desc.match(/(?:^|\.\s+|\n|\)\s+)\b(Keys?|Modes?|Submodules?)\b[\s\n]+(?=[A-Z])/);
+  const startMatch = desc.match(/(?:^|\.\s+|\n|\)\s+)\b(Keys?|Modes?|Submodules?|Sub-Charms?|Enhancements?)\b:?[\s\n]+(?=[A-Z])/);
   if (!startMatch) return entry;
 
-  const rawLabel = startMatch[1].replace(/s$/i, "");
-  const label = rawLabel.charAt(0).toUpperCase() + rawLabel.slice(1).toLowerCase() || defaultLabel;
   const splitIdx = startMatch.index + startMatch[0].indexOf(startMatch[1]);
   const baseDesc = desc.slice(0, splitIdx).trim();
   const blob = desc.slice(startMatch.index + startMatch[0].length).trim();
@@ -74,7 +73,7 @@ function parseInlineAlternates(entry, defaultLabel = "Key") {
     const essMatch = prerequisites.match(/Essence\s+(\d+)/i);
     alts.push({
       name,
-      label,
+      label: "Sub-Charm",
       mins: { trait: null, essence: essMatch ? Number(essMatch[1]) : null },
       prerequisites,
       cost,
@@ -267,7 +266,7 @@ export class DataManager {
       for (const [groupName, charms] of Object.entries(packData.charmList || {})) {
         groups.push(groupName);
         for (const c of charms || []) {
-          entries.push(parseInlineAlternates({ ...c, group: c.group || groupName, kind: "charm" }, packData.exaltTypeInfo?.alternateFormLabel || "Key"));
+          entries.push(parseInlineAlternates({ ...c, group: c.group || groupName, kind: "charm" }));
         }
       }
     } else if (packData.category === "martialArt" || packData.category === "sma") {
@@ -390,8 +389,8 @@ export class DataManager {
               description: "Adds +2 dice to a Melee attack roll.",
               formsOrAlternates: [
                 {
-                  name: "Upgraded Form",
-                  label: "Repurchase",
+                  name: "Upgraded Strike",
+                  label: "Sub-Charm",
                   mins: { trait: 4, essence: 2 },
                   cost: "+1m",
                   type: null,

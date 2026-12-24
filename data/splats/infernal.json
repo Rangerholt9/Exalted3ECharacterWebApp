@@ -116,7 +116,7 @@
       "spellNonFavored": 5,
       "willpower": 2
     },
-    "alternateFormLabel": "Key"
+    "alternateFormLabel": "Sub-Charm"
   },
   "chargenPresets": [
     {
@@ -271,7 +271,7 @@
         "formsOrAlternates": [
           {
             "name": "Infernal Aeon Emanation",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 3
@@ -306,7 +306,7 @@
         "formsOrAlternates": [
           {
             "name": "Immortal Soul Multiplicity",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 4
@@ -320,7 +320,7 @@
           },
           {
             "name": "Cosmic Pantheon Unfurling",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 5
@@ -373,7 +373,7 @@
         "formsOrAlternates": [
           {
             "name": "Cosmos-Seizing Conquest Precept",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 3
@@ -408,7 +408,7 @@
         "formsOrAlternates": [
           {
             "name": "Soul-Haven Invocation",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 3
@@ -422,7 +422,7 @@
           },
           {
             "name": "Embrace of Hellish Paradise",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 4
@@ -515,7 +515,7 @@
         "formsOrAlternates": [
           {
             "name": "Breaking Point Rampage",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": null
@@ -529,7 +529,7 @@
           },
           {
             "name": "Hellish Eruption Unleashed",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": null
@@ -543,7 +543,7 @@
           },
           {
             "name": "Immortal Vengeance Apotheosis",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": null
@@ -557,7 +557,7 @@
           },
           {
             "name": "Triumphant Devil-Monster",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": null
@@ -571,7 +571,7 @@
           },
           {
             "name": "The Face of the Titans",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 5
@@ -608,7 +608,7 @@
         "formsOrAlternates": [
           {
             "name": "Infinite Blasphemy Beast",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": null
@@ -645,7 +645,7 @@
         "formsOrAlternates": [
           {
             "name": "Murderous Clarity Focus",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": null
@@ -659,7 +659,7 @@
           },
           {
             "name": "Bitter-Hearted Barb",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": null
@@ -673,7 +673,7 @@
           },
           {
             "name": "Exquisite Slaughter Precision",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 2
@@ -687,7 +687,7 @@
           },
           {
             "name": "Devil Huntress Pursuit",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 3
@@ -701,7 +701,7 @@
           },
           {
             "name": "Merciless Sniper Execution",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 4
@@ -739,7 +739,7 @@
         "formsOrAlternates": [
           {
             "name": "Swift Damnation Flare",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": null
@@ -776,7 +776,7 @@
         "formsOrAlternates": [
           {
             "name": "Acid Burst Overflow",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 2
@@ -815,7 +815,7 @@
         "formsOrAlternates": [
           {
             "name": "Psychedelic Rainbow Venom",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": null
@@ -829,7 +829,7 @@
           },
           {
             "name": "Indelible Prismatic Stains",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 2
@@ -843,7 +843,7 @@
           },
           {
             "name": "One Hundred Colors Stain",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 3
@@ -948,7 +948,7 @@
         "formsOrAlternates": [
           {
             "name": "Thousand Wicked Arrows",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": null
@@ -1005,7 +1005,7 @@
         "formsOrAlternates": [
           {
             "name": "Hell-Gardener’s Mercy",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": null
@@ -1019,7 +1019,7 @@
           },
           {
             "name": "Thousand Razor Forest",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": null
@@ -1033,7 +1033,7 @@
           },
           {
             "name": "Ever-Branching Expansion",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 3
@@ -1047,7 +1047,7 @@
           },
           {
             "name": "Passion-Immolating Lightning\nCost",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": null
@@ -1178,7 +1178,7 @@
         "formsOrAlternates": [
           {
             "name": "Skyline Annihilator Devastation",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 5
@@ -1215,7 +1215,7 @@
         "formsOrAlternates": [
           {
             "name": "Unimpeded Perfection of Exertion",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": null
@@ -1229,7 +1229,7 @@
           },
           {
             "name": "Devil-Wind Surge",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 3
@@ -1243,7 +1243,7 @@
           },
           {
             "name": "Horizons Stained Red",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 5
@@ -1298,7 +1298,7 @@
         "formsOrAlternates": [
           {
             "name": "Sky-Vaulting Surge",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": null
@@ -1335,7 +1335,7 @@
         "formsOrAlternates": [
           {
             "name": "Fools Laid Low",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 2
@@ -1368,7 +1368,7 @@
         "formsOrAlternates": [
           {
             "name": "Strength is Destruction",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": null
@@ -1382,7 +1382,7 @@
           },
           {
             "name": "Unfaltering Exertion Triumph",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": null
@@ -1396,7 +1396,7 @@
           },
           {
             "name": "Behemoth-Sinew Surge",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 3
@@ -1410,7 +1410,7 @@
           },
           {
             "name": "World-Shaking Might",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 4
@@ -1445,7 +1445,7 @@
         "formsOrAlternates": [
           {
             "name": "Rippling Reality Tread",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 2
@@ -1482,7 +1482,7 @@
         "formsOrAlternates": [
           {
             "name": "Wind-Daughter’s Wrath",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": null
@@ -1496,7 +1496,7 @@
           },
           {
             "name": "Skin-Flaying Wind Dance",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": null
@@ -1551,7 +1551,7 @@
         "formsOrAlternates": [
           {
             "name": "Destruction Beast Stampede",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": null
@@ -1565,7 +1565,7 @@
           },
           {
             "name": "All Attend the King",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": null
@@ -1624,7 +1624,7 @@
         "formsOrAlternates": [
           {
             "name": "Sky-Stepping Freedom",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": null
@@ -1663,7 +1663,7 @@
         "formsOrAlternates": [
           {
             "name": "Hateful Nemesis Pursuit",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": null
@@ -1802,7 +1802,7 @@
         "formsOrAlternates": [
           {
             "name": "Rousing Violence Entertainment",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": null
@@ -1816,7 +1816,7 @@
           },
           {
             "name": "Eagerly Anticipated Slaughter",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 2
@@ -1830,7 +1830,7 @@
           },
           {
             "name": "Crimson Massacre Grin",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 3
@@ -1867,7 +1867,7 @@
         "formsOrAlternates": [
           {
             "name": "Familiar Threat Delight",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": null
@@ -1902,7 +1902,7 @@
         "formsOrAlternates": [
           {
             "name": "Seven Devils Meditation",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": null
@@ -1937,7 +1937,7 @@
         "formsOrAlternates": [
           {
             "name": "Insatiable Horror Gourmand",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": null
@@ -1951,7 +1951,7 @@
           },
           {
             "name": "Carrion Bloom Redolence",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 3
@@ -2026,7 +2026,7 @@
         "formsOrAlternates": [
           {
             "name": "Let Silence Fall",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": null
@@ -2040,7 +2040,7 @@
           },
           {
             "name": "Whispers Like Knives",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 3
@@ -2075,7 +2075,7 @@
         "formsOrAlternates": [
           {
             "name": "I See All",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 3
@@ -2110,7 +2110,7 @@
         "formsOrAlternates": [
           {
             "name": "Expansive Proprioception Scan",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 3
@@ -2145,7 +2145,7 @@
         "formsOrAlternates": [
           {
             "name": "Unblinking Hatred Awareness",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": null
@@ -2159,7 +2159,7 @@
           },
           {
             "name": "World-Scorning Scrutiny",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 2
@@ -2173,7 +2173,7 @@
           },
           {
             "name": "Omniscient Malevolence Meditation",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 3
@@ -2229,7 +2229,7 @@
         "formsOrAlternates": [
           {
             "name": "Blind God Largesse",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 3
@@ -2284,7 +2284,7 @@
         "formsOrAlternates": [
           {
             "name": "Countless Watching Eyes",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": null
@@ -2298,7 +2298,7 @@
           },
           {
             "name": "None Escape My Sight",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": null
@@ -2312,7 +2312,7 @@
           },
           {
             "name": "Unseen Wickedness Gaze",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": null
@@ -2369,7 +2369,7 @@
         "formsOrAlternates": [
           {
             "name": "Oblivious Titan Unshaken",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": null
@@ -2404,7 +2404,7 @@
         "formsOrAlternates": [
           {
             "name": "World-Piercing Radiance",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": null
@@ -2440,7 +2440,7 @@
         "formsOrAlternates": [
           {
             "name": "Eager Demon-Wind Advance",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": null
@@ -2454,7 +2454,7 @@
           },
           {
             "name": "Lonely Killer Wistfulness",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": null
@@ -2599,7 +2599,7 @@
         "formsOrAlternates": [
           {
             "name": "Infernal Hellraiser’s Instinct",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 3
@@ -2636,7 +2636,7 @@
         "formsOrAlternates": [
           {
             "name": "Pestilential Hunger Bite",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": null
@@ -2650,7 +2650,7 @@
           },
           {
             "name": "Carrion-Picking Appetite",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": null
@@ -2664,7 +2664,7 @@
           },
           {
             "name": "Plague-Maw Perfection",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 2
@@ -2678,7 +2678,7 @@
           },
           {
             "name": "Devil-Fever Ravages",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 2
@@ -2692,7 +2692,7 @@
           },
           {
             "name": "All-Consuming Digestion",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 3
@@ -2749,7 +2749,7 @@
         "formsOrAlternates": [
           {
             "name": "Smoldering Rage Beast",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": null
@@ -2763,7 +2763,7 @@
           },
           {
             "name": "All-Consuming Rampage Release",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 2
@@ -2777,7 +2777,7 @@
           },
           {
             "name": "Fearless Frenzy Attitude",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": null
@@ -2791,7 +2791,7 @@
           },
           {
             "name": "Fury is Freedom",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 3
@@ -2805,7 +2805,7 @@
           },
           {
             "name": "Untamed Apocalypse Beast",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 5
@@ -2838,7 +2838,7 @@
         "formsOrAlternates": [
           {
             "name": "Lunging Monster Speed",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 2
@@ -2852,7 +2852,7 @@
           },
           {
             "name": "God-Strangling Attitude",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 2
@@ -2866,7 +2866,7 @@
           },
           {
             "name": "Behemoth-Wrestling Fury",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 3
@@ -2880,7 +2880,7 @@
           },
           {
             "name": "Effortless Domination Hold",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 3
@@ -2917,7 +2917,7 @@
         "formsOrAlternates": [
           {
             "name": "Fall to Ruin",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 3
@@ -2954,7 +2954,7 @@
         "formsOrAlternates": [
           {
             "name": "Splattered Foe Barrage",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 3
@@ -3058,7 +3058,7 @@
         "formsOrAlternates": [
           {
             "name": "Excessive Slaughter Overkill",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 3
@@ -3095,7 +3095,7 @@
         "formsOrAlternates": [
           {
             "name": "Leaping Smash Technique",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": null
@@ -3109,7 +3109,7 @@
           },
           {
             "name": "Nowhere to Hide",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": null
@@ -3123,7 +3123,7 @@
           },
           {
             "name": "Nowhere to Run",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 3
@@ -3183,7 +3183,7 @@
         "formsOrAlternates": [
           {
             "name": "Star-Swallowing Cosmos Collapse",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": null
@@ -3244,7 +3244,7 @@
         "formsOrAlternates": [
           {
             "name": "Gore-Splattered Firmament Stain",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 4
@@ -3413,7 +3413,7 @@
         "formsOrAlternates": [
           {
             "name": "Boom-and-Bust Frenzy",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 2
@@ -3488,7 +3488,7 @@
         "formsOrAlternates": [
           {
             "name": "Counter-Pronouncement of Enthymemic Law",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 2
@@ -3502,7 +3502,7 @@
           },
           {
             "name": "Proscribed Blasphemy Expurgation",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 3
@@ -3540,7 +3540,7 @@
         "formsOrAlternates": [
           {
             "name": "Broken Prophet Benediction",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 3
@@ -3554,7 +3554,7 @@
           },
           {
             "name": "Withered Soul Wastes",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": null
@@ -3629,7 +3629,7 @@
         "formsOrAlternates": [
           {
             "name": "Abacus of Venial Sins",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 2
@@ -3667,7 +3667,7 @@
         "formsOrAlternates": [
           {
             "name": "Unquestioned Presence Fiat",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 3
@@ -3704,7 +3704,7 @@
         "formsOrAlternates": [
           {
             "name": "Impassioned Commerce Frenzy",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": null
@@ -3740,7 +3740,7 @@
         "formsOrAlternates": [
           {
             "name": "Forbidden Market Allure",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 3
@@ -3754,7 +3754,7 @@
           },
           {
             "name": "Sense-Blinding Lightning Lure",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 3
@@ -3835,7 +3835,7 @@
         "formsOrAlternates": [
           {
             "name": "Aeon-Spanning Mastermind Agenda",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": null
@@ -3849,7 +3849,7 @@
           },
           {
             "name": "Infinitely Subtle Intrigue",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": null
@@ -3972,7 +3972,7 @@
         "formsOrAlternates": [
           {
             "name": "Demon Prince Handiwork",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": null
@@ -3986,7 +3986,7 @@
           },
           {
             "name": "Artisan of Infernal Wonders",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 2
@@ -4000,7 +4000,7 @@
           },
           {
             "name": "Forge of Emerald Fury",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 3
@@ -4035,7 +4035,7 @@
         "formsOrAlternates": [
           {
             "name": "Brazen Panoply Forging",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 2
@@ -4049,7 +4049,7 @@
           },
           {
             "name": "Demon-King Atelier",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": null
@@ -4063,7 +4063,7 @@
           },
           {
             "name": "All-Shaping Vitriol Crucible",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 2
@@ -4077,7 +4077,7 @@
           },
           {
             "name": "Infernal Glories Wrought",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 3
@@ -4091,7 +4091,7 @@
           },
           {
             "name": "Primordial Demiurge Perfection",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 4
@@ -4165,7 +4165,7 @@
         "formsOrAlternates": [
           {
             "name": "Blasphemous Epiphany of Design",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": null
@@ -4179,7 +4179,7 @@
           },
           {
             "name": "Triumphant Genius Vindication",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 2
@@ -4193,7 +4193,7 @@
           },
           {
             "name": "Ceaseless Brilliance Appreciation",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": null
@@ -4207,7 +4207,7 @@
           },
           {
             "name": "Raving Enlightenment Lesson",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": null
@@ -4221,7 +4221,7 @@
           },
           {
             "name": "Cosmic Forge Comprehension",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 3
@@ -4274,7 +4274,7 @@
         "formsOrAlternates": [
           {
             "name": "Envenomed Heart Aesthetics",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": null
@@ -4288,7 +4288,7 @@
           },
           {
             "name": "Passionate Infernal Artistry",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 2
@@ -4339,7 +4339,7 @@
         "formsOrAlternates": [
           {
             "name": "Temporal Efficiency Optimization",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 2
@@ -4374,7 +4374,7 @@
         "formsOrAlternates": [
           {
             "name": "Conceptual Structure Reinforcement",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": null
@@ -4388,7 +4388,7 @@
           },
           {
             "name": "Crystal-Fire Barrier Technique",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 2
@@ -4402,7 +4402,7 @@
           },
           {
             "name": "Crystalline Pattern Expansion",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 3
@@ -4500,7 +4500,7 @@
         "formsOrAlternates": [
           {
             "name": "Anvil-Altar Sacrament",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": null
@@ -4599,7 +4599,7 @@
         "formsOrAlternates": [
           {
             "name": "Silent Wind Sublimation",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": null
@@ -4637,7 +4637,7 @@
         "formsOrAlternates": [
           {
             "name": "Arrow Wind’s Embrace",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 2
@@ -4673,7 +4673,7 @@
         "formsOrAlternates": [
           {
             "name": "Topiary Reality Mirage",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": null
@@ -4687,7 +4687,7 @@
           },
           {
             "name": "Skewed Reflection Shift",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 2
@@ -4720,7 +4720,7 @@
         "formsOrAlternates": [
           {
             "name": "Shadow Without Form",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": null
@@ -4734,7 +4734,7 @@
           },
           {
             "name": "Untouched Gloaming Grace",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": null
@@ -4748,7 +4748,7 @@
           },
           {
             "name": "Casting Long Shadows",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 2
@@ -4762,7 +4762,7 @@
           },
           {
             "name": "Darkening Distant Horizons",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 2
@@ -4776,7 +4776,7 @@
           },
           {
             "name": "Dusk Before Dawn",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 2
@@ -4815,7 +4815,7 @@
         "formsOrAlternates": [
           {
             "name": "Bloodless Murk Evasion",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 2
@@ -4829,7 +4829,7 @@
           },
           {
             "name": "Drifting Demon Abduction",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 2
@@ -4843,7 +4843,7 @@
           },
           {
             "name": "Sand-Slip Trick",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": null
@@ -4857,7 +4857,7 @@
           },
           {
             "name": "Laughing Gust Denial",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 2
@@ -4915,7 +4915,7 @@
         "formsOrAlternates": [
           {
             "name": "Brazen Crucible Cage",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": null
@@ -4929,7 +4929,7 @@
           },
           {
             "name": "Hellshrike Hunter’s Nest",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 3
@@ -4943,7 +4943,7 @@
           },
           {
             "name": "Seeds on Crimson Wind",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 4
@@ -4978,7 +4978,7 @@
         "formsOrAlternates": [
           {
             "name": "Foe-Swallowing Sandstorm Displacement",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": null
@@ -4992,7 +4992,7 @@
           },
           {
             "name": "Endless Horizons Unfolding",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": null
@@ -5006,7 +5006,7 @@
           },
           {
             "name": "Demon-Gaoler’s Durance",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 5
@@ -5044,7 +5044,7 @@
         "formsOrAlternates": [
           {
             "name": "Twins Shed Like Blood",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": null
@@ -5082,7 +5082,7 @@
         "formsOrAlternates": [
           {
             "name": "Abandoning Weakness",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 3
@@ -5096,7 +5096,7 @@
           },
           {
             "name": "Adrian Falls, Adorjan Remains",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 5
@@ -5153,7 +5153,7 @@
         "formsOrAlternates": [
           {
             "name": "Naught But Dust",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 3
@@ -5167,7 +5167,7 @@
           },
           {
             "name": "Endless Sands Exceed Mere Grains",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 5
@@ -5204,7 +5204,7 @@
         "formsOrAlternates": [
           {
             "name": "Stone-Flayer Touch",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 4
@@ -5218,7 +5218,7 @@
           },
           {
             "name": "Soul-Sand Devil Incarnation",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 5
@@ -5334,7 +5334,7 @@
         "formsOrAlternates": [
           {
             "name": "Easily Abandoned Burden",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": null
@@ -5348,7 +5348,7 @@
           },
           {
             "name": "Outrunning the Past",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 2
@@ -5385,7 +5385,7 @@
         "formsOrAlternates": [
           {
             "name": "Adoring Atrocity Infatuation",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 3
@@ -5436,7 +5436,7 @@
         "formsOrAlternates": [
           {
             "name": "Apex Being Assurance",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": null
@@ -5450,7 +5450,7 @@
           },
           {
             "name": "Greatest Good Benevolence",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": null
@@ -5464,7 +5464,7 @@
           },
           {
             "name": "Immutable Self-Concept Axiom",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": null
@@ -5478,7 +5478,7 @@
           },
           {
             "name": "World-Transcending Temperance",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": null
@@ -5529,7 +5529,7 @@
         "formsOrAlternates": [
           {
             "name": "Existence is Agony",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": null
@@ -5543,7 +5543,7 @@
           },
           {
             "name": "Hate Springs Eternal",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": null
@@ -5557,7 +5557,7 @@
           },
           {
             "name": "Mother Before Daughter",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": null
@@ -5571,7 +5571,7 @@
           },
           {
             "name": "Never Forgive",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": null
@@ -5898,7 +5898,7 @@
         "formsOrAlternates": [
           {
             "name": "Infallible Demon Judge",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": null
@@ -5912,7 +5912,7 @@
           },
           {
             "name": "Imprecation of Accursed Sinners",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 2
@@ -5987,7 +5987,7 @@
         "formsOrAlternates": [
           {
             "name": "Inescapable Master’s Fury",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 5
@@ -6022,7 +6022,7 @@
         "formsOrAlternates": [
           {
             "name": "Sinner-Scouring Condemnation",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": null
@@ -6036,7 +6036,7 @@
           },
           {
             "name": "Unwitting Confession Stride",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 2
@@ -6071,7 +6071,7 @@
         "formsOrAlternates": [
           {
             "name": "Smug Foreknowledge Smile",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 3
@@ -6171,7 +6171,7 @@
         "formsOrAlternates": [
           {
             "name": "Psychic Scalpel Vivisection",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 3
@@ -6229,7 +6229,7 @@
         "formsOrAlternates": [
           {
             "name": "World-Memory Echo",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": null
@@ -6265,7 +6265,7 @@
         "formsOrAlternates": [
           {
             "name": "Ten Thousand Steps Ahead",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 3
@@ -6320,7 +6320,7 @@
         "formsOrAlternates": [
           {
             "name": "Every Path Foreseen",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": null
@@ -6378,7 +6378,7 @@
         "formsOrAlternates": [
           {
             "name": "Freedom-Seizing Fury",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": null
@@ -6392,7 +6392,7 @@
           },
           {
             "name": "Shattered Chains Escape",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": null
@@ -6427,7 +6427,7 @@
         "formsOrAlternates": [
           {
             "name": "Audacious Villain Heist",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 2
@@ -6462,7 +6462,7 @@
         "formsOrAlternates": [
           {
             "name": "Shadow Play Charade",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": null
@@ -6476,7 +6476,7 @@
           },
           {
             "name": "Guilt Cast Aside",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 2
@@ -6490,7 +6490,7 @@
           },
           {
             "name": "Your Little Problem",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 2
@@ -6543,7 +6543,7 @@
         "formsOrAlternates": [
           {
             "name": "One and the Same",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 3
@@ -6578,7 +6578,7 @@
         "formsOrAlternates": [
           {
             "name": "Clothed in Falsehood",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": null
@@ -6592,7 +6592,7 @@
           },
           {
             "name": "Eldritch Secrets Mastery",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 2
@@ -6627,7 +6627,7 @@
         "formsOrAlternates": [
           {
             "name": "Preeminent Wickedness Advertising",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 3
@@ -6664,7 +6664,7 @@
         "formsOrAlternates": [
           {
             "name": "Windswept Burden Release",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": null
@@ -6702,7 +6702,7 @@
         "formsOrAlternates": [
           {
             "name": "Senseless Gibbering Sleight",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 4
@@ -6760,7 +6760,7 @@
         "formsOrAlternates": [
           {
             "name": "Unexpected Bounty Breeze",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": null
@@ -6774,7 +6774,7 @@
           },
           {
             "name": "Borrowed Blade Zephyr",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 3
@@ -6788,7 +6788,7 @@
           },
           {
             "name": "Treasure-Seizing Tempest",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 3
@@ -6825,7 +6825,7 @@
         "formsOrAlternates": [
           {
             "name": "Shattered Scepter Petulance",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": null
@@ -6862,7 +6862,7 @@
         "formsOrAlternates": [
           {
             "name": "Identity Theft Digestion",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 5
@@ -6921,7 +6921,7 @@
         "formsOrAlternates": [
           {
             "name": "Mere Wounds Mocked",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": null
@@ -6935,7 +6935,7 @@
           },
           {
             "name": "Damning Petulance Technique",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 4
@@ -6990,7 +6990,7 @@
         "formsOrAlternates": [
           {
             "name": "Wind-Scoured Prison Liberation",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 4
@@ -7004,7 +7004,7 @@
           },
           {
             "name": "Ascendant Misrule Mastery\nCost",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": null
@@ -7059,7 +7059,7 @@
         "formsOrAlternates": [
           {
             "name": "Exact Words Heredity",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 2
@@ -7073,7 +7073,7 @@
           },
           {
             "name": "Gravid Grimoire Mitosis",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 3
@@ -7130,7 +7130,7 @@
         "formsOrAlternates": [
           {
             "name": "Consummate Hellbound Authorship",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": null
@@ -7144,7 +7144,7 @@
           },
           {
             "name": "Gospel of the Old Ones",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 3
@@ -7158,7 +7158,7 @@
           },
           {
             "name": "Primordial Apocrypha Enlightenment",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 5
@@ -7191,7 +7191,7 @@
         "formsOrAlternates": [
           {
             "name": "Every Tongue Severed",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": null
@@ -7205,7 +7205,7 @@
           },
           {
             "name": "Distant Whisper Wind",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 2
@@ -7219,7 +7219,7 @@
           },
           {
             "name": "Voice-Swallowing Kiss",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 3
@@ -7254,7 +7254,7 @@
         "formsOrAlternates": [
           {
             "name": "Ecstatic Glossolalia Bestowal",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 2
@@ -7268,7 +7268,7 @@
           },
           {
             "name": "Orthodox Mind Vocabulary",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 2
@@ -7282,7 +7282,7 @@
           },
           {
             "name": "Hierarchic Logos Syntax",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": null
@@ -7319,7 +7319,7 @@
         "formsOrAlternates": [
           {
             "name": "Syntactic Exegesis Precept",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 3
@@ -7378,7 +7378,7 @@
         "formsOrAlternates": [
           {
             "name": "Ever-Changing Epistle",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 3
@@ -7392,7 +7392,7 @@
           },
           {
             "name": "Spoken Sigil Ideogram\nCost",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": null
@@ -7430,7 +7430,7 @@
         "formsOrAlternates": [
           {
             "name": "Exquisite Temptation Calligraphy",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 4
@@ -7578,7 +7578,7 @@
         "formsOrAlternates": [
           {
             "name": "Precision Thought-Force Exercise",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": null
@@ -7592,7 +7592,7 @@
           },
           {
             "name": "Psychic Surge Exertion",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": null
@@ -7606,7 +7606,7 @@
           },
           {
             "name": "Tool-Transcending Constructs",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": null
@@ -7620,7 +7620,7 @@
           },
           {
             "name": "Unseen Force Application",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 2
@@ -7634,7 +7634,7 @@
           },
           {
             "name": "Focused Psyche Projection",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 2
@@ -7648,7 +7648,7 @@
           },
           {
             "name": "Specimen Retrieval Modus",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 2
@@ -7662,7 +7662,7 @@
           },
           {
             "name": "Force-Draining Exigence",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 3
@@ -7676,7 +7676,7 @@
           },
           {
             "name": "Will-Crushing Force",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": null
@@ -7709,7 +7709,7 @@
         "formsOrAlternates": [
           {
             "name": "Blasphemous Wisdom Grimoire",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": null
@@ -7723,7 +7723,7 @@
           },
           {
             "name": "Hell-Lore Esoterica",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 2
@@ -7737,7 +7737,7 @@
           },
           {
             "name": "Insuperable Wickedness Genius",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": null
@@ -7751,7 +7751,7 @@
           },
           {
             "name": "Twisted Genius Epiphany",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 3
@@ -7788,7 +7788,7 @@
         "formsOrAlternates": [
           {
             "name": "Summit-Aspirant Convocation",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 3
@@ -7825,7 +7825,7 @@
         "formsOrAlternates": [
           {
             "name": "The Shape of Things to Come",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": null
@@ -7862,7 +7862,7 @@
         "formsOrAlternates": [
           {
             "name": "Hostile Vector Realignment",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 3
@@ -7876,7 +7876,7 @@
           },
           {
             "name": "Manifold Mind-Storm Onslaught",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 3
@@ -7914,7 +7914,7 @@
         "formsOrAlternates": [
           {
             "name": "Counter-Conceptual Interposition",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": null
@@ -8092,7 +8092,7 @@
         "formsOrAlternates": [
           {
             "name": "Grudge-Nursing Endurance",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 2
@@ -8130,7 +8130,7 @@
         "formsOrAlternates": [
           {
             "name": "Caustic Hatred Curse",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 2
@@ -8144,7 +8144,7 @@
           },
           {
             "name": "Hateful Depths Nectar",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 3
@@ -8181,7 +8181,7 @@
         "formsOrAlternates": [
           {
             "name": "Toxic Mercy Benevolence",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 2
@@ -8195,7 +8195,7 @@
           },
           {
             "name": "Wound-Dissolving Alchemy",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 3
@@ -8228,7 +8228,7 @@
         "formsOrAlternates": [
           {
             "name": "Mercy for the Damned",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": null
@@ -8242,7 +8242,7 @@
           },
           {
             "name": "Anguish-Slaying Expertise",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": null
@@ -8256,7 +8256,7 @@
           },
           {
             "name": "Ever-Moving Scalpel",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 2
@@ -8270,7 +8270,7 @@
           },
           {
             "name": "Unparalleled Vivisectionist Mastery",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 5
@@ -8284,7 +8284,7 @@
           },
           {
             "name": "I Alone Can Save You",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 5
@@ -8337,7 +8337,7 @@
         "formsOrAlternates": [
           {
             "name": "Baleful Wounds Unwoven",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": null
@@ -8351,7 +8351,7 @@
           },
           {
             "name": "Chrysalis-Crucible Understanding",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 2
@@ -8365,7 +8365,7 @@
           },
           {
             "name": "Grotesque Rebirth Emergence",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 3
@@ -8379,7 +8379,7 @@
           },
           {
             "name": "Immortal Monstrosity Chrysalis",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 3
@@ -8414,7 +8414,7 @@
         "formsOrAlternates": [
           {
             "name": "Pestilence-Annihilating Flame",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": null
@@ -8428,7 +8428,7 @@
           },
           {
             "name": "Lesser Evil Mercy",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 3
@@ -8466,7 +8466,7 @@
         "formsOrAlternates": [
           {
             "name": "Plague Takes Root",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": null
@@ -8480,7 +8480,7 @@
           },
           {
             "name": "Blossoming Pestilence Practice",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": null
@@ -8537,7 +8537,7 @@
         "formsOrAlternates": [
           {
             "name": "Devil-Plague Corruption",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 4
@@ -8572,7 +8572,7 @@
         "formsOrAlternates": [
           {
             "name": "Consumptive Desire Formula",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": null
@@ -8607,7 +8607,7 @@
         "formsOrAlternates": [
           {
             "name": "Mad Sun Malison",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 3
@@ -8855,7 +8855,7 @@
         "formsOrAlternates": [
           {
             "name": "Crumbling Temper Impatience",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": null
@@ -8890,7 +8890,7 @@
         "formsOrAlternates": [
           {
             "name": "Blazing Demonic Radiance",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": null
@@ -8904,7 +8904,7 @@
           },
           {
             "name": "World-Weathering Incandescence",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": null
@@ -8918,7 +8918,7 @@
           },
           {
             "name": "Cold Fire Desolation Brand",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 2
@@ -8932,7 +8932,7 @@
           },
           {
             "name": "Emerald Pyre Ablaze",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": null
@@ -8946,7 +8946,7 @@
           },
           {
             "name": "Viridescent Dawn Flash",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 2
@@ -8960,7 +8960,7 @@
           },
           {
             "name": "Immolating Terror Technique",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 2
@@ -8974,7 +8974,7 @@
           },
           {
             "name": "Wrath-Stoked Bonfire Soul",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 3
@@ -8988,7 +8988,7 @@
           },
           {
             "name": "Emerald Hellfire Apocalypse",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": null
@@ -9002,7 +9002,7 @@
           },
           {
             "name": "Major Symptom",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": null
@@ -9016,7 +9016,7 @@
           },
           {
             "name": "Defining Symptom",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": null
@@ -9073,7 +9073,7 @@
         "formsOrAlternates": [
           {
             "name": "Sky-Scorching Fury",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 2
@@ -9130,7 +9130,7 @@
         "formsOrAlternates": [
           {
             "name": "Excitable Killer Urgency",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": null
@@ -9213,7 +9213,7 @@
         "formsOrAlternates": [
           {
             "name": "Variety in Retaliation",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": null
@@ -9227,7 +9227,7 @@
           },
           {
             "name": "Cherished Foe Appreciation",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 3
@@ -9241,7 +9241,7 @@
           },
           {
             "name": "Unbroken Blade Conviction\nCost",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": null
@@ -9276,7 +9276,7 @@
         "formsOrAlternates": [
           {
             "name": "Invincible Universe Emperor",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 5
@@ -9335,7 +9335,7 @@
         "formsOrAlternates": [
           {
             "name": "Scorched Earth Malediction",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": null
@@ -9349,7 +9349,7 @@
           },
           {
             "name": "Burning World Fiefdom",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 3
@@ -9387,7 +9387,7 @@
         "formsOrAlternates": [
           {
             "name": "Hell-Weapon Evolution",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": null
@@ -9425,7 +9425,7 @@
         "formsOrAlternates": [
           {
             "name": "Hell-Scouring Swiftness",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 3
@@ -9464,7 +9464,7 @@
         "formsOrAlternates": [
           {
             "name": "Mocking Blade Flourish",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": null
@@ -9586,7 +9586,7 @@
         "formsOrAlternates": [
           {
             "name": "All-Seeing Demiurge",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": null
@@ -9706,7 +9706,7 @@
         "formsOrAlternates": [
           {
             "name": "Hell-Emptying Invocation",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 2
@@ -9757,7 +9757,7 @@
         "formsOrAlternates": [
           {
             "name": "Sixfold Blasphemy Enlightenment",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 2
@@ -9794,7 +9794,7 @@
         "formsOrAlternates": [
           {
             "name": "Beguiling Demon Dream",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": null
@@ -9808,7 +9808,7 @@
           },
           {
             "name": "Oneiric Eye Voyeur",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": null
@@ -9822,7 +9822,7 @@
           },
           {
             "name": "Glimpse of Distant Nightmares",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": null
@@ -9836,7 +9836,7 @@
           },
           {
             "name": "All-Seeing Incubus",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 2
@@ -9850,7 +9850,7 @@
           },
           {
             "name": "Baleful Parasite Phantasm",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 3
@@ -9906,7 +9906,7 @@
         "formsOrAlternates": [
           {
             "name": "Dim Irrelevancies Unveiled",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 3
@@ -9987,7 +9987,7 @@
         "formsOrAlternates": [
           {
             "name": "Humanity-Forsaking Horror",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 4
@@ -10100,7 +10100,7 @@
         "formsOrAlternates": [
           {
             "name": "Forbidden Wellspring Enlightenment",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 3
@@ -10175,7 +10175,7 @@
         "formsOrAlternates": [
           {
             "name": "Thousand Hands Mudra",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 3
@@ -10211,7 +10211,7 @@
         "formsOrAlternates": [
           {
             "name": "Five Days Revel",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 5
@@ -10266,7 +10266,7 @@
         "formsOrAlternates": [
           {
             "name": "Hell’s Strange Beauty",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": null
@@ -10341,7 +10341,7 @@
         "formsOrAlternates": [
           {
             "name": "Captivating Pleasure Chorus",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": null
@@ -10376,7 +10376,7 @@
         "formsOrAlternates": [
           {
             "name": "Countless Facets Chiming",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": null
@@ -10390,7 +10390,7 @@
           },
           {
             "name": "Disembodied Voice Tintinnabula",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": null
@@ -10425,7 +10425,7 @@
         "formsOrAlternates": [
           {
             "name": "Magnificent Demon-King Dance",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": null
@@ -10613,7 +10613,7 @@
         "formsOrAlternates": [
           {
             "name": "Shattered World Refrain",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": null
@@ -10690,7 +10690,7 @@
         "formsOrAlternates": [
           {
             "name": "Revel Before the End",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 5
@@ -10728,7 +10728,7 @@
         "formsOrAlternates": [
           {
             "name": "Crystalline Keening Trance",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": null
@@ -10788,7 +10788,7 @@
         "formsOrAlternates": [
           {
             "name": "Ecstatic Midnight Rapture",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 4
@@ -10802,7 +10802,7 @@
           },
           {
             "name": "Night-Clarion’s Beckoning Call",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 5
@@ -10837,7 +10837,7 @@
         "formsOrAlternates": [
           {
             "name": "All is Lost",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": null
@@ -10851,7 +10851,7 @@
           },
           {
             "name": "Gospel of Submission",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": null
@@ -10865,7 +10865,7 @@
           },
           {
             "name": "Hope in Hell",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": null
@@ -10879,7 +10879,7 @@
           },
           {
             "name": "Infernal Rhapsode Eloquence",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": null
@@ -10893,7 +10893,7 @@
           },
           {
             "name": "Litany of Love and Hate",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": null
@@ -10907,7 +10907,7 @@
           },
           {
             "name": "My Will Be Done",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": null
@@ -10921,7 +10921,7 @@
           },
           {
             "name": "Parable of the Peak",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": null
@@ -10935,7 +10935,7 @@
           },
           {
             "name": "Demon-Prophet Exhortations",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 2
@@ -10949,7 +10949,7 @@
           },
           {
             "name": "Call to Righteous Blasphemy",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 3
@@ -10987,7 +10987,7 @@
         "formsOrAlternates": [
           {
             "name": "Wonders Beyond Truth",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 3
@@ -11042,7 +11042,7 @@
         "formsOrAlternates": [
           {
             "name": "Heritor of Worshipful Voices",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": null
@@ -11056,7 +11056,7 @@
           },
           {
             "name": "Above All Others",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 2
@@ -11070,7 +11070,7 @@
           },
           {
             "name": "Immanent Numinous Presence",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 2
@@ -11084,7 +11084,7 @@
           },
           {
             "name": "Thousand Voices Litany",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 2
@@ -11098,7 +11098,7 @@
           },
           {
             "name": "One with the Faithful",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 3
@@ -11135,7 +11135,7 @@
         "formsOrAlternates": [
           {
             "name": "Bestowal of Accursed Fortune",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 2
@@ -11149,7 +11149,7 @@
           },
           {
             "name": "Scoured Perfection of Form",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 2
@@ -11163,7 +11163,7 @@
           },
           {
             "name": "As You Wish",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 3
@@ -11177,7 +11177,7 @@
           },
           {
             "name": "Miracle Gift Mastery",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 3
@@ -11230,7 +11230,7 @@
         "formsOrAlternates": [
           {
             "name": "Fury-Forged Submission",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": null
@@ -11244,7 +11244,7 @@
           },
           {
             "name": "Eternal Terror Reign",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 2
@@ -11258,7 +11258,7 @@
           },
           {
             "name": "Cosmic Tyrant Decree",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 3
@@ -11351,7 +11351,7 @@
         "formsOrAlternates": [
           {
             "name": "Shattered Mirror Singularity",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": null
@@ -11365,7 +11365,7 @@
           },
           {
             "name": "No Other Like Me",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 3
@@ -11420,7 +11420,7 @@
         "formsOrAlternates": [
           {
             "name": "Clinging to Folly",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 3
@@ -11457,7 +11457,7 @@
         "formsOrAlternates": [
           {
             "name": "The Weight of Glory",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 3
@@ -11492,7 +11492,7 @@
         "formsOrAlternates": [
           {
             "name": "Disobey and Die",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": null
@@ -11506,7 +11506,7 @@
           },
           {
             "name": "Universe Tyrant Proclamation",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 5
@@ -11541,7 +11541,7 @@
         "formsOrAlternates": [
           {
             "name": "Mind-Melting Psychedelia",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 4
@@ -11639,7 +11639,7 @@
         "formsOrAlternates": [
           {
             "name": "Right Hand Ascension",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 5
@@ -11737,7 +11737,7 @@
         "formsOrAlternates": [
           {
             "name": "Immortal Fiend Invigoration",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": null
@@ -11770,7 +11770,7 @@
         "formsOrAlternates": [
           {
             "name": "By Agony Empowered",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 2
@@ -11827,7 +11827,7 @@
         "formsOrAlternates": [
           {
             "name": "Incinerating Fever Fury",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 2
@@ -11841,7 +11841,7 @@
           },
           {
             "name": "Untouchable Blight-Flame Crucible",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 3
@@ -11917,7 +11917,7 @@
         "formsOrAlternates": [
           {
             "name": "Infernal Omphalos Meditation",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 2
@@ -11931,7 +11931,7 @@
           },
           {
             "name": "Sky-Piercing Spear Enlightenment",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": null
@@ -11964,7 +11964,7 @@
         "formsOrAlternates": [
           {
             "name": "Cancerous Carapace Transformation",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": null
@@ -11978,7 +11978,7 @@
           },
           {
             "name": "Devil-Flesh Viscera Aegis",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 2
@@ -11992,7 +11992,7 @@
           },
           {
             "name": "Squirming Flesh Fortress",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 2
@@ -12027,7 +12027,7 @@
         "formsOrAlternates": [
           {
             "name": "Incarnate Divinity Appetizer",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": null
@@ -12041,7 +12041,7 @@
           },
           {
             "name": "Palate for Annihilation",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": null
@@ -12055,7 +12055,7 @@
           },
           {
             "name": "A World of Meat",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 3
@@ -12092,7 +12092,7 @@
         "formsOrAlternates": [
           {
             "name": "Corpse-Swallowing Storm",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 2
@@ -12106,7 +12106,7 @@
           },
           {
             "name": "Soul-Rending Whirlwind Inhalation",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": null
@@ -12213,7 +12213,7 @@
         "formsOrAlternates": [
           {
             "name": "Invincible Demon-Emperor Rampage",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 5
@@ -12250,7 +12250,7 @@
         "formsOrAlternates": [
           {
             "name": "Brazen Hell-Chariot Carapace",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": null
@@ -12264,7 +12264,7 @@
           },
           {
             "name": "Demon-King Mythos Etchings",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": null
@@ -12369,7 +12369,7 @@
         "formsOrAlternates": [
           {
             "name": "Hate Never Dies",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": null
@@ -12424,7 +12424,7 @@
         "formsOrAlternates": [
           {
             "name": "Rampage-Sustaining Speed",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": null
@@ -12438,7 +12438,7 @@
           },
           {
             "name": "Unfettered Beast Charge",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": null
@@ -12473,7 +12473,7 @@
         "formsOrAlternates": [
           {
             "name": "Palace-Toppling Rampage",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": null
@@ -12487,7 +12487,7 @@
           },
           {
             "name": "Moonfall Impact Stomp",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 2
@@ -12501,7 +12501,7 @@
           },
           {
             "name": "Continuous Ruinous Motion",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": null
@@ -12538,7 +12538,7 @@
         "formsOrAlternates": [
           {
             "name": "Supreme Demon Steed",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 2
@@ -12552,7 +12552,7 @@
           },
           {
             "name": "Infernal Subjugation Yoke",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 3
@@ -12671,7 +12671,7 @@
         "formsOrAlternates": [
           {
             "name": "Causeway-Carving Hoofbeats",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 3
@@ -12685,7 +12685,7 @@
           },
           {
             "name": "Prince-Upon-the-Tower Ascent",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": null
@@ -12699,7 +12699,7 @@
           },
           {
             "name": "Ginnungagap-Bridging Endeavor",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 3
@@ -12734,7 +12734,7 @@
         "formsOrAlternates": [
           {
             "name": "Shattered Firmament Stampede",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": null
@@ -12793,7 +12793,7 @@
         "formsOrAlternates": [
           {
             "name": "Carrion Fodder Regimen",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 3
@@ -12807,7 +12807,7 @@
           },
           {
             "name": "Horrifying Gullet Prison",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 4
@@ -12821,7 +12821,7 @@
           },
           {
             "name": "Hallucinatory Nightmare Motion\nCost",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": null
@@ -12835,7 +12835,7 @@
           },
           {
             "name": "Keys Crimson Gust Ride",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": null
@@ -12849,7 +12849,7 @@
           },
           {
             "name": "Living Shadow Gallop",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": null
@@ -12863,7 +12863,7 @@
           },
           {
             "name": "Sand-Racing Sirocco Charge",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": null
@@ -12877,7 +12877,7 @@
           },
           {
             "name": "Demon Lancer Charge",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 3
@@ -12891,7 +12891,7 @@
           },
           {
             "name": "Land-Wracking Hurricane Run",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 3
@@ -12905,7 +12905,7 @@
           },
           {
             "name": "Typhoon-Dragging Carriage",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": null
@@ -12919,7 +12919,7 @@
           },
           {
             "name": "Monstrous Hell-Rider Unity\nCost",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": null
@@ -12933,7 +12933,7 @@
           },
           {
             "name": "Keys Hybrid Titan Monstrosity",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 5
@@ -12947,7 +12947,7 @@
           },
           {
             "name": "Woeful Spasm-Warped Coursier\nCost",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": null
@@ -12961,7 +12961,7 @@
           },
           {
             "name": "Keys Unbroken Fire-Forged Steed",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": null
@@ -12996,7 +12996,7 @@
         "formsOrAlternates": [
           {
             "name": "Summit-Leveling Enthusiasm",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 5
@@ -13118,7 +13118,7 @@
         "formsOrAlternates": [
           {
             "name": "Rising Tide Ascension",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 2
@@ -13132,7 +13132,7 @@
           },
           {
             "name": "Benthic Depths Rebirth",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": null
@@ -13146,7 +13146,7 @@
           },
           {
             "name": "Primordial Ocean-Goddess Orison",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": null
@@ -13160,7 +13160,7 @@
           },
           {
             "name": "Eternal Tehom Embodiment",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 4
@@ -13197,7 +13197,7 @@
         "formsOrAlternates": [
           {
             "name": "Great Mother’s Mercy",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 2
@@ -13211,7 +13211,7 @@
           },
           {
             "name": "Demon Sea’s Embrace",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 2
@@ -13225,7 +13225,7 @@
           },
           {
             "name": "Sea-Sheltered Devil Hull",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 3
@@ -13262,7 +13262,7 @@
         "formsOrAlternates": [
           {
             "name": "Brume-Wreathed Sinner Ship",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 2
@@ -13276,7 +13276,7 @@
           },
           {
             "name": "Omen-Weather Fogbank",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 2
@@ -13290,7 +13290,7 @@
           },
           {
             "name": "Venom-Vapor Brume",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 2
@@ -13327,7 +13327,7 @@
         "formsOrAlternates": [
           {
             "name": "Terror of the Depths",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 2
@@ -13341,7 +13341,7 @@
           },
           {
             "name": "Frenzied Shoal Summoning",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 3
@@ -13355,7 +13355,7 @@
           },
           {
             "name": "Benthic Horror Beckoning",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 5
@@ -13392,7 +13392,7 @@
         "formsOrAlternates": [
           {
             "name": "Ominous Current Invitation",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 2
@@ -13425,7 +13425,7 @@
         "formsOrAlternates": [
           {
             "name": "The Tide Turns",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": null
@@ -13439,7 +13439,7 @@
           },
           {
             "name": "Infernal Admiral Majesty",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 2
@@ -13496,7 +13496,7 @@
         "formsOrAlternates": [
           {
             "name": "Devil-Kraken Embrace",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": null
@@ -13510,7 +13510,7 @@
           },
           {
             "name": "Flowing Terror Tide",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": null
@@ -13524,7 +13524,7 @@
           },
           {
             "name": "Prehensile Horror Pseudopodia",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": null
@@ -13538,7 +13538,7 @@
           },
           {
             "name": "Thousand-Limbed Terror Queen",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 3
@@ -13552,7 +13552,7 @@
           },
           {
             "name": "Willful Horror Extrusion",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 3
@@ -13566,7 +13566,7 @@
           },
           {
             "name": "Acidic Anemone Lair",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": null
@@ -13642,7 +13642,7 @@
         "formsOrAlternates": [
           {
             "name": "Boiling Seas Fury",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": null
@@ -13656,7 +13656,7 @@
           },
           {
             "name": "Corsair’s Crimson Feast",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": null
@@ -13670,7 +13670,7 @@
           },
           {
             "name": "False Flag Reflection",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": null
@@ -13684,7 +13684,7 @@
           },
           {
             "name": "Hateful Tide Maneuver",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": null
@@ -13698,7 +13698,7 @@
           },
           {
             "name": "Ocean-Trampling Juggernaut Stampede",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": null
@@ -13712,7 +13712,7 @@
           },
           {
             "name": "Shadow of All Ships",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": null
@@ -13796,7 +13796,7 @@
         "formsOrAlternates": [
           {
             "name": "Hope-Withering Desiccation",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": null
@@ -13831,7 +13831,7 @@
         "formsOrAlternates": [
           {
             "name": "Inner Voice Betrayal",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": null
@@ -13864,7 +13864,7 @@
         "formsOrAlternates": [
           {
             "name": "Weeping Dark Tears",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": null
@@ -13901,7 +13901,7 @@
         "formsOrAlternates": [
           {
             "name": "Weak Minds Believe Anything",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": null
@@ -13915,7 +13915,7 @@
           },
           {
             "name": "Truth is a Lie",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 3
@@ -13950,7 +13950,7 @@
         "formsOrAlternates": [
           {
             "name": "Litany of Sins",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 3
@@ -14001,7 +14001,7 @@
         "formsOrAlternates": [
           {
             "name": "Shattered Self Fragments",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": null
@@ -14015,7 +14015,7 @@
           },
           {
             "name": "Broken Mirror Visage",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 2
@@ -14051,7 +14051,7 @@
         "formsOrAlternates": [
           {
             "name": "Everyone’s Enemy Understanding",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": null
@@ -14065,7 +14065,7 @@
           },
           {
             "name": "Talent Theft Internalization",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": null
@@ -14079,7 +14079,7 @@
           },
           {
             "name": "Puissance Mimicry Intuition",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 3
@@ -14112,7 +14112,7 @@
         "formsOrAlternates": [
           {
             "name": "Brazen Diplomatic Indulgence",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": null
@@ -14126,7 +14126,7 @@
           },
           {
             "name": "Eloquent Blasphemy Repartee",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 2
@@ -14163,7 +14163,7 @@
         "formsOrAlternates": [
           {
             "name": "Spiteful Contradiction Grin",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 3
@@ -14218,7 +14218,7 @@
         "formsOrAlternates": [
           {
             "name": "Split-Mind Convergence",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": null
@@ -14232,7 +14232,7 @@
           },
           {
             "name": "Shattered Self Escape",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": null
@@ -14292,7 +14292,7 @@
         "formsOrAlternates": [
           {
             "name": "Everything Gets Worse",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": null
@@ -14306,7 +14306,7 @@
           },
           {
             "name": "Glories That Never Were",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": null
@@ -14320,7 +14320,7 @@
           },
           {
             "name": "Unreasoning Prejudice Infliction",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": null
@@ -14334,7 +14334,7 @@
           },
           {
             "name": "Twisted Yesterdays Curse",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": null
@@ -14348,7 +14348,7 @@
           },
           {
             "name": "Memory Poison Mastery",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 5
@@ -14428,7 +14428,7 @@
         "formsOrAlternates": [
           {
             "name": "Infernal Assassin Expertise",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": null
@@ -14442,7 +14442,7 @@
           },
           {
             "name": "Could Be Anywhere",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 3
@@ -14501,7 +14501,7 @@
         "formsOrAlternates": [
           {
             "name": "Silence Precedes Slaughter",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 2
@@ -14515,7 +14515,7 @@
           },
           {
             "name": "Thousand Voices Silenced",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 2
@@ -14529,7 +14529,7 @@
           },
           {
             "name": "Crimson Whisper Refinement",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 3
@@ -14543,7 +14543,7 @@
           },
           {
             "name": "Voiceless Annihilation Whirlwind",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 5
@@ -14581,7 +14581,7 @@
         "formsOrAlternates": [
           {
             "name": "Herald of Silent Death",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 2
@@ -14616,7 +14616,7 @@
         "formsOrAlternates": [
           {
             "name": "Fang in the Dark",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": null
@@ -14630,7 +14630,7 @@
           },
           {
             "name": "Witching Hour Secrets",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 2
@@ -14644,7 +14644,7 @@
           },
           {
             "name": "Midnight Killer Mastery",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 2
@@ -14681,7 +14681,7 @@
         "formsOrAlternates": [
           {
             "name": "See No More",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": null
@@ -14695,7 +14695,7 @@
           },
           {
             "name": "Blindness is Sight",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 2
@@ -14709,7 +14709,7 @@
           },
           {
             "name": "Night Falls Swiftly",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 2
@@ -14769,7 +14769,7 @@
         "formsOrAlternates": [
           {
             "name": "All-Engulfing Night",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": null
@@ -14783,7 +14783,7 @@
           },
           {
             "name": "Divine Flame Extinguished",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": null
@@ -14797,7 +14797,7 @@
           },
           {
             "name": "Soul-Withering Shadows",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 3
@@ -14811,7 +14811,7 @@
           },
           {
             "name": "Lost in the Dark",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 4
@@ -14825,7 +14825,7 @@
           },
           {
             "name": "Midnight Dawn Meditation",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 4
@@ -14839,7 +14839,7 @@
           },
           {
             "name": "Sun-Swallowing Darkness",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 5
@@ -14900,7 +14900,7 @@
         "formsOrAlternates": [
           {
             "name": "Broken Glass Symmetry",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": null
@@ -14914,7 +14914,7 @@
           },
           {
             "name": "Skewed Reflection Lens",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": null
@@ -14928,7 +14928,7 @@
           },
           {
             "name": "Eternal Mirror Masquerade",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 3
@@ -14942,7 +14942,7 @@
           },
           {
             "name": "One Mirror, Many Shards",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 3
@@ -14980,7 +14980,7 @@
         "formsOrAlternates": [
           {
             "name": "Practice Makes Perfect",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": null
@@ -14994,7 +14994,7 @@
           },
           {
             "name": "Certain Kill Guarantee",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 5
@@ -15032,7 +15032,7 @@
         "formsOrAlternates": [
           {
             "name": "Fading Shadow Strike",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": null
@@ -15046,7 +15046,7 @@
           },
           {
             "name": "Perfected Assassin Prowess",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 5
@@ -15083,7 +15083,7 @@
         "formsOrAlternates": [
           {
             "name": "Power Beyond Price",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": null
@@ -15120,7 +15120,7 @@
         "formsOrAlternates": [
           {
             "name": "Drifting Murder Wind",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": null
@@ -15134,7 +15134,7 @@
           },
           {
             "name": "Lurking Monster Revelation",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": null
@@ -15148,7 +15148,7 @@
           },
           {
             "name": "Senseless Murder Advent",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": null
@@ -15270,7 +15270,7 @@
         "formsOrAlternates": [
           {
             "name": "Dune-Stalking Scorpion Spirit",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 2
@@ -15305,7 +15305,7 @@
         "formsOrAlternates": [
           {
             "name": "Infernal Exodus Technique",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 3
@@ -15342,7 +15342,7 @@
         "formsOrAlternates": [
           {
             "name": "Oasis-Scouring Malediction",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": null
@@ -15356,7 +15356,7 @@
           },
           {
             "name": "Dust Devil Feint",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": null
@@ -15370,7 +15370,7 @@
           },
           {
             "name": "False Idols Cast Down",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": null
@@ -15384,7 +15384,7 @@
           },
           {
             "name": "Hateful Wasteland Malice",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": null
@@ -15398,7 +15398,7 @@
           },
           {
             "name": "Dune-Burst Onslaught",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 2
@@ -15412,7 +15412,7 @@
           },
           {
             "name": "Endless Desert’s Embrace",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": null
@@ -15463,7 +15463,7 @@
         "formsOrAlternates": [
           {
             "name": "Final Desolation Survivor",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 3
@@ -15518,7 +15518,7 @@
         "formsOrAlternates": [
           {
             "name": "Ambush Beast Atrocity",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": null
@@ -15532,7 +15532,7 @@
           },
           {
             "name": "Infernal Predator Instinct",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": null
@@ -15546,7 +15546,7 @@
           },
           {
             "name": "Unfettered Monstrosity Rampage",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 3
@@ -15560,7 +15560,7 @@
           },
           {
             "name": "Twin Devils Calamity",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": null
@@ -15656,7 +15656,7 @@
         "formsOrAlternates": [
           {
             "name": "Branching Falsehood Fractal",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": null
@@ -15670,7 +15670,7 @@
           },
           {
             "name": "Heart-Mirror Labyrinth",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": null
@@ -15705,7 +15705,7 @@
         "formsOrAlternates": [
           {
             "name": "Locusts and Honey Paradise",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 4
@@ -15719,7 +15719,7 @@
           },
           {
             "name": "From Desolation, Life",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 5
@@ -15864,7 +15864,7 @@
         "formsOrAlternates": [
           {
             "name": "Ever-Hungry Shadow Affliction",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 2
@@ -15878,7 +15878,7 @@
           },
           {
             "name": "Spite-Fed Wounding Nimbus",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 3
@@ -15916,7 +15916,7 @@
         "formsOrAlternates": [
           {
             "name": "Second Chances Savored",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 3
@@ -15930,7 +15930,7 @@
           },
           {
             "name": "Striking at Nothingness",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 4
@@ -15987,7 +15987,7 @@
         "formsOrAlternates": [
           {
             "name": "Least Flaw Exploited",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": null
@@ -16001,7 +16001,7 @@
           },
           {
             "name": "Eye of the Sandstorm",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 3
@@ -16015,7 +16015,7 @@
           },
           {
             "name": "Mountains-to-Dunes Persistence",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 3
@@ -16052,7 +16052,7 @@
         "formsOrAlternates": [
           {
             "name": "Lashing Shadow Rebuke",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": null
@@ -16066,7 +16066,7 @@
           },
           {
             "name": "Pursuit of Torment",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": null
@@ -16080,7 +16080,7 @@
           },
           {
             "name": "Excoriating Vengeance Arc",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 3
@@ -16118,7 +16118,7 @@
         "formsOrAlternates": [
           {
             "name": "Thousand Dagger Wind",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": null
@@ -16132,7 +16132,7 @@
           },
           {
             "name": "I Wind Returns Gifts",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 3
@@ -16302,7 +16302,7 @@
         "formsOrAlternates": [
           {
             "name": "Death of All Happiness",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": null
@@ -16339,7 +16339,7 @@
         "formsOrAlternates": [
           {
             "name": "Endless Pain Oubliette",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 5
@@ -16376,7 +16376,7 @@
         "formsOrAlternates": [
           {
             "name": "Thousand Stings Torment",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": null
@@ -16390,7 +16390,7 @@
           },
           {
             "name": "Infinite Suffering Onslaught",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": null
@@ -16429,7 +16429,7 @@
         "formsOrAlternates": [
           {
             "name": "False Oasis Harrowing",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": null
@@ -16443,7 +16443,7 @@
           },
           {
             "name": "Twisting Sandstorm Withdrawal",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 5
@@ -16524,7 +16524,7 @@
         "formsOrAlternates": [
           {
             "name": "Masterful Conquest Artistry",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": null
@@ -16538,7 +16538,7 @@
           },
           {
             "name": "All-Conquering Hellbringer",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 2
@@ -16552,7 +16552,7 @@
           },
           {
             "name": "Eightfold Masterful General Insight",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": null
@@ -16585,7 +16585,7 @@
         "formsOrAlternates": [
           {
             "name": "Green Sun General",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": null
@@ -16599,7 +16599,7 @@
           },
           {
             "name": "Universe-Conquering Tyrant Command",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 3
@@ -16654,7 +16654,7 @@
         "formsOrAlternates": [
           {
             "name": "All Are One",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 2
@@ -16668,7 +16668,7 @@
           },
           {
             "name": "Hollow Mind Possession",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 3
@@ -16705,7 +16705,7 @@
         "formsOrAlternates": [
           {
             "name": "Aegis of Utter Servitude",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": null
@@ -16719,7 +16719,7 @@
           },
           {
             "name": "Sacrificial Fodder Defense",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 2
@@ -16733,7 +16733,7 @@
           },
           {
             "name": "City-Flesh Teratoma\nCost",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": null
@@ -16747,7 +16747,7 @@
           },
           {
             "name": "Keys Hostile Architecture Imposition",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": null
@@ -16761,7 +16761,7 @@
           },
           {
             "name": "Panopticon Realm Infiltration",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 3
@@ -16798,7 +16798,7 @@
         "formsOrAlternates": [
           {
             "name": "Stolen Legion Stratagem",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": null
@@ -16853,7 +16853,7 @@
         "formsOrAlternates": [
           {
             "name": "Blood Ape Frenzy",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": null
@@ -16867,7 +16867,7 @@
           },
           {
             "name": "Cloud Arsenal Foresight",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": null
@@ -16881,7 +16881,7 @@
           },
           {
             "name": "Living Armor Cataphracts",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": null
@@ -16895,7 +16895,7 @@
           },
           {
             "name": "Mist-Demon Shroud",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": null
@@ -16909,7 +16909,7 @@
           },
           {
             "name": "Pride of Jade Lions",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": null
@@ -16964,7 +16964,7 @@
         "formsOrAlternates": [
           {
             "name": "Fear of Foretold Fury",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 3
@@ -16978,7 +16978,7 @@
           },
           {
             "name": "Panicked Soldier Stampede",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 4
@@ -17034,7 +17034,7 @@
         "formsOrAlternates": [
           {
             "name": "Brazen Fortress Conjuration",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": null
@@ -17048,7 +17048,7 @@
           },
           {
             "name": "From My Dread Keep",
-            "label": "Key",
+            "label": "Sub-Charm",
             "mins": {
               "trait": null,
               "essence": 5

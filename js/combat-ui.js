@@ -621,7 +621,7 @@ export class CombatController {
                             <div>
                               <strong class="gold-text">${escapeHtml(ch.name)}</strong>
                               <span class="entry-group-pill">${escapeHtml(ch.group)}</span>
-                              ${ownedAlts.length ? `<span class="keyword-pill">+${ownedAlts.length} Key/Form</span>` : ""}
+                              ${ownedAlts.length ? `<span class="keyword-pill">+${ownedAlts.length} Sub-Charm${ownedAlts.length === 1 ? "" : "s"}</span>` : ""}
                             </div>
                             <span class="muted small">${escapeHtml(ch.cost || "—")} · ${escapeHtml(ch.type || "")}</span>
                           </summary>
@@ -634,7 +634,7 @@ export class CombatController {
                                 ? `<div class="entry-alternates">
                                     ${ownedAlts
                                       .map(
-                                        (a) => `<div class="alt-item"><strong>${escapeHtml(a.label || "Key")}: ${escapeHtml(a.name)}</strong>${a.cost ? ` (${escapeHtml(a.cost)})` : ""}${a.description ? `<div>${escapeHtml(a.description)}</div>` : ""}</div>`
+                                        (a) => `<div class="alt-item"><strong>Sub-Charm: ${escapeHtml(a.name)}</strong>${a.cost ? ` (${escapeHtml(a.cost)})` : ""}${a.description ? `<div>${escapeHtml(a.description)}</div>` : ""}</div>`
                                       )
                                       .join("")}
                                   </div>`
