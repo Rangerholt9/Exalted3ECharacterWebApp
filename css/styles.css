@@ -1721,3 +1721,330 @@ code {
   width: 38px;
   height: 38px;
 }
+
+
+/* =========================================================
+   Phase 5: Dice Roller, XP Advancement & Print Stylesheet
+   ========================================================= */
+
+.nav-dice-btn {
+  border-color: var(--border);
+  background: var(--bg-card);
+  color: var(--gold);
+}
+
+.nav-dice-btn:hover {
+  border-color: var(--gold);
+  background: rgba(224, 179, 84, 0.14);
+}
+
+.dice-drawer {
+  position: fixed;
+  inset: 0;
+  z-index: 160;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.dice-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+}
+
+.dice-panel {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 420px;
+  height: 100vh;
+  border-radius: 0;
+  border-top: none;
+  border-bottom: none;
+  border-right: none;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.dice-mode-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.45rem;
+}
+
+.dice-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.55rem;
+}
+
+.dice-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.5rem;
+}
+
+.dice-checks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  align-items: center;
+}
+
+.dice-checks input[type="checkbox"] {
+  accent-color: var(--gold);
+}
+
+.dice-result-box {
+  background: var(--bg);
+  border: 1px solid var(--border-accent);
+  border-radius: 6px;
+  padding: 0.75rem;
+}
+
+.dice-result-box.is-botch {
+  border-color: var(--danger);
+  background: rgba(224, 90, 90, 0.1);
+}
+
+.dice-result-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.dice-total-succ {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--gold);
+}
+
+.dice-result-box.is-botch .dice-total-succ {
+  color: var(--danger);
+}
+
+.dice-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.die-chip {
+  min-width: 28px;
+  height: 28px;
+  padding: 0 0.35rem;
+  border-radius: 5px;
+  border: 1px solid var(--border);
+  background: var(--bg-card);
+  color: var(--text-muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.84rem;
+  font-weight: 700;
+}
+
+.die-chip.die-succ {
+  border-color: rgba(76, 195, 138, 0.65);
+  background: rgba(76, 195, 138, 0.16);
+  color: #8ee5b9;
+}
+
+.die-chip.die-dbl {
+  border-color: var(--gold);
+  background: rgba(224, 179, 84, 0.25);
+  color: #ffe299;
+}
+
+.die-chip.die-one {
+  border-color: rgba(224, 90, 90, 0.5);
+  color: #ff9c9c;
+}
+
+.die-chip.die-auto {
+  border-color: var(--accent-blue);
+  background: rgba(95, 168, 232, 0.18);
+  color: #9dd0ff;
+}
+
+.dice-history {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.dice-hist-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  padding: 0.35rem 0.6rem;
+  font-size: 0.84rem;
+}
+
+.danger-text {
+  color: var(--danger);
+}
+
+/* Combat Attack Summary with Roll Buttons */
+.attack-summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.attack-summary-btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+/* XP & Advancement Section */
+.xp-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.65rem;
+  margin-bottom: 0.6rem;
+}
+
+.xp-costs-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.65rem;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 0.45rem 0.7rem;
+}
+
+.xp-log-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 0.45rem 0.7rem;
+  font-size: 0.88rem;
+}
+
+.xp-delta {
+  display: inline-block;
+  padding: 0.08rem 0.45rem;
+  border-radius: 4px;
+  font-weight: 700;
+  font-size: 0.78rem;
+  margin-right: 0.4rem;
+}
+
+.xp-delta.earn {
+  background: rgba(76, 195, 138, 0.16);
+  color: #8ee5b9;
+}
+
+.xp-delta.spend {
+  background: rgba(230, 162, 60, 0.16);
+  color: #f6d18a;
+}
+
+/* =========================================================
+   Print / Save-as-PDF Character Sheet
+   ========================================================= */
+
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #111111 !important;
+    font-size: 11pt;
+  }
+
+  .app-header,
+  .banner,
+  .sheet-topbar,
+  .budget-bar,
+  .modal,
+  .dice-drawer,
+  .toast-container,
+  #tab-combat,
+  #tab-database,
+  #tab-data-manager,
+  .btn,
+  .ability-legend {
+    display: none !important;
+  }
+
+  #tab-sheet {
+    display: block !important;
+  }
+
+  .app-main {
+    max-width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  .card,
+  .entry-card,
+  .attr-group-box,
+  .derived-item,
+  .mini-row-stack,
+  .alt-sheet-row,
+  .xp-log-row {
+    background: #ffffff !important;
+    color: #111111 !important;
+    border: 1px solid #cccccc !important;
+    box-shadow: none !important;
+    break-inside: avoid;
+  }
+
+  .card h2,
+  .entry-title,
+  .derived-item strong,
+  .stepper-val,
+  .attr-group-header {
+    color: #111111 !important;
+  }
+
+  .muted,
+  .field label,
+  .entry-meta {
+    color: #444444 !important;
+  }
+
+  .input,
+  .select,
+  .notes-area {
+    background: #ffffff !important;
+    color: #111111 !important;
+    border: 1px solid #bbbbbb !important;
+  }
+
+  .dot-btn {
+    border-color: #333333 !important;
+  }
+
+  .dot-btn.filled {
+    background: #111111 !important;
+    border-color: #111111 !important;
+  }
+
+  .cf-btn.active-caste,
+  .cf-btn.active-favored {
+    background: #222222 !important;
+    color: #ffffff !important;
+    border-color: #222222 !important;
+  }
+
+  .alt-sheet-row:not(.alt-owned) {
+    display: none !important;
+  }
+}

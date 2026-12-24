@@ -12,6 +12,7 @@ import {
   computeChargenBudget,
   computeDerivedStats,
   checkCharmMinimums,
+  computeXpSummary,
 } from "./sheet-logic.js";
 import { saveCharacter, getAllCharacters, deleteCharacter } from "./db.js";
 import { CATEGORY_LABELS } from "./data-manager.js";
@@ -46,6 +47,12 @@ export class SheetController {
     this.pickerExpandedArtifacts = new Set();
 
     this.root = document.getElementById("tab-sheet");
+    this._escBound = true;
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        this.root.querySelector("#picker-modal")?.classList.add("hidden");
+      }
+    });
   }
 
   async init() {
@@ -198,6 +205,7 @@ export class SheetController {
               .join("")}
           </select>
           <button id="btn-new-char" class="btn btn-primary btn-sm">+ New</button>
+          <button id="btn-print-char" class="btn btn-secondary btn-sm">🖨 Print / PDF</button>
           <button id="btn-export-char" class="btn btn-secondary btn-sm">Export JSON</button>
           <button id="btn-import-char" class="btn btn-secondary btn-sm">Import JSON</button>
           <input type="file" id="char-import-input" accept=".json,application/json" hidden />
@@ -417,6 +425,18 @@ export class SheetController {
         <div id="sheet-charms-list" class="entry-list">
           ${this.renderSheetCharmsList()}
         </div>
+      </div>
+
+      <!-- Experience & Advancement (Phase 5) -->
+      <div class="card sheet-section">
+        <div class="card-title-row">
+          <h2>Experience &amp; Advancement</h2>
+          <div style="display:flex; gap:0.4rem; flex-wrap:wrap;">
+            <button type="button" id="btn-xp-earn" class="btn btn-primary btn-sm">+ Earn XP</button>
+            <button type="button" id="btn-xp-spend" class="btn btn-secondary btn-sm">− Spend XP</button>
+          </div>
+        </div>
+        ${this.renderXpSectionInner()}
       </div>
 
       <!-- Notes -->
@@ -641,6 +661,66 @@ export class SheetController {
       .join("");
   }
 
+  renderXpSectionInner() {
+    const xp = computeXpSummary(this.character);
+    const splatLabel = `${this.character.splatName || "Splat"} XP`;
+    const costs = this.splatData?.exaltTypeInfo?.experienceCosts || {};
+    const costPairs = [
+      ["Fav. Charm", costs.favoredCharm],
+      ["Non-Fav. Charm", costs.nonFavoredCharm],
+      ["MA (Fav/Non)", costs.maFavored && costs.maNonFavored ? `${costs.maFavored}/${costs.maNonFavored}` : null],
+      ["Spell (Fav/Non)", costs.spellFavored && costs.spellNonFavored ? `${costs.spellFavored}/${costs.spellNonFavored}` : null],
+      ["Evocation", costs.evocation],
+      ["SMA", costs.sma],
+    ].filter(([, v]) => v !== null && v !== undefined);
+
+    const log = this.character.xpLog || [];
+
+    return `
+      <div class="xp-summary-grid">
+        <div class="derived-item">
+          <span>Standard XP (Avail / Total)</span>
+          <strong>${xp.regular.available} <span class="muted small">/ ${xp.regular.earned}</span></strong>
+        </div>
+        <div class="derived-item">
+          <span>${escapeHtml(splatLabel)} (Avail / Total)</span>
+          <strong>${xp.splat.available} <span class="muted small">/ ${xp.splat.earned}</span></strong>
+        </div>
+        <div class="derived-item">
+          <span>Total Spent</span>
+          <strong>${xp.regular.spent + xp.splat.spent}</strong>
+        </div>
+      </div>
+      ${
+        costPairs.length
+          ? `<div class="xp-costs-strip muted small">
+              <strong>${escapeHtml(this.character.splatName || "Splat")} XP Costs:</strong>
+              ${costPairs.map(([k, v]) => `<span>${escapeHtml(k)}: <code>${escapeHtml(v)}</code></span>`).join(" · ")}
+            </div>`
+          : ""
+      }
+      <div id="xp-log-list" class="mini-list" style="margin-top:0.65rem;">
+        ${
+          log.length === 0
+            ? `<div class="muted small">No XP logged yet. Use <strong>+ Earn XP</strong> or <strong>− Spend XP</strong> above to track session awards and advancement purchases.</div>`
+            : log
+                .map(
+                  (e) => `
+              <div class="xp-log-row">
+                <div>
+                  <span class="xp-delta ${e.kind === "spend" ? "spend" : "earn"}">${e.kind === "spend" ? "−" : "+"}${e.amount} ${e.pool === "splat" ? escapeHtml(splatLabel) : "XP"}</span>
+                  <strong>${escapeHtml(e.note || (e.kind === "spend" ? "Advancement" : "Session Award"))}</strong>
+                  <span class="muted small">· ${escapeHtml(e.date || "")}</span>
+                </div>
+                <button type="button" class="btn btn-danger btn-sm" data-xp-del="${escapeHtml(e.id)}">✕</button>
+              </div>`
+                )
+                .join("")
+        }
+      </div>
+    `;
+  }
+
   renderSheetCharmsList() {
     const list = this.character.charms || [];
     if (!list.length) {
@@ -793,6 +873,20 @@ export class SheetController {
     this.root.querySelector("#btn-new-char")?.addEventListener("click", async () => {
       await this.createNewCharacter(c.splatKey);
       this.showToast("Created new character.");
+    });
+
+    this.root.querySelector("#btn-print-char")?.addEventListener("click", () => {
+      window.print();
+    });
+
+    this.root.querySelector("#btn-xp-earn")?.addEventListener("click", () => this.promptXpEntry("earn"));
+    this.root.querySelector("#btn-xp-spend")?.addEventListener("click", () => this.promptXpEntry("spend"));
+    this.root.querySelectorAll("[data-xp-del]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        this.character.xpLog = (this.character.xpLog || []).filter((x) => x.id !== btn.dataset.xpDel);
+        this.scheduleSave();
+        this.render();
+      });
     });
 
     this.root.querySelector("#btn-export-char")?.addEventListener("click", () => {
@@ -1133,6 +1227,36 @@ export class SheetController {
     this.root.querySelector("#picker-group-select")?.addEventListener("change", () => this.filterPicker());
     this.root.querySelector("#picker-essence-select")?.addEventListener("change", () => this.filterPicker());
     this.root.querySelector("#picker-search")?.addEventListener("input", () => this.filterPicker());
+  }
+
+  promptXpEntry(kind) {
+    const verb = kind === "spend" ? "spend" : "award";
+    const amtRaw = prompt(`How much XP to ${verb}?`, kind === "spend" ? "8" : "5");
+    if (amtRaw === null) return;
+    const amount = Math.max(1, parseInt(amtRaw, 10) || 0);
+    if (!amount) return;
+    const splatName = this.character.splatName || "Splat";
+    const poolRaw = prompt(`Pool: type "regular" or "${splatName.toLowerCase()}" (splat):`, "regular");
+    if (poolRaw === null) return;
+    const p = poolRaw.trim().toLowerCase();
+    const pool = p === "" || p.startsWith("reg") || p === "xp" ? "regular" : "splat";
+    const note = prompt(
+      kind === "spend" ? "What did you purchase? (e.g., Bought Stone-Flayer Touch Key)" : "Session / source note (e.g., Session 4):",
+      ""
+    );
+    if (note === null) return;
+    if (!Array.isArray(this.character.xpLog)) this.character.xpLog = [];
+    this.character.xpLog.unshift({
+      id: makeId("xp"),
+      date: new Date().toISOString().slice(0, 10),
+      kind,
+      pool,
+      amount,
+      note: note.trim(),
+    });
+    this.scheduleSave();
+    this.render();
+    this.showToast(`${kind === "spend" ? "Spent" : "Awarded"} ${amount} ${pool === "splat" ? splatName + " XP" : "XP"}.`);
   }
 
   // ---- Charm Picker Modal ----

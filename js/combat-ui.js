@@ -19,9 +19,10 @@ function escapeHtml(str) {
 }
 
 export class CombatController {
-  constructor({ showToast, requestSave }) {
+  constructor({ showToast, requestSave, onRollPool }) {
     this.showToast = showToast;
     this.requestSave = requestSave;
+    this.onRollPool = onRollPool || (() => {});
     this.character = null;
     this.splatData = null;
     this.charmFilter = "";
@@ -529,9 +530,16 @@ export class CombatController {
           </div>
 
           <div class="attack-summary">
-            <span><strong>Withering Pool:</strong> ${witheringPool}d</span> ·
-            <span><strong>Raw Dmg:</strong> ${witheringDmg} (Ovw ${cb.weaponOverwhelming})</span> ·
-            <span><strong>Decisive Pool:</strong> ${decisivePool}d</span>
+            <div class="attack-summary-stats">
+              <span><strong>Withering:</strong> ${witheringPool}d</span> ·
+              <span><strong>Raw Dmg:</strong> ${witheringDmg} (Ovw ${cb.weaponOverwhelming})</span> ·
+              <span><strong>Decisive:</strong> ${decisivePool}d</span>
+            </div>
+            <div class="attack-summary-btns">
+              <button type="button" class="btn btn-secondary btn-sm" data-quick-roll="withering" data-pool="${witheringPool}" data-dbl="10">🎲 Withering</button>
+              <button type="button" class="btn btn-secondary btn-sm" data-quick-roll="damage" data-pool="${witheringDmg}" data-dbl="0">🎲 Dmg</button>
+              <button type="button" class="btn btn-secondary btn-sm" data-quick-roll="decisive" data-pool="${decisivePool}" data-dbl="10">🎲 Decisive</button>
+            </div>
           </div>
         </div>
       </div>
@@ -785,6 +793,22 @@ export class CombatController {
         el.focus();
         el.setSelectionRange(pos, pos);
       }
+    });
+
+    // Quick-roll buttons from Combat tab
+    this.root.querySelectorAll("[data-quick-roll]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const kind = btn.dataset.quickRoll;
+        const pool = Number(btn.dataset.pool) || 1;
+        const doubleAt = Number(btn.dataset.dbl);
+        const wName = cb.weaponName ? `${cb.weaponName} — ` : "";
+        const labels = {
+          withering: `${wName}Withering Attack`,
+          damage: `${wName}Damage Roll`,
+          decisive: `${wName}Decisive Attack`,
+        };
+        this.onRollPool({ pool, label: labels[kind] || "Combat Roll", doubleAt });
+      });
     });
 
     // Combat notes

@@ -29,6 +29,9 @@
       <button class="nav-tab" data-tab="data-manager" role="tab" aria-selected="false">
         Data Manager <span id="custom-count-badge" class="badge hidden">0</span>
       </button>
+      <button type="button" id="btn-toggle-dice" class="nav-tab nav-dice-btn" title="Open Exalted 3e Dice Roller">
+        🎲 Dice Roller
+      </button>
     </nav>
   </header>
 
@@ -140,6 +143,16 @@
           <div id="upload-status" class="upload-status hidden"></div>
 
           <div class="template-section">
+            <h3>Full App Backup &amp; Restore</h3>
+            <p class="muted small">Export all saved Characters and Custom JSON Packs into a single backup file, or restore on another device:</p>
+            <div class="template-buttons">
+              <button type="button" id="btn-backup-all" class="btn btn-primary btn-sm">Export Full Backup</button>
+              <button type="button" id="btn-restore-all" class="btn btn-secondary btn-sm">Restore Backup</button>
+              <input type="file" id="backup-restore-input" accept=".json,application/json" hidden />
+            </div>
+          </div>
+
+          <div class="template-section">
             <h3>Download Starter Templates</h3>
             <p class="muted small">Grab a valid blank schema file to build your own homebrew or custom pack:</p>
             <div class="template-buttons">
@@ -174,6 +187,7 @@
     </section>
   </main>
 
+  <div id="dice-drawer" class="dice-drawer hidden"></div>
   <div id="toast-container" class="toast-container" aria-live="polite"></div>
 
   <script type="module" src="./js/app.js"></script>

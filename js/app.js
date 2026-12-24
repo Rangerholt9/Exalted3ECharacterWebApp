@@ -5,10 +5,14 @@
 import { DataManager, CATEGORY_LABELS } from "./data-manager.js";
 import { SheetController } from "./sheet-ui.js";
 import { CombatController } from "./combat-ui.js";
+import { DiceRollerController } from "./dice-roller.js";
+import { getAllCharacters, saveCharacter, getAllCustomPacks, saveCustomPack } from "./db.js";
+import { normalizeCharacter } from "./sheet-logic.js";
 
 const dm = new DataManager();
 let sheetController = null;
 let combatController = null;
+let diceRoller = null;
 
 const PAGE_SIZE = 60;
 const state = {
@@ -658,6 +662,66 @@ document.querySelectorAll("[data-template]").forEach((btn) => {
   });
 });
 
+
+// ---- Phase 5: Full Backup & Restore ----
+const btnBackupAll = document.getElementById("btn-backup-all");
+const btnRestoreAll = document.getElementById("btn-restore-all");
+const backupRestoreInput = document.getElementById("backup-restore-input");
+
+btnBackupAll?.addEventListener("click", async () => {
+  const [characters, customPacks] = await Promise.all([
+    getAllCharacters(),
+    getAllCustomPacks(),
+  ]);
+  const payload = {
+    app: "Exalted3eCompendium",
+    backupVersion: 1,
+    exportedAt: new Date().toISOString(),
+    characters,
+    customPacks: customPacks.map((rec) => rec.data),
+  };
+  const dateTag = new Date().toISOString().slice(0, 10);
+  downloadJson(payload, `exalted3e-backup-${dateTag}.json`);
+  showToast(`Exported ${characters.length} character(s) and ${customPacks.length} custom pack(s).`);
+});
+
+btnRestoreAll?.addEventListener("click", () => backupRestoreInput?.click());
+backupRestoreInput?.addEventListener("change", async () => {
+  const file = backupRestoreInput.files?.[0];
+  if (!file) return;
+  try {
+    const parsed = JSON.parse(await file.text());
+    let importedPacks = 0;
+    let importedChars = 0;
+
+    if (Array.isArray(parsed.customPacks)) {
+      for (const pack of parsed.customPacks) {
+        const check = dm.validatePack(pack);
+        if (check.valid) {
+          await saveCustomPack(pack);
+          importedPacks++;
+        }
+      }
+      await dm.refreshCustomPacks();
+    }
+
+    if (Array.isArray(parsed.characters)) {
+      for (const ch of parsed.characters) {
+        await saveCharacter(normalizeCharacter(ch));
+        importedChars++;
+      }
+    }
+
+    renderSourceLists();
+    renderDataManagerLists();
+    await sheetController?.init();
+    showToast(`Restored ${importedChars} character(s) and ${importedPacks} custom pack(s).`);
+  } catch (err) {
+    showToast(`Backup restore failed: ${err.message}`, true);
+  }
+  backupRestoreInput.value = "";
+});
+
 // ---- Bootstrap ----
 (async function init() {
   await dm.init();
@@ -667,14 +731,19 @@ document.querySelectorAll("[data-template]").forEach((btn) => {
   renderSourceLists();
   renderDataManagerLists();
 
-  // Initialize Phase 4 Combat Tracker & Phase 3 Character Sheet
+  // Initialize Phase 5 Dice Roller, Phase 4 Combat Tracker & Phase 3 Character Sheet
+  diceRoller = new DiceRollerController();
   combatController = new CombatController({
     showToast,
     requestSave: () => sheetController?.scheduleSave(),
+    onRollPool: (opts) => diceRoller.openWithPool(opts),
   });
   sheetController = new SheetController(dm, {
     showToast,
-    onCharacterChange: (char, splat) => combatController.setCharacter(char, splat),
+    onCharacterChange: (char, splat) => {
+      combatController.setCharacter(char, splat);
+      diceRoller.setCharacter(char, splat);
+    },
   });
   await sheetController.init();
 

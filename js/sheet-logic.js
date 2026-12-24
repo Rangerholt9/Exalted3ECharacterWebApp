@@ -86,6 +86,7 @@ export function createBlankCharacter(splatSource = null, splatData = null) {
     merits: [],          // [{ id, name, rating, notes }]
     intimacies: [],      // [{ id, intensity, type, text }]
     charms: [],          // [{ uid, id, name, group, sourceName, category, cost, type, keywords, duration, mins, prerequisites, page, description, formsOrAlternates, isExcellency }]
+    xpLog: [],           // [{ id, date, kind: "earn"|"spend", pool: "regular"|"splat", amount, note }]
     notes: "",
     combat: {
       personalSpent: 0,
@@ -124,6 +125,7 @@ export function normalizeCharacter(raw) {
     specialties: Array.isArray(raw.specialties) ? raw.specialties : [],
     merits: Array.isArray(raw.merits) ? raw.merits : [],
     intimacies: Array.isArray(raw.intimacies) ? raw.intimacies : [],
+    xpLog: Array.isArray(raw.xpLog) ? raw.xpLog : [],
     charms: Array.isArray(raw.charms) ? raw.charms.map((ch) => ({ ...ch, isFavorite: Boolean(ch.isFavorite), formsOrAlternates: Array.isArray(ch.formsOrAlternates) ? ch.formsOrAlternates : [], purchasedAlternates: Array.isArray(ch.purchasedAlternates) ? ch.purchasedAlternates : [] })) : [],
     combat: { ...base.combat, ...(raw.combat || {}) },
   };
@@ -387,5 +389,28 @@ export function checkCharmMinimums(entry, character, splatData) {
     met: missing.length === 0,
     isSupernal,
     reason: missing.length ? `Needs ${missing.join(", ")}` : isSupernal ? "Supernal" : "Meets Mins",
+  };
+}
+
+
+/**
+ * Computes Standard XP and Splat XP totals from character.xpLog.
+ */
+export function computeXpSummary(character) {
+  let regEarned = 0, regSpent = 0, splatEarned = 0, splatSpent = 0;
+  for (const entry of character.xpLog || []) {
+    const amt = Math.max(0, Number(entry.amount) || 0);
+    const isSplat = entry.pool === "splat";
+    if (entry.kind === "spend") {
+      if (isSplat) splatSpent += amt;
+      else regSpent += amt;
+    } else {
+      if (isSplat) splatEarned += amt;
+      else regEarned += amt;
+    }
+  }
+  return {
+    regular: { earned: regEarned, spent: regSpent, available: regEarned - regSpent },
+    splat: { earned: splatEarned, spent: splatSpent, available: splatEarned - splatSpent },
   };
 }
