@@ -86,8 +86,15 @@ export function createBlankCharacter(splatSource = null, splatData = null) {
     merits: [],          // [{ id, name, rating, notes }]
     intimacies: [],      // [{ id, intensity, type, text }]
     charms: [],          // [{ uid, id, name, group, sourceName, category, cost, type, keywords, duration, mins, prerequisites, page, description, formsOrAlternates, isExcellency }]
-    xpLog: [],           // [{ id, date, kind: "earn"|"spend", pool: "regular"|"splat", amount, note }]
+    weapons: [],         // [{ id, name, ability, accuracy, damage, defense, overwhelming, tags, isPrimary }]
+    armors: [],          // [{ id, name, soak, hardness, mobility, tags, isPrimary }]
+    equipmentNotes: "",
+    animaPower: "",
+    limitTrigger: "",
+    appearance: "",
     notes: "",
+    backstory: "",
+    xpLog: [],           // [{ id, date, kind: "earn"|"spend", pool: "regular"|"splat", amount, note }]
     combat: {
       personalSpent: 0,
       peripheralSpent: 0,
@@ -97,9 +104,12 @@ export function createBlankCharacter(splatSource = null, splatData = null) {
       initiative: 3,
       limit: 0,
       healthDamage: [],
+      activeWeaponId: "",
+      activeArmorId: "",
       armorSoak: 0,
       armorHardness: 0,
       armorMobility: 0,
+      weaponName: "",
       weaponDefense: 0,
       weaponAccuracy: 0,
       weaponDamage: 7,
@@ -125,6 +135,35 @@ export function normalizeCharacter(raw) {
     specialties: Array.isArray(raw.specialties) ? raw.specialties : [],
     merits: Array.isArray(raw.merits) ? raw.merits : [],
     intimacies: Array.isArray(raw.intimacies) ? raw.intimacies : [],
+    weapons: Array.isArray(raw.weapons)
+      ? raw.weapons.map((w) => ({
+          id: w.id || makeId("wpn"),
+          name: w.name || "",
+          ability: w.ability || "Melee",
+          accuracy: Number(w.accuracy) || 0,
+          damage: Number(w.damage) || 0,
+          defense: Number(w.defense) || 0,
+          overwhelming: Number(w.overwhelming) || 1,
+          tags: w.tags || "",
+          isPrimary: Boolean(w.isPrimary),
+        }))
+      : [],
+    armors: Array.isArray(raw.armors)
+      ? raw.armors.map((a) => ({
+          id: a.id || makeId("arm"),
+          name: a.name || "",
+          soak: Number(a.soak) || 0,
+          hardness: Number(a.hardness) || 0,
+          mobility: Number(a.mobility) || 0,
+          tags: a.tags || "",
+          isPrimary: Boolean(a.isPrimary),
+        }))
+      : [],
+    equipmentNotes: typeof raw.equipmentNotes === "string" ? raw.equipmentNotes : "",
+    animaPower: typeof raw.animaPower === "string" ? raw.animaPower : "",
+    limitTrigger: typeof raw.limitTrigger === "string" ? raw.limitTrigger : "",
+    appearance: typeof raw.appearance === "string" ? raw.appearance : "",
+    backstory: typeof raw.backstory === "string" ? raw.backstory : "",
     xpLog: Array.isArray(raw.xpLog) ? raw.xpLog : [],
     charms: Array.isArray(raw.charms) ? raw.charms.map((ch) => ({ ...ch, isFavorite: Boolean(ch.isFavorite), formsOrAlternates: Array.isArray(ch.formsOrAlternates) ? ch.formsOrAlternates : [], purchasedAlternates: Array.isArray(ch.purchasedAlternates) ? ch.purchasedAlternates : [] })) : [],
     combat: { ...base.combat, ...(raw.combat || {}) },
@@ -413,4 +452,35 @@ export function computeXpSummary(character) {
     regular: { earned: regEarned, spent: regSpent, available: regEarned - regSpent },
     splat: { earned: splatEarned, spent: splatSpent, available: splatEarned - splatSpent },
   };
+}
+
+
+/**
+ * Returns the currently equipped weapon (hot-swapped in combat or marked primary on sheet), or null.
+ */
+export function getActiveWeapon(character) {
+  const list = character?.weapons || [];
+  if (!list.length) return null;
+  const activeId = character?.combat?.activeWeaponId;
+  if (activeId === "__manual__") return null;
+  if (activeId) {
+    const found = list.find((w) => w.id === activeId);
+    if (found) return found;
+  }
+  return list.find((w) => w.isPrimary) || null;
+}
+
+/**
+ * Returns the currently equipped armor (hot-swapped in combat or marked primary on sheet), or null.
+ */
+export function getActiveArmor(character) {
+  const list = character?.armors || [];
+  if (!list.length) return null;
+  const activeId = character?.combat?.activeArmorId;
+  if (activeId === "__manual__") return null;
+  if (activeId) {
+    const found = list.find((a) => a.id === activeId);
+    if (found) return found;
+  }
+  return list.find((a) => a.isPrimary) || null;
 }

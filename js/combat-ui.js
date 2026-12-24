@@ -3,7 +3,7 @@
  * Syncs bidirectionally with the active character from SheetController.
  */
 
-import { computeDerivedStats, makeId } from "./sheet-logic.js";
+import { computeDerivedStats, makeId, getActiveWeapon, getActiveArmor } from "./sheet-logic.js";
 
 const ANIMA_LEVELS = ["Dim", "Glowing", "Burning", "Bonfire"];
 const DMG_ORDER = { A: 3, L: 2, B: 1, "": 0 };
@@ -210,10 +210,21 @@ export class CombatController {
     cb.willpowerSpent = Math.max(0, Math.min(wpMax, cb.willpowerSpent));
     const wpAvail = wpMax - cb.willpowerSpent;
 
-    const totalParry = Math.max(0, d.parry + (Number(cb.weaponDefense) || 0) + woundNum - (Number(cb.onslaught) || 0));
-    const totalEvasion = Math.max(0, d.evasion - (Number(cb.armorMobility) || 0) + woundNum - (Number(cb.onslaught) || 0));
-    const totalSoak = d.naturalSoak + (Number(cb.armorSoak) || 0);
-    const totalHardness = Number(cb.armorHardness) || 0;
+    // Resolve active Weapon & Armor (synced from Character Sheet Equipment or Manual)
+    const weapons = c.weapons || [];
+    const armors = c.armors || [];
+    const activeWeapon = getActiveWeapon(c);
+    const activeArmor = getActiveArmor(c);
+
+    const effArmorSoak = activeArmor ? (Number(activeArmor.soak) || 0) : (Number(cb.armorSoak) || 0);
+    const effArmorHardness = activeArmor ? (Number(activeArmor.hardness) || 0) : (Number(cb.armorHardness) || 0);
+    const effArmorMobility = activeArmor ? (Number(activeArmor.mobility) || 0) : (Number(cb.armorMobility) || 0);
+
+    const effWeaponName = activeWeapon ? (activeWeapon.name || "Unnamed Weapon") : (cb.weaponName || "");
+    const effWeaponAcc = activeWeapon ? (Number(activeWeapon.accuracy) || 0) : (Number(cb.weaponAccuracy) || 0);
+    const effWeaponDmg = activeWeapon ? (Number(activeWeapon.damage) || 0) : (Number(cb.weaponDamage) || 0);
+    const effWeaponDef = activeWeapon ? (Number(activeWeapon.defense) || 0) : (Number(cb.weaponDefense) || 0);
+    const effWeaponOvw = activeWeapon ? (Number(activeWeapon.overwhelming) || 1) : (Number(cb.weaponOverwhelming) || 1);
 
     const dex = Number(c.attributes.Dexterity) || 1;
     const str = Number(c.attributes.Strength) || 1;
@@ -224,9 +235,25 @@ export class CombatController {
       Number(c.abilities.Archery) || 0,
       Number(c.abilities.Thrown) || 0
     );
-    const witheringPool = Math.max(0, dex + bestCombat + (Number(cb.weaponAccuracy) || 0) + woundNum);
-    const decisivePool = Math.max(0, dex + bestCombat + woundNum);
-    const witheringDmg = str + (Number(cb.weaponDamage) || 0);
+    const wpnAbilityRating =
+      activeWeapon && activeWeapon.ability && c.abilities[activeWeapon.ability] !== undefined
+        ? Number(c.abilities[activeWeapon.ability]) || 0
+        : bestCombat;
+
+    // Parry uses the active weapon's melee/brawl/MA ability when applicable, else derived base parry
+    const parryBase =
+      activeWeapon && ["Melee", "Brawl", "Martial Arts"].includes(activeWeapon.ability)
+        ? Math.ceil((dex + wpnAbilityRating) / 2)
+        : d.parry;
+
+    const totalParry = Math.max(0, parryBase + effWeaponDef + woundNum - (Number(cb.onslaught) || 0));
+    const totalEvasion = Math.max(0, d.evasion - effArmorMobility + woundNum - (Number(cb.onslaught) || 0));
+    const totalSoak = d.naturalSoak + effArmorSoak;
+    const totalHardness = effArmorHardness;
+
+    const witheringPool = Math.max(0, dex + wpnAbilityRating + effWeaponAcc + woundNum);
+    const decisivePool = Math.max(0, dex + wpnAbilityRating + woundNum);
+    const witheringDmg = str + effWeaponDmg;
     const isCrashed = cb.initiative <= 0;
 
     const pAvailPct = stats.personalMax ? (stats.personalAvail / stats.personalMax) * 100 : 0;
@@ -494,45 +521,75 @@ export class CombatController {
             <div class="derived-item"><span>Guile</span><strong>${d.guile}</strong></div>
           </div>
 
+          <!-- Hot-Swap Equipment Selectors -->
+          <div class="hotswap-grid">
+            <div class="field">
+              <label for="combat-weapon-swap">Equipped Weapon (Hot-Swap)</label>
+              <select id="combat-weapon-swap" class="select input-sm">
+                <option value="__manual__" ${!activeWeapon ? "selected" : ""}>Manual / Unarmed</option>
+                ${weapons
+                  .map(
+                    (w) =>
+                      `<option value="${escapeHtml(w.id)}" ${activeWeapon && activeWeapon.id === w.id ? "selected" : ""}>${w.isPrimary ? "★ " : ""}${escapeHtml(w.name || "Unnamed Weapon")} (${escapeHtml(w.ability)})</option>`
+                  )
+                  .join("")}
+              </select>
+              ${activeWeapon?.tags ? `<div class="muted small" style="margin-top:0.15rem;">Tags: ${escapeHtml(activeWeapon.tags)}</div>` : ""}
+            </div>
+            <div class="field">
+              <label for="combat-armor-swap">Equipped Armor (Hot-Swap)</label>
+              <select id="combat-armor-swap" class="select input-sm">
+                <option value="__manual__" ${!activeArmor ? "selected" : ""}>Manual / Unarmored</option>
+                ${armors
+                  .map(
+                    (a) =>
+                      `<option value="${escapeHtml(a.id)}" ${activeArmor && activeArmor.id === a.id ? "selected" : ""}>${a.isPrimary ? "★ " : ""}${escapeHtml(a.name || "Unnamed Armor")} (Soak +${a.soak})</option>`
+                  )
+                  .join("")}
+              </select>
+              ${activeArmor?.tags ? `<div class="muted small" style="margin-top:0.15rem;">Tags: ${escapeHtml(activeArmor.tags)}</div>` : ""}
+            </div>
+          </div>
+
           <div class="gear-grid">
             <div class="field">
               <label>Armor Soak</label>
-              <input type="number" class="input input-sm" data-cb-num="armorSoak" value="${cb.armorSoak}" min="0" max="30" />
+              <input type="number" class="input input-sm" data-gear-arm="soak" value="${effArmorSoak}" min="0" max="30" />
             </div>
             <div class="field">
               <label>Armor Hardness</label>
-              <input type="number" class="input input-sm" data-cb-num="armorHardness" value="${cb.armorHardness}" min="0" max="30" />
+              <input type="number" class="input input-sm" data-gear-arm="hardness" value="${effArmorHardness}" min="0" max="30" />
             </div>
             <div class="field">
               <label>Mobility Penalty</label>
-              <input type="number" class="input input-sm" data-cb-num="armorMobility" value="${cb.armorMobility}" min="0" max="10" />
+              <input type="number" class="input input-sm" data-gear-arm="mobility" value="${effArmorMobility}" min="0" max="10" />
             </div>
             <div class="field">
-              <label>Active Weapon</label>
-              <input type="text" class="input input-sm" data-cb-str="weaponName" value="${escapeHtml(cb.weaponName)}" placeholder="e.g., Daiklave" />
+              <label>Weapon Label</label>
+              <input type="text" class="input input-sm" data-gear-wpn-str="name" value="${escapeHtml(effWeaponName)}" placeholder="e.g., Daiklave" />
             </div>
             <div class="field">
               <label>Weapon Acc</label>
-              <input type="number" class="input input-sm" data-cb-num="weaponAccuracy" value="${cb.weaponAccuracy}" min="-5" max="15" />
+              <input type="number" class="input input-sm" data-gear-wpn="accuracy" value="${effWeaponAcc}" min="-5" max="15" />
             </div>
             <div class="field">
               <label>Weapon Dmg</label>
-              <input type="number" class="input input-sm" data-cb-num="weaponDamage" value="${cb.weaponDamage}" min="0" max="30" />
+              <input type="number" class="input input-sm" data-gear-wpn="damage" value="${effWeaponDmg}" min="0" max="30" />
             </div>
             <div class="field">
               <label>Weapon Def</label>
-              <input type="number" class="input input-sm" data-cb-num="weaponDefense" value="${cb.weaponDefense}" min="-5" max="10" />
+              <input type="number" class="input input-sm" data-gear-wpn="defense" value="${effWeaponDef}" min="-5" max="10" />
             </div>
             <div class="field">
               <label>Overwhelming</label>
-              <input type="number" class="input input-sm" data-cb-num="weaponOverwhelming" value="${cb.weaponOverwhelming}" min="1" max="15" />
+              <input type="number" class="input input-sm" data-gear-wpn="overwhelming" value="${effWeaponOvw}" min="1" max="15" />
             </div>
           </div>
 
           <div class="attack-summary">
             <div class="attack-summary-stats">
               <span><strong>Withering:</strong> ${witheringPool}d</span> ·
-              <span><strong>Raw Dmg:</strong> ${witheringDmg} (Ovw ${cb.weaponOverwhelming})</span> ·
+              <span><strong>Raw Dmg:</strong> ${witheringDmg} (Ovw ${effWeaponOvw})</span> ·
               <span><strong>Decisive:</strong> ${decisivePool}d</span>
             </div>
             <div class="attack-summary-btns">
@@ -769,16 +826,58 @@ export class CombatController {
       });
     });
 
-    // Gear inputs
-    this.root.querySelectorAll("[data-cb-num]").forEach((input) => {
+    // Hot-Swap Weapon & Armor selectors
+    this.root.querySelector("#combat-weapon-swap")?.addEventListener("change", (e) => {
+      cb.activeWeaponId = e.target.value;
+      this.saveAndRender();
+    });
+    this.root.querySelector("#combat-armor-swap")?.addEventListener("change", (e) => {
+      cb.activeArmorId = e.target.value;
+      this.saveAndRender();
+    });
+
+    // Live gear stat edits (updates active equipped item if selected, else manual combat fields)
+    this.root.querySelectorAll("[data-gear-arm]").forEach((input) => {
       input.addEventListener("change", () => {
-        cb[input.dataset.cbNum] = Number(input.value) || 0;
+        const prop = input.dataset.gearArm;
+        const val = Number(input.value) || 0;
+        const activeArmor = getActiveArmor(this.character);
+        if (activeArmor) {
+          activeArmor[prop] = val;
+        } else {
+          const map = { soak: "armorSoak", hardness: "armorHardness", mobility: "armorMobility" };
+          cb[map[prop]] = val;
+        }
         this.saveAndRender();
       });
     });
-    this.root.querySelectorAll("[data-cb-str]").forEach((input) => {
+    this.root.querySelectorAll("[data-gear-wpn]").forEach((input) => {
+      input.addEventListener("change", () => {
+        const prop = input.dataset.gearWpn;
+        const val = Number(input.value) || 0;
+        const activeWeapon = getActiveWeapon(this.character);
+        if (activeWeapon) {
+          activeWeapon[prop] = val;
+        } else {
+          const map = {
+            accuracy: "weaponAccuracy",
+            damage: "weaponDamage",
+            defense: "weaponDefense",
+            overwhelming: "weaponOverwhelming",
+          };
+          cb[map[prop]] = val;
+        }
+        this.saveAndRender();
+      });
+    });
+    this.root.querySelectorAll("[data-gear-wpn-str]").forEach((input) => {
       input.addEventListener("input", () => {
-        cb[input.dataset.cbStr] = input.value;
+        const activeWeapon = getActiveWeapon(this.character);
+        if (activeWeapon) {
+          activeWeapon.name = input.value;
+        } else {
+          cb.weaponName = input.value;
+        }
         this.requestSave();
       });
     });
@@ -801,7 +900,9 @@ export class CombatController {
         const kind = btn.dataset.quickRoll;
         const pool = Number(btn.dataset.pool) || 1;
         const doubleAt = Number(btn.dataset.dbl);
-        const wName = cb.weaponName ? `${cb.weaponName} — ` : "";
+        const activeW = getActiveWeapon(this.character);
+        const rawName = activeW ? activeW.name : cb.weaponName;
+        const wName = rawName ? `${rawName} — ` : "";
         const labels = {
           withering: `${wName}Withering Attack`,
           damage: `${wName}Damage Roll`,

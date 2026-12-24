@@ -439,10 +439,69 @@ export class SheetController {
         ${this.renderXpSectionInner()}
       </div>
 
-      <!-- Notes -->
+      <!-- Equipment: Weapons & Armor -->
       <div class="card sheet-section">
-        <h2>Character Notes</h2>
-        <textarea id="sheet-notes" class="input notes-area" rows="4" placeholder="Backstory, Limit Trigger, Anima Power, Equipment notes...">${escapeHtml(c.notes || "")}</textarea>
+        <div class="card-title-row">
+          <h2>Equipment — Weapons &amp; Armor</h2>
+          <span class="muted small">Mark one Weapon and one Armor as <strong>Primary</strong> to sync with Combat &amp; Motes (hot-swappable anytime).</span>
+        </div>
+
+        <div class="equip-grid">
+          <!-- Weapons -->
+          <div class="equip-panel">
+            <div class="card-title-row">
+              <h3>Weapons</h3>
+              <button type="button" id="btn-add-weapon" class="btn btn-secondary btn-sm">+ Add Weapon</button>
+            </div>
+            <div id="weapons-list" class="mini-list">
+              ${this.renderWeaponsList()}
+            </div>
+          </div>
+
+          <!-- Armor -->
+          <div class="equip-panel">
+            <div class="card-title-row">
+              <h3>Armor</h3>
+              <button type="button" id="btn-add-armor" class="btn btn-secondary btn-sm">+ Add Armor</button>
+            </div>
+            <div id="armors-list" class="mini-list">
+              ${this.renderArmorsList()}
+            </div>
+          </div>
+        </div>
+
+        <div class="field" style="margin-top:0.85rem;">
+          <label for="sheet-equip-notes">Other Gear &amp; Possessions</label>
+          <textarea id="sheet-equip-notes" class="input notes-area" data-field="equipmentNotes" rows="2" placeholder="Hearthstones, mundane supplies, mounts, artifacts without combat stats...">${escapeHtml(c.equipmentNotes || "")}</textarea>
+        </div>
+      </div>
+
+      <!-- Character Details & Backstory -->
+      <div class="card sheet-section">
+        <h2>Character Details &amp; Backstory</h2>
+        <div class="details-grid">
+          <div class="field">
+            <label for="sheet-anima-power">Anima Power</label>
+            <textarea id="sheet-anima-power" class="input notes-area" data-field="animaPower" rows="3" placeholder="Caste / Aspect anima effects, passive &amp; active powers...">${escapeHtml(c.animaPower || "")}</textarea>
+          </div>
+          <div class="field">
+            <label for="sheet-limit-trigger">Limit Trigger</label>
+            <textarea id="sheet-limit-trigger" class="input notes-area" data-field="limitTrigger" rows="3" placeholder="What triggers Limit / Torment / Great Curse...">${escapeHtml(c.limitTrigger || "")}</textarea>
+          </div>
+          <div class="field">
+            <label for="sheet-appearance">Appearance &amp; Demeanor</label>
+            <textarea id="sheet-appearance" class="input notes-area" data-field="appearance" rows="3" placeholder="Physical traits, attire, Caste Mark, Tell, iconic anima imagery...">${escapeHtml(c.appearance || "")}</textarea>
+          </div>
+          <div class="field">
+            <label for="sheet-notes">General Notes</label>
+            <textarea id="sheet-notes" class="input notes-area" data-field="notes" rows="3" placeholder="Campaign notes, allies, goals, miscellaneous reminders...">${escapeHtml(c.notes || "")}</textarea>
+          </div>
+        </div>
+
+        <div class="field" style="margin-top:0.9rem;">
+          <label for="sheet-backstory">Backstory</label>
+          <textarea id="sheet-backstory" class="input notes-area backstory-area" data-field="backstory" rows="9" placeholder="Full character history, Exaltation story, relationships, and arc...">${escapeHtml(c.backstory || "")}</textarea>
+        </div>
       </div>
 
       <!-- Charm Picker Modal -->
@@ -655,6 +714,67 @@ export class SheetController {
             <button type="button" class="btn btn-danger btn-sm" data-int-del="${escapeHtml(it.id)}">✕</button>
           </div>
           <input type="text" class="input input-sm" data-int-text="${escapeHtml(it.id)}" value="${escapeHtml(it.text)}" placeholder="e.g., My Circle (Fierce Loyalty)" />
+        </div>
+      `
+      )
+      .join("");
+  }
+
+  renderWeaponsList() {
+    const list = this.character.weapons || [];
+    if (!list.length) {
+      return `<div class="muted small">No weapons added yet. Click <strong>+ Add Weapon</strong> to track attacks &amp; hot-swap in combat.</div>`;
+    }
+    const abilities = ["Melee", "Brawl", "Martial Arts", "Archery", "Thrown", "Other"];
+    return list
+      .map(
+        (w) => `
+        <div class="equip-card ${w.isPrimary ? "is-primary" : ""}">
+          <div class="equip-card-top">
+            <button type="button" class="btn btn-sm fav-btn ${w.isPrimary ? "is-fav" : ""}" data-wpn-primary="${escapeHtml(w.id)}" title="Set as Primary Weapon (syncs with Combat)">
+              ${w.isPrimary ? "★ Primary" : "☆ Primary"}
+            </button>
+            <input type="text" class="input input-sm" data-wpn-str="${escapeHtml(w.id)}" data-prop="name" value="${escapeHtml(w.name)}" placeholder="Weapon name (e.g., Orichalcum Daiklave)" />
+            <select class="select input-sm equip-ability-sel" data-wpn-str="${escapeHtml(w.id)}" data-prop="ability" title="Attack Ability">
+              ${abilities.map((ab) => `<option value="${ab}" ${ab === w.ability ? "selected" : ""}>${ab}</option>`).join("")}
+            </select>
+            <button type="button" class="btn btn-danger btn-sm" data-wpn-del="${escapeHtml(w.id)}">✕</button>
+          </div>
+          <div class="equip-stats-row">
+            <label class="equip-stat-field"><span>Acc</span><input type="number" class="input input-sm" data-wpn-num="${escapeHtml(w.id)}" data-prop="accuracy" value="${w.accuracy}" /></label>
+            <label class="equip-stat-field"><span>Dmg</span><input type="number" class="input input-sm" data-wpn-num="${escapeHtml(w.id)}" data-prop="damage" value="${w.damage}" /></label>
+            <label class="equip-stat-field"><span>Def</span><input type="number" class="input input-sm" data-wpn-num="${escapeHtml(w.id)}" data-prop="defense" value="${w.defense}" /></label>
+            <label class="equip-stat-field"><span>Ovw</span><input type="number" class="input input-sm" data-wpn-num="${escapeHtml(w.id)}" data-prop="overwhelming" value="${w.overwhelming}" min="1" /></label>
+          </div>
+          <input type="text" class="input input-sm" data-wpn-str="${escapeHtml(w.id)}" data-prop="tags" value="${escapeHtml(w.tags || "")}" placeholder="Tags / notes (e.g., Artifact, Lethal, Balanced, Attune 5m)" />
+        </div>
+      `
+      )
+      .join("");
+  }
+
+  renderArmorsList() {
+    const list = this.character.armors || [];
+    if (!list.length) {
+      return `<div class="muted small">No armor added yet. Click <strong>+ Add Armor</strong> to track Soak, Hardness &amp; Mobility Penalty.</div>`;
+    }
+    return list
+      .map(
+        (a) => `
+        <div class="equip-card ${a.isPrimary ? "is-primary" : ""}">
+          <div class="equip-card-top">
+            <button type="button" class="btn btn-sm fav-btn ${a.isPrimary ? "is-fav" : ""}" data-arm-primary="${escapeHtml(a.id)}" title="Set as Primary Armor (syncs with Combat)">
+              ${a.isPrimary ? "★ Primary" : "☆ Primary"}
+            </button>
+            <input type="text" class="input input-sm" data-arm-str="${escapeHtml(a.id)}" data-prop="name" value="${escapeHtml(a.name)}" placeholder="Armor name (e.g., Reinforced Buff Jacket)" />
+            <button type="button" class="btn btn-danger btn-sm" data-arm-del="${escapeHtml(a.id)}">✕</button>
+          </div>
+          <div class="equip-stats-row equip-stats-3">
+            <label class="equip-stat-field"><span>Soak</span><input type="number" class="input input-sm" data-arm-num="${escapeHtml(a.id)}" data-prop="soak" value="${a.soak}" min="0" /></label>
+            <label class="equip-stat-field"><span>Hardness</span><input type="number" class="input input-sm" data-arm-num="${escapeHtml(a.id)}" data-prop="hardness" value="${a.hardness}" min="0" /></label>
+            <label class="equip-stat-field"><span>Mobility</span><input type="number" class="input input-sm" data-arm-num="${escapeHtml(a.id)}" data-prop="mobility" value="${a.mobility}" min="0" /></label>
+          </div>
+          <input type="text" class="input input-sm" data-arm-str="${escapeHtml(a.id)}" data-prop="tags" value="${escapeHtml(a.tags || "")}" placeholder="Tags / notes (e.g., Medium, Artifact, Silent, Attune 4m)" />
         </div>
       `
       )
@@ -1206,10 +1326,131 @@ export class SheetController {
       this.showToast(`Added "${name.trim()}".`);
     });
 
-    // Notes
-    this.root.querySelector("#sheet-notes")?.addEventListener("input", (e) => {
-      this.character.notes = e.target.value;
+    // Equipment: Weapons
+    this.root.querySelector("#btn-add-weapon")?.addEventListener("click", () => {
+      const isFirst = this.character.weapons.length === 0;
+      const w = {
+        id: makeId("wpn"),
+        name: "",
+        ability: "Melee",
+        accuracy: 2,
+        damage: 9,
+        defense: 1,
+        overwhelming: 1,
+        tags: "",
+        isPrimary: isFirst,
+      };
+      this.character.weapons.push(w);
+      if (isFirst) this.character.combat.activeWeaponId = w.id;
       this.scheduleSave();
+      this.render();
+    });
+    this.root.querySelectorAll("[data-wpn-primary]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const id = btn.dataset.wpnPrimary;
+        const target = this.character.weapons.find((w) => w.id === id);
+        if (!target) return;
+        const nextPrimary = !target.isPrimary;
+        this.character.weapons.forEach((w) => {
+          w.isPrimary = w.id === id ? nextPrimary : false;
+        });
+        this.character.combat.activeWeaponId = nextPrimary ? id : "__manual__";
+        this.scheduleSave();
+        this.render();
+      });
+    });
+    this.root.querySelectorAll("[data-wpn-str]").forEach((el) => {
+      const evt = el.tagName === "SELECT" ? "change" : "input";
+      el.addEventListener(evt, () => {
+        const w = this.character.weapons.find((x) => x.id === el.dataset.wpnStr);
+        if (w) {
+          w[el.dataset.prop] = el.value;
+          this.scheduleSave();
+        }
+      });
+    });
+    this.root.querySelectorAll("[data-wpn-num]").forEach((el) => {
+      el.addEventListener("input", () => {
+        const w = this.character.weapons.find((x) => x.id === el.dataset.wpnNum);
+        if (w) {
+          w[el.dataset.prop] = Number(el.value) || 0;
+          this.scheduleSave();
+        }
+      });
+    });
+    this.root.querySelectorAll("[data-wpn-del]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const id = btn.dataset.wpnDel;
+        this.character.weapons = this.character.weapons.filter((w) => w.id !== id);
+        if (this.character.combat.activeWeaponId === id) {
+          const nextPri = this.character.weapons.find((w) => w.isPrimary) || this.character.weapons[0];
+          this.character.combat.activeWeaponId = nextPri ? nextPri.id : "__manual__";
+        }
+        this.scheduleSave();
+        this.render();
+      });
+    });
+
+    // Equipment: Armor
+    this.root.querySelector("#btn-add-armor")?.addEventListener("click", () => {
+      const isFirst = this.character.armors.length === 0;
+      const a = {
+        id: makeId("arm"),
+        name: "",
+        soak: 5,
+        hardness: 0,
+        mobility: 1,
+        tags: "",
+        isPrimary: isFirst,
+      };
+      this.character.armors.push(a);
+      if (isFirst) this.character.combat.activeArmorId = a.id;
+      this.scheduleSave();
+      this.render();
+    });
+    this.root.querySelectorAll("[data-arm-primary]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const id = btn.dataset.armPrimary;
+        const target = this.character.armors.find((a) => a.id === id);
+        if (!target) return;
+        const nextPrimary = !target.isPrimary;
+        this.character.armors.forEach((a) => {
+          a.isPrimary = a.id === id ? nextPrimary : false;
+        });
+        this.character.combat.activeArmorId = nextPrimary ? id : "__manual__";
+        this.scheduleSave();
+        this.render();
+      });
+    });
+    this.root.querySelectorAll("[data-arm-str]").forEach((el) => {
+      el.addEventListener("input", () => {
+        const a = this.character.armors.find((x) => x.id === el.dataset.armStr);
+        if (a) {
+          a[el.dataset.prop] = el.value;
+          this.scheduleSave();
+        }
+      });
+    });
+    this.root.querySelectorAll("[data-arm-num]").forEach((el) => {
+      el.addEventListener("input", () => {
+        const a = this.character.armors.find((x) => x.id === el.dataset.armNum);
+        if (a) {
+          a[el.dataset.prop] = Number(el.value) || 0;
+          this.scheduleSave();
+        }
+      });
+    });
+    this.root.querySelectorAll("[data-arm-del]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const id = btn.dataset.armDel;
+        this.character.armors = this.character.armors.filter((a) => a.id !== id);
+        if (this.character.combat.activeArmorId === id) {
+          const nextPri = this.character.armors.find((a) => a.isPrimary) || this.character.armors[0];
+          this.character.combat.activeArmorId = nextPri ? nextPri.id : "__manual__";
+        }
+        this.scheduleSave();
+        this.render();
+      });
     });
 
     // Picker Modal
