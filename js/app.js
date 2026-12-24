@@ -425,47 +425,103 @@ function buildEntryCardElement(item) {
   return card;
 }
 
-function renderArtifactGroups() {
-  const artifactsMap = state.activePackData?.artifacts || {};
+const ACCORDION_CATEGORIES = new Set(["artifact", "martialArt", "sma", "spellPack"]);
+
+function getAccordionMeta(packData) {
+  const cat = packData?.category;
+  if (cat === "artifact") {
+    const map = new Map();
+    for (const [name, meta] of Object.entries(packData.artifacts || {})) {
+      const parts = [];
+      if (meta.rating) parts.push(`Rating ${"●".repeat(meta.rating)}`);
+      if (meta.material) parts.push(meta.material);
+      if (meta.type) parts.push(meta.type);
+      if (meta.attunement) parts.push(`Attune ${meta.attunement}m`);
+      map.set(name, { metaParts: parts, description: meta.description || "" });
+    }
+    return {
+      parents: map,
+      parentSingular: "artifact",
+      parentPlural: "artifacts",
+      childSingular: "Evocation",
+      childPlural: "Evocations",
+    };
+  }
+  if (cat === "martialArt" || cat === "sma") {
+    const map = new Map();
+    for (const [name, meta] of Object.entries(packData.styles || {})) {
+      const parts = [];
+      if (meta.weapons) parts.push(`Weapons: ${meta.weapons}`);
+      if (meta.armor) parts.push(`Armor: ${meta.armor}`);
+      if (Array.isArray(meta.complementaryAbilities) && meta.complementaryAbilities.length) {
+        parts.push(`Complementary: ${meta.complementaryAbilities.join(", ")}`);
+      }
+      if (meta.isHomebrew) parts.push("Homebrew");
+      map.set(name, { metaParts: parts, description: meta.description || "" });
+    }
+    return {
+      parents: map,
+      parentSingular: cat === "sma" ? "Sidereal Martial Art" : "Martial Art",
+      parentPlural: cat === "sma" ? "Sidereal Martial Arts" : "Martial Arts",
+      childSingular: "Charm",
+      childPlural: "Charms",
+    };
+  }
+  if (cat === "spellPack") {
+    const map = new Map();
+    const sys = packData.magicSystem || "Sorcery";
+    for (const tierObj of packData.tiers || []) {
+      const label = `Tier ${tierObj.tier}: ${tierObj.name}`;
+      map.set(label, { metaParts: [sys], description: tierObj.description || "" });
+    }
+    return {
+      parents: map,
+      parentSingular: "circle",
+      parentPlural: "circles",
+      childSingular: "Spell",
+      childPlural: "Spells",
+    };
+  }
+  return null;
+}
+
+function renderGroupedAccordion() {
+  const info = getAccordionMeta(state.activePackData);
+  if (!info) return;
+
   const q = dbSearch.value.trim().toLowerCase();
   const grp = dbGroupFilter.value;
 
-  // Group filtered evocations by artifact name
+  // Group filtered entries by parent name
   const grouped = new Map();
-  for (const ev of state.filteredEntries) {
-    if (!grouped.has(ev.group)) grouped.set(ev.group, []);
-    grouped.get(ev.group).push(ev);
+  for (const item of state.filteredEntries) {
+    if (!grouped.has(item.group)) grouped.set(item.group, []);
+    grouped.get(item.group).push(item);
   }
 
-  // Also include artifacts whose name matches the search even if they have 0 evocations
-  for (const artName of Object.keys(artifactsMap)) {
-    if (grp !== "ALL" && artName !== grp) continue;
-    if (q && !artName.toLowerCase().includes(q) && !grouped.has(artName)) continue;
-    if (!q && !grouped.has(artName) && dbEssenceFilter.value === "ALL") {
-      grouped.set(artName, []);
+  // Include parents whose name matches the search (or all parents if unfiltered)
+  for (const parentName of info.parents.keys()) {
+    if (grp !== "ALL" && parentName !== grp) continue;
+    if (q && !parentName.toLowerCase().includes(q) && !grouped.has(parentName)) continue;
+    if (!q && !grouped.has(parentName) && dbEssenceFilter.value === "ALL") {
+      grouped.set(parentName, []);
     }
   }
 
-  const artifactNames = Array.from(grouped.keys());
-  dbResultCount.textContent = `Showing ${artifactNames.length} artifacts (${state.filteredEntries.length} evocations) — click an artifact to view its Evocations`;
+  const parentNames = Array.from(grouped.keys());
+  dbResultCount.textContent = `Showing ${parentNames.length} ${info.parentPlural} (${state.filteredEntries.length} ${info.childPlural.toLowerCase()}) — click a ${info.parentSingular} to view its ${info.childPlural}`;
 
-  if (!artifactNames.length) {
-    dbEntries.innerHTML = `<div class="empty-state">No artifacts or evocations match your filters.</div>`;
+  if (!parentNames.length) {
+    dbEntries.innerHTML = `<div class="empty-state">No ${info.parentPlural} or ${info.childPlural.toLowerCase()} match your filters.</div>`;
     return;
   }
 
   const frag = document.createDocumentFragment();
-  for (const artName of artifactNames) {
-    const evs = grouped.get(artName) || [];
-    const artMeta = artifactsMap[artName] || {};
+  for (const parentName of parentNames) {
+    const items = grouped.get(parentName) || [];
+    const meta = info.parents.get(parentName) || { metaParts: [], description: "" };
     const autoExpand = Boolean(q) || grp !== "ALL";
-    const isExpanded = autoExpand || state.expandedArtifacts.has(artName);
-
-    const metaParts = [];
-    if (artMeta.rating) metaParts.push(`Rating ${"●".repeat(artMeta.rating)}`);
-    if (artMeta.material) metaParts.push(artMeta.material);
-    if (artMeta.type) metaParts.push(artMeta.type);
-    if (artMeta.attunement) metaParts.push(`Attune ${artMeta.attunement}m`);
+    const isExpanded = autoExpand || state.expandedArtifacts.has(parentName);
 
     const wrapper = document.createElement("div");
     wrapper.className = `artifact-card ${isExpanded ? "expanded" : ""}`;
@@ -477,20 +533,20 @@ function renderArtifactGroups() {
       <div class="artifact-header-main">
         <span class="artifact-chevron">${isExpanded ? "▾" : "▸"}</span>
         <div>
-          <strong class="artifact-name">${escapeHtml(artName)}</strong>
-          ${metaParts.length ? `<div class="muted small">${escapeHtml(metaParts.join(" · "))}</div>` : ""}
+          <strong class="artifact-name">${escapeHtml(parentName)}</strong>
+          ${meta.metaParts.length ? `<div class="muted small">${escapeHtml(meta.metaParts.join(" · "))}</div>` : ""}
         </div>
       </div>
-      <span class="entry-group-pill">${evs.length} Evocation${evs.length === 1 ? "" : "s"}</span>
+      <span class="entry-group-pill">${items.length} ${items.length === 1 ? info.childSingular : info.childPlural}</span>
     `;
 
     headerBtn.addEventListener("click", () => {
-      if (state.expandedArtifacts.has(artName)) {
-        state.expandedArtifacts.delete(artName);
+      if (state.expandedArtifacts.has(parentName)) {
+        state.expandedArtifacts.delete(parentName);
       } else {
-        state.expandedArtifacts.add(artName);
+        state.expandedArtifacts.add(parentName);
       }
-      renderArtifactGroups();
+      renderGroupedAccordion();
     });
 
     wrapper.appendChild(headerBtn);
@@ -498,18 +554,18 @@ function renderArtifactGroups() {
     if (isExpanded) {
       const body = document.createElement("div");
       body.className = "artifact-body";
-      if (artMeta.description) {
+      if (meta.description) {
         const descP = document.createElement("p");
         descP.className = "muted small";
         descP.style.marginTop = "0";
-        descP.textContent = artMeta.description;
+        descP.textContent = meta.description;
         body.appendChild(descP);
       }
-      if (!evs.length) {
-        body.innerHTML += `<div class="muted small">No evocations listed for this artifact.</div>`;
+      if (!items.length) {
+        body.innerHTML += `<div class="muted small">No ${info.childPlural.toLowerCase()} listed for this ${info.parentSingular}.</div>`;
       } else {
-        for (const ev of evs) {
-          body.appendChild(buildEntryCardElement(ev));
+        for (const item of items) {
+          body.appendChild(buildEntryCardElement(item));
         }
       }
       wrapper.appendChild(body);
@@ -523,8 +579,8 @@ function renderArtifactGroups() {
 }
 
 function renderEntries() {
-  if (state.activePackData?.category === "artifact") {
-    renderArtifactGroups();
+  if (ACCORDION_CATEGORIES.has(state.activePackData?.category)) {
+    renderGroupedAccordion();
     return;
   }
 

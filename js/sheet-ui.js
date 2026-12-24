@@ -1762,34 +1762,75 @@ export class SheetController {
     return row;
   }
 
-  renderPickerArtifacts() {
+  getPickerAccordionMeta(packData) {
+    const cat = packData?.category;
+    if (cat === "artifact") {
+      const map = new Map();
+      for (const [name, meta] of Object.entries(packData.artifacts || {})) {
+        const parts = [];
+        if (meta.material) parts.push(meta.material);
+        if (meta.type) parts.push(meta.type);
+        map.set(name, parts.join(" · "));
+      }
+      return { parents: map, parentSingular: "artifact", parentPlural: "artifacts", childSingular: "Evocation", childPlural: "Evocations" };
+    }
+    if (cat === "martialArt" || cat === "sma") {
+      const map = new Map();
+      for (const [name, meta] of Object.entries(packData.styles || {})) {
+        const parts = [];
+        if (meta.weapons) parts.push(meta.weapons);
+        if (meta.isHomebrew) parts.push("Homebrew");
+        map.set(name, parts.join(" · "));
+      }
+      return {
+        parents: map,
+        parentSingular: cat === "sma" ? "Sidereal Martial Art" : "Martial Art",
+        parentPlural: cat === "sma" ? "Sidereal Martial Arts" : "Martial Arts",
+        childSingular: "Charm",
+        childPlural: "Charms",
+      };
+    }
+    if (cat === "spellPack") {
+      const map = new Map();
+      const sys = packData.magicSystem || "Sorcery";
+      for (const tierObj of packData.tiers || []) {
+        map.set(`Tier ${tierObj.tier}: ${tierObj.name}`, sys);
+      }
+      return { parents: map, parentSingular: "circle", parentPlural: "circles", childSingular: "Spell", childPlural: "Spells" };
+    }
+    return null;
+  }
+
+  renderPickerGroupedAccordion() {
     const resultsEl = this.root.querySelector("#picker-results");
     const countEl = this.root.querySelector("#picker-count");
-    const artifactsMap = this.pickerPackData?.artifacts || {};
+    const info = this.getPickerAccordionMeta(this.pickerPackData);
+    if (!info) return;
+
     const q = (this.root.querySelector("#picker-search")?.value || "").trim().toLowerCase();
     const grp = this.root.querySelector("#picker-group-select")?.value || "ALL";
 
     const grouped = new Map();
-    for (const ev of this.pickerFiltered) {
-      if (!grouped.has(ev.group)) grouped.set(ev.group, []);
-      grouped.get(ev.group).push(ev);
+    for (const item of this.pickerFiltered) {
+      if (!grouped.has(item.group)) grouped.set(item.group, []);
+      grouped.get(item.group).push(item);
     }
 
-    const artifactNames = Array.from(grouped.keys());
-    countEl.textContent = `Showing ${artifactNames.length} artifacts (${this.pickerFiltered.length} evocations) — click an artifact to expand its Evocations`;
+    const parentNames = Array.from(grouped.keys());
+    countEl.textContent = `Showing ${parentNames.length} ${info.parentPlural} (${this.pickerFiltered.length} ${info.childPlural.toLowerCase()}) — click a ${info.parentSingular} to expand its ${info.childPlural}`;
 
-    if (!artifactNames.length) {
-      resultsEl.innerHTML = `<div class="empty-state">No matching artifacts or evocations.</div>`;
+    if (!parentNames.length) {
+      resultsEl.innerHTML = `<div class="empty-state">No matching ${info.parentPlural} or ${info.childPlural.toLowerCase()}.</div>`;
       return;
     }
 
     const frag = document.createDocumentFragment();
-    for (const artName of artifactNames) {
-      const evs = grouped.get(artName) || [];
-      const artMeta = artifactsMap[artName] || {};
+    for (const parentName of parentNames) {
+      const items = grouped.get(parentName) || [];
+      const subtitle = info.parents.get(parentName) || "";
       const autoExpand = Boolean(q) || grp !== "ALL";
-      const isExpanded = autoExpand || this.pickerExpandedArtifacts.has(artName);
-      const ownedFromArt = this.character.charms.filter((c) => c.group === artName).length;
+      const isExpanded = autoExpand || this.pickerExpandedArtifacts.has(parentName);
+      const ownedCount = this.character.charms.filter((c) => c.group === parentName).length;
 
       const wrapper = document.createElement("div");
       wrapper.className = `artifact-card ${isExpanded ? "expanded" : ""}`;
@@ -1801,23 +1842,23 @@ export class SheetController {
         <div class="artifact-header-main">
           <span class="artifact-chevron">${isExpanded ? "▾" : "▸"}</span>
           <div>
-            <strong class="artifact-name">${escapeHtml(artName)}</strong>
-            ${artMeta.material ? `<span class="muted small"> · ${escapeHtml(artMeta.material)}</span>` : ""}
+            <strong class="artifact-name">${escapeHtml(parentName)}</strong>
+            ${subtitle ? `<span class="muted small"> · ${escapeHtml(subtitle)}</span>` : ""}
           </div>
         </div>
         <div style="display:flex; gap:0.4rem; align-items:center;">
-          ${ownedFromArt > 0 ? `<span class="keyword-pill">${ownedFromArt} Owned</span>` : ""}
-          <span class="entry-group-pill">${evs.length} Evocation${evs.length === 1 ? "" : "s"}</span>
+          ${ownedCount > 0 ? `<span class="keyword-pill">${ownedCount} Owned</span>` : ""}
+          <span class="entry-group-pill">${items.length} ${items.length === 1 ? info.childSingular : info.childPlural}</span>
         </div>
       `;
 
       headerBtn.addEventListener("click", () => {
-        if (this.pickerExpandedArtifacts.has(artName)) {
-          this.pickerExpandedArtifacts.delete(artName);
+        if (this.pickerExpandedArtifacts.has(parentName)) {
+          this.pickerExpandedArtifacts.delete(parentName);
         } else {
-          this.pickerExpandedArtifacts.add(artName);
+          this.pickerExpandedArtifacts.add(parentName);
         }
-        this.renderPickerArtifacts();
+        this.renderPickerGroupedAccordion();
       });
 
       wrapper.appendChild(headerBtn);
@@ -1825,8 +1866,8 @@ export class SheetController {
       if (isExpanded) {
         const body = document.createElement("div");
         body.className = "artifact-body";
-        for (const ev of evs) {
-          body.appendChild(this.buildPickerRow(ev));
+        for (const item of items) {
+          body.appendChild(this.buildPickerRow(item));
         }
         wrapper.appendChild(body);
       }
@@ -1839,8 +1880,9 @@ export class SheetController {
   }
 
   renderPickerResults() {
-    if (this.pickerPackData?.category === "artifact") {
-      this.renderPickerArtifacts();
+    const cat = this.pickerPackData?.category;
+    if (cat === "artifact" || cat === "martialArt" || cat === "sma" || cat === "spellPack") {
+      this.renderPickerGroupedAccordion();
       return;
     }
 
