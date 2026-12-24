@@ -1064,6 +1064,7 @@ code {
   max-height: 86vh;
   display: flex;
   flex-direction: column;
+  overflow: hidden;
   z-index: 1;
 }
 
@@ -1075,12 +1076,17 @@ code {
 }
 
 .picker-results {
+  flex: 1 1 auto;
+  min-height: 0;
   overflow-y: auto;
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
-  padding-right: 0.25rem;
-  min-height: 220px;
+  padding-right: 0.35rem;
+}
+
+.picker-results > * {
+  flex-shrink: 0;
 }
 
 .picker-item {
@@ -1141,6 +1147,7 @@ code {
   border: 1px solid var(--border);
   border-radius: var(--radius);
   overflow: hidden;
+  flex-shrink: 0;
 }
 
 .artifact-card.expanded {
@@ -1622,6 +1629,10 @@ code {
   max-height: 360px;
   overflow-y: auto;
   padding-right: 0.2rem;
+}
+
+.combat-charm-list > * {
+  flex-shrink: 0;
 }
 
 .combat-charm-item {
