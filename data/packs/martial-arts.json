@@ -236,24 +236,6 @@
           "page": "430",
           "description": "Terrestrial Duration: Instant Prerequisite Charms: Armor-Penetrating Fang Strike, Countless Coils Evasion, Crippling Pressure-Point Attack, Uncoiling Serpent Prana\nDistilling her killing intent into venomous Essence, the Snake master delivers a blow as quick as lightning and as deadly as the strike of a dozen serpents. Essence Venom Strike poisons an enemy, envenoming him as long as a single level of damage is dealt. The poison deals one die of aggravated damage each round and inflicts a -2 penalty, with one round of duration for every two dice of raw damage rolled. Characters in Initiative Crash do not receive a (Stamina + Resistance) roll to lower the duration of the poison An enemy poisoned with this Charm is treated as having a lower Initiative than the martial artist for the purposes of Essence Fangs and Scales Technique, Snake Form, and Striking Cobra Technique until the venom has run its course.\nTerrestrial: When used by a Dragon-Blood, the duration of the poison created by this Charm can be no higher than five rounds.\nMastery: martial artist’s Essence Venom Strike, she can advance its progress with precise strikes to Essence meridians and pressure points. Damaging the poisoned enemy with a withering attack causes one die of that poison’s remaining damage to be immediately rolled and applied against his health track; decisive attacks increase this to (Essence) dice. Applying damage early does not reduce the duration of this Charm. If an enemy has five rounds of poison remaining, and the martial artist causes him to roll three dice of damage with an attack, then he would continue taking damage from the poison for two rounds, then spend three rounds only taking the penalty from it.",
           "formsOrAlternates": []
-        },
-        {
-          "id": "light",
-          "name": "Light",
-          "group": "Snake Style",
-          "cost": "Snake style’s unarmed attacks are usually two-fingered fang attacks that stab at pressure points and exposed tendons. It can also be used armed with a seven-section staff or hooked sword, which are wielded with extraordinary speed and finesse. Any unarmed attack enhanced by a Snake Charm can always be stunted to deal lethal damage.",
-          "type": "Standard",
-          "keywords": [],
-          "duration": "Core · PDF 429",
-          "mins": {
-            "trait": null,
-            "essence": 1
-          },
-          "aspect": null,
-          "prerequisites": [],
-          "page": "",
-          "description": "",
-          "formsOrAlternates": []
         }
       ]
     },
@@ -512,24 +494,6 @@
           "page": "433",
           "description": "The apex of Tiger style is nothing less than predation in its purest form. As the martial artist enters the Tiger Form, she may pay an additional five motes and a point of Willpower to unleash the Angry Predator Frenzy, roaring with bestial fury as she casts aside the restraints of humanity. Her muscles surge with newfound strength, while her eyes narrow to red slits of berserker rage. While in the Angry Predatory Frenzy, the martial artist may add up to (Strength) extra successes to the raw damage of decisive attacks, and gains a Defining Tie of savage hatred towards her enemies. In addition, she can rush as a reflexive action, in addition to her usual movement action for the turn. Conversely, while enraged, she cannot disengage or withdraw.\nTerrestrial: A Dragon-Blood add may add up to (lower of Strength or Essence) extra successes to the raw damage of decisive attacks.\nMastery: Whenever the martial artist resets to base Initiative after making a decisive attack while in this rage, she adds (her Strength/2, round up) to her base Initiative. In addition, while her anima is at the bonfire level, it takes on a bestial or destructive form that lashes out and rends the animas of her enemies. Whenever she damages an enemy with a decisive attack while at bonfire, his anima fades by one level, ripped apart by the claws or destructive vortices of her totemic display of fury.",
           "formsOrAlternates": []
-        },
-        {
-          "id": "light",
-          "name": "Light",
-          "group": "Tiger Style",
-          "cost": "Tiger style uses unarmed attacks— generally raking claws strikes—or tiger claws to slash the flesh of enemies. Any unarmed attack that is enhanced by a Tiger Charm can always be stunted to deal lethal damage.",
-          "type": "Standard",
-          "keywords": [],
-          "duration": "Core · PDF 433",
-          "mins": {
-            "trait": null,
-            "essence": 1
-          },
-          "aspect": null,
-          "prerequisites": [],
-          "page": "",
-          "description": "",
-          "formsOrAlternates": []
         }
       ]
     },
@@ -732,24 +696,6 @@
           "prerequisites": [],
           "page": "437",
           "description": "Essence 3 Type: Simple Keywords: Decisive-only, Mastery, Terrestrial Duration: Instant Prerequisite Charms: Liquid Steel Flow, Six-Demon Scabbard Binding, Void-Slicing Wind\nThe deadly finishing move of this style is a unique dual strike which can only be used when the swordsman has entered this style’s form, and acts on the same tick as her sword to attack a single enemy. She makes a single attack that slices between all hope for defense, splitting the air like a thunderhead. The first part of the Blinding Nova Flare is the overwhelming spiritual and physical pressure that proceeds the edge of the swordsman’s blade as she strikes, a difficulty 5 gambit made using the lower of the two Initiative pools. The swordsman need not roll an attack to execute this gambit. A successful gambit leaves the enemy incapable of any defense against the next part, a decisive attack made using the higher Initiative pool, rendered unblockable and undodgeable. Even if the opening gambit fails, the swordsman’s enemy suffers a -2 penalty to his Defense against the attack.\nSpecial activation rules: Once the Blinding Nova Flare has been used successfully, it cannot be used for the rest of the fight until both the swordsman and his sword have reached Initiative 11+. If the opening gambit fails, this Charm does not need to be reset.\nTerrestrial: opening gambit does not render her enemy’s defenses inapplicable, but instead imposes a -1 penalty to his Defense for every success on her Initiative roll, up to a maximum -5 penalty.\nMastery: After the successful completion of this Charm’s opening gambit, threshold successes on the gambit roll are transferred into the pool used to make the decisive attack, after which both reset to base Initiative.",
-          "formsOrAlternates": []
-        },
-        {
-          "id": "light-or-medium",
-          "name": "Light or medium",
-          "group": "Single Point Shining Into the Void",
-          "cost": "This style uses slashing swords and their artifact equivalents, reaper daiklaves, delivering lightning-fast attacks from the draw. It cannot be used unarmed.",
-          "type": "Standard",
-          "keywords": [],
-          "duration": "Core · PDF 436",
-          "mins": {
-            "trait": null,
-            "essence": 1
-          },
-          "aspect": null,
-          "prerequisites": [],
-          "page": "",
-          "description": "",
           "formsOrAlternates": []
         }
       ]
@@ -957,24 +903,6 @@
           ],
           "page": "440",
           "description": "A brilliant flare of scarlet suffuses the silver halos of the White Reaper’s corona, as if stained with the blood of countless enemies. Then, in an instant, it flickers out, vanishing into her wounds and sealing them with a hissing burst of steam. The martial artist must have White Reaper Form active and at least one damaged -2 health level to use Snow Follows Winter, paying a point of Willpower at the start of her turn to heal (current halos) levels of bashing and lethal damage. Doing so expends these halos at the end of her turn. This healing surge can only be used once per scene. Additionally, for the rest of the scene, the martial artist gains the following benefits while she is in White Reaper Form:\n• The martial artist reduces any wound penalties she suffers by the number of halos she has.\n• Enemies who have witnessed the awful power of their seemingly invincible enemy lose their courage in battle. Any rout check provoked by the martial artist’s attacks are made at (1 + [halos/2, round up]) difficulty\n• Whenever she resets to base Initiative after making a decisive attack, she may add +1 to her base Initiative for each halo she has. Doing so expends all halos at the end of the turn.\nSpecial activation rules: Snow Follows Winter can only be used once per fight.\nMastery: Using Snow Follows Winter for the first time in a fight gives the martial artist a surge of (Stamina x halos) motes, which must be spent that turn on White Reaper Charms or Excellencies. Additionally, the martial artist may reset the healing power of Snow Follows Winter if she makes an attack that would cause her to gain a halo while she already has the maximum of (Essence) halos, but only if she currently has a -4 health level filled with damage or is in Initiative Crash.",
-          "formsOrAlternates": []
-        },
-        {
-          "id": "any",
-          "name": "Any",
-          "group": "White Reaper Style",
-          "cost": "White Reaper is used with scythes and spears. It can also be used with the staff or with unarmed strikes that emulate the wide reach of polearms in whirling strikes, for Reapers who prefer to show mercy to their enemies. Any unarmed attack enhanced by a White Reaper Charm can always be stunted to deal lethal damage.",
-          "type": "Standard",
-          "keywords": [],
-          "duration": "Core · PDF 440",
-          "mins": {
-            "trait": null,
-            "essence": 1
-          },
-          "aspect": null,
-          "prerequisites": [],
-          "page": "",
-          "description": "",
           "formsOrAlternates": []
         }
       ]
@@ -1658,24 +1586,6 @@
           "page": "450",
           "description": "position Stance, Resounding Songbird’s Cry\nAn eerie calm chills the Nightingale’s voice as she moves through countless scales of song, seeking to find the one deadly note that will unravel the Essence of her foe. The martial artist makes a difficulty 4 kiai gambit against an enemy. Every success on the Initiative roll delays that enemy’s next turn by one tick. The enemy’s physical form begins to decohere, his features become blurry and amorphous, trailing behind him in streaks as his very existence threatens to dissolve into nothing more than a few notes of music. Any decisive attack made against that enemy before he acts also adds one die to its raw damage for each success rolled on the Nightingale’s Initiative roll. If he’s incapacitated, the target’s body dissolves in a cacophony of disparate noises as his heartsong is ripped apart note by note, leaving only silence behind.\nMastery: The martial artist may breathe in the ruin of a destroyed enemy’s heartsong, making it a part of her own. This restores a number of motes equal to that character’s Essence, and provides the Nightingale with any knowledge she could have obtained with a read intentions action against that character.\nTerrestrial: Only up to (Performance) successes on the Dragon-Blood’s Initiative roll are counted for determining how many dice of damage are added to her ally’s attacks.",
           "formsOrAlternates": []
-        },
-        {
-          "id": "light",
-          "name": "Light",
-          "group": "Silver-Voiced Nightingale Style",
-          "cost": "Nightingale style attacks are made unarmed, each strike accompanied by a powerful shout. For Essence-users, the style is unique in not relying upon either weapons or unarmed strikes—instead, its practitioners learn to deliver powerful kiai attacks through the force of their voice alone, enabled through mastering the first Charm of this style.",
-          "type": "Standard",
-          "keywords": [],
-          "duration": "Core · PDF 449",
-          "mins": {
-            "trait": null,
-            "essence": 1
-          },
-          "aspect": null,
-          "prerequisites": [],
-          "page": "",
-          "description": "",
-          "formsOrAlternates": []
         }
       ]
     },
@@ -1879,24 +1789,6 @@
           "prerequisites": [],
           "page": "452",
           "description": "Supplemental\nKeywords: Aggravated, Decisive-only, Terrestrial\nDuration: Instant\nPrerequisite Charms: Azure Abacus Meditation, Burning Judgment Halo, Dancing Devil Trigger Finger\nThere is no sin beyond redemption in the fires stoked by the Righteous Devil. The Caress of 1,000 Hells sets an enemy ablaze with the fires of judgment, engulfing him in a swirling vortex of cobalt and gold flames. Within this hellish pyre, disembodied voices recount his sins and misdeeds, and offer him a single choice—repent, or burn.\nIf the enemy chooses to repent, the flames fade away, leaving him changed but unscathed. He forms a Defining Intimacy reflecting the nature of his atonement, chosen by that character’s player. A Guild merchant prince who has made his fortune in the slave trade might form a Defining Tie of hatred for all slavers, while a hedonistic Abyssal mass murderer might form a Defining Principle of pacifism and simple living. An enemy who’s atoned will generally retreat or surrender, and crashes to -10 Initiative if he attempts to reestablish hostilities after repentance.\nOn the other hand, if an enemy chooses to burn, the aftermath is far simpler. He suffers a number of levels of aggravated damage equal to the Righteous Devil’s Essence in addition to the damage of the attack, as the fires erupt in a blinding conflagration.\nTerrestrial: Enemies who chose to burn in the flames created by a Dragon-Blood take dice, rather than levels, of aggravated damage.\nMastery: An enemy who chooses to repent also forms a Major Tie towards the Righteous Devil appropriate to her role in his atonement—fear, grudging respect, unwavering loyalty, or so forth. Those who choose to burn also suffer a crippling penalty from the pain of their burns on all actions, equal to the levels of aggravated damage that remain in their health track. This penalty persists until the end of the scene.",
-          "formsOrAlternates": []
-        },
-        {
-          "id": "light-or-medium",
-          "name": "Light or medium",
-          "group": "Righteous Devil Style",
-          "cost": "Righteous Devil style uses firewands, as well as any other flame-discharge weapons.",
-          "type": "Standard",
-          "keywords": [],
-          "duration": "Core · PDF 452",
-          "mins": {
-            "trait": null,
-            "essence": 1
-          },
-          "aspect": null,
-          "prerequisites": [],
-          "page": "",
-          "description": "",
           "formsOrAlternates": []
         }
       ]
@@ -2613,24 +2505,6 @@
           "page": "464",
           "description": "The Steel Devil enters the stance of 108 Sharp Deaths. In his mind, he sees angles of incoming attacks that haven’t even been launched yet, and every jugular lies exposed. Entering this form combines the effects of both Steel Devil Form and Dual-Slaying Stance.\nMastery: The Steel Devil may reflexively enter this stance upon crashing someone with Double Attack Technique or one of its variants, and gains one point to his current Charge as well as his Offhand Charge capacity.",
           "formsOrAlternates": []
-        },
-        {
-          "id": "light-or-medium",
-          "name": "Light or medium",
-          "group": "Steel Devil Style",
-          "cost": "Steel Devil style can be used with paired, dual wielded swords. Otherwise, the stylist cannot use any Charms of this style to enhance her attacks or parries. Unarmed attacks are not compatible with this style.",
-          "type": "Standard",
-          "keywords": [],
-          "duration": "Core · PDF 463",
-          "mins": {
-            "trait": null,
-            "essence": 1
-          },
-          "aspect": null,
-          "prerequisites": [],
-          "page": "",
-          "description": "",
-          "formsOrAlternates": []
         }
       ]
     },
@@ -2913,24 +2787,6 @@
           ],
           "page": "Dragon-Blooded · PDF 290",
           "description": "Honing her speed and reflexes beyond their utmost, the Immaculate unleashes the hurricane. Upon entering Air Dragon Form, she may pay six motes and one Willpower to enhance it. Its Evasion bonus increases to +2, and she doubles 9s on Stealth and movement rolls. Once per round, she may pay five Initiative to reflexively make a withering or decisive attack that doesn’t count as her attack for the round, and can be used to clash attacks against her.",
-          "formsOrAlternates": []
-        },
-        {
-          "id": "light",
-          "name": "Light",
-          "group": "Air Dragon",
-          "cost": "Air Dragon unarmed attacks are chops and spinning kicks. They also use the chakram, which can either be thrown as a ranged weapon or wielded at close range as a light weapon. Unarmed attacks enhanced by Air Dragon Charms can be stunted to deal lethal damage.",
-          "type": "Immaculate",
-          "keywords": [],
-          "duration": "Dragon-Blooded · PDF 287",
-          "mins": {
-            "trait": null,
-            "essence": 1
-          },
-          "aspect": null,
-          "prerequisites": [],
-          "page": "",
-          "description": "",
           "formsOrAlternates": []
         }
       ]
@@ -3220,24 +3076,6 @@
           "page": "Dragon-Blooded · PDF 293",
           "description": "The Immaculate concludes the katas of Earth Dragon Form by dropping to her hands and knees, humbling herself before Pasiap. As she rises, her body twists and shifts as Earth Essence suffuses it, her skin becoming rough and craggy as her body hardens into living stone. Upon entering Earth Dragon Form, she may pay six motes, six Initiative, and one Willpower to enhance it. When she attacks a prone enemy or makes a smash attack, she adds (Stamina) raw withering damage or decisive damage. She’s immune to all wound penalties, as well as crippling penalties inflicted by effects such as Joint-Wounding Attack or Crippling Pressure-Point Strike. If the Immaculate is unarmored, the soak bonus from Earth Dragon Form rises to (Willpower + Strength), and she gains Hardness (Strength + Stamina).",
           "formsOrAlternates": []
-        },
-        {
-          "id": "any",
-          "name": "Any",
-          "group": "Earth Dragon",
-          "cost": "Earth Dragon unarmed attacks are solid, powerful strikes delivered with the elbows, knees, or two-handed hammer blows. This style also uses tetsubos. Unarmed attacks enhanced by Earth Dragon Charms can be stunted to deal lethal damage.",
-          "type": "Immaculate",
-          "keywords": [],
-          "duration": "Dragon-Blooded · PDF 291",
-          "mins": {
-            "trait": null,
-            "essence": 1
-          },
-          "aspect": null,
-          "prerequisites": [],
-          "page": "",
-          "description": "",
-          "formsOrAlternates": []
         }
       ]
     },
@@ -3521,24 +3359,6 @@
           "page": "Dragon-Blooded · PDF 296",
           "description": "A swirling flame erupts from the Immaculate’s crown chakra, engulfing her in a deadly blaze. Upon entering Fire Dragon Form, she may pay five motes and one Willpower to enhance it. She treats her Initiative as (Wits) points higher to determine when she acts each round, and for the purposes of Charms of this style or similar effects that offer benefits against lower-Initiative foes. Withering attacks gain (Strength/2, rounded up) Overwhelming, while decisive attacks add one die of damage. An enemy that hits her from close range suffers one die of lethal damage, ignoring Hardness. The Immaculate’s blazing aura grows stronger as she defeats her foes. Each nontrivial enemy she incapacitates or battle group she successfully routs adds one to the Initiative bonus, Overwhelming bonus, decisive damage bonus, and damage dealt to enemies that hit her.",
           "formsOrAlternates": []
-        },
-        {
-          "id": "light-or-medium",
-          "name": "Light or medium",
-          "group": "Fire Dragon",
-          "cost": "Fire Dragon unarmed attacks are rapid barrages of punches and chops, as well as powerful kicks. The style also uses short swords, traditionally wielded paired. Unarmed attacks enhanced by Fire Dragon Charms can be stunted to deal lethal damage.",
-          "type": "Immaculate",
-          "keywords": [],
-          "duration": "Dragon-Blooded · PDF 293",
-          "mins": {
-            "trait": null,
-            "essence": 1
-          },
-          "aspect": null,
-          "prerequisites": [],
-          "page": "",
-          "description": "",
-          "formsOrAlternates": []
         }
       ]
     },
@@ -3820,24 +3640,6 @@
           ],
           "page": "Dragon-Blooded · PDF 298",
           "description": "Breathing deep, the Immaculate fills her lungs with liquid Essence. With a mighty, bellowing kiai, she expels a rumbling torrent of spiritual pressure. To use this Charm, she must have Initiative 20+. She rolls an unblockable decisive attack with (Stamina + Martial Arts) against all enemies in a ninety-degree arc out to medium range. If she’s using Ghost-Restraining Whirlpool, its currents bear the force of her attack to strike all spirits within its range, materialized or dematerialized. This attack deals bashing damage to each struck enemy equal to ([Attack roll threshold successes x his wound penalty] + 1), ignoring Hardness. Battle groups are treated as having a −4 wound penalty to determine damage. This doesn’t include the Immaculate’s Initiative or reset her to base. Each enemy damaged by the attack is flung one range band away from the Immaculate and falls prone. Spirits cannot be forced outside the range of a Ghost-Restraining Whirlpool, and instead suffer damage as per a short-range fall (Exalted, p. 232) if driven to the whirlpool’s edge. An enemy that takes 3+ levels of damage is knocked back two range bands and suffers damage as per a short-range fall (or medium range, for spirits forced against a Ghost-Restraining Whirlpool’s edge). Tsunami-Force Shout can only be used once per scene, unless reset by landing a decisive attack that resets the Immaculate’s Initiative and building back to Initiative 20+.",
-          "formsOrAlternates": []
-        },
-        {
-          "id": "light-or-medium",
-          "name": "Light or medium",
-          "group": "Water Dragon",
-          "cost": "Water Dragon unarmed attacks emphasize swift sequences of punches, kicks, and claw strikes. It also uses tiger claws. Unarmed attacks enhanced by Water Dragon Charms can be stunted to deal lethal damage.",
-          "type": "Immaculate",
-          "keywords": [],
-          "duration": "Dragon-Blooded · PDF 296",
-          "mins": {
-            "trait": null,
-            "essence": 1
-          },
-          "aspect": null,
-          "prerequisites": [],
-          "page": "",
-          "description": "",
           "formsOrAlternates": []
         }
       ]
@@ -4121,24 +3923,6 @@
           "page": "Dragon-Blooded · PDF 302",
           "description": "Standing at the center of life and death, the Immaculate unleashes the legendary secret technique of Wood Dragon style. A swirling black-green aura wreathes her weapon as she strikes at her opponent’s very soul. This Charm can only be used against an enemy suffering from the Immaculate’s Soul-Marking Style. She rolls a gambit against him, with a difficulty of (his Essence + Willpower − wound penalty), minimum 6. Success destroys him utterly. Spirits are permanently destroyed, the undead crumble into dust, and the living die as their souls are struck into Lethe, ensuring that they’ll reincarnate rather than lingering as ghosts. Constructs and similar beings neither living or dead are unaffected. Soul Mastery can only be used once per scene.",
           "formsOrAlternates": []
-        },
-        {
-          "id": "light",
-          "name": "Light",
-          "group": "Wood Dragon",
-          "cost": "Wood Dragon unarmed attacks are precise finger jabs targeting pressure points and nerve clusters. The style also uses the staff. Wood Dragon stylists train in wielding the long bow as a close-range weapon, using the traits of a staff. Wood Dragon style can’t be used through ranged attacks made with a bow, but the Immaculate doesn’t need a ready weapon action to change between using a bow as a ranged weapon and wielding it as a staff.",
-          "type": "Immaculate",
-          "keywords": [],
-          "duration": "Dragon-Blooded · PDF 299",
-          "mins": {
-            "trait": null,
-            "essence": 1
-          },
-          "aspect": null,
-          "prerequisites": [],
-          "page": "",
-          "description": "",
-          "formsOrAlternates": []
         }
       ]
     },
@@ -4328,24 +4112,6 @@
           ],
           "page": "Dragon-Blooded · PDF 304",
           "description": "Purify the world with flame; let each slain devil be a spark. The stylist makes a decisive attack against an enemy suffering from her Paralyzing Combustion Imbuement. Her weapon shines with brilliant light, leaving a white-hot afterimage seared on the eyes of those who witness it. She adds (Essence) attack roll extra successes as dice of damage, or (Essence + Occult) successes against a creature of darkness. If she damages a nontrivial creature of darkness with this attack, the light emanating from within it flares out to strike each other creature of darkness within medium range, wreathing them in ghostly bonfires. Each one suffers one die of aggravated damage, plus an additional die for every 10 on the first damage roll, ignoring Hardness. Those damaged begin to shine, suffering the effect of Paralyzing Combustion Imbuement.\nMastery: After incapacitating a nontrivial creature of darkness and resetting to base Initiative, the stylist may use Devil-Slaying Spear Dance to roll a rush against all enemies caught in this Charm’s bonfires. She moves in a blur of blinding motion, coming into close range of each rushed enemy and making a decisive attack against him before moving on to the next. Her Initiative doesn’t reset to base until she’s completed all attacks.\nTerrestrial: This Charm can only be used once per scene, unless reset by crashing an enemy suffering from the stylist’s Paralyzing Combustion Imbuement.",
-          "formsOrAlternates": []
-        },
-        {
-          "id": "light",
-          "name": "Light",
-          "group": "Golden Janissary",
-          "cost": "Stylists use sweeping unarmed attacks, as well as the spear and staff. Unarmed attacks enhanced by Golden Janissary Charms can be stunted to deal lethal damage.",
-          "type": "Standard",
-          "keywords": [],
-          "duration": "Dragon-Blooded · PDF 302",
-          "mins": {
-            "trait": null,
-            "essence": 1
-          },
-          "aspect": null,
-          "prerequisites": [],
-          "page": "",
-          "description": "",
           "formsOrAlternates": []
         }
       ]
@@ -6530,24 +6296,6 @@
           "page": "Lunars · PDF 301",
           "description": "Centering herself for a moment to perceive every possible angle of attack, the stylist unleashes countless strikes, her anima banner taking the form of many arms and legs to express the fullness of her prowess. When she uses Motion of Myriad Legs, she may pay a seven-mote, three-anima surcharge to add one to the maximum number of attacks she can make and add (Essence/2, rounded up) dice of damage to each attack. If she deals damage with at least two attacks before making the final attack, it’s unblockable. With three damaging attacks, the final attack becomes unblockable and undodgeable. With four damaging attacks, the final attack becomes an ambush (Exalted, p. 203). If the stylist savages a grappled enemy, she may expend up to (Strength) rounds of control, adding that many dice to the damage of each attack.\nMastery: Non-Excellency Charms need only have their cost paid once to apply to all attacks the stylist makes.\nTerrestrial: This Charm can only be used against crashed enemies and can’t inflict ambushes.",
           "formsOrAlternates": []
-        },
-        {
-          "id": "light",
-          "name": "Light",
-          "group": "Centipede",
-          "cost": "Centipede unarmed attacks combine punches and kicks in rapid succession. Stylists also use fighting chains, hook swords, iron boots, seven-sections staffs, and tiger claws.",
-          "type": "Standard",
-          "keywords": [],
-          "duration": "Lunars · PDF 299",
-          "mins": {
-            "trait": null,
-            "essence": 1
-          },
-          "aspect": null,
-          "prerequisites": [],
-          "page": "",
-          "description": "",
-          "formsOrAlternates": []
         }
       ]
     },
@@ -6780,24 +6528,6 @@
           ],
           "page": "Lunars · PDF 303",
           "description": "The stylist executes a signature finishing move that expresses her ferocious spirit in an unbelievable display of speed and power, flinging her foe to the ground before dealing the final blow. To use this Charm, she must have 5+ rounds of control over a grapple. After throwing an enemy into a hard surface, she lunges toward him and reflexively makes a decisive attack. Any stunt bonus awarded is also added to the damage roll, and if the throw was decisive, her Initiative doesn’t reset until after this attack. She can activate Raking Talon Kick reflexively to enhance it. If the stylist threw her enemy beyond close range using Neck-Piercing Hook or a similar effect, she leaps into close range with him before attacking. This counts as her movement action.\nMastery: If the stylist hits, she may reflexively rush the struck enemy or disengage from him with a leap, automatically succeeding on the roll. This doesn’t count as her movement action.\nTerrestrial: This Charm can only be used against crashed enemies and is incompatible with withering throws.",
-          "formsOrAlternates": []
-        },
-        {
-          "id": "light",
-          "name": "Light",
-          "group": "Falcon",
-          "cost": "Falcon style’s unarmed attacks use all four limbs and headbutts. It’s compatible with the cestus, iron boots, tiger claws, and medium or heavy improvised weapons that deal bashing damage. Unarmed attacks enhanced by Falcon Charms can be stunted to deal lethal damage.",
-          "type": "Standard",
-          "keywords": [],
-          "duration": "Lunars · PDF 301",
-          "mins": {
-            "trait": null,
-            "essence": 1
-          },
-          "aspect": null,
-          "prerequisites": [],
-          "page": "",
-          "description": "",
           "formsOrAlternates": []
         }
       ]
@@ -8572,24 +8302,6 @@
           "page": "Many-Faced Strangers · PDF 79",
           "description": "Calling upon her bond to each weapon in her arsenal, the Thousand Blades master wreathes them in their own iconic displays of power. The stylist may pay a ten-mote, one-Willpower surcharge when she uses Thousand Blades Form to gain the following benefits:\n• She adds (Arsenal/2, rounded up) to her base Initiative and to the Initiative she receives for crashing enemies.\n• With Arsenal 3+, she may pay three Initiative to make a decisive counterattack once per round. With Arsenal 5+, she may reflexively clash instead of counterattacking.\n• She can defend against environmental hazards with Parry instead of an opposed roll.\n• Weapons wielded with Thousand Blades Unsheathed can’t be disarmed or damaged. While using this Charm, the stylist’s weapons radiate light as a bonfire anima (Exalted, p. 175)\nSpecial activation rules: If the stylist uses Thousand Daiklave Wings together with this Charm, she waives that Charm’s Willpower cost.\nMastery: Weapons wielded with Thousand Blades Unsheathed are immune to Shaping effects. With Arsenal 5+, the stylist can block unblockable attacks.\nTerrestrial: The stylist adds only +1 to her base Initiative and Initiative Breaks. Counterattacking or clashing counts as her attack for the round.",
           "formsOrAlternates": []
-        },
-        {
-          "id": "light-or-medium",
-          "name": "Light or medium",
-          "group": "Thousand Blades",
-          "cost": "Unlike other styles, Thousand Blades doesn’t have style weapons. Instead, upon learning this style, the martial artist chooses a single type of close-range artifact weapon as their signature weapon. Daiklaves and other bladed weapons are the most common signature weapons, but some stylists employ the likes of goremauls, direlances, or razor parasols.",
-          "type": "Standard",
-          "keywords": [],
-          "duration": "Many-Faced Strangers · PDF 77",
-          "mins": {
-            "trait": null,
-            "essence": 1
-          },
-          "aspect": null,
-          "prerequisites": [],
-          "page": "",
-          "description": "",
-          "formsOrAlternates": []
         }
       ]
     },
@@ -9501,23 +9213,677 @@
           "page": "Infernals · draft · PDF 404",
           "description": "Fear becomes fatal as the DevilPrince severs her victim’s limbs just as surely as she breaks his spirit. The stylist can use this Charm after a successful disarm or distract gambit. She rolls one die of lethal damage, ignoring Hardness, plus an additional die for each extra success on the gambit’s Initiative roll. If her target has a craven Intimacy, she adds (Intimacy) additional dice. The stylist’s victim may commit in advance to accepting the highest level of crippling injury possible to prevent this damage (Exalted, p. 201). If he doesn’t, the stylist adds three automatic successes on this damage roll, or (Intimacy + 3) successes if her target has a craven Intimacy. This doesn’t count against the once-per-story limit on taking crippling injuries, and doing so renders her victim immune to this Charm for the rest of the scene. The stylist can also use this Charm after dealing 3+ decisive damage with Promise of a Red Future, treating levels of damage over three on the initial damage as extra successes to determine how many additional dice she rolls. This Charm’s Willpower cost is waived against trivial characters, who have no choice but to take a crippling injury.\nMastery: The stylist gains one Willpower if this incapacitates her enemy or he takes a crippling injury. Trivial enemies don’t provide this bonus.\nTerrestrial: This can only be used against enemies with Major or Defining craven Intimacies. The stylist can’t add more than (Essence) extra successes as dice of damage.",
           "formsOrAlternates": []
-        },
+        }
+      ]
+    },
+    "Ivory Pestle Style": {
+      "weapons": "This style’s unarmed attacks use a combination of wheeling blows, brutal knuckle, knee and elbow strikes, and bone-breaking twisting grabs. It also uses staves, clubs, hammers, tetsubos, and medium or heavy improvised weapons that are wielded similarly. Spears and polearms can be used with this style, but only the haft can be utilized, dealing bashing damage. They can’t be used to make Piercing attacks.",
+      "armor": "Compatible with light armor.",
+      "complementaryAbilities": [],
+      "isHomebrew": false,
+      "charms": [
         {
-          "id": "light",
-          "name": "Light",
-          "group": "Devil-Prince Sword",
-          "cost": "Devil-Prince Sword style uses auzhians, chopping swords, and hatchets. It may not be used unarmed.",
-          "type": "Standard",
-          "keywords": [],
-          "duration": "Infernals · draft · PDF 401",
+          "id": "skull-ringing-strike",
+          "name": "Skull-Ringing Strike",
+          "group": "Ivory Pestle Style",
+          "cost": "2m (1m)",
+          "type": "Supplemental",
+          "keywords": [
+            "Uniform",
+            "Mastery"
+          ],
+          "duration": "Instant",
           "mins": {
-            "trait": null,
+            "trait": 2,
             "essence": 1
           },
           "aspect": null,
           "prerequisites": [],
-          "page": "",
-          "description": "",
+          "page": "Liminals · draft · PDF 319",
+          "description": "Hammering her opponent with a forceful strike, the martial artist disrupts the root of his balance. The martial artist can make a smash attack (Exalted, p. 586) or reduce a smash attack’s Initiative cost by one if her weapon already has the Smashing tag. She can choose to both knock her enemy prone and drive him one range band back. If she chooses only one, her enemy suffers a −2 penalty on physical rolls until the end of his next turn. If this Charm is used multiple times in a tick, each one after the first reduces its cost by one mote.\nMastery: Against lower-Initiative opponents, the stylist can choose to knock her opponent back and prone as well as inflicting the physical action penalty.",
+          "formsOrAlternates": []
+        },
+        {
+          "id": "whirling-bone-hammer-barrage",
+          "name": "Whirling Bone-Hammer Barrage",
+          "group": "Ivory Pestle Style",
+          "cost": "4m, 1wp",
+          "type": "Simple",
+          "keywords": [
+            "Decisive-only",
+            "Terrestrial"
+          ],
+          "duration": "Instant",
+          "mins": {
+            "trait": 4,
+            "essence": 1
+          },
+          "aspect": null,
+          "prerequisites": [
+            "Skull-Ringing Strike"
+          ],
+          "page": "Liminals · draft · PDF 320",
+          "description": "Maneuvering through a rapid series of swinging blows, the martial artist lays low multiple foes at once. The stylist makes up to (higher of Essence or 3, maximum 5) decisive attacks, each of which must be directed at a different enemy. She divides her Initiative evenly among all attacks, rounded up, and must assign 3+ Initiative to each attack. As long as at least one enemy was knocked back or prone by an attack, she adds the total number of successful attacks to her Initiative when she resets to base.\nTerrestrial: The stylist must assign 5+ Initiative to each attack and rounds down when dividing Initiative among attacks.",
+          "formsOrAlternates": []
+        },
+        {
+          "id": "ivory-pestle-form",
+          "name": "Ivory Pestle Form",
+          "group": "Ivory Pestle Style",
+          "cost": "8m",
+          "type": "Simple",
+          "keywords": [
+            "Form",
+            "Uniform"
+          ],
+          "duration": "One scene",
+          "mins": {
+            "trait": 4,
+            "essence": 1
+          },
+          "aspect": null,
+          "prerequisites": [
+            "Whirling Bone-Hammer Barrage"
+          ],
+          "page": "Liminals · draft · PDF 320",
+          "description": "The martial artist performs a series of precise steps and motions, fully aligning her Essence with her bones. Their outline shines through her flesh with a soft ivory gleam. The stylist gains the following benefits:\n• When she makes decisive attacks against prone or crashed enemies, she doubles 10s on damage rolls. She always doubles 10s against undead primarily comprised of bone, like bonesiders or some necromantic constructs, and doubles 9s when they are crashed or prone.\n• She can attack dematerialized undead as though they were material. If she is unable to see her target, her attack roll suffers a −3 penalty.\n• She ignores one point of penalty to her Parry, or two points against enemies who have taken a movement action since the stylist’s last turn.\n• She gains (Essence or Medicine) soak and adds the same number of bonus dice on (Stamina + Resistance) rolls.\nSpecial activation rules: Whenever the stylist knocks an opponent prone, she can reflexively enter this Form.",
+          "formsOrAlternates": []
+        },
+        {
+          "id": "bonemeal-crushing-mortar",
+          "name": "Bonemeal-Crushing Mortar",
+          "group": "Ivory Pestle Style",
+          "cost": "4m",
+          "type": "Simple",
+          "keywords": [
+            "Decisive-only",
+            "Terrestrial"
+          ],
+          "duration": "Instant",
+          "mins": {
+            "trait": 4,
+            "essence": 1
+          },
+          "aspect": null,
+          "prerequisites": [
+            "Ivory Pestle Form"
+          ],
+          "page": "Liminals · draft · PDF 321",
+          "description": "With a vicious jab and twist of her fingers or weapon, the martial artist crushes her enemy’s bones. The stylist makes a special difficulty 4 gambit, aiming to fracture one of her opponent’s limbs as a crippling effect. The gambit is difficulty 2 against prone enemies. On success, the target suffers a level of decisive damage, ignoring Hardness. Fracturing an arm causes it to immediately drop anything it’s holding, while fracturing a leg requires the target to make a difficulty 4 (Dexterity + Athletics) roll or fall prone. For the rest of the scene, treat the injury as an appropriate amputation flaw (Exalted, p. 168). Characters with Exalted Healing recover at the end of the scene; others suffer this effect until they’ve healed one level of damage. If all of an opponent’s arms are fractured, wielding weapons becomes impossible for him without a stunt. If all legs are fractured, he falls prone and cannot rise, although stunts may let him ignore the penalties for being prone for an action. This Charm is ineffective on a character without bones, though the corpus of ghosts qualifies.\nSpecial activation rules: This Charm can be used together with Skull-Ringing Strike to make the gambit a smash attack, inflicting its effects if the target of the gambit takes damage.\nTerrestrial: The gambit’s difficulty is 5, or 3 against a prone enemy.",
+          "formsOrAlternates": []
+        },
+        {
+          "id": "unbreakable-calcified-frame",
+          "name": "Unbreakable Calcified Frame",
+          "group": "Ivory Pestle Style",
+          "cost": "6m, 2i",
+          "type": "Reflexive",
+          "keywords": [
+            "Perilous",
+            "Uniform"
+          ],
+          "duration": "Instant",
+          "mins": {
+            "trait": 4,
+            "essence": 2
+          },
+          "aspect": null,
+          "prerequisites": [
+            "Ivory Pestle Form"
+          ],
+          "page": "Liminals · draft · PDF 321",
+          "description": "The martial artist locks her skeleton in place, redirecting force through her body. When the stylist is attacked, she rolls (Essence + Medicine), unmodified by other effects, and reduces the attack’s decisive or post-soak withering damage dice by an amount equal to her successes. She doesn’t suffer an onslaught penalty if she isn’t damaged — and, if her attacker is at close range, inflicts the penalty on him instead. As long as the stylist rolls one success, she can’t be knocked back or prone by the attack. If her attacker is at close range, negating such an effect lets her knock him prone or knock him one range band in a direction of her choice.\nReset: Once per scene unless reset by recovering from crash.",
+          "formsOrAlternates": []
+        },
+        {
+          "id": "ivory-grace-stance",
+          "name": "Ivory Grace Stance",
+          "group": "Ivory Pestle Style",
+          "cost": "5m",
+          "type": "Reflexive",
+          "keywords": [
+            "Clash",
+            "Decisive-only",
+            "Mastery",
+            "Terrestrial"
+          ],
+          "duration": "Instant",
+          "mins": {
+            "trait": 5,
+            "essence": 2
+          },
+          "aspect": null,
+          "prerequisites": [
+            "Bonemeal-Crushing Mortar"
+          ],
+          "page": "Liminals · draft · PDF 322",
+          "description": "The martial artist takes one of the 640 Primary Alignments, positioning herself to perfectly negate an incoming attack. The stylist clashes an attack from close range with a difficulty 2 gambit, or difficulty 1 against a prone opponent. If she succeeds, she redirects the force of her opponent’s attack to push him back two range bands in any direction. If she clashes a decisive attack from an opponent at Initiative 15+, she can push him back three range bands.\nSpecial activation rules: The stylist can use Bonemeal-Crushing Mortar reflexively with this Charm to clash with the Charm’s gambit instead, redirecting the force of the attack into her enemy’s own bones.\nMastery: If the stylist uses this Charm together with Bonemeal-Crushing Mortar, she can break her attacker’s limb and knock him back with one gambit at difficulty 6, or difficulty 3 against a prone enemy.\nTerrestrial: This counts as the stylist’s attack for the round. It can’t be used if she’s already attacked in this round.",
+          "formsOrAlternates": []
+        },
+        {
+          "id": "shivering-joint-reflex",
+          "name": "Shivering Joint Reflex",
+          "group": "Ivory Pestle Style",
+          "cost": "5m, 1i",
+          "type": "Reflexive",
+          "keywords": [
+            "Mastery",
+            "Perilous",
+            "Withering-only"
+          ],
+          "duration": "Instant",
+          "mins": {
+            "trait": 5,
+            "essence": 2
+          },
+          "aspect": null,
+          "prerequisites": [
+            "Ivory Pestle Form"
+          ],
+          "page": "Liminals · draft · PDF 322",
+          "description": "Acting on deepest impulse, the martial artist moves to negate even motion. When an enemy moves into close range with the stylist, she reflexively makes a withering smash attack against him, ignoring its Defense penalty (but not its Initiative cost). She deals no damage, inflicting only the effects of the smash attack.\nReset: Once per scene, unless reset by spending three full rounds without being further than close range from any enemy.\nMastery: The stylist can also attack an opponent who rises from prone within close range of her.",
+          "formsOrAlternates": []
+        },
+        {
+          "id": "ghost-scepter-technique",
+          "name": "Ghost Scepter Technique",
+          "group": "Ivory Pestle Style",
+          "cost": "6m, 1wp",
+          "type": "Simple",
+          "keywords": [
+            "Aggravated",
+            "Decisive-only",
+            "Shaping (Body)"
+          ],
+          "duration": "Instant",
+          "mins": {
+            "trait": 5,
+            "essence": 3
+          },
+          "aspect": null,
+          "prerequisites": [
+            "Ivory Grace Stance",
+            "Shivering Joint Reflex"
+          ],
+          "page": "Liminals · draft · PDF 323",
+          "description": "A stark white radiance surrounds the stylist at the moment of attack; body and spirit unite, allowing her to pass through solid matter. The stylist makes an unblockable decisive attack that ignores both cover and Hardness from armor. She can even attack through full cover, though she suffers a −3 penalty if she can’t see her opponent. The damage is aggravated against the undead. Dealing 3+ decisive damage increases the target’s mobility penalty by −1 as his flesh partially calcifies into bone. For the rest of the scene, the penalty increases by one each time the target is crashed or takes 3+ decisive damage, maximum –(stylist’s Essence). This penalty lasts until the victim heals three levels of damage. Against trivial characters, the stylist may instead kill them instantly, transforming them into statues of dry, crumbling bone. The same fate befalls nontrivial characters slain by the attack. Alternatively, the stylist can use a technique called White Bone Exorcism to attack a possessing ghost directly without harming his host. She must be using magic capable of attacking dematerialized ghosts, like Ivory Pestle Form. If she deals 3+ damage, the ghost is forcibly ejected and materialized in addition to suffering the penalty.",
+          "formsOrAlternates": []
+        },
+        {
+          "id": "206-gates-dead-marrow-lotus",
+          "name": "206 Gates: Dead Marrow Lotus",
+          "group": "Ivory Pestle Style",
+          "cost": "—(+7m, 1lhl)",
+          "type": "Permanent",
+          "keywords": [
+            "Uniform"
+          ],
+          "duration": "Permanent",
+          "mins": {
+            "trait": 5,
+            "essence": 3
+          },
+          "aspect": null,
+          "prerequisites": [
+            "Ghost Scepter Technique",
+            "Unbreakable Calcified Frame"
+          ],
+          "page": "Liminals · draft · PDF 323",
+          "description": "The stylist invokes Ivory Pestle’s ultimate technique, suffusing her bones with Essence that causes them to grow and erupt through her skin in a gruesome display of martial mastery. The stylist may pay a surcharge of seven motes and one level of lethal damage when she uses Ivory Pestle Form to enter the 206 Gates. She can unleash the following weapons reflexively. They’re only compatible with Ivory Pestle style. Dead-Knuckle Pestle: The bones of the stylist’s hand swell and grow into knotted clubs of hardened bone, gleaming like ivory. This is a light artifact weapon (+5 ACC, +10 DMG, +0 DEF, OVW 3; Bashing, Grappling, Martial Arts, Smashing). If she uses Shivering Joint Reflex with the Dead-Knuckle Pestle, she deals damage as with a normal withering attack. Crushing Spinal Club: The stylist’s iron-hard spine extends out of her neck and twines down her arm, allowing her to wield it as a devastating flail. This is a medium artifact weapon (+3 ACC, +12 DMG, +1 DEF, OVW 4; Bashing, Martial Arts, Natural, Flexible, Reaching, Smashing). If she uses Skull-Ringing Strike with the Crushing Spinal Club, the penalty it inflicts increases to (Essence). Razor-Rib Lance: The stylist’s ribs shoot from her chest to impale her foes, honed sharp as a great predator’s fangs. This is a heavy artifact weapon (+1 ACC, +14 DMG, +0 DEF, OVW 5; Lethal, Martial Arts, Natural, Piercing, Reaching). If she uses Ghost Scepter Technique with the Razor-Rib Lance, she adds (Essence) dice of decisive damage and can attack at short range. Additionally, using this Charm immediately resets Unbreakable Calcified Frame and Shivering Joint Reflex. The stylist ignores their once-per-scene limit while this Charm is active.",
+          "formsOrAlternates": []
+        }
+      ]
+    },
+    "Live Wire Style": {
+      "weapons": "Live Wire style’s unarmed attacks utilize flowing movements that suddenly explode into lashing strikes. It’s most often used with whips, typically wielded in pairs. Some of its Charms work better with whips, or require the stylist to wield them.",
+      "armor": "Compatible with any armor.",
+      "complementaryAbilities": [],
+      "isHomebrew": false,
+      "charms": [
+        {
+          "id": "whistling-analog-signal",
+          "name": "Whistling Analog Signal",
+          "group": "Live Wire Style",
+          "cost": "1m, 1wp",
+          "type": "Simple",
+          "keywords": [
+            "Decisive-only",
+            "Mastery"
+          ],
+          "duration": "Instant",
+          "mins": {
+            "trait": 2,
+            "essence": 1
+          },
+          "aspect": null,
+          "prerequisites": [],
+          "page": "Alchemicals · draft · PDF 359",
+          "description": "The stylist is never outnumbered, her blows singing outward in all directions as they crash against her enemies. The martial artist makes two decisive attacks. If she uses paired whips to attack, she adds an automatic success on both attack rolls. She divides her Initiative evenly between these attacks to determine their damage, rounding up. If the stylist makes both attacks against the same enemy and hits with at least one of them, that character’s attacks don’t inflict onslaught penalties on the stylist until the end of that character’s next turn. In Creation, this Charm is called Howling Levin Note.\nMastery: This Charm prevents hit enemies from inflicting onslaught penalties even if the stylist attacks two different characters.",
+          "formsOrAlternates": []
+        },
+        {
+          "id": "lightning-supremacy-reversal",
+          "name": "Lightning Supremacy Reversal",
+          "group": "Live Wire Style",
+          "cost": "4m",
+          "type": "Supplemental",
+          "keywords": [
+            "Decisive-only",
+            "Terrestrial"
+          ],
+          "duration": "Instant",
+          "mins": {
+            "trait": 3,
+            "essence": 1
+          },
+          "aspect": null,
+          "prerequisites": [
+            "Whistling Analog Signal"
+          ],
+          "page": "Alchemicals · draft · PDF 359",
+          "description": "The stylist strikes in a flickering, formless movement, trapping her enemy’s weapon within coils of crackling Essence. The stylist adds one die on the attack roll and Initiative roll for a disarm gambit. or two dice against metal weapons. If she uses a whip and rolls 3+ extra successes on the Initiative roll, she can throw a disarmed weapon an additional range band away.\nTerrestrial: The stylist only gains the increased disarm range if her Initiative is at least ten higher than her target’s.",
+          "formsOrAlternates": []
+        },
+        {
+          "id": "tangled-weavers-trap",
+          "name": "Tangled Weaver’s Trap",
+          "group": "Live Wire Style",
+          "cost": "5m",
+          "type": "Simple",
+          "keywords": [
+            "Decisive-only",
+            "Mastery"
+          ],
+          "duration": "Instant",
+          "mins": {
+            "trait": 3,
+            "essence": 1
+          },
+          "aspect": null,
+          "prerequisites": [
+            "Whistling Analog Signal"
+          ],
+          "page": "Alchemicals · draft · PDF 359",
+          "description": "The martial artist’s whips lashing out in a sizzling helix, ensuring no fugitive can flee beyond her reach. The stylist uses a whip to make a disarm or grapple gambit against an enemy within short range, adding one die on the attack roll. If she’s dual wielding whips, she adds two dice instead. With grapples, her enemy remains in place, entangled by her whip, which works as a normal grapple. Enemies can attempt a difficulty 3 gambit to free him, rolling against the stylist’s Parry. The stylist can use this Charm at medium range while in Live Wire Form, entangling arcs of lightning branching outward from her whip.\nMastery: This Charm’s range is enhanced even when the stylist isn’t in Live Wire Form.",
+          "formsOrAlternates": []
+        },
+        {
+          "id": "live-wire-form",
+          "name": "Live Wire Form",
+          "group": "Live Wire Style",
+          "cost": "8m",
+          "type": "Simple",
+          "keywords": [
+            "Form",
+            "Uniform"
+          ],
+          "duration": "One scene",
+          "mins": {
+            "trait": 4,
+            "essence": 1
+          },
+          "aspect": null,
+          "prerequisites": [
+            "Lightning Supremacy Reversal",
+            "Tangled Weaver’s Trap"
+          ],
+          "page": "Alchemicals · draft · PDF 360",
+          "description": "The stylist lashes her whips in jagged zigzag patterns that contrast her fluid movements. Her sudden, vicious strikes crackle and pulse with electrical charge. The martial artist gains the following benefits:\n• When the stylist successfully lands an attack — withering or decisive — her target suffers two dice of unsoakable withering damage from crawling electrical energy after the attack’s damage roll, or a gambit’s Initiative. He suffers three dice instead if he’s wearing metal armor. The stylist doesn’t gain Initiative from this.\n• She can summon whips of lighting into her empty hands, with the traits of a mundane whips. She can reflexively create one when she uses this Charm, and can create additional ones with ready weapon actions. If disarmed, they dissipate into static.\n• She increases the bonus on clash attacks for dual wielding whips by one die.\n• She reduces the Defense penalty for grappling by one. In Creation, this Charm is known as Strangling Lighting Form.\nSpecial activation rules: When the martial artist succeeds on a grapple or disarm gambit and rolls 3+ extra successes on the Initiative roll, she may reflexively enter Live Wire Form.",
+          "formsOrAlternates": []
+        },
+        {
+          "id": "charged-coil-surge",
+          "name": "Charged Coil Surge",
+          "group": "Live Wire Style",
+          "cost": "3m",
+          "type": "Supplemental",
+          "keywords": [
+            "Terrestrial",
+            "Withering-only"
+          ],
+          "duration": "Instant",
+          "mins": {
+            "trait": 4,
+            "essence": 2
+          },
+          "aspect": null,
+          "prerequisites": [
+            "Live Wire Form"
+          ],
+          "page": "Alchemicals · draft · PDF 360",
+          "description": "The stylist concentrates the spiritual power that coils around her core, then releases it through her limbs in a brutal surge that subdues foes caught in her grip. When the martial artist makes a withering savaging attack against a grappled enemy, she converts one die of damage into an automatic success for each round of grapple control she has, minimum (Essence). She converts an additional die against enemies wearing metal armor. If the attack crashes the enemy, electrical energy arcs through him, dealing (Essence + rounds of grapple control remaining) dice of lethal decisive damage. This ignores Hardness. If the stylist is dual wielding whips, she adds the bonus dice for clash attacks on the savaging attack’s attack roll. In Creation, this Charm is called Lightning Noose Tightens.\nTerrestrial is listed, but the draft gives no separate rule. Confirm with the Storyteller.",
+          "formsOrAlternates": []
+        },
+        {
+          "id": "crackling-arc-of-retribution",
+          "name": "Crackling Arc of Retribution",
+          "group": "Live Wire Style",
+          "cost": "8m, 2i, 1wp",
+          "type": "Reflexive",
+          "keywords": [
+            "Clash",
+            "Decisive-only",
+            "Perilous",
+            "Terrestrial"
+          ],
+          "duration": "Instant",
+          "mins": {
+            "trait": 5,
+            "essence": 2
+          },
+          "aspect": null,
+          "prerequisites": [
+            "Charged Coil Surge"
+          ],
+          "page": "Alchemicals · draft · PDF 361",
+          "description": "The stylist unleashes electric vengeance on those who refuse to heed her authority, hands and whips moving with impossible speed and crackling with Essence. When an enemy with Initiative lower than the martial artist’s makes a non-ranged attack against her, she reflexively clashes with a decisive attack. While wielding a whip, she can clash ranged attacks, but only deals damage if the opposing attack used a projectile that she can redirect. If the stylist is dual wielding whips, she converts the attack roll dice bonus from dual wielding to non-Charm successes.\nTerrestrial: The clash counts as the stylist’s attack for the round — or the next round, if she’s already attacked.",
+          "formsOrAlternates": []
+        },
+        {
+          "id": "unassailable-lightning-dance",
+          "name": "Unassailable Lightning Dance",
+          "group": "Live Wire Style",
+          "cost": "5m, 2i, 1wp",
+          "type": "Simple",
+          "keywords": [
+            "Dual",
+            "Perilous",
+            "Mastery"
+          ],
+          "duration": "Instant",
+          "mins": {
+            "trait": 5,
+            "essence": 3
+          },
+          "aspect": null,
+          "prerequisites": [
+            "Crackling Arc of Retribution"
+          ],
+          "page": "Alchemicals · draft · PDF 361",
+          "description": "The martial artist’s movements generate arcs of Essence and luminous torrents of power, building like a storm around her. The legendary Unassailable Lightning Dance is comprised of three distinct techniques. The stylist gains one of them upon learning this Charm, and can repurchase it to gain additional techniques. Unassailable Lightning Dance: Inescapable Storm-Cage Technique: The stylist makes a grapple gambit against up to (Strength) enemies within close range. She makes a single Initiative roll with difficulty (enemies hit x2), as well as a single grapple control roll. Her grapple actions are expanded:\n• Savage: The stylist makes a single savaging attack roll against any number of grappled enemies. Withering attacks use the same rules as Thousandfold Fury of the Storm, below. Decisive attacks divide her Initiative evenly among all foes, rounded up, to determine the damage rolled against them. This ignores Hardness.\n• Restrain/Drag: The stylist can restrain any number of grappled enemies or drag them in the same direction. This costs two rounds of control for each enemy.\n• Throw/Slam: The stylist can throw or slam any number of grappled enemies in the same direction. This follows the same rules as savaging attacks. Unassailable Lightning Dance: Storm-Smote Iron Strike: The stylist makes a disarm gambit against up to (Dexterity) enemies within close range. She makes a single Initiative roll with difficulty (enemies hit x2). Unassailable Lightning Dance: Thousandfold Fury of the Storm: The stylist makes a withering attack against up to (Dexterity) enemies within close range. She only gains Initiative from the highest damage roll, but can still receive Initiative from hitting and crashing multiple foes. Whichever technique the stylist uses, if she’s dual wielding whips, she adds the bonus dice for clash attacks on the attack roll.\nSpecial activation rules: The stylist can use Tangled Weaver’s Trap reflexively to extend this Charm’s range — including the range of a withering attack.\nMastery: The stylist can use Whistling Analog Signal reflexively with this Charm to let the stylist attack with two different techniques. She must pay Unassailable Lightning Dance’s cost twice, but waives the second use’s Initiative and Willpower costs.",
+          "formsOrAlternates": []
+        },
+        {
+          "id": "conductive-principle-of-authority",
+          "name": "Conductive Principle of Authority",
+          "group": "Live Wire Style",
+          "cost": "— (+6m, 1wp)",
+          "type": "Permanent",
+          "keywords": [
+            "Dual"
+          ],
+          "duration": "Permanent",
+          "mins": {
+            "trait": 5,
+            "essence": 3
+          },
+          "aspect": null,
+          "prerequisites": [
+            "Unassailable Lightning Dance (x3)"
+          ],
+          "page": "Alchemicals · draft · PDF 362",
+          "description": "The stylist amplifies the flow of Essence flows through her body in a crackling electric dynamo as bolts of anima-infused lightning arc across her body and along her whips The stylist may pay a six-mote, one-Willpower surcharge when she uses Live Wire Form to gain the following additional benefits:\n• Against enemies wearing metal armor, her decisive attacks adds up to (Essence) attack roll extra successes as dice of damage.\n• She adds one die to the withering damage inflicted by the Form. An enemy crashed by it suffer (Essence) dice of decisive damage, ignoring Hardness. This damage is always triggered on a successful disarm or grapple gambit.\n• Lightning whips created with the Form gain artifact traits, and the stylist can create them reflexively.\n• The stylist can use Whistling Analog Signal to make (Essence + 1) decisive attacks. This isn’t compatible with Unassailable Lightning Dance’s Mastery effect.",
+          "formsOrAlternates": []
+        }
+      ]
+    },
+    "Thousand Wounds Gear Style": {
+      "weapons": "This style’s unarmed attacks focus on circular slashing motions, wrenching joint locks, and finger gouges. It also uses chakrams, which can either be thrown as a ranged weapon or wielded at close range as a light weapon. Unarmed attacks enhanced by Thousand Wounds Gear Charms can be stunted to deal lethal damage. The gyroscopic chakram (p. XX) is the style’s signature weapon. Some of the style’s Charms offer additional benefits when gyroscopic chakrams.",
+      "armor": "Compatible with any armor.",
+      "complementaryAbilities": [],
+      "isHomebrew": false,
+      "charms": [
+        {
+          "id": "the-circle-screams",
+          "name": "The Circle Screams",
+          "group": "Thousand Wounds Gear Style",
+          "cost": "3m",
+          "type": "Supplemental",
+          "keywords": [
+            "Dual",
+            "Mastery"
+          ],
+          "duration": "Instant",
+          "mins": {
+            "trait": 2,
+            "essence": 1
+          },
+          "aspect": null,
+          "prerequisites": [],
+          "page": "Alchemicals · draft · PDF 363",
+          "description": "The stylist goes from chambered stillness to blinding action, unleashing a straight-arm attack or whirling chakram with such speed that the air whistles like escaping steam in its wake. On a withering attack, the stylist adds her base Accuracy bonus to its Overwhelming rating against an enemy with lower Initiative. Against crashed enemies, she also adds this bonus to the attack’s raw damage. On a decisive attack, the stylist adds a die of damage against a lower Initiative enemy. If he’s crashed, she adds +1 to her base Initiative when she resets. When the stylist uses a gyroscopic chakram’s Recursive Trajectory Cut Evocation (p. XX), she still gains this damage bonus if she turns a miss into a hit with that Evocation.\nMastery: If the target’s Initiative is lower than the stylist’s by ten or more points, he counts as being in crash for the purposes of this Charm.",
+          "formsOrAlternates": []
+        },
+        {
+          "id": "gear-catches-gear-defense",
+          "name": "Gear-Catches-Gear Defense",
+          "group": "Thousand Wounds Gear Style",
+          "cost": "3m",
+          "type": "Reflexive",
+          "keywords": [
+            "Uniform",
+            "Mastery"
+          ],
+          "duration": "Instant",
+          "mins": {
+            "trait": 3,
+            "essence": 1
+          },
+          "aspect": null,
+          "prerequisites": [],
+          "page": "Alchemicals · draft · PDF 364",
+          "description": "The stylist moves with mechanical precision, interposing a rigid grip or the saw-toothed edge of her weapon to catch an incoming strike. The martial artist gains +1 Parry. If she successfully blocks an attack from close range, she gouges her attacker’s exposed flesh, wrenches his limb, or otherwise debilitates him. He suffers a –1 crippling penalty on physical rolls until the end of his next turn. If the stylist uses a chakram to block, this Charm’s Parry bonus is non-Charm. In Creation, this technique is known as Talons Catch the Sparrow.\nMastery: An attacker who suffers the crippling penalty also loses a point of Initiative.",
+          "formsOrAlternates": []
+        },
+        {
+          "id": "thousand-wounds-gear-form",
+          "name": "Thousand Wounds Gear Form",
+          "group": "Thousand Wounds Gear Style",
+          "cost": "10m",
+          "type": "Simple",
+          "keywords": [
+            "Dual",
+            "Form"
+          ],
+          "duration": "One scene",
+          "mins": {
+            "trait": 4,
+            "essence": 1
+          },
+          "aspect": null,
+          "prerequisites": [
+            "The Circle Screams",
+            "Gear-Catches-Gear Defense"
+          ],
+          "page": "Alchemicals · draft · PDF 364",
+          "description": "The martial artist assumes a posture of cold precision and calculating menace, an industrial engine of violence. The stylist gains the following benefits:\n• Her attacks ignore two points of armored soak and Hardness.\n• Her attacks add +1 Accuracy against enemies with lower Initiative.\n• She adds an additional +1 Parry when she uses Gear-Catches-Gear Defense. That Charm’s cost is reduced by one mote against enemies with lower Initiative.\n• She adds (higher of Essence or 3) to her Initiative to determine when she acts on each round, and whether her Initiative is higher than an enemy’s for this style’s Charms. In Creation, this is known as Thousand Wings Murder Form.\nSpecial activation rules: Whenever the martial artist makes a withering attack that lowers an enemy’s current Initiative value from greater than her own to less than her own, she may reflexively enter this Form.",
+          "formsOrAlternates": []
+        },
+        {
+          "id": "arc-blinding-assault",
+          "name": "Arc-Blinding Assault",
+          "group": "Thousand Wounds Gear Style",
+          "cost": "3m",
+          "type": "Reflexive",
+          "keywords": [
+            "Mastery",
+            "Uniform",
+            "Terrestrial"
+          ],
+          "duration": "Instant",
+          "mins": {
+            "trait": 4,
+            "essence": 2
+          },
+          "aspect": null,
+          "prerequisites": [
+            "Thousand Wounds Gear Form"
+          ],
+          "page": "Alchemicals · draft · PDF 365",
+          "description": "The martial artist mimics the industrial hazards of Autochthonia, throwing out a shower of white-hot sparks in response to an attack. When the stylist successfully uses a chakram to block an attack from close range with a chakram, her attacker is blinded unless he succeeds on a (Stamina + Resistance) roll at a difficulty of (her Strength + the successes he missed by). If the attacker’s Initiative is lower, the difficulty is increased by one. The blindness persists until the target takes a miscellaneous action to clear his eyes. This Charm’s blinding flash can also be triggered by winning a clash against an enemy at close range while wielding a chakram. In Creation, this technique is known as Clear Skies Lightning Defense.\nMastery: If the stylist uses Gear-Catches-Gear Defense and successfully blocks, she can use this Charm after the attack roll.\nTerrestrial: The target’s blindness ends at the end of his next turn.",
+          "formsOrAlternates": []
+        },
+        {
+          "id": "flesh-rending-gear-technique",
+          "name": "Flesh-Rending Gear Technique",
+          "group": "Thousand Wounds Gear Style",
+          "cost": "5m",
+          "type": "Supplemental",
+          "keywords": [
+            "Decisive-only"
+          ],
+          "duration": "Instant",
+          "mins": {
+            "trait": 4,
+            "essence": 2
+          },
+          "aspect": null,
+          "prerequisites": [
+            "Thousand Wounds Gear Form"
+          ],
+          "page": "Alchemicals · draft · PDF 365",
+          "description": "The martial artist strikes with remorseless precision, leaving deep and debilitating wounds. When the stylist makes a decisive attack against an enemy with lower Initiative, she adds one die to the damage roll, or two against a crashed opponent. For each three levels of damage she inflicts, her target suffers a –1 crippling penalty on physical rolls for the rest of the scene, maximum (Essence). In Creation, this technique is known as Flesh-Rending Crescent Technique.",
+          "formsOrAlternates": []
+        },
+        {
+          "id": "linear-flight-principle",
+          "name": "Linear Flight Principle",
+          "group": "Thousand Wounds Gear Style",
+          "cost": "5m",
+          "type": "Simple",
+          "keywords": [
+            "Withering-only",
+            "Terrestrial"
+          ],
+          "duration": "Instant",
+          "mins": {
+            "trait": 5,
+            "essence": 2
+          },
+          "aspect": null,
+          "prerequisites": [
+            "Thousand Wounds Gear Form"
+          ],
+          "page": "Alchemicals · draft · PDF 366",
+          "description": "This technique expresses a refined understanding of the methods by which force may be gathered and directed to one purpose. The stylist makes a withering attack, doubling 9s on the damage roll. Against an enemy with lower Initiative, she doubles 8s instead. She also doubles 8s if she uses this Charm to make a withering throw from a grapple. If the stylist deals 5+ damage, the target is knocked back one range band and falls prone. He cannot be thrown further than long range from the stylist. If she deals 10+ damage or crashes her target, he is knocked back two range bands instead. In Creation, this technique is known as Doomed Nestling Flight.\nTerrestrial: This Charm can only be used on enemies of lower Initiative. The stylist can’t double 8s on the damage roll.",
+          "formsOrAlternates": []
+        },
+        {
+          "id": "rearing-crane-release",
+          "name": "Rearing Crane Release",
+          "group": "Thousand Wounds Gear Style",
+          "cost": "2m, 1wp",
+          "type": "Reflexive",
+          "keywords": [
+            "Terrestrial",
+            "Withering-only"
+          ],
+          "duration": "Instant",
+          "mins": {
+            "trait": 5,
+            "essence": 2
+          },
+          "aspect": null,
+          "prerequisites": [
+            "Linear Flight Principle"
+          ],
+          "page": "Alchemicals · draft · PDF 366",
+          "description": "The martial artist hurls her opponent at a high-angle trajectory, briefly imparting flight. The stylist can use this Charm after crashing an enemy with Linear Flight Principle, causing her enemy to briefly float in midair. He floats suspended one range band above the ground instead of falling prone, although he still suffers the penalties for being prone. A suspended enemy can’t take a movement action this round (or the next round, if he’s already taken one). After that, he can use his movement action to attempt to break free with a difficulty 3 ([Dexterity or Strength] + Athletics) roll. If the stylist deals decisive damage to a suspended enemy before he can make this roll in a round, she adds (Strength) to the difficulty of his next roll to break free.\nTerrestrial: The stylist must declare this Charm before the attack roll enhanced with Linear Flight Principle. If she hits but doesn’t crash her target, the Charm’s Willpower cost is refunded.",
+          "formsOrAlternates": []
+        },
+        {
+          "id": "floating-target-lock",
+          "name": "Floating Target Lock",
+          "group": "Thousand Wounds Gear Style",
+          "cost": "2m, 2i",
+          "type": "Reflexive",
+          "keywords": [
+            "Perilous"
+          ],
+          "duration": "Instant",
+          "mins": {
+            "trait": 5,
+            "essence": 2
+          },
+          "aspect": null,
+          "prerequisites": [
+            "Arc-Blinding Assault",
+            "Flesh-Rending Gear Technique",
+            "Rearing Crane Release"
+          ],
+          "page": "Alchemicals · draft · PDF 367",
+          "description": "The stylist zeroes in on her impaired foe, ready to finish the battle conclusively. The martial artist can reflexively aim at an enemy when she inflicts one of the following effects on him:\n• Blinding him with Arc-Blinding Assault.\n• Inflicting a crippling penalty with Flesh-Rending Gear Technique or Gear-Catches-Gear Defense.\n• Locking him in place using Rearing Crane Release. If the stylist aims with a gyroscopic chakram and then uses Recursive Trajectory Cut, she doesn’t need to forgo the dice from aiming to ignore cover with that Evocation. In Creation, this technique is known as Predator’s Iron Eye.\nReset: Once per round.",
+          "formsOrAlternates": []
+        },
+        {
+          "id": "hungry-gear-tooth-attack",
+          "name": "Hungry Gear-Tooth Attack",
+          "group": "Thousand Wounds Gear Style",
+          "cost": "4m, 1wp",
+          "type": "Reflexive",
+          "keywords": [
+            "Decisive-only",
+            "Terrestrial-only"
+          ],
+          "duration": "Instant",
+          "mins": {
+            "trait": 5,
+            "essence": 2
+          },
+          "aspect": null,
+          "prerequisites": [
+            "Flesh-Rending Gear Technique"
+          ],
+          "page": "Alchemicals · draft · PDF 367",
+          "description": "The frailty of flesh is nothing against the hungry teeth of the machine. The stylist can use this Charm after dealing 5+ decisive damage to an enemy. If he suffers any crippling penalties inflicted by this style’s Charms, they’re subtracted from the total amount of damage the stylist must inflict to trigger this Charm, minimum one. If the Alchemical’s target doesn’t accept the highest level of crippling injury possible (Exalted, p. 201), he still suffers a less permanent maiming. This inflicts a −3 crippling penalty on all his physical rolls until the end of the scene. He also suffers additional dice of decisive damage equal to his total crippling penalty, maximum (stylist’s Strength). This includes the penalty inflicted by this Charm. If an enemy takes a crippling injury in response to this Charm, doing so doesn’t count against the once-per-story limit. In Creation, this technique is known as Hungry Beak Assault.\nReset: Once per scene.\nTerrestrial: Targets can take a crippling injury one level lower than the highest possible to negate this Charm’s alternative effect.",
+          "formsOrAlternates": []
+        },
+        {
+          "id": "thousand-wounds-persistence",
+          "name": "Thousand Wounds Persistence",
+          "group": "Thousand Wounds Gear Style",
+          "cost": "5m",
+          "type": "Reflexive",
+          "keywords": [
+            "Decisive-only",
+            "Terrestrial",
+            "Mastery"
+          ],
+          "duration": "Until next turn",
+          "mins": {
+            "trait": 5,
+            "essence": 3
+          },
+          "aspect": null,
+          "prerequisites": [
+            "Floating Target Lock",
+            "Hungry Gear-Tooth Attack"
+          ],
+          "page": "Alchemicals · draft · PDF 368",
+          "description": "The stylist’s weapon ricochets and maneuvers across the battlefield, striking her foe again and again in a perpetual killing motion. The stylist can use this Charm after she misses with a decisive attack using a chakram. Her weapon reorients in mid-air as it prepares to attack her enemy again, rather than falling to the ground or returning to her hand. It remains locked in close range with him, moving wherever he goes. On the stylist’s next turn, she can reflexively make a decisive attack using the chakram against the same enemy. She counts as attacking from close range if this is advantageous for her and ignores cover as long as there’s any opening by which her weapon can reach her target. The chakram can be knocked from mid-air with a disarm gambit, ending this Charm prematurely. Its Evasion is (stylist’s Essence + Dexterity). In Creation, this technique is known as Endless Murder Persistence.\nTerrestrial: This Charm’s attack counts as the martial artist’s attack for her next turn.\nMastery: The stylist’s reflexive attack benefits from any non-Excellency Charms that enhanced the missed attack.",
+          "formsOrAlternates": []
+        },
+        {
+          "id": "thousand-wounds-disassembly",
+          "name": "Thousand Wounds Disassembly",
+          "group": "Thousand Wounds Gear Style",
+          "cost": "7m, 1wp",
+          "type": "Simple",
+          "keywords": [
+            "Decisive-only",
+            "Mastery"
+          ],
+          "duration": "Instant",
+          "mins": {
+            "trait": 5,
+            "essence": 3
+          },
+          "aspect": null,
+          "prerequisites": [
+            "Thousand Wounds Persistence"
+          ],
+          "page": "Alchemicals · draft · PDF 368",
+          "description": "The stylist makes a deadly whirlwind of attacks like the gears of a clanking god-engine, leaving no space to evade. The martial artist makes an undodgeable decisive attack against an enemy with lower Initiative. If she hits, she doesn’t immediately roll damage, but instead makes two more undodgeable decisive attacks, rolling damage once all three attacks are complete. If the initial attack benefited from aiming, the same benefits apply to these two attacks. Each attack has a base damage equal to the total number of attacks that hit, plus one die. The stylist divides her Initiative equally between them, rounding up, to determine their total damage. If the stylist uses a gyroscopic chakram’s Recursive Trajectory Cut Evocation on one or more of these attacks and turns a miss into a hit, that attack deals its full damage, ignoring Recursive Trajectory Cut’s usual limit. In Creation, this technique is known as Vultures Strip the Bones.\nSpecial activation rules: If the stylist uses Thousand Wounds Persistence after missing with any of the three attacks, the reflexive attack she makes on her next turn with that Charm is undodgeable and adds one die of damage.\nMastery: Non-excellency Charms that enhanced the first attack also enhance the subsequent two.",
           "formsOrAlternates": []
         }
       ]
