@@ -119,6 +119,35 @@ export class SheetController {
     this.onCharacterChange(this.character, this.splatData);
   }
 
+  /**
+   * Enriches any already-saved character charms with premade formsOrAlternates
+   * from the currently loaded splatData (helpful after JSON updates).
+   */
+  syncCharmsWithSplatData() {
+    if (!this.character || !this.splatData) return;
+    const { entries } = this.dm.extractEntries(this.splatData);
+    const byId = new Map();
+    const byName = new Map();
+    for (const e of entries) {
+      if (e.id) byId.set(e.id, e);
+      if (e.name) byName.set(e.name.toLowerCase(), e);
+    }
+    let changed = false;
+    for (const ch of this.character.charms || []) {
+      const match = (ch.id && byId.get(ch.id)) || (ch.name && byName.get(ch.name.toLowerCase()));
+      if (match && Array.isArray(match.formsOrAlternates) && match.formsOrAlternates.length > 0) {
+        if (!Array.isArray(ch.formsOrAlternates) || ch.formsOrAlternates.length === 0) {
+          ch.formsOrAlternates = match.formsOrAlternates;
+          ch.description = match.description;
+          changed = true;
+        }
+      }
+    }
+    if (changed) {
+      this.scheduleSave();
+    }
+  }
+
   scheduleSave() {
     if (!this.character) return;
     this.character.updatedAt = new Date().toISOString();
