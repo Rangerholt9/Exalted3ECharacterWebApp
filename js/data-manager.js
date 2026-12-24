@@ -26,6 +26,69 @@ export const CATEGORY_LABELS = {
   spellPack: "Spell Pack",
 };
 
+
+/**
+ * Runtime fallback parser: if a built-in or custom JSON has inline "Keys ..." or "Modes ..."
+ * inside a Charm's description and formsOrAlternates is empty, split them cleanly on the fly.
+ */
+function parseInlineAlternates(entry, defaultLabel = "Key") {
+  if (Array.isArray(entry.formsOrAlternates) && entry.formsOrAlternates.length > 0) {
+    return entry;
+  }
+  const desc = entry.description || "";
+  const startMatch = desc.match(/(?:^|\.\s+|\n|\)\s+)\b(Keys?|Modes?|Submodules?)\b[\s\n]+(?=[A-Z])/);
+  if (!startMatch) return entry;
+
+  const rawLabel = startMatch[1].replace(/s$/i, "");
+  const label = rawLabel.charAt(0).toUpperCase() + rawLabel.slice(1).toLowerCase() || defaultLabel;
+  const splitIdx = startMatch.index + startMatch[0].indexOf(startMatch[1]);
+  const baseDesc = desc.slice(0, splitIdx).trim();
+  const blob = desc.slice(startMatch.index + startMatch[0].length).trim();
+
+  const headerRe = /(?:^|(?<=[\.\!\?\]\)])\s+|\n)([A-Z][A-Za-z’'\-]*(?:[\s,]+(?:[A-Z][A-Za-z’'\-]*|of|the|in|to|a|an|and|is|for|with|from|on|at|by|or|as|but|than|into|over|under|upon|without|through)){1,7})(\s*\([^)]+\))?(\s*\([^)]+\))?\s*:\s*/g;
+  const matches = [...blob.matchAll(headerRe)];
+  if (!matches.length) return entry;
+
+  const alts = [];
+  for (let i = 0; i < matches.length; i++) {
+    const m = matches[i];
+    const name = m[1].trim();
+    if (/^(difficulty|note|reset|blasphemy|special activation)/i.test(name)) continue;
+    const p1 = (m[2] || "").trim();
+    const p2 = (m[3] || "").trim();
+    const bodyStart = m.index + m[0].length;
+    const bodyEnd = i + 1 < matches.length ? matches[i + 1].index : blob.length;
+    const body = blob.slice(bodyStart, bodyEnd).trim();
+
+    let prerequisites = "";
+    let cost = "";
+    for (const p of [p1, p2]) {
+      if (!p) continue;
+      const inner = p.slice(1, -1).trim();
+      if (/(^\+|\b\d+\s*(?:m|wp|i|a|xp|sxp|gxp|wxp|lhl|ahl|hl)\b)/i.test(inner)) {
+        cost = inner;
+      } else {
+        prerequisites = inner;
+      }
+    }
+    const essMatch = prerequisites.match(/Essence\s+(\d+)/i);
+    alts.push({
+      name,
+      label,
+      mins: { trait: null, essence: essMatch ? Number(essMatch[1]) : null },
+      prerequisites,
+      cost,
+      type: null,
+      keywords: [],
+      duration: null,
+      description: body,
+    });
+  }
+
+  if (!alts.length) return entry;
+  return { ...entry, description: baseDesc, formsOrAlternates: alts };
+}
+
 export class DataManager {
   constructor() {
     this.manifest = { exaltTypes: [], packs: [] };
@@ -38,7 +101,7 @@ export class DataManager {
   async init() {
     await this.refreshCustomPacks();
     try {
-      const res = await fetch("./data/manifest.json");
+      const res = await fetch("./data/manifest.json", { cache: "no-cache" });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       this.manifest = await res.json();
       this.manifestLoaded = true;
@@ -102,7 +165,7 @@ export class DataManager {
       this.cache.set(source.sourceKey, found.data);
       return found.data;
     }
-    const res = await fetch(source.file);
+    const res = await fetch(source.file, { cache: "no-cache" });
     if (!res.ok) {
       throw new Error(`Failed to fetch ${source.file} (HTTP ${res.status})`);
     }
@@ -204,7 +267,7 @@ export class DataManager {
       for (const [groupName, charms] of Object.entries(packData.charmList || {})) {
         groups.push(groupName);
         for (const c of charms || []) {
-          entries.push({ ...c, group: c.group || groupName, kind: "charm" });
+          entries.push(parseInlineAlternates({ ...c, group: c.group || groupName, kind: "charm" }, packData.exaltTypeInfo?.alternateFormLabel || "Key"));
         }
       }
     } else if (packData.category === "martialArt" || packData.category === "sma") {

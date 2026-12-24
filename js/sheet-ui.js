@@ -114,6 +114,7 @@ export class SheetController {
       this.character.splatKey = src.sourceKey;
     }
     this.splatData = data;
+    this.syncCharmsWithSplatData();
     this.render();
     this.onCharacterChange(this.character, this.splatData);
   }
@@ -1194,8 +1195,6 @@ export class SheetController {
     });
 
     this.pickerVisible = 50;
-    this.pickerPackData = null;
-    this.pickerExpandedArtifacts = new Set();
     this.renderPickerResults();
   }
 
@@ -1289,12 +1288,22 @@ export class SheetController {
     });
   }
 
-  addCharmToCharacter(item) {
+  addCharmToCharacter(item, selectedAlts = []) {
+    const purchasedAlternates = selectedAlts.map((alt) => ({
+      uid: makeId("alt"),
+      name: alt.name,
+      label: alt.label || "Key",
+      cost: alt.cost || "",
+      prerequisites: alt.prerequisites || "",
+      description: alt.description || "",
+      bpCost: null,
+    }));
+
     this.character.charms.push({
       ...item,
       uid: makeId("ch"),
       formsOrAlternates: Array.isArray(item.formsOrAlternates) ? item.formsOrAlternates : [],
-      purchasedAlternates: [],
+      purchasedAlternates,
       isExcellency: (item.keywords || []).includes("Excellency"),
     });
     this.scheduleSave();
@@ -1305,7 +1314,8 @@ export class SheetController {
     this.bindCharmListEvents();
     this.updateLiveCounters();
     this.renderPickerResults();
-    this.showToast(`Added "${item.name}".`);
+    const altNote = purchasedAlternates.length ? ` (+${purchasedAlternates.length} Key/Form)` : "";
+    this.showToast(`Added "${item.name}"${altNote}.`);
   }
 
   buildPickerRow(item) {
@@ -1313,7 +1323,32 @@ export class SheetController {
       (ch) => ch.id === item.id && ch.group === item.group
     ).length;
     const check = checkCharmMinimums(item, this.character, this.splatData);
-    const keyCount = (item.formsOrAlternates || []).length;
+    const alts = item.formsOrAlternates || [];
+    const keyCount = alts.length;
+
+    const altsPickerHtml = keyCount
+      ? `<div class="picker-alts">
+          <div class="alt-section-label">Premade Keys / Alternate Forms (optional — check to include):</div>
+          ${alts
+            .map((alt, idx) => {
+              const meta = [];
+              if (alt.prerequisites) meta.push(alt.prerequisites);
+              else if (alt.mins?.essence) meta.push(`Essence ${alt.mins.essence}`);
+              if (alt.cost) meta.push(alt.cost);
+              return `
+                <label class="picker-alt-option">
+                  <input type="checkbox" class="picker-alt-cb" data-alt-idx="${idx}" />
+                  <div>
+                    <strong>${escapeHtml(alt.label ? `${alt.label}: ` : "")}${escapeHtml(alt.name)}</strong>
+                    ${meta.length ? `<span class="muted small"> (${escapeHtml(meta.join(" · "))})</span>` : ""}
+                    ${alt.description ? `<div class="muted small">${escapeHtml(alt.description.slice(0, 140))}${alt.description.length > 140 ? "…" : ""}</div>` : ""}
+                  </div>
+                </label>
+              `;
+            })
+            .join("")}
+        </div>`
+      : "";
 
     const row = document.createElement("div");
     row.className = "picker-item";
@@ -1332,12 +1367,18 @@ export class SheetController {
           ${item.prerequisites?.length ? ` · Prereqs: ${escapeHtml(item.prerequisites.join(", "))}` : ""}
         </div>
         ${item.description ? `<div class="picker-desc">${escapeHtml(item.description.slice(0, 220))}${item.description.length > 220 ? "…" : ""}</div>` : ""}
+        ${altsPickerHtml}
       </div>
       <button type="button" class="btn btn-primary btn-sm picker-add-btn">
         ${existingCount > 0 ? `Add Another (${existingCount})` : "+ Add"}
       </button>
     `;
-    row.querySelector(".picker-add-btn").addEventListener("click", () => this.addCharmToCharacter(item));
+    row.querySelector(".picker-add-btn").addEventListener("click", () => {
+      const checked = Array.from(row.querySelectorAll(".picker-alt-cb:checked")).map(
+        (cb) => alts[Number(cb.dataset.altIdx)]
+      );
+      this.addCharmToCharacter(item, checked);
+    });
     return row;
   }
 

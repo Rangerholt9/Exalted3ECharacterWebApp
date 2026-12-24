@@ -1263,3 +1263,34 @@ code {
   font-size: 0.82rem;
   text-align: center;
 }
+
+
+.picker-alts {
+  margin-top: 0.5rem;
+  padding-top: 0.45rem;
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.picker-alt-option {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.45rem;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  padding: 0.35rem 0.55rem;
+  cursor: pointer;
+  font-size: 0.83rem;
+}
+
+.picker-alt-option:hover {
+  border-color: var(--border-accent);
+}
+
+.picker-alt-option input[type="checkbox"] {
+  margin-top: 0.2rem;
+  accent-color: var(--gold);
+}
