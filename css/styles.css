@@ -2891,3 +2891,365 @@ code {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
+
+
+/* =========================================================
+   Movable Sheet Sections (Drag & Drop + Up/Down Controls)
+   ========================================================= */
+
+.sheet-sections-container {
+  display: flex;
+  flex-direction: column;
+  gap: 0.95rem;
+}
+
+.sheet-section-shell {
+  min-width: 0;
+  max-width: 100%;
+  transition: opacity 0.15s ease, box-shadow 0.25s ease;
+}
+
+.sheet-section-shell .sheet-section {
+  margin-bottom: 0;
+}
+
+.section-move-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.24rem 0.55rem;
+  background: var(--bg-elev);
+  border: 1px solid var(--border);
+  border-bottom: none;
+  border-radius: var(--radius) var(--radius) 0 0;
+}
+
+.section-shell-body > .card.sheet-section,
+.section-shell-body > details.card.sheet-section {
+  border-top-left-radius: 0;
+  border-top-right-radius: 0;
+}
+
+.section-shell-body > .sheet-three-col {
+  border: 1px solid var(--border);
+  border-top: none;
+  border-radius: 0 0 var(--radius) var(--radius);
+  padding: 0.75rem;
+  background: rgba(15, 17, 22, 0.25);
+}
+
+.section-drag-handle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex: 1;
+  min-width: 0;
+  background: transparent;
+  border: none;
+  padding: 0.22rem 0.3rem;
+  color: var(--text-muted);
+  font: inherit;
+  font-size: 0.74rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  text-align: left;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.section-drag-handle:hover {
+  color: var(--gold);
+}
+
+.section-drag-handle:active {
+  cursor: grabbing;
+}
+
+.drag-grip {
+  color: var(--gold-dim);
+  font-size: 0.95rem;
+  letter-spacing: -0.05em;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.section-drag-handle:hover .drag-grip {
+  color: var(--gold);
+}
+
+.section-move-label {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.section-move-btns {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  flex-shrink: 0;
+}
+
+.section-move-btn {
+  padding: 0.14rem 0.48rem;
+  font-size: 0.78rem;
+  line-height: 1.2;
+  min-width: 28px;
+}
+
+/* Compact Rearrange Mode */
+.rearrange-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  padding: 0.6rem 0.9rem;
+  margin-bottom: 0.85rem;
+  background: rgba(var(--accent-rgb), 0.12);
+  border: 1px solid var(--border-accent);
+  border-radius: var(--radius);
+  font-size: 0.86rem;
+}
+
+.sheet-sections-container.is-rearrange-mode {
+  gap: 0.55rem;
+}
+
+.sheet-sections-container.is-rearrange-mode .section-shell-body {
+  display: none;
+}
+
+.sheet-sections-container.is-rearrange-mode .section-move-bar {
+  border-bottom: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 0.55rem 0.8rem;
+  background: var(--bg-card);
+}
+
+.sheet-sections-container.is-rearrange-mode .section-move-bar:hover {
+  border-color: var(--border-accent);
+}
+
+.sheet-sections-container.is-rearrange-mode .section-drag-handle {
+  font-size: 0.9rem;
+  color: var(--text);
+  text-transform: none;
+  letter-spacing: 0.01em;
+}
+
+.sheet-sections-container.is-rearrange-mode .section-move-btn {
+  padding: 0.32rem 0.62rem;
+  font-size: 0.88rem;
+  min-width: 34px;
+}
+
+/* Dragging visual feedback */
+body.is-dragging-section {
+  cursor: grabbing !important;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.sheet-section-shell.is-dragging {
+  opacity: 0.35;
+}
+
+.sheet-section-shell.just-moved .section-move-bar {
+  border-color: var(--gold);
+  background: rgba(var(--accent-rgb), 0.16);
+}
+
+.section-drag-ghost {
+  position: fixed;
+  z-index: 9999;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.65rem 0.95rem;
+  background: var(--bg-card);
+  color: var(--gold);
+  border: 1.5px solid var(--gold);
+  border-radius: var(--radius);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+  font-size: 0.92rem;
+}
+
+.section-drop-indicator {
+  position: relative;
+  height: 0;
+  margin: -0.25rem 0;
+  overflow: visible;
+  pointer-events: none;
+  z-index: 20;
+}
+
+.section-drop-indicator::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -2px;
+  height: 4px;
+  border-radius: 999px;
+  background: var(--gold);
+  box-shadow: 0 0 10px rgba(var(--accent-rgb), 0.75);
+}
+
+/* =========================================================
+   Paginated & Star-Pinned Merits, Specialties & Intimacies
+   ========================================================= */
+
+.msi-card {
+  min-width: 0;
+}
+
+.msi-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.35rem 0.5rem;
+  margin-bottom: 0.55rem;
+  padding: 0.3rem 0.5rem;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+
+.msi-toolbar-right {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.msi-pagesize-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.msi-pagesize-input {
+  width: 54px;
+  flex: 0 0 auto;
+  padding: 0.18rem 0.35rem;
+  text-align: center;
+  font-size: 0.8rem;
+}
+
+.msi-mini-pager {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.msi-page-btn {
+  padding: 0.12rem 0.42rem;
+  font-size: 0.82rem;
+  line-height: 1.2;
+}
+
+.msi-page-num {
+  white-space: nowrap;
+  font-size: 0.78rem;
+}
+
+.msi-bottom-pager {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+  margin-top: 0.6rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--border);
+}
+
+.mini-icon-btn {
+  padding: 0.25rem 0.42rem;
+  min-width: 28px;
+  line-height: 1.1;
+  flex-shrink: 0;
+  text-align: center;
+}
+
+.mini-row.is-favorited,
+.mini-row-stack.is-favorited {
+  border-left: 3px solid var(--gold);
+  background: rgba(var(--accent-rgb), 0.06);
+}
+
+.specialty-row {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 0.4rem 0.45rem;
+  min-width: 0;
+}
+
+.specialty-ability-sel {
+  max-width: 112px;
+  flex: 0 1 112px;
+}
+
+.mini-row-top {
+  min-width: 0;
+}
+
+@media (max-width: 640px) {
+  .section-shell-body > .sheet-three-col {
+    padding: 0.5rem;
+  }
+
+  .section-move-btn {
+    min-width: 34px;
+    min-height: 32px;
+  }
+
+  .specialty-row {
+    flex-wrap: wrap;
+  }
+
+  .specialty-ability-sel {
+    max-width: none;
+    flex: 1 1 110px;
+  }
+
+  .msi-pagesize-input {
+    font-size: 16px;
+    width: 60px;
+    min-height: 32px;
+  }
+
+  .mini-icon-btn {
+    min-width: 32px;
+    min-height: 32px;
+  }
+}
+
+@media print {
+  .section-move-bar,
+  .rearrange-banner,
+  #btn-toggle-reorder-mode,
+  #btn-reset-layout,
+  .msi-toolbar,
+  .msi-bottom-pager,
+  [data-msi-fav] {
+    display: none !important;
+  }
+
+  .sheet-sections-container.is-rearrange-mode .section-shell-body {
+    display: block !important;
+  }
+
+  .section-shell-body > .sheet-three-col {
+    border: none !important;
+    padding: 0 !important;
+    background: transparent !important;
+  }
+}

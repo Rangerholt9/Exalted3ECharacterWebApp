@@ -26,6 +26,11 @@ import {
   getResolvedTheme,
   applyCharacterTheme,
   isValidHex,
+  SHEET_SECTIONS,
+  DEFAULT_SECTION_ORDER,
+  normalizeSectionOrder,
+  DEFAULT_LIST_PAGE_SIZES,
+  normalizeListPageSizes,
 } from "./sheet-logic.js";
 import { saveCharacter, getAllCharacters, deleteCharacter } from "./db.js";
 import { CATEGORY_LABELS } from "./data-manager.js";
@@ -53,6 +58,11 @@ export class SheetController {
     this.character = null;
     this.splatData = null;
     this.saveTimer = null;
+
+    // Sheet layout reorder & Merits/Specialties/Intimacies pagination state
+    this.compactReorderMode = false;
+    this.msiPage = { merits: 1, specialties: 1, intimacies: 1 };
+    this._activeDragCleanup = null;
 
     // Sheet Charms collapse & pagination state
     this.expandedCharms = new Set(); // uid -> expanded (charms start collapsed by default)
@@ -140,6 +150,8 @@ export class SheetController {
     this.expandedCharms.clear();
     this.toggledAltStates.clear();
     this.charmPage = 1;
+    this.msiPage = { merits: 1, specialties: 1, intimacies: 1 };
+    this.compactReorderMode = false;
     await saveCharacter(char);
     this.characters = [char, ...this.characters.filter((c) => c.id !== char.id)];
     this.render();
@@ -156,6 +168,8 @@ export class SheetController {
     this.expandedCharms.clear();
     this.toggledAltStates.clear();
     this.charmPage = 1;
+    this.msiPage = { merits: 1, specialties: 1, intimacies: 1 };
+    this.compactReorderMode = false;
     this.syncCharmsWithSplatData();
     this.render();
     this.onCharacterChange(this.character, this.splatData);
@@ -217,7 +231,15 @@ export class SheetController {
   // ---- Main Render ----
   render() {
     if (!this.character) return;
+    if (this._activeDragCleanup) {
+      this._activeDragCleanup();
+      this._activeDragCleanup = null;
+    }
+
     const c = this.character;
+    c.sectionOrder = normalizeSectionOrder(c.sectionOrder);
+    c.listPageSizes = normalizeListPageSizes(c.listPageSizes);
+
     const info = this.splatData?.exaltTypeInfo || {};
     const presets = this.splatData?.chargenPresets || [];
     const castes = info.castes || {};
@@ -225,6 +247,389 @@ export class SheetController {
 
     const budget = computeChargenBudget(c, this.splatData);
     const derived = computeDerivedStats(c, this.splatData);
+    const hasCustomOrder = !c.sectionOrder.every((id, idx) => id === DEFAULT_SECTION_ORDER[idx]);
+    const sectionLabels = Object.fromEntries(SHEET_SECTIONS.map((s) => [s.id, s.label]));
+
+    const sectionHtmlMap = {
+      identity: `
+        <div class="card sheet-section">
+          <div class="identity-grid">
+            <div class="field">
+              <label>Character Name</label>
+              <input type="text" class="input" data-field="name" value="${escapeHtml(c.name)}" />
+            </div>
+            <div class="field">
+              <label>Concept</label>
+              <input type="text" class="input" data-field="concept" value="${escapeHtml(c.concept)}" placeholder="e.g., Wandering Sword-Saint" />
+            </div>
+            <div class="field">
+              <label>Player</label>
+              <input type="text" class="input" data-field="player" value="${escapeHtml(c.player)}" />
+            </div>
+            <div class="field">
+              <label>Exalt Type</label>
+              <select id="sheet-splat-select" class="select">
+                ${exaltSources
+                  .map(
+                    (s) =>
+                      `<option value="${escapeHtml(s.sourceKey)}" ${s.sourceKey === c.splatKey ? "selected" : ""}>${escapeHtml(s.name)}${s.isCustom ? " (Custom)" : ""}</option>`
+                  )
+                  .join("")}
+              </select>
+            </div>
+            <div class="field">
+              <label>Chargen Preset</label>
+              <select id="sheet-preset-select" class="select">
+                ${
+                  presets.length
+                    ? presets
+                        .map(
+                          (p) =>
+                            `<option value="${escapeHtml(p.id)}" ${p.id === c.presetId ? "selected" : ""}>${escapeHtml(p.name)}</option>`
+                        )
+                        .join("")
+                    : `<option value="default">Default</option>`
+                }
+              </select>
+            </div>
+            <div class="field">
+              <label>${escapeHtml(info.casteLabel || "Caste")}</label>
+              <select id="sheet-caste-select" class="select">
+                <option value="">— None —</option>
+                ${Object.keys(castes)
+                  .map(
+                    (cn) =>
+                      `<option value="${escapeHtml(cn)}" ${cn === c.caste ? "selected" : ""}>${escapeHtml(cn)}</option>`
+                  )
+                  .join("")}
+              </select>
+            </div>
+            ${
+              info.supernalType
+                ? (() => {
+                    const supLabel = info.supernalLabel || "Supernal Ability";
+                    const supShort = supLabel === "Primordial Ability" ? "Primordial" : supLabel.replace(/\s+Ability$/i, "");
+                    const isAzimuthPrim = supLabel === "Primordial Ability" && c.caste === "Azimuth";
+                    const casteOpts = c.caste && Array.isArray(castes[c.caste]) ? castes[c.caste] : [];
+                    const supList = isAzimuthPrim && !casteOpts.includes("Martial Arts")
+                      ? [...casteOpts, "Martial Arts"]
+                      : casteOpts;
+                    const supHint = isAzimuthPrim
+                      ? "Azimuth Caste Abilities (+ Martial Arts)"
+                      : supList.length
+                      ? `${c.caste} Caste Abilities`
+                      : supLabel;
+                    return `<div class="field">
+                      <label title="${escapeHtml(supHint)}">${escapeHtml(supLabel)}</label>
+                      <select id="sheet-supernal-select" class="select" title="${escapeHtml(supHint)}">
+                        <option value="">— Choose ${escapeHtml(supShort)} —</option>
+                        ${STANDARD_ABILITIES.map((ab) => {
+                          const isRec = supList.includes(ab);
+                          return `<option value="${escapeHtml(ab)}" ${ab === c.supernalAbility ? "selected" : ""}>${escapeHtml(ab)}${isRec && supList.length ? " ★" : ""}</option>`;
+                        }).join("")}
+                      </select>
+                    </div>`;
+                  })()
+                : ""
+            }
+            <div class="field field-compact">
+              <label>Essence</label>
+              <div class="stepper">
+                <button class="btn btn-sm" data-step="essence" data-delta="-1">−</button>
+                <span class="stepper-val" id="val-essence">${c.essence}</span>
+                <button class="btn btn-sm" data-step="essence" data-delta="1">+</button>
+              </div>
+            </div>
+            <div class="field field-compact">
+              <label>Willpower</label>
+              <div class="stepper">
+                <button class="btn btn-sm" data-step="willpower" data-delta="-1">−</button>
+                <span class="stepper-val" id="val-willpower">${c.willpower}</span>
+                <button class="btn btn-sm" data-step="willpower" data-delta="1">+</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Quick Derived Readout -->
+          <div id="derived-strip" class="derived-strip">
+            ${this.renderDerivedStripInner(derived)}
+          </div>
+        </div>
+      `,
+
+      theme: `
+        <details class="card sheet-section theme-customizer" id="theme-customizer-panel">
+          <summary>
+            <div style="display:flex; align-items:center; gap:0.5rem; flex-wrap:wrap;">
+              <strong class="gold-text">🎨 Theme &amp; Colors</strong>
+              <span class="entry-group-pill">${escapeHtml(getResolvedTheme(c).themeLabel)}</span>
+              ${getResolvedTheme(c).hasOverrides ? `<span class="keyword-pill">Custom Override Active</span>` : ""}
+            </div>
+            <span class="muted small">Click to customize colors</span>
+          </summary>
+          <div class="theme-customizer-body">
+            <div class="theme-grid">
+              ${THEME_FIELDS.map(({ key, label }) => {
+                const val = getResolvedTheme(c).theme[key] || "#000000";
+                return `
+                  <div class="theme-field">
+                    <label for="theme-hex-${key}">${escapeHtml(label)}</label>
+                    <div class="theme-swatch-row">
+                      <input type="color" class="theme-color-picker" data-theme-color="${key}" value="${escapeHtml(val)}" aria-label="${escapeHtml(label)} color picker" />
+                      <input type="text" id="theme-hex-${key}" class="input input-sm theme-hex-input" data-theme-hex="${key}" value="${escapeHtml(val)}" maxlength="7" placeholder="#rrggbb" />
+                    </div>
+                  </div>
+                `;
+              }).join("")}
+            </div>
+            <div style="margin-top:0.85rem; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:0.5rem;">
+              <span class="muted small">Overrides are saved per character and included in JSON exports.</span>
+              <button type="button" id="btn-reset-theme" class="btn btn-secondary btn-sm">Reset to Splat Theme</button>
+            </div>
+          </div>
+        </details>
+      `,
+
+      attributes: `
+        <div class="card sheet-section">
+          <div class="card-title-row">
+            <h2>Attributes</h2>
+            <span class="muted small">
+              ${
+                info.charmType === "attribute"
+                  ? "Click C / F to toggle Caste / Favored Attributes (freeform)"
+                  : "Primary / Secondary / Tertiary automatically track your highest-spent groups"
+              }
+            </span>
+          </div>
+          <div class="attr-columns">
+            ${Object.entries(ATTRIBUTE_GROUPS)
+              .map(([groupName, attrs]) => {
+                const spent = attrs.reduce((s, a) => s + Math.max(0, (c.attributes[a] || 1) - 1), 0);
+                return `
+                  <div class="attr-group-box">
+                    <div class="attr-group-header">
+                      <strong>${groupName}</strong>
+                      <span class="muted small" data-attr-group-spent="${groupName}">+${spent} dots</span>
+                    </div>
+                    ${attrs.map((a) => this.renderTraitRow("attribute", a, c.attributes[a] || 1, c.attributeTags[a] || "", info.charmType === "attribute", 1, 5)).join("")}
+                  </div>
+                `;
+              })
+              .join("")}
+          </div>
+        </div>
+      `,
+
+      abilities: `
+        <div class="card sheet-section">
+          <div class="card-title-row">
+            <h2>Abilities</h2>
+            <div class="ability-legend muted small">
+              <span><strong>C</strong> = ${escapeHtml(info.casteLabel || "Caste")}</span> ·
+              <span><strong>F</strong> = Favored</span>
+              ${info.supernalType ? ` · <span class="supernal-legend">★ = ${escapeHtml((info.supernalLabel || "Supernal").replace(/\s+Ability$/i, ""))}</span>` : ""}
+            </div>
+          </div>
+          <div class="abilities-grid">
+            ${STANDARD_ABILITIES.map((ab) => {
+              const isCasteOption = c.caste && (castes[c.caste] || []).includes(ab);
+              const isSupernal = info.supernalType && c.supernalAbility === ab;
+              return this.renderTraitRow(
+                "ability",
+                ab,
+                c.abilities[ab] || 0,
+                c.abilityTags[ab] || "",
+                info.charmType !== "attribute",
+                0,
+                5,
+                isCasteOption,
+                isSupernal
+              );
+            }).join("")}
+          </div>
+
+          <!-- Custom / Sub-Abilities (Crafts, Martial Arts Styles, etc.) -->
+          <div class="sub-section">
+            <div class="card-title-row">
+              <h3>Sub-Abilities (Craft Specialties, Martial Arts Styles, etc.)</h3>
+              <button id="btn-add-custom-ability" class="btn btn-secondary btn-sm">+ Add Sub-Ability</button>
+            </div>
+            <div id="custom-abilities-list" class="mini-list">
+              ${this.renderCustomAbilitiesList()}
+            </div>
+          </div>
+        </div>
+      `,
+
+      meritsRow: `
+        <div class="sheet-three-col">
+          <div class="card sheet-section msi-card" data-msi-card="merits">
+            <div class="card-title-row">
+              <h2>Merits (<span data-msi-count="merits">${c.merits.length}</span>)</h2>
+              <button id="btn-add-merit" class="btn btn-secondary btn-sm">+ Add Merit</button>
+            </div>
+            <div data-msi-toolbar="merits">${this.renderMsiToolbar("merits")}</div>
+            <div id="merits-list" class="mini-list">
+              ${this.renderMeritsList()}
+            </div>
+            <div data-msi-pager="merits">${this.renderMsiPager("merits")}</div>
+          </div>
+
+          <div class="card sheet-section msi-card" data-msi-card="specialties">
+            <div class="card-title-row">
+              <h2>Specialties (<span data-msi-count="specialties">${c.specialties.length}</span>)</h2>
+              <button id="btn-add-specialty" class="btn btn-secondary btn-sm">+ Add Specialty</button>
+            </div>
+            <div data-msi-toolbar="specialties">${this.renderMsiToolbar("specialties")}</div>
+            <div id="specialties-list" class="mini-list">
+              ${this.renderSpecialtiesList()}
+            </div>
+            <div data-msi-pager="specialties">${this.renderMsiPager("specialties")}</div>
+          </div>
+
+          <div class="card sheet-section msi-card" data-msi-card="intimacies">
+            <div class="card-title-row">
+              <h2>Intimacies (<span data-msi-count="intimacies">${c.intimacies.length}</span>)</h2>
+              <button id="btn-add-intimacy" class="btn btn-secondary btn-sm">+ Add Intimacy</button>
+            </div>
+            <div data-msi-toolbar="intimacies">${this.renderMsiToolbar("intimacies")}</div>
+            <div id="intimacies-list" class="mini-list">
+              ${this.renderIntimaciesList()}
+            </div>
+            <div data-msi-pager="intimacies">${this.renderMsiPager("intimacies")}</div>
+          </div>
+        </div>
+      `,
+
+      charms: `
+        <div class="card sheet-section" id="sheet-charms-section">
+          <div class="card-title-row">
+            <h2>Charms, Spells &amp; Evocations (<span id="sheet-charm-count">${c.charms.length}</span>)</h2>
+            <div style="display:flex; gap:0.45rem; flex-wrap:wrap;">
+              <button id="btn-open-picker" class="btn btn-primary btn-sm">+ Pick from Database</button>
+              <button id="btn-add-custom-charm" class="btn btn-secondary btn-sm">+ Add Ad-Hoc Entry</button>
+            </div>
+          </div>
+          <div id="free-excellencies-strip">${this.renderFreeExcellenciesStripInner()}</div>
+          <div id="charm-list-toolbar">${this.renderCharmListToolbar()}</div>
+          <div id="sheet-charms-list" class="entry-list">
+            ${this.renderSheetCharmsList()}
+          </div>
+          <div id="charm-pagination-bottom">${this.renderCharmPaginationBar()}</div>
+        </div>
+      `,
+
+      xp: `
+        <div class="card sheet-section">
+          <div class="card-title-row">
+            <h2>Experience &amp; Advancement</h2>
+            <div style="display:flex; gap:0.4rem; flex-wrap:wrap;">
+              <button type="button" id="btn-xp-earn" class="btn btn-primary btn-sm">+ Earn XP</button>
+              <button type="button" id="btn-xp-spend" class="btn btn-secondary btn-sm">− Spend XP</button>
+            </div>
+          </div>
+          ${this.renderXpSectionInner()}
+        </div>
+      `,
+
+      equipment: `
+        <div class="card sheet-section">
+          <div class="card-title-row">
+            <h2>Equipment — Weapons &amp; Armor</h2>
+            <span class="muted small">Mark one Weapon and one Armor as <strong>Primary</strong> to sync with Combat &amp; Motes (hot-swappable anytime).</span>
+          </div>
+
+          <div class="equip-grid">
+            <!-- Weapons -->
+            <div class="equip-panel">
+              <div class="card-title-row">
+                <h3>Weapons</h3>
+                <button type="button" id="btn-add-weapon" class="btn btn-secondary btn-sm">+ Add Weapon</button>
+              </div>
+              <div id="weapons-list" class="mini-list">
+                ${this.renderWeaponsList()}
+              </div>
+            </div>
+
+            <!-- Armor -->
+            <div class="equip-panel">
+              <div class="card-title-row">
+                <h3>Armor</h3>
+                <button type="button" id="btn-add-armor" class="btn btn-secondary btn-sm">+ Add Armor</button>
+              </div>
+              <div id="armors-list" class="mini-list">
+                ${this.renderArmorsList()}
+              </div>
+            </div>
+          </div>
+
+          <div class="field" style="margin-top:0.85rem;">
+            <label for="sheet-equip-notes">Other Gear &amp; Possessions</label>
+            <textarea id="sheet-equip-notes" class="input notes-area" data-field="equipmentNotes" rows="2" placeholder="Hearthstones, mundane supplies, mounts, artifacts without combat stats...">${escapeHtml(c.equipmentNotes || "")}</textarea>
+          </div>
+        </div>
+      `,
+
+      details: `
+        <div class="card sheet-section">
+          <h2>Character Details &amp; Backstory</h2>
+          <div class="details-grid">
+            <div class="field">
+              <label for="sheet-anima-power">Anima Power</label>
+              <textarea id="sheet-anima-power" class="input notes-area" data-field="animaPower" rows="3" placeholder="Caste / Aspect anima effects, passive &amp; active powers...">${escapeHtml(c.animaPower || "")}</textarea>
+            </div>
+            <div class="field">
+              <label for="sheet-limit-trigger">Limit Trigger</label>
+              <textarea id="sheet-limit-trigger" class="input notes-area" data-field="limitTrigger" rows="3" placeholder="What triggers Limit / Torment / Great Curse...">${escapeHtml(c.limitTrigger || "")}</textarea>
+            </div>
+            <div class="field">
+              <label for="sheet-appearance">Appearance &amp; Demeanor</label>
+              <textarea id="sheet-appearance" class="input notes-area" data-field="appearance" rows="3" placeholder="Physical traits, attire, Caste Mark, Tell, iconic anima imagery...">${escapeHtml(c.appearance || "")}</textarea>
+            </div>
+            <div class="field">
+              <label for="sheet-notes">General Notes</label>
+              <textarea id="sheet-notes" class="input notes-area" data-field="notes" rows="3" placeholder="Campaign notes, allies, goals, miscellaneous reminders...">${escapeHtml(c.notes || "")}</textarea>
+            </div>
+          </div>
+
+          <div class="field" style="margin-top:0.9rem;">
+            <label for="sheet-backstory">Backstory</label>
+            <textarea id="sheet-backstory" class="input notes-area backstory-area" data-field="backstory" rows="9" placeholder="Full character history, Exaltation story, relationships, and arc...">${escapeHtml(c.backstory || "")}</textarea>
+          </div>
+        </div>
+      `,
+    };
+
+    const orderedSectionsHtml = c.sectionOrder
+      .map((secId, idx) => {
+        const bodyHtml = sectionHtmlMap[secId] || "";
+        const label = sectionLabels[secId] || secId;
+        return `
+          <div class="sheet-section-shell" data-section-id="${escapeHtml(secId)}">
+            <div class="section-move-bar">
+              <button
+                type="button"
+                class="section-drag-handle"
+                data-section-drag="${escapeHtml(secId)}"
+                title="Drag to reorder section"
+                aria-label="Drag ${escapeHtml(label)} to reorder"
+              >
+                <span class="drag-grip" aria-hidden="true">⋮⋮</span>
+                <span class="section-move-label">${escapeHtml(label)}</span>
+              </button>
+              <div class="section-move-btns">
+                <button type="button" class="btn btn-secondary btn-sm section-move-btn" data-section-move="${escapeHtml(secId)}" data-dir="-1" ${idx === 0 ? "disabled" : ""} title="Move section up" aria-label="Move ${escapeHtml(label)} up">↑</button>
+                <button type="button" class="btn btn-secondary btn-sm section-move-btn" data-section-move="${escapeHtml(secId)}" data-dir="1" ${idx === c.sectionOrder.length - 1 ? "disabled" : ""} title="Move section down" aria-label="Move ${escapeHtml(label)} down">↓</button>
+              </div>
+            </div>
+            <div class="section-shell-body">
+              ${bodyHtml}
+            </div>
+          </div>
+        `;
+      })
+      .join("");
 
     this.root.innerHTML = `
       <!-- Character Toolbar -->
@@ -240,6 +645,12 @@ export class SheetController {
               .join("")}
           </select>
           <button id="btn-new-char" class="btn btn-primary btn-sm">+ New</button>
+          <button id="btn-toggle-reorder-mode" type="button" class="btn ${this.compactReorderMode ? "btn-primary" : "btn-secondary"} btn-sm" title="Collapse sections to compact bars for quick drag-and-drop rearranging">
+            ${this.compactReorderMode ? "✓ Done Rearranging" : "↕ Rearrange"}
+          </button>
+          <button id="btn-reset-layout" type="button" class="btn btn-secondary btn-sm ${hasCustomOrder || this.compactReorderMode ? "" : "hidden"}" title="Restore default section order">
+            Reset Layout
+          </button>
           <button id="btn-print-char" class="btn btn-secondary btn-sm">🖨 Print / PDF</button>
           <button id="btn-export-char" class="btn btn-secondary btn-sm">Export JSON</button>
           <button id="btn-import-char" class="btn btn-secondary btn-sm">Import JSON</button>
@@ -254,338 +665,15 @@ export class SheetController {
         ${this.renderBudgetBarInner(budget)}
       </div>
 
-      <!-- Identity & Core Stats -->
-      <div class="card sheet-section">
-        <div class="identity-grid">
-          <div class="field">
-            <label>Character Name</label>
-            <input type="text" class="input" data-field="name" value="${escapeHtml(c.name)}" />
-          </div>
-          <div class="field">
-            <label>Concept</label>
-            <input type="text" class="input" data-field="concept" value="${escapeHtml(c.concept)}" placeholder="e.g., Wandering Sword-Saint" />
-          </div>
-          <div class="field">
-            <label>Player</label>
-            <input type="text" class="input" data-field="player" value="${escapeHtml(c.player)}" />
-          </div>
-          <div class="field">
-            <label>Exalt Type</label>
-            <select id="sheet-splat-select" class="select">
-              ${exaltSources
-                .map(
-                  (s) =>
-                    `<option value="${escapeHtml(s.sourceKey)}" ${s.sourceKey === c.splatKey ? "selected" : ""}>${escapeHtml(s.name)}${s.isCustom ? " (Custom)" : ""}</option>`
-                )
-                .join("")}
-            </select>
-          </div>
-          <div class="field">
-            <label>Chargen Preset</label>
-            <select id="sheet-preset-select" class="select">
-              ${
-                presets.length
-                  ? presets
-                      .map(
-                        (p) =>
-                          `<option value="${escapeHtml(p.id)}" ${p.id === c.presetId ? "selected" : ""}>${escapeHtml(p.name)}</option>`
-                      )
-                      .join("")
-                  : `<option value="default">Default</option>`
-              }
-            </select>
-          </div>
-          <div class="field">
-            <label>${escapeHtml(info.casteLabel || "Caste")}</label>
-            <select id="sheet-caste-select" class="select">
-              <option value="">— None —</option>
-              ${Object.keys(castes)
-                .map(
-                  (cn) =>
-                    `<option value="${escapeHtml(cn)}" ${cn === c.caste ? "selected" : ""}>${escapeHtml(cn)}</option>`
-                )
-                .join("")}
-            </select>
-          </div>
-          ${
-            info.supernalType
-              ? (() => {
-                  const supLabel = info.supernalLabel || "Supernal Ability";
-                  const supShort = supLabel === "Primordial Ability" ? "Primordial" : supLabel.replace(/\s+Ability$/i, "");
-                  const isAzimuthPrim = supLabel === "Primordial Ability" && c.caste === "Azimuth";
-                  const casteOpts = c.caste && Array.isArray(castes[c.caste]) ? castes[c.caste] : [];
-                  const supList = isAzimuthPrim && !casteOpts.includes("Martial Arts")
-                    ? [...casteOpts, "Martial Arts"]
-                    : casteOpts;
-                  const supHint = isAzimuthPrim
-                    ? "Azimuth Caste Abilities (+ Martial Arts)"
-                    : supList.length
-                    ? `${c.caste} Caste Abilities`
-                    : supLabel;
-                  return `<div class="field">
-                    <label title="${escapeHtml(supHint)}">${escapeHtml(supLabel)}</label>
-                    <select id="sheet-supernal-select" class="select" title="${escapeHtml(supHint)}">
-                      <option value="">— Choose ${escapeHtml(supShort)} —</option>
-                      ${STANDARD_ABILITIES.map((ab) => {
-                        const isRec = supList.includes(ab);
-                        return `<option value="${escapeHtml(ab)}" ${ab === c.supernalAbility ? "selected" : ""}>${escapeHtml(ab)}${isRec && supList.length ? " ★" : ""}</option>`;
-                      }).join("")}
-                    </select>
-                  </div>`;
-                })()
-              : ""
-          }
-          <div class="field field-compact">
-            <label>Essence</label>
-            <div class="stepper">
-              <button class="btn btn-sm" data-step="essence" data-delta="-1">−</button>
-              <span class="stepper-val" id="val-essence">${c.essence}</span>
-              <button class="btn btn-sm" data-step="essence" data-delta="1">+</button>
-            </div>
-          </div>
-          <div class="field field-compact">
-            <label>Willpower</label>
-            <div class="stepper">
-              <button class="btn btn-sm" data-step="willpower" data-delta="-1">−</button>
-              <span class="stepper-val" id="val-willpower">${c.willpower}</span>
-              <button class="btn btn-sm" data-step="willpower" data-delta="1">+</button>
-            </div>
-          </div>
-        </div>
-
-        <!-- Quick Derived Readout -->
-        <div id="derived-strip" class="derived-strip">
-          ${this.renderDerivedStripInner(derived)}
-        </div>
+      <!-- Compact Rearrange Mode Hint Banner -->
+      <div id="rearrange-banner" class="rearrange-banner ${this.compactReorderMode ? "" : "hidden"}">
+        <span><strong>Rearrange Mode:</strong> Drag any block by <code>⋮⋮</code> or tap <strong>↑ / ↓</strong>. Your layout saves automatically with this character and exports with JSON.</span>
+        <button type="button" id="btn-rearrange-done" class="btn btn-primary btn-sm">Done</button>
       </div>
 
-      <!-- Theme & Color Overrides -->
-      <details class="card sheet-section theme-customizer" id="theme-customizer-panel">
-        <summary>
-          <div style="display:flex; align-items:center; gap:0.5rem; flex-wrap:wrap;">
-            <strong class="gold-text">🎨 Theme &amp; Colors</strong>
-            <span class="entry-group-pill">${escapeHtml(getResolvedTheme(c).themeLabel)}</span>
-            ${getResolvedTheme(c).hasOverrides ? `<span class="keyword-pill">Custom Override Active</span>` : ""}
-          </div>
-          <span class="muted small">Click to customize colors</span>
-        </summary>
-        <div class="theme-customizer-body">
-          <div class="theme-grid">
-            ${THEME_FIELDS.map(({ key, label }) => {
-              const val = getResolvedTheme(c).theme[key] || "#000000";
-              return `
-                <div class="theme-field">
-                  <label for="theme-hex-${key}">${escapeHtml(label)}</label>
-                  <div class="theme-swatch-row">
-                    <input type="color" class="theme-color-picker" data-theme-color="${key}" value="${escapeHtml(val)}" aria-label="${escapeHtml(label)} color picker" />
-                    <input type="text" id="theme-hex-${key}" class="input input-sm theme-hex-input" data-theme-hex="${key}" value="${escapeHtml(val)}" maxlength="7" placeholder="#rrggbb" />
-                  </div>
-                </div>
-              `;
-            }).join("")}
-          </div>
-          <div style="margin-top:0.85rem; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:0.5rem;">
-            <span class="muted small">Overrides are saved per character and included in JSON exports.</span>
-            <button type="button" id="btn-reset-theme" class="btn btn-secondary btn-sm">Reset to Splat Theme</button>
-          </div>
-        </div>
-      </details>
-
-      <!-- Attributes -->
-      <div class="card sheet-section">
-        <div class="card-title-row">
-          <h2>Attributes</h2>
-          <span class="muted small">
-            ${
-              info.charmType === "attribute"
-                ? "Click C / F to toggle Caste / Favored Attributes (freeform)"
-                : "Primary / Secondary / Tertiary automatically track your highest-spent groups"
-            }
-          </span>
-        </div>
-        <div class="attr-columns">
-          ${Object.entries(ATTRIBUTE_GROUPS)
-            .map(([groupName, attrs]) => {
-              const spent = attrs.reduce((s, a) => s + Math.max(0, (c.attributes[a] || 1) - 1), 0);
-              return `
-                <div class="attr-group-box">
-                  <div class="attr-group-header">
-                    <strong>${groupName}</strong>
-                    <span class="muted small" data-attr-group-spent="${groupName}">+${spent} dots</span>
-                  </div>
-                  ${attrs.map((a) => this.renderTraitRow("attribute", a, c.attributes[a] || 1, c.attributeTags[a] || "", info.charmType === "attribute", 1, 5)).join("")}
-                </div>
-              `;
-            })
-            .join("")}
-        </div>
-      </div>
-
-      <!-- Abilities -->
-      <div class="card sheet-section">
-        <div class="card-title-row">
-          <h2>Abilities</h2>
-          <div class="ability-legend muted small">
-            <span><strong>C</strong> = ${escapeHtml(info.casteLabel || "Caste")}</span> ·
-            <span><strong>F</strong> = Favored</span>
-            ${info.supernalType ? ` · <span class="supernal-legend">★ = ${escapeHtml((info.supernalLabel || "Supernal").replace(/\s+Ability$/i, ""))}</span>` : ""}
-          </div>
-        </div>
-        <div class="abilities-grid">
-          ${STANDARD_ABILITIES.map((ab) => {
-            const isCasteOption = c.caste && (castes[c.caste] || []).includes(ab);
-            const isSupernal = info.supernalType && c.supernalAbility === ab;
-            return this.renderTraitRow(
-              "ability",
-              ab,
-              c.abilities[ab] || 0,
-              c.abilityTags[ab] || "",
-              info.charmType !== "attribute",
-              0,
-              5,
-              isCasteOption,
-              isSupernal
-            );
-          }).join("")}
-        </div>
-
-        <!-- Custom / Sub-Abilities (Crafts, Martial Arts Styles, etc.) -->
-        <div class="sub-section">
-          <div class="card-title-row">
-            <h3>Sub-Abilities (Craft Specialties, Martial Arts Styles, etc.)</h3>
-            <button id="btn-add-custom-ability" class="btn btn-secondary btn-sm">+ Add Sub-Ability</button>
-          </div>
-          <div id="custom-abilities-list" class="mini-list">
-            ${this.renderCustomAbilitiesList()}
-          </div>
-        </div>
-      </div>
-
-      <!-- Merits, Specialties & Intimacies -->
-      <div class="sheet-three-col">
-        <div class="card sheet-section">
-          <div class="card-title-row">
-            <h2>Merits</h2>
-            <button id="btn-add-merit" class="btn btn-secondary btn-sm">+ Add Merit</button>
-          </div>
-          <div id="merits-list" class="mini-list">
-            ${this.renderMeritsList()}
-          </div>
-        </div>
-
-        <div class="card sheet-section">
-          <div class="card-title-row">
-            <h2>Specialties</h2>
-            <button id="btn-add-specialty" class="btn btn-secondary btn-sm">+ Add Specialty</button>
-          </div>
-          <div id="specialties-list" class="mini-list">
-            ${this.renderSpecialtiesList()}
-          </div>
-        </div>
-
-        <div class="card sheet-section">
-          <div class="card-title-row">
-            <h2>Intimacies</h2>
-            <button id="btn-add-intimacy" class="btn btn-secondary btn-sm">+ Add Intimacy</button>
-          </div>
-          <div id="intimacies-list" class="mini-list">
-            ${this.renderIntimaciesList()}
-          </div>
-        </div>
-      </div>
-
-      <!-- Charms, Spells & Evocations -->
-      <div class="card sheet-section" id="sheet-charms-section">
-        <div class="card-title-row">
-          <h2>Charms, Spells &amp; Evocations (<span id="sheet-charm-count">${c.charms.length}</span>)</h2>
-          <div style="display:flex; gap:0.45rem; flex-wrap:wrap;">
-            <button id="btn-open-picker" class="btn btn-primary btn-sm">+ Pick from Database</button>
-            <button id="btn-add-custom-charm" class="btn btn-secondary btn-sm">+ Add Ad-Hoc Entry</button>
-          </div>
-        </div>
-        <div id="free-excellencies-strip">${this.renderFreeExcellenciesStripInner()}</div>
-        <div id="charm-list-toolbar">${this.renderCharmListToolbar()}</div>
-        <div id="sheet-charms-list" class="entry-list">
-          ${this.renderSheetCharmsList()}
-        </div>
-        <div id="charm-pagination-bottom">${this.renderCharmPaginationBar()}</div>
-      </div>
-
-      <!-- Experience & Advancement (Phase 5) -->
-      <div class="card sheet-section">
-        <div class="card-title-row">
-          <h2>Experience &amp; Advancement</h2>
-          <div style="display:flex; gap:0.4rem; flex-wrap:wrap;">
-            <button type="button" id="btn-xp-earn" class="btn btn-primary btn-sm">+ Earn XP</button>
-            <button type="button" id="btn-xp-spend" class="btn btn-secondary btn-sm">− Spend XP</button>
-          </div>
-        </div>
-        ${this.renderXpSectionInner()}
-      </div>
-
-      <!-- Equipment: Weapons & Armor -->
-      <div class="card sheet-section">
-        <div class="card-title-row">
-          <h2>Equipment — Weapons &amp; Armor</h2>
-          <span class="muted small">Mark one Weapon and one Armor as <strong>Primary</strong> to sync with Combat &amp; Motes (hot-swappable anytime).</span>
-        </div>
-
-        <div class="equip-grid">
-          <!-- Weapons -->
-          <div class="equip-panel">
-            <div class="card-title-row">
-              <h3>Weapons</h3>
-              <button type="button" id="btn-add-weapon" class="btn btn-secondary btn-sm">+ Add Weapon</button>
-            </div>
-            <div id="weapons-list" class="mini-list">
-              ${this.renderWeaponsList()}
-            </div>
-          </div>
-
-          <!-- Armor -->
-          <div class="equip-panel">
-            <div class="card-title-row">
-              <h3>Armor</h3>
-              <button type="button" id="btn-add-armor" class="btn btn-secondary btn-sm">+ Add Armor</button>
-            </div>
-            <div id="armors-list" class="mini-list">
-              ${this.renderArmorsList()}
-            </div>
-          </div>
-        </div>
-
-        <div class="field" style="margin-top:0.85rem;">
-          <label for="sheet-equip-notes">Other Gear &amp; Possessions</label>
-          <textarea id="sheet-equip-notes" class="input notes-area" data-field="equipmentNotes" rows="2" placeholder="Hearthstones, mundane supplies, mounts, artifacts without combat stats...">${escapeHtml(c.equipmentNotes || "")}</textarea>
-        </div>
-      </div>
-
-      <!-- Character Details & Backstory -->
-      <div class="card sheet-section">
-        <h2>Character Details &amp; Backstory</h2>
-        <div class="details-grid">
-          <div class="field">
-            <label for="sheet-anima-power">Anima Power</label>
-            <textarea id="sheet-anima-power" class="input notes-area" data-field="animaPower" rows="3" placeholder="Caste / Aspect anima effects, passive &amp; active powers...">${escapeHtml(c.animaPower || "")}</textarea>
-          </div>
-          <div class="field">
-            <label for="sheet-limit-trigger">Limit Trigger</label>
-            <textarea id="sheet-limit-trigger" class="input notes-area" data-field="limitTrigger" rows="3" placeholder="What triggers Limit / Torment / Great Curse...">${escapeHtml(c.limitTrigger || "")}</textarea>
-          </div>
-          <div class="field">
-            <label for="sheet-appearance">Appearance &amp; Demeanor</label>
-            <textarea id="sheet-appearance" class="input notes-area" data-field="appearance" rows="3" placeholder="Physical traits, attire, Caste Mark, Tell, iconic anima imagery...">${escapeHtml(c.appearance || "")}</textarea>
-          </div>
-          <div class="field">
-            <label for="sheet-notes">General Notes</label>
-            <textarea id="sheet-notes" class="input notes-area" data-field="notes" rows="3" placeholder="Campaign notes, allies, goals, miscellaneous reminders...">${escapeHtml(c.notes || "")}</textarea>
-          </div>
-        </div>
-
-        <div class="field" style="margin-top:0.9rem;">
-          <label for="sheet-backstory">Backstory</label>
-          <textarea id="sheet-backstory" class="input notes-area backstory-area" data-field="backstory" rows="9" placeholder="Full character history, Exaltation story, relationships, and arc...">${escapeHtml(c.backstory || "")}</textarea>
-        </div>
+      <!-- Movable Character Sheet Sections -->
+      <div id="sheet-sections-container" class="sheet-sections-container ${this.compactReorderMode ? "is-rearrange-mode" : ""}">
+        ${orderedSectionsHtml}
       </div>
 
       <!-- Charm Picker Modal -->
@@ -731,10 +819,132 @@ export class SheetController {
       .join("");
   }
 
+  getMsiState(kind) {
+    const rawList = this.character?.[kind] || [];
+    const sorted = [
+      ...rawList.filter((x) => Boolean(x.isFavorite)),
+      ...rawList.filter((x) => !x.isFavorite),
+    ];
+    const total = sorted.length;
+    const rawSize = Number(this.character?.listPageSizes?.[kind]);
+    const pageSize = Number.isFinite(rawSize) && rawSize >= 1 ? Math.min(100, Math.floor(rawSize)) : 10;
+    const totalPages = Math.max(1, Math.ceil(total / pageSize));
+    const page = Math.max(1, Math.min(totalPages, Number(this.msiPage?.[kind]) || 1));
+    this.msiPage[kind] = page;
+    const startIdx = (page - 1) * pageSize;
+    const endIdx = Math.min(total, startIdx + pageSize);
+    return {
+      total,
+      pageSize,
+      totalPages,
+      page,
+      startIdx,
+      endIdx,
+      pageItems: sorted.slice(startIdx, endIdx),
+    };
+  }
+
+  renderMsiToolbar(kind) {
+    const st = this.getMsiState(kind);
+    const labelMap = { merits: "Merits", specialties: "Specialties", intimacies: "Intimacies" };
+    const rangeText = st.total > 0 ? `${st.startIdx + 1}–${st.endIdx} of ${st.total}` : "0 items";
+    return `
+      <div class="msi-toolbar">
+        <span class="muted small msi-range-text" data-msi-range="${kind}">${rangeText}</span>
+        <div class="msi-toolbar-right">
+          <label class="msi-pagesize-wrap muted small">
+            <span>Per pg:</span>
+            <input
+              type="number"
+              min="1"
+              max="100"
+              inputmode="numeric"
+              class="input input-sm msi-pagesize-input"
+              data-msi-pagesize="${kind}"
+              value="${st.pageSize}"
+              aria-label="${labelMap[kind]} per page"
+            />
+          </label>
+          <span class="msi-mini-pager" data-msi-mini-pager="${kind}">
+            ${
+              st.totalPages > 1
+                ? `<button type="button" class="btn btn-secondary btn-sm msi-page-btn" data-msi-page-kind="${kind}" data-msi-page="${st.page - 1}" ${st.page <= 1 ? "disabled" : ""} aria-label="Previous ${labelMap[kind]} page">‹</button>
+                   <span class="muted small msi-page-num">${st.page}/${st.totalPages}</span>
+                   <button type="button" class="btn btn-secondary btn-sm msi-page-btn" data-msi-page-kind="${kind}" data-msi-page="${st.page + 1}" ${st.page >= st.totalPages ? "disabled" : ""} aria-label="Next ${labelMap[kind]} page">›</button>`
+                : ""
+            }
+          </span>
+        </div>
+      </div>
+    `;
+  }
+
+  renderMsiPager(kind) {
+    const st = this.getMsiState(kind);
+    if (st.totalPages <= 1) return "";
+    return `
+      <div class="msi-bottom-pager">
+        <button type="button" class="btn btn-secondary btn-sm" data-msi-page-kind="${kind}" data-msi-page="${st.page - 1}" ${st.page <= 1 ? "disabled" : ""}>‹ Prev</button>
+        <span class="muted small">Page ${st.page} / ${st.totalPages}</span>
+        <button type="button" class="btn btn-secondary btn-sm" data-msi-page-kind="${kind}" data-msi-page="${st.page + 1}" ${st.page >= st.totalPages ? "disabled" : ""}>Next ›</button>
+      </div>
+    `;
+  }
+
+  refreshMsiCard(kind, { keepPageSizeInput = false, focusItemId = null } = {}) {
+    const st = this.getMsiState(kind);
+    const countEl = this.root.querySelector(`[data-msi-count="${kind}"]`);
+    if (countEl) countEl.textContent = String(st.total);
+
+    if (keepPageSizeInput) {
+      const rangeEl = this.root.querySelector(`[data-msi-range="${kind}"]`);
+      if (rangeEl) rangeEl.textContent = st.total > 0 ? `${st.startIdx + 1}–${st.endIdx} of ${st.total}` : "0 items";
+      const miniPagerEl = this.root.querySelector(`[data-msi-mini-pager="${kind}"]`);
+      if (miniPagerEl) {
+        const labelMap = { merits: "Merits", specialties: "Specialties", intimacies: "Intimacies" };
+        miniPagerEl.innerHTML =
+          st.totalPages > 1
+            ? `<button type="button" class="btn btn-secondary btn-sm msi-page-btn" data-msi-page-kind="${kind}" data-msi-page="${st.page - 1}" ${st.page <= 1 ? "disabled" : ""} aria-label="Previous ${labelMap[kind]} page">‹</button>
+               <span class="muted small msi-page-num">${st.page}/${st.totalPages}</span>
+               <button type="button" class="btn btn-secondary btn-sm msi-page-btn" data-msi-page-kind="${kind}" data-msi-page="${st.page + 1}" ${st.page >= st.totalPages ? "disabled" : ""} aria-label="Next ${labelMap[kind]} page">›</button>`
+            : "";
+      }
+    } else {
+      const toolbarEl = this.root.querySelector(`[data-msi-toolbar="${kind}"]`);
+      if (toolbarEl) toolbarEl.innerHTML = this.renderMsiToolbar(kind);
+    }
+
+    const listIdMap = { merits: "#merits-list", specialties: "#specialties-list", intimacies: "#intimacies-list" };
+    const listEl = this.root.querySelector(listIdMap[kind]);
+    if (listEl) {
+      if (kind === "merits") listEl.innerHTML = this.renderMeritsList();
+      else if (kind === "specialties") listEl.innerHTML = this.renderSpecialtiesList();
+      else if (kind === "intimacies") listEl.innerHTML = this.renderIntimaciesList();
+    }
+
+    const pagerEl = this.root.querySelector(`[data-msi-pager="${kind}"]`);
+    if (pagerEl) pagerEl.innerHTML = this.renderMsiPager(kind);
+
+    this.bindMsiCardEvents(kind, { bindPageSize: !keepPageSizeInput });
+
+    if (focusItemId) {
+      const selMap = {
+        merits: `[data-merit-name="${focusItemId}"]`,
+        specialties: `[data-spec-name="${focusItemId}"]`,
+        intimacies: `[data-int-text="${focusItemId}"]`,
+      };
+      const inputEl = this.root.querySelector(selMap[kind]);
+      if (inputEl) {
+        inputEl.focus();
+        inputEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
+    }
+  }
+
   renderMeritsList() {
-    const list = this.character.merits || [];
-    if (!list.length) return `<div class="muted small">No Merits added yet.</div>`;
-    return list
+    const st = this.getMsiState("merits");
+    if (!st.total) return `<div class="muted small">No Merits added yet.</div>`;
+    return st.pageItems
       .map((m) => {
         const dots = [1, 2, 3, 4, 5]
           .map(
@@ -743,11 +953,12 @@ export class SheetController {
           )
           .join("");
         return `
-          <div class="mini-row mini-row-stack">
+          <div class="mini-row mini-row-stack ${m.isFavorite ? "is-favorited" : ""}">
             <div class="mini-row-top">
+              <button type="button" class="btn btn-sm fav-btn mini-icon-btn ${m.isFavorite ? "is-fav" : ""}" data-msi-fav="merits" data-item-id="${escapeHtml(m.id)}" title="${m.isFavorite ? "Unstar (remove from top)" : "Star to show first"}" aria-pressed="${m.isFavorite ? "true" : "false"}">${m.isFavorite ? "★" : "☆"}</button>
               <input type="text" class="input input-sm" data-merit-name="${escapeHtml(m.id)}" value="${escapeHtml(m.name)}" placeholder="Merit name (e.g., Artifact)" />
               <div class="dot-track">${dots}</div>
-              <button type="button" class="btn btn-danger btn-sm" data-merit-del="${escapeHtml(m.id)}">✕</button>
+              <button type="button" class="btn btn-danger btn-sm mini-icon-btn" data-merit-del="${escapeHtml(m.id)}" aria-label="Remove merit">✕</button>
             </div>
             <input type="text" class="input input-sm" data-merit-notes="${escapeHtml(m.id)}" value="${escapeHtml(m.notes || "")}" placeholder="Details / notes (optional)" />
           </div>
@@ -757,19 +968,20 @@ export class SheetController {
   }
 
   renderSpecialtiesList() {
-    const list = this.character.specialties || [];
-    if (!list.length) return `<div class="muted small">No Specialties added yet.</div>`;
-    return list
+    const st = this.getMsiState("specialties");
+    if (!st.total) return `<div class="muted small">No Specialties added yet.</div>`;
+    return st.pageItems
       .map(
         (sp) => `
-        <div class="mini-row">
-          <select class="select input-sm" data-spec-ability="${escapeHtml(sp.id)}">
+        <div class="mini-row specialty-row ${sp.isFavorite ? "is-favorited" : ""}">
+          <button type="button" class="btn btn-sm fav-btn mini-icon-btn ${sp.isFavorite ? "is-fav" : ""}" data-msi-fav="specialties" data-item-id="${escapeHtml(sp.id)}" title="${sp.isFavorite ? "Unstar (remove from top)" : "Star to show first"}" aria-pressed="${sp.isFavorite ? "true" : "false"}">${sp.isFavorite ? "★" : "☆"}</button>
+          <select class="select input-sm specialty-ability-sel" data-spec-ability="${escapeHtml(sp.id)}">
             ${STANDARD_ABILITIES.map(
               (ab) => `<option value="${escapeHtml(ab)}" ${ab === sp.ability ? "selected" : ""}>${escapeHtml(ab)}</option>`
             ).join("")}
           </select>
           <input type="text" class="input input-sm" data-spec-name="${escapeHtml(sp.id)}" value="${escapeHtml(sp.name)}" placeholder="Specialty (e.g., Daiklaves)" />
-          <button type="button" class="btn btn-danger btn-sm" data-spec-del="${escapeHtml(sp.id)}">✕</button>
+          <button type="button" class="btn btn-danger btn-sm mini-icon-btn" data-spec-del="${escapeHtml(sp.id)}" aria-label="Remove specialty">✕</button>
         </div>
       `
       )
@@ -777,13 +989,14 @@ export class SheetController {
   }
 
   renderIntimaciesList() {
-    const list = this.character.intimacies || [];
-    if (!list.length) return `<div class="muted small">No Intimacies added yet.</div>`;
-    return list
+    const st = this.getMsiState("intimacies");
+    if (!st.total) return `<div class="muted small">No Intimacies added yet.</div>`;
+    return st.pageItems
       .map(
         (it) => `
-        <div class="mini-row mini-row-stack">
+        <div class="mini-row mini-row-stack ${it.isFavorite ? "is-favorited" : ""}">
           <div class="mini-row-top">
+            <button type="button" class="btn btn-sm fav-btn mini-icon-btn ${it.isFavorite ? "is-fav" : ""}" data-msi-fav="intimacies" data-item-id="${escapeHtml(it.id)}" title="${it.isFavorite ? "Unstar (remove from top)" : "Star to show first"}" aria-pressed="${it.isFavorite ? "true" : "false"}">${it.isFavorite ? "★" : "☆"}</button>
             <select class="select input-sm" data-int-intensity="${escapeHtml(it.id)}">
               ${["Defining", "Major", "Minor"]
                 .map((lvl) => `<option value="${lvl}" ${lvl === it.intensity ? "selected" : ""}>${lvl}</option>`)
@@ -794,7 +1007,7 @@ export class SheetController {
                 .map((t) => `<option value="${t}" ${t === it.type ? "selected" : ""}>${t}</option>`)
                 .join("")}
             </select>
-            <button type="button" class="btn btn-danger btn-sm" data-int-del="${escapeHtml(it.id)}">✕</button>
+            <button type="button" class="btn btn-danger btn-sm mini-icon-btn" data-int-del="${escapeHtml(it.id)}" aria-label="Remove intimacy">✕</button>
           </div>
           <input type="text" class="input input-sm" data-int-text="${escapeHtml(it.id)}" value="${escapeHtml(it.text)}" placeholder="e.g., My Circle (Fierce Loyalty)" />
         </div>
@@ -1542,99 +1755,40 @@ export class SheetController {
       });
     });
 
-    // Merits
+    // Section Reordering (Drag & Drop + Up/Down buttons + Compact Rearrange Mode)
+    this.bindSectionReorderEvents();
+
+    // Merits, Specialties & Intimacies (Add buttons + Pagination + Star pinning + Field edits)
     this.root.querySelector("#btn-add-merit")?.addEventListener("click", () => {
-      this.character.merits.push({ id: makeId("merit"), name: "", rating: 1, notes: "" });
+      const m = { id: makeId("merit"), name: "", rating: 1, notes: "", isFavorite: false };
+      this.character.merits.push(m);
+      const pageSize = this.character.listPageSizes?.merits || 10;
+      this.msiPage.merits = Math.max(1, Math.ceil(this.character.merits.length / pageSize));
       this.scheduleSave();
-      this.render();
+      this.refreshMsiCard("merits", { focusItemId: m.id });
+      this.updateLiveCounters();
     });
-    this.root.querySelectorAll("[data-merit-name]").forEach((el) => {
-      el.addEventListener("input", () => {
-        const m = this.character.merits.find((x) => x.id === el.dataset.meritName);
-        if (m) { m.name = el.value; this.scheduleSave(); }
-      });
-    });
-    this.root.querySelectorAll("[data-merit-notes]").forEach((el) => {
-      el.addEventListener("input", () => {
-        const m = this.character.merits.find((x) => x.id === el.dataset.meritNotes);
-        if (m) { m.notes = el.value; this.scheduleSave(); }
-      });
-    });
-    this.root.querySelectorAll("[data-merit-dot]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const m = this.character.merits.find((x) => x.id === btn.dataset.meritDot);
-        if (!m) return;
-        const val = Number(btn.dataset.val);
-        m.rating = m.rating === val ? Math.max(1, val - 1) : val;
-        this.scheduleSave();
-        this.render();
-      });
-    });
-    this.root.querySelectorAll("[data-merit-del]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        this.character.merits = this.character.merits.filter((x) => x.id !== btn.dataset.meritDel);
-        this.scheduleSave();
-        this.render();
-      });
-    });
-
-    // Specialties
     this.root.querySelector("#btn-add-specialty")?.addEventListener("click", () => {
-      this.character.specialties.push({ id: makeId("spec"), ability: "Melee", name: "" });
+      const s = { id: makeId("spec"), ability: "Melee", name: "", isFavorite: false };
+      this.character.specialties.push(s);
+      const pageSize = this.character.listPageSizes?.specialties || 10;
+      this.msiPage.specialties = Math.max(1, Math.ceil(this.character.specialties.length / pageSize));
       this.scheduleSave();
-      this.render();
+      this.refreshMsiCard("specialties", { focusItemId: s.id });
+      this.updateLiveCounters();
     });
-    this.root.querySelectorAll("[data-spec-ability]").forEach((el) => {
-      el.addEventListener("change", () => {
-        const s = this.character.specialties.find((x) => x.id === el.dataset.specAbility);
-        if (s) { s.ability = el.value; this.scheduleSave(); }
-      });
-    });
-    this.root.querySelectorAll("[data-spec-name]").forEach((el) => {
-      el.addEventListener("input", () => {
-        const s = this.character.specialties.find((x) => x.id === el.dataset.specName);
-        if (s) { s.name = el.value; this.scheduleSave(); }
-      });
-    });
-    this.root.querySelectorAll("[data-spec-del]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        this.character.specialties = this.character.specialties.filter((x) => x.id !== btn.dataset.specDel);
-        this.scheduleSave();
-        this.render();
-      });
+    this.root.querySelector("#btn-add-intimacy")?.addEventListener("click", () => {
+      const it = { id: makeId("int"), intensity: "Major", type: "Tie", text: "", isFavorite: false };
+      this.character.intimacies.push(it);
+      const pageSize = this.character.listPageSizes?.intimacies || 10;
+      this.msiPage.intimacies = Math.max(1, Math.ceil(this.character.intimacies.length / pageSize));
+      this.scheduleSave();
+      this.refreshMsiCard("intimacies", { focusItemId: it.id });
     });
 
-    // Intimacies
-    this.root.querySelector("#btn-add-intimacy")?.addEventListener("click", () => {
-      this.character.intimacies.push({ id: makeId("int"), intensity: "Major", type: "Tie", text: "" });
-      this.scheduleSave();
-      this.render();
-    });
-    this.root.querySelectorAll("[data-int-intensity]").forEach((el) => {
-      el.addEventListener("change", () => {
-        const it = this.character.intimacies.find((x) => x.id === el.dataset.intIntensity);
-        if (it) { it.intensity = el.value; this.scheduleSave(); }
-      });
-    });
-    this.root.querySelectorAll("[data-int-type]").forEach((el) => {
-      el.addEventListener("change", () => {
-        const it = this.character.intimacies.find((x) => x.id === el.dataset.intType);
-        if (it) { it.type = el.value; this.scheduleSave(); }
-      });
-    });
-    this.root.querySelectorAll("[data-int-text]").forEach((el) => {
-      el.addEventListener("input", () => {
-        const it = this.character.intimacies.find((x) => x.id === el.dataset.intText);
-        if (it) { it.text = el.value; this.scheduleSave(); }
-      });
-    });
-    this.root.querySelectorAll("[data-int-del]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        this.character.intimacies = this.character.intimacies.filter((x) => x.id !== btn.dataset.intDel);
-        this.scheduleSave();
-        this.render();
-      });
-    });
+    this.bindMsiCardEvents("merits");
+    this.bindMsiCardEvents("specialties");
+    this.bindMsiCardEvents("intimacies");
 
     // Charm & Key/Alternate Form handlers
     this.bindCharmListEvents();
@@ -1858,6 +2012,44 @@ export class SheetController {
       });
     });
 
+    // Theme & Color Overrides
+    this.root.querySelectorAll("[data-theme-color]").forEach((picker) => {
+      picker.addEventListener("input", () => {
+        const key = picker.dataset.themeColor;
+        const val = picker.value;
+        if (!this.character.themeOverrides || typeof this.character.themeOverrides !== "object") {
+          this.character.themeOverrides = {};
+        }
+        this.character.themeOverrides[key] = val;
+        const hexInput = this.root.querySelector(`[data-theme-hex="${key}"]`);
+        if (hexInput) hexInput.value = val;
+        applyCharacterTheme(this.character);
+        this.scheduleSave();
+      });
+    });
+    this.root.querySelectorAll("[data-theme-hex]").forEach((hexInput) => {
+      hexInput.addEventListener("input", () => {
+        const key = hexInput.dataset.themeHex;
+        const val = hexInput.value.trim();
+        if (!isValidHex(val)) return;
+        if (!this.character.themeOverrides || typeof this.character.themeOverrides !== "object") {
+          this.character.themeOverrides = {};
+        }
+        this.character.themeOverrides[key] = val;
+        const picker = this.root.querySelector(`[data-theme-color="${key}"]`);
+        if (picker) picker.value = val;
+        applyCharacterTheme(this.character);
+        this.scheduleSave();
+      });
+    });
+    this.root.querySelector("#btn-reset-theme")?.addEventListener("click", () => {
+      this.character.themeOverrides = {};
+      applyCharacterTheme(this.character);
+      this.scheduleSave();
+      this.render();
+      this.showToast("Reset colors to splat theme.");
+    });
+
     // Picker Modal
     this.root.querySelector("#btn-open-picker")?.addEventListener("click", () => this.openPickerModal());
     this.root.querySelectorAll("[data-close-modal]").forEach((el) => {
@@ -1873,6 +2065,375 @@ export class SheetController {
     this.root.querySelector("#picker-group-select")?.addEventListener("change", () => this.filterPicker());
     this.root.querySelector("#picker-essence-select")?.addEventListener("change", () => this.filterPicker());
     this.root.querySelector("#picker-search")?.addEventListener("input", () => this.filterPicker());
+  }
+
+  bindMsiCardEvents(kind, { bindPageSize = true } = {}) {
+    const card = this.root.querySelector(`[data-msi-card="${kind}"]`);
+    if (!card) return;
+
+    // Editable per-page count
+    if (bindPageSize) {
+      const sizeInput = card.querySelector(`[data-msi-pagesize="${kind}"]`);
+      if (sizeInput) {
+        sizeInput.addEventListener("input", () => {
+          const parsed = Math.floor(Number(sizeInput.value));
+          if (!Number.isFinite(parsed) || parsed < 1) return;
+          const clamped = Math.min(100, parsed);
+          this.character.listPageSizes = normalizeListPageSizes({
+            ...(this.character.listPageSizes || DEFAULT_LIST_PAGE_SIZES),
+            [kind]: clamped,
+          });
+          this.msiPage[kind] = 1;
+          this.scheduleSave();
+          this.refreshMsiCard(kind, { keepPageSizeInput: true });
+        });
+        sizeInput.addEventListener("change", () => {
+          const parsed = Math.floor(Number(sizeInput.value));
+          const clamped = !Number.isFinite(parsed) || parsed < 1 ? 10 : Math.min(100, parsed);
+          sizeInput.value = String(clamped);
+          this.character.listPageSizes = normalizeListPageSizes({
+            ...(this.character.listPageSizes || DEFAULT_LIST_PAGE_SIZES),
+            [kind]: clamped,
+          });
+          this.msiPage[kind] = 1;
+          this.scheduleSave();
+          this.refreshMsiCard(kind);
+        });
+      }
+    }
+
+    // Pagination buttons (top & bottom)
+    card.querySelectorAll(`[data-msi-page-kind="${kind}"]`).forEach((btn) => {
+      btn.addEventListener("click", () => {
+        if (btn.disabled) return;
+        const target = Number(btn.dataset.msiPage);
+        if (!Number.isFinite(target)) return;
+        this.msiPage[kind] = target;
+        this.refreshMsiCard(kind);
+      });
+    });
+
+    // Star / Favorite pinning
+    card.querySelectorAll(`[data-msi-fav="${kind}"]`).forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const list = this.character?.[kind] || [];
+        const item = list.find((x) => x.id === btn.dataset.itemId);
+        if (!item) return;
+        item.isFavorite = !item.isFavorite;
+        this.scheduleSave();
+        this.refreshMsiCard(kind);
+      });
+    });
+
+    if (kind === "merits") {
+      card.querySelectorAll("[data-merit-name]").forEach((el) => {
+        el.addEventListener("input", () => {
+          const m = this.character.merits.find((x) => x.id === el.dataset.meritName);
+          if (m) { m.name = el.value; this.scheduleSave(); }
+        });
+      });
+      card.querySelectorAll("[data-merit-notes]").forEach((el) => {
+        el.addEventListener("input", () => {
+          const m = this.character.merits.find((x) => x.id === el.dataset.meritNotes);
+          if (m) { m.notes = el.value; this.scheduleSave(); }
+        });
+      });
+      card.querySelectorAll("[data-merit-dot]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const m = this.character.merits.find((x) => x.id === btn.dataset.meritDot);
+          if (!m) return;
+          const val = Number(btn.dataset.val);
+          m.rating = m.rating === val ? Math.max(1, val - 1) : val;
+          const track = btn.closest(".dot-track");
+          track?.querySelectorAll(".dot-btn").forEach((d) => {
+            d.classList.toggle("filled", Number(d.dataset.val) <= m.rating);
+          });
+          this.updateLiveCounters();
+          this.scheduleSave();
+        });
+      });
+      card.querySelectorAll("[data-merit-del]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          this.character.merits = this.character.merits.filter((x) => x.id !== btn.dataset.meritDel);
+          this.scheduleSave();
+          this.refreshMsiCard("merits");
+          this.updateLiveCounters();
+        });
+      });
+    } else if (kind === "specialties") {
+      card.querySelectorAll("[data-spec-ability]").forEach((el) => {
+        el.addEventListener("change", () => {
+          const s = this.character.specialties.find((x) => x.id === el.dataset.specAbility);
+          if (s) { s.ability = el.value; this.scheduleSave(); }
+        });
+      });
+      card.querySelectorAll("[data-spec-name]").forEach((el) => {
+        el.addEventListener("input", () => {
+          const s = this.character.specialties.find((x) => x.id === el.dataset.specName);
+          if (s) { s.name = el.value; this.scheduleSave(); }
+        });
+      });
+      card.querySelectorAll("[data-spec-del]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          this.character.specialties = this.character.specialties.filter((x) => x.id !== btn.dataset.specDel);
+          this.scheduleSave();
+          this.refreshMsiCard("specialties");
+          this.updateLiveCounters();
+        });
+      });
+    } else if (kind === "intimacies") {
+      card.querySelectorAll("[data-int-intensity]").forEach((el) => {
+        el.addEventListener("change", () => {
+          const it = this.character.intimacies.find((x) => x.id === el.dataset.intIntensity);
+          if (it) { it.intensity = el.value; this.scheduleSave(); }
+        });
+      });
+      card.querySelectorAll("[data-int-type]").forEach((el) => {
+        el.addEventListener("change", () => {
+          const it = this.character.intimacies.find((x) => x.id === el.dataset.intType);
+          if (it) { it.type = el.value; this.scheduleSave(); }
+        });
+      });
+      card.querySelectorAll("[data-int-text]").forEach((el) => {
+        el.addEventListener("input", () => {
+          const it = this.character.intimacies.find((x) => x.id === el.dataset.intText);
+          if (it) { it.text = el.value; this.scheduleSave(); }
+        });
+      });
+      card.querySelectorAll("[data-int-del]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          this.character.intimacies = this.character.intimacies.filter((x) => x.id !== btn.dataset.intDel);
+          this.scheduleSave();
+          this.refreshMsiCard("intimacies");
+        });
+      });
+    }
+  }
+
+  applySectionOrderToDom({ highlightId = null, scrollToId = null } = {}) {
+    const container = this.root.querySelector("#sheet-sections-container");
+    if (!container || !this.character) return;
+    const order = normalizeSectionOrder(this.character.sectionOrder);
+    this.character.sectionOrder = order;
+
+    const shellsById = new Map();
+    container.querySelectorAll(":scope > .sheet-section-shell").forEach((el) => {
+      shellsById.set(el.dataset.sectionId, el);
+    });
+
+    order.forEach((secId, idx) => {
+      const shell = shellsById.get(secId);
+      if (!shell) return;
+      container.appendChild(shell);
+      const upBtn = shell.querySelector('[data-section-move][data-dir="-1"]');
+      const downBtn = shell.querySelector('[data-section-move][data-dir="1"]');
+      if (upBtn) upBtn.disabled = idx === 0;
+      if (downBtn) downBtn.disabled = idx === order.length - 1;
+    });
+
+    const hasCustomOrder = !order.every((id, idx) => id === DEFAULT_SECTION_ORDER[idx]);
+    const resetBtn = this.root.querySelector("#btn-reset-layout");
+    if (resetBtn) {
+      resetBtn.classList.toggle("hidden", !hasCustomOrder && !this.compactReorderMode);
+    }
+
+    if (highlightId) {
+      const movedShell = shellsById.get(highlightId);
+      if (movedShell) {
+        movedShell.classList.remove("just-moved");
+        void movedShell.offsetWidth;
+        movedShell.classList.add("just-moved");
+        setTimeout(() => movedShell.classList.remove("just-moved"), 650);
+      }
+    }
+
+    if (scrollToId) {
+      const targetShell = shellsById.get(scrollToId);
+      targetShell?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+  }
+
+  moveSection(secId, delta) {
+    const order = normalizeSectionOrder(this.character.sectionOrder);
+    const idx = order.indexOf(secId);
+    const nextIdx = idx + delta;
+    if (idx < 0 || nextIdx < 0 || nextIdx >= order.length) return;
+    [order[idx], order[nextIdx]] = [order[nextIdx], order[idx]];
+    this.character.sectionOrder = order;
+    this.applySectionOrderToDom({ highlightId: secId, scrollToId: secId });
+    this.scheduleSave();
+  }
+
+  setCompactReorderMode(enabled) {
+    this.compactReorderMode = Boolean(enabled);
+    const container = this.root.querySelector("#sheet-sections-container");
+    const banner = this.root.querySelector("#rearrange-banner");
+    const toggleBtn = this.root.querySelector("#btn-toggle-reorder-mode");
+    const resetBtn = this.root.querySelector("#btn-reset-layout");
+    if (container) container.classList.toggle("is-rearrange-mode", this.compactReorderMode);
+    if (banner) banner.classList.toggle("hidden", !this.compactReorderMode);
+    if (toggleBtn) {
+      toggleBtn.classList.toggle("btn-primary", this.compactReorderMode);
+      toggleBtn.classList.toggle("btn-secondary", !this.compactReorderMode);
+      toggleBtn.textContent = this.compactReorderMode ? "✓ Done Rearranging" : "↕ Rearrange";
+    }
+    if (resetBtn) {
+      const order = normalizeSectionOrder(this.character?.sectionOrder);
+      const hasCustomOrder = !order.every((id, idx) => id === DEFAULT_SECTION_ORDER[idx]);
+      resetBtn.classList.toggle("hidden", !hasCustomOrder && !this.compactReorderMode);
+    }
+  }
+
+  bindSectionReorderEvents() {
+    this.root.querySelector("#btn-toggle-reorder-mode")?.addEventListener("click", () => {
+      this.setCompactReorderMode(!this.compactReorderMode);
+    });
+    this.root.querySelector("#btn-rearrange-done")?.addEventListener("click", () => {
+      this.setCompactReorderMode(false);
+    });
+    this.root.querySelector("#btn-reset-layout")?.addEventListener("click", () => {
+      this.character.sectionOrder = [...DEFAULT_SECTION_ORDER];
+      this.applySectionOrderToDom();
+      this.scheduleSave();
+      this.showToast("Reset section layout to default.");
+    });
+
+    // Up / Down buttons
+    this.root.querySelectorAll("[data-section-move]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        if (btn.disabled) return;
+        this.moveSection(btn.dataset.sectionMove, Number(btn.dataset.dir));
+      });
+    });
+
+    // Pointer-based Drag-and-Drop (works seamlessly on Desktop Mouse + Mobile Touch)
+    const container = this.root.querySelector("#sheet-sections-container");
+    if (!container) return;
+
+    container.querySelectorAll("[data-section-drag]").forEach((handle) => {
+      handle.addEventListener("pointerdown", (e) => {
+        if (e.pointerType === "mouse" && e.button !== 0) return;
+        const secId = handle.dataset.sectionDrag;
+        const shell = handle.closest(".sheet-section-shell");
+        if (!shell || !secId) return;
+
+        e.preventDefault();
+        try {
+          handle.setPointerCapture(e.pointerId);
+        } catch {
+          // Ignore capture failures on synthetic events
+        }
+
+        const shellRect = shell.getBoundingClientRect();
+        const label = handle.querySelector(".section-move-label")?.textContent || secId;
+
+        // Floating drag ghost following pointer
+        const ghost = document.createElement("div");
+        ghost.className = "section-drag-ghost";
+        ghost.innerHTML = `<span class="drag-grip" aria-hidden="true">⋮⋮</span> <strong>${escapeHtml(label)}</strong>`;
+        const ghostWidth = Math.min(shellRect.width, window.innerWidth - 24);
+        ghost.style.width = `${ghostWidth}px`;
+        ghost.style.left = `${Math.max(12, Math.min(shellRect.left, window.innerWidth - ghostWidth - 12))}px`;
+        ghost.style.top = `${e.clientY - 22}px`;
+        document.body.appendChild(ghost);
+
+        // Zero-height glowing drop indicator line between sections
+        const indicator = document.createElement("div");
+        indicator.className = "section-drop-indicator";
+
+        shell.classList.add("is-dragging");
+        document.body.classList.add("is-dragging-section");
+
+        let lastClientY = e.clientY;
+        let currentTargetIdx = -1;
+        let scrollRaf = null;
+
+        const updateDropTarget = (clientY) => {
+          ghost.style.top = `${clientY - 22}px`;
+          const shells = Array.from(container.querySelectorAll(":scope > .sheet-section-shell"));
+          let insertIdx = shells.length;
+          for (let i = 0; i < shells.length; i++) {
+            const rect = shells[i].getBoundingClientRect();
+            const mid = rect.top + rect.height / 2;
+            if (clientY < mid) {
+              insertIdx = i;
+              break;
+            }
+          }
+          currentTargetIdx = insertIdx;
+          const refNode = shells[insertIdx] || null;
+          if (indicator.nextSibling !== refNode || indicator.parentNode !== container) {
+            container.insertBefore(indicator, refNode);
+          }
+        };
+
+        const autoScrollStep = () => {
+          const edge = 75;
+          let delta = 0;
+          if (lastClientY < edge) {
+            delta = -Math.ceil(((edge - lastClientY) / edge) * 16);
+          } else if (lastClientY > window.innerHeight - edge) {
+            delta = Math.ceil(((lastClientY - (window.innerHeight - edge)) / edge) * 16);
+          }
+          if (delta !== 0) {
+            window.scrollBy(0, delta);
+            updateDropTarget(lastClientY);
+          }
+          scrollRaf = requestAnimationFrame(autoScrollStep);
+        };
+
+        updateDropTarget(e.clientY);
+        scrollRaf = requestAnimationFrame(autoScrollStep);
+
+        const onMove = (ev) => {
+          lastClientY = ev.clientY;
+          updateDropTarget(ev.clientY);
+        };
+
+        const cleanup = () => {
+          if (scrollRaf) cancelAnimationFrame(scrollRaf);
+          window.removeEventListener("pointermove", onMove);
+          window.removeEventListener("pointerup", onUp);
+          window.removeEventListener("pointercancel", onCancel);
+          window.removeEventListener("keydown", onKey);
+          shell.classList.remove("is-dragging");
+          document.body.classList.remove("is-dragging-section");
+          ghost.remove();
+          indicator.remove();
+          this._activeDragCleanup = null;
+        };
+
+        const onUp = () => {
+          const targetIdx = currentTargetIdx;
+          cleanup();
+          if (targetIdx < 0) return;
+
+          const order = normalizeSectionOrder(this.character.sectionOrder);
+          const fromIdx = order.indexOf(secId);
+          if (fromIdx < 0) return;
+
+          const adjustedTarget = fromIdx < targetIdx ? targetIdx - 1 : targetIdx;
+          if (adjustedTarget === fromIdx) return;
+
+          order.splice(fromIdx, 1);
+          order.splice(adjustedTarget, 0, secId);
+          this.character.sectionOrder = order;
+          this.applySectionOrderToDom({ highlightId: secId });
+          this.scheduleSave();
+        };
+
+        const onCancel = () => cleanup();
+        const onKey = (ev) => {
+          if (ev.key === "Escape") cleanup();
+        };
+
+        this._activeDragCleanup = cleanup;
+        window.addEventListener("pointermove", onMove);
+        window.addEventListener("pointerup", onUp);
+        window.addEventListener("pointercancel", onCancel);
+        window.addEventListener("keydown", onKey);
+      });
+    });
   }
 
   promptXpEntry(kind) {

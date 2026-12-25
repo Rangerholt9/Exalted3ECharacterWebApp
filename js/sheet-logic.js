@@ -146,6 +146,60 @@ export function formatSignedStat(val) {
   return n > 0 ? `+${n}` : String(n);
 }
 
+export const SHEET_SECTIONS = [
+  { id: "identity", label: "Identity & Core Stats" },
+  { id: "theme", label: "Theme & Colors" },
+  { id: "attributes", label: "Attributes" },
+  { id: "abilities", label: "Abilities & Sub-Abilities" },
+  { id: "meritsRow", label: "Merits, Specialties & Intimacies" },
+  { id: "charms", label: "Charms, Spells & Evocations" },
+  { id: "xp", label: "Experience & Advancement" },
+  { id: "equipment", label: "Equipment — Weapons & Armor" },
+  { id: "details", label: "Character Details & Backstory" },
+];
+
+export const DEFAULT_SECTION_ORDER = SHEET_SECTIONS.map((s) => s.id);
+const VALID_SECTION_IDS = new Set(DEFAULT_SECTION_ORDER);
+
+export function normalizeSectionOrder(rawOrder) {
+  const out = [];
+  const seen = new Set();
+  if (Array.isArray(rawOrder)) {
+    for (const id of rawOrder) {
+      if (VALID_SECTION_IDS.has(id) && !seen.has(id)) {
+        out.push(id);
+        seen.add(id);
+      }
+    }
+  }
+  for (const id of DEFAULT_SECTION_ORDER) {
+    if (!seen.has(id)) {
+      out.push(id);
+      seen.add(id);
+    }
+  }
+  return out;
+}
+
+export const DEFAULT_LIST_PAGE_SIZES = {
+  merits: 10,
+  specialties: 10,
+  intimacies: 10,
+};
+
+export function normalizeListPageSizes(raw) {
+  const clamp = (v, fallback = 10) => {
+    const n = Math.floor(Number(v));
+    if (!Number.isFinite(n) || n < 1) return fallback;
+    return Math.min(100, n);
+  };
+  return {
+    merits: clamp(raw?.merits, DEFAULT_LIST_PAGE_SIZES.merits),
+    specialties: clamp(raw?.specialties, DEFAULT_LIST_PAGE_SIZES.specialties),
+    intimacies: clamp(raw?.intimacies, DEFAULT_LIST_PAGE_SIZES.intimacies),
+  };
+}
+
 export function makeId(prefix = "id") {
   if (typeof crypto !== "undefined" && crypto.randomUUID) {
     return `${prefix}-${crypto.randomUUID().slice(0, 8)}`;
@@ -197,6 +251,8 @@ export function createBlankCharacter(splatSource = null, splatData = null) {
     notes: "",
     backstory: "",
     themeOverrides: {}, // Optional per-character CSS hex overrides
+    sectionOrder: [...DEFAULT_SECTION_ORDER],
+    listPageSizes: { ...DEFAULT_LIST_PAGE_SIZES },
     xpLog: [],           // [{ id, date, kind: "earn"|"spend", pool: "regular"|"splat", amount, note }]
     combat: {
       personalSpent: 0,
@@ -236,9 +292,32 @@ export function normalizeCharacter(raw) {
     attributeTags: { ...(raw.attributeTags || {}) },
     abilityTags: { ...(raw.abilityTags || {}) },
     customAbilities: Array.isArray(raw.customAbilities) ? raw.customAbilities : [],
-    specialties: Array.isArray(raw.specialties) ? raw.specialties : [],
-    merits: Array.isArray(raw.merits) ? raw.merits : [],
-    intimacies: Array.isArray(raw.intimacies) ? raw.intimacies : [],
+    specialties: Array.isArray(raw.specialties)
+      ? raw.specialties.map((s) => ({
+          id: s.id || makeId("spec"),
+          ability: s.ability || "Melee",
+          name: s.name || "",
+          isFavorite: Boolean(s.isFavorite),
+        }))
+      : [],
+    merits: Array.isArray(raw.merits)
+      ? raw.merits.map((m) => ({
+          id: m.id || makeId("merit"),
+          name: m.name || "",
+          rating: Math.max(1, Math.min(5, Number(m.rating) || 1)),
+          notes: m.notes || "",
+          isFavorite: Boolean(m.isFavorite),
+        }))
+      : [],
+    intimacies: Array.isArray(raw.intimacies)
+      ? raw.intimacies.map((it) => ({
+          id: it.id || makeId("int"),
+          intensity: it.intensity || "Major",
+          type: it.type || "Tie",
+          text: it.text || "",
+          isFavorite: Boolean(it.isFavorite),
+        }))
+      : [],
     weapons: Array.isArray(raw.weapons)
       ? raw.weapons.map((w) => {
           const ability = w.ability || "Melee";
@@ -278,6 +357,8 @@ export function normalizeCharacter(raw) {
     appearance: typeof raw.appearance === "string" ? raw.appearance : "",
     backstory: typeof raw.backstory === "string" ? raw.backstory : "",
     themeOverrides: raw.themeOverrides && typeof raw.themeOverrides === "object" ? { ...raw.themeOverrides } : {},
+    sectionOrder: normalizeSectionOrder(raw.sectionOrder),
+    listPageSizes: normalizeListPageSizes(raw.listPageSizes),
     xpLog: Array.isArray(raw.xpLog) ? raw.xpLog : [],
     charms: Array.isArray(raw.charms) ? raw.charms.map((ch) => ({ ...ch, isFavorite: Boolean(ch.isFavorite), formsOrAlternates: Array.isArray(ch.formsOrAlternates) ? ch.formsOrAlternates : [], purchasedAlternates: Array.isArray(ch.purchasedAlternates) ? ch.purchasedAlternates : [] })) : [],
     combat: { ...base.combat, ...(raw.combat || {}) },
