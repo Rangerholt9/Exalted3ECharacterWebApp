@@ -2313,3 +2313,221 @@ code {
     width: 100%;
   }
 }
+
+
+/* =========================================================
+   Collapsible Charms, Collapsible Keys/Sub-Charms & Pagination
+   ========================================================= */
+
+.charm-list-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 0.85rem;
+  margin-bottom: 0.75rem;
+  padding: 0.5rem 0.75rem;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+
+.charm-toolbar-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.charm-page-size-select {
+  width: auto;
+  flex: 0 0 auto;
+  min-width: 68px;
+}
+
+.charm-mini-pager {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.charm-page-indicator {
+  white-space: nowrap;
+}
+
+.charm-pagination {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  margin-top: 0.85rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--border);
+}
+
+.charm-page-numbers {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.charm-page-ellipsis {
+  padding: 0 0.25rem;
+}
+
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.sheet-charm-card.is-collapsed {
+  padding: 0.65rem 0.9rem;
+}
+
+.sheet-charm-card.is-collapsed .charm-card-body {
+  display: none;
+}
+
+.charm-card-summary {
+  cursor: pointer;
+}
+
+.charm-head-left {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+
+.charm-head-actions {
+  display: flex;
+  gap: 0.35rem;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.charm-toggle-btn {
+  background: transparent;
+  border: none;
+  padding: 0;
+  margin: 0;
+  color: inherit;
+  font: inherit;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  cursor: pointer;
+  text-align: left;
+}
+
+.charm-toggle-btn:hover .entry-title {
+  text-decoration: underline;
+}
+
+.charm-chevron {
+  color: var(--gold);
+  font-size: 0.95rem;
+  width: 0.9rem;
+  flex-shrink: 0;
+  text-align: center;
+}
+
+.alt-sheet-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.alt-sheet-row.is-collapsed {
+  padding: 0.42rem 0.7rem;
+  align-items: center;
+}
+
+.alt-sheet-row.is-collapsed .alt-item-desc {
+  display: none;
+}
+
+.alt-toggle-btn {
+  background: transparent;
+  border: none;
+  padding: 0;
+  margin: 0;
+  width: 100%;
+  color: inherit;
+  font: inherit;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.4rem;
+  cursor: pointer;
+  text-align: left;
+}
+
+.alt-toggle-btn:hover .alt-sheet-head strong {
+  text-decoration: underline;
+}
+
+.alt-chevron {
+  color: var(--gold);
+  font-size: 0.85rem;
+  width: 0.85rem;
+  margin-top: 0.12rem;
+  flex-shrink: 0;
+  text-align: center;
+}
+
+.alt-owned-tag {
+  display: inline-block;
+  margin-left: 0.3rem;
+  padding: 0.04rem 0.38rem;
+  border-radius: 4px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  background: rgba(var(--accent-rgb), 0.18);
+  color: var(--gold);
+  border: 1px solid rgba(var(--accent-rgb), 0.35);
+  vertical-align: middle;
+}
+
+@media (max-width: 720px) {
+  .charm-list-toolbar {
+    padding: 0.5rem 0.6rem;
+  }
+
+  .sheet-charm-card.is-collapsed {
+    padding: 0.55rem 0.75rem;
+  }
+
+  .sheet-charm-card .entry-meta {
+    gap: 0.25rem 0.7rem;
+    font-size: 0.8rem;
+  }
+
+  .alt-sheet-row {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.45rem;
+  }
+
+  .alt-sheet-actions {
+    justify-content: flex-end;
+  }
+}
+
+@media print {
+  .charm-list-toolbar,
+  .charm-pagination,
+  .charm-chevron,
+  .alt-chevron {
+    display: none !important;
+  }
+
+  .sheet-charm-card.is-collapsed .charm-card-body {
+    display: block !important;
+  }
+
+  .alt-sheet-row.alt-owned.is-collapsed .alt-item-desc {
+    display: block !important;
+  }
+}

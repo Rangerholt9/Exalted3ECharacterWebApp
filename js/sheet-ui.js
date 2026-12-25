@@ -32,6 +32,9 @@ function escapeHtml(str) {
     .replace(/'/g, "&#39;");
 }
 
+const CHARM_PAGE_SIZES = [10, 20, 25, 50, 100];
+const CHARM_PAGE_SIZE_STORAGE_KEY = "exalted3e_charm_page_size";
+
 export class SheetController {
   constructor(dataManager, { showToast, onCharacterChange }) {
     this.dm = dataManager;
@@ -42,6 +45,19 @@ export class SheetController {
     this.character = null;
     this.splatData = null;
     this.saveTimer = null;
+
+    // Sheet Charms collapse & pagination state
+    this.expandedCharms = new Set(); // uid -> expanded (charms start collapsed by default)
+    this.toggledAltStates = new Map(); // altKey -> boolean override (default: expanded if owned, collapsed otherwise)
+    this.charmPage = 1;
+    let savedPageSize = 10;
+    try {
+      const raw = Number(localStorage.getItem(CHARM_PAGE_SIZE_STORAGE_KEY));
+      if (CHARM_PAGE_SIZES.includes(raw)) savedPageSize = raw;
+    } catch {
+      // Ignore storage restrictions
+    }
+    this.charmPageSize = savedPageSize;
 
     // Picker modal state
     this.pickerSource = null;
@@ -113,6 +129,9 @@ export class SheetController {
     const char = createBlankCharacter(src, data);
     this.character = char;
     this.splatData = data;
+    this.expandedCharms.clear();
+    this.toggledAltStates.clear();
+    this.charmPage = 1;
     await saveCharacter(char);
     this.characters = [char, ...this.characters.filter((c) => c.id !== char.id)];
     this.render();
@@ -126,6 +145,9 @@ export class SheetController {
       this.character.splatKey = src.sourceKey;
     }
     this.splatData = data;
+    this.expandedCharms.clear();
+    this.toggledAltStates.clear();
+    this.charmPage = 1;
     this.syncCharmsWithSplatData();
     this.render();
     this.onCharacterChange(this.character, this.splatData);
@@ -465,7 +487,7 @@ export class SheetController {
       </div>
 
       <!-- Charms, Spells & Evocations -->
-      <div class="card sheet-section">
+      <div class="card sheet-section" id="sheet-charms-section">
         <div class="card-title-row">
           <h2>Charms, Spells &amp; Evocations (<span id="sheet-charm-count">${c.charms.length}</span>)</h2>
           <div style="display:flex; gap:0.45rem; flex-wrap:wrap;">
@@ -474,9 +496,11 @@ export class SheetController {
           </div>
         </div>
         <div id="free-excellencies-strip">${this.renderFreeExcellenciesStripInner()}</div>
+        <div id="charm-list-toolbar">${this.renderCharmListToolbar()}</div>
         <div id="sheet-charms-list" class="entry-list">
           ${this.renderSheetCharmsList()}
         </div>
+        <div id="charm-pagination-bottom">${this.renderCharmPaginationBar()}</div>
       </div>
 
       <!-- Experience & Advancement (Phase 5) -->
@@ -892,14 +916,137 @@ export class SheetController {
     `;
   }
 
+  getCharmPagination() {
+    const list = this.character?.charms || [];
+    const total = list.length;
+    const pageSize = CHARM_PAGE_SIZES.includes(this.charmPageSize) ? this.charmPageSize : 10;
+    const totalPages = Math.max(1, Math.ceil(total / pageSize));
+    const page = Math.max(1, Math.min(totalPages, this.charmPage));
+    this.charmPage = page;
+    const startIdx = (page - 1) * pageSize;
+    const endIdx = Math.min(total, startIdx + pageSize);
+    return {
+      list,
+      total,
+      pageSize,
+      totalPages,
+      page,
+      startIdx,
+      endIdx,
+      pageItems: list.slice(startIdx, endIdx),
+    };
+  }
+
+  isAltExpanded(altKey, isOwned) {
+    if (this.toggledAltStates.has(altKey)) {
+      return Boolean(this.toggledAltStates.get(altKey));
+    }
+    return Boolean(isOwned);
+  }
+
+  renderCharmListToolbar() {
+    const pg = this.getCharmPagination();
+    if (!pg.total) return "";
+
+    const allExpanded = pg.list.every((ch) => this.expandedCharms.has(ch.uid));
+    return `
+      <div class="charm-list-toolbar">
+        <div class="charm-toolbar-group">
+          <button type="button" id="btn-toggle-all-charms" class="btn btn-secondary btn-sm">
+            ${allExpanded ? "Collapse All" : "Expand All"}
+          </button>
+          <span class="muted small charm-range-label">
+            Showing ${pg.startIdx + 1}–${pg.endIdx} of ${pg.total}
+          </span>
+        </div>
+        <div class="charm-toolbar-group">
+          <label class="muted small" for="charm-page-size">Per page:</label>
+          <select id="charm-page-size" class="select input-sm charm-page-size-select" aria-label="Charms per page">
+            ${CHARM_PAGE_SIZES.map(
+              (size) => `<option value="${size}" ${size === pg.pageSize ? "selected" : ""}>${size}</option>`
+            ).join("")}
+          </select>
+          ${
+            pg.totalPages > 1
+              ? `<div class="charm-mini-pager">
+                  <button type="button" class="btn btn-secondary btn-sm" data-charm-page="${pg.page - 1}" ${pg.page <= 1 ? "disabled" : ""} aria-label="Previous page">‹</button>
+                  <span class="muted small charm-page-indicator">Page ${pg.page} / ${pg.totalPages}</span>
+                  <button type="button" class="btn btn-secondary btn-sm" data-charm-page="${pg.page + 1}" ${pg.page >= pg.totalPages ? "disabled" : ""} aria-label="Next page">›</button>
+                </div>`
+              : ""
+          }
+        </div>
+      </div>
+    `;
+  }
+
+  renderCharmPaginationBar() {
+    const pg = this.getCharmPagination();
+    if (pg.totalPages <= 1) return "";
+
+    const pages = [];
+    const addPage = (p) => {
+      if (!pages.includes(p)) pages.push(p);
+    };
+    addPage(1);
+    for (let p = Math.max(2, pg.page - 1); p <= Math.min(pg.totalPages - 1, pg.page + 1); p++) {
+      addPage(p);
+    }
+    addPage(pg.totalPages);
+    pages.sort((a, b) => a - b);
+
+    const buttonsHtml = [];
+    for (let i = 0; i < pages.length; i++) {
+      const p = pages[i];
+      if (i > 0 && p - pages[i - 1] > 1) {
+        buttonsHtml.push(`<span class="muted small charm-page-ellipsis">…</span>`);
+      }
+      buttonsHtml.push(
+        `<button type="button" class="btn btn-sm ${p === pg.page ? "btn-primary" : "btn-secondary"}" data-charm-page="${p}" data-charm-page-scroll="1" ${p === pg.page ? 'aria-current="page"' : ""}>${p}</button>`
+      );
+    }
+
+    return `
+      <div class="charm-pagination" role="navigation" aria-label="Charms pagination">
+        <button type="button" class="btn btn-secondary btn-sm" data-charm-page="${pg.page - 1}" data-charm-page-scroll="1" ${pg.page <= 1 ? "disabled" : ""}>‹ Prev</button>
+        <div class="charm-page-numbers">${buttonsHtml.join("")}</div>
+        <button type="button" class="btn btn-secondary btn-sm" data-charm-page="${pg.page + 1}" data-charm-page-scroll="1" ${pg.page >= pg.totalPages ? "disabled" : ""}>Next ›</button>
+      </div>
+    `;
+  }
+
+  refreshCharmsSection({ scrollToTop = false } = {}) {
+    const countEl = this.root.querySelector("#sheet-charm-count");
+    if (countEl) countEl.textContent = String((this.character?.charms || []).length);
+    const toolbarEl = this.root.querySelector("#charm-list-toolbar");
+    if (toolbarEl) toolbarEl.innerHTML = this.renderCharmListToolbar();
+    const listEl = this.root.querySelector("#sheet-charms-list");
+    if (listEl) listEl.innerHTML = this.renderSheetCharmsList();
+    const bottomPagerEl = this.root.querySelector("#charm-pagination-bottom");
+    if (bottomPagerEl) bottomPagerEl.innerHTML = this.renderCharmPaginationBar();
+    this.bindCharmListEvents();
+    this.updateLiveCounters();
+
+    if (scrollToTop) {
+      const section = this.root.querySelector("#sheet-charms-section");
+      if (section) {
+        const rect = section.getBoundingClientRect();
+        if (rect.top < 70) {
+          section.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      }
+    }
+  }
+
   renderSheetCharmsList() {
-    const list = this.character.charms || [];
-    if (!list.length) {
+    const pg = this.getCharmPagination();
+    if (!pg.total) {
       return `<div class="empty-state">No Charms, Spells, or Evocations added yet. Click <strong>+ Pick from Database</strong> above.</div>`;
     }
 
-    return list
+    return pg.pageItems
       .map((ch) => {
+        const isExpanded = this.expandedCharms.has(ch.uid);
         const minsParts = [];
         if (ch.mins?.trait !== null && ch.mins?.trait !== undefined) minsParts.push(`${ch.group} ${ch.mins.trait}`);
         if (ch.mins?.essence !== null && ch.mins?.essence !== undefined) minsParts.push(`Ess ${ch.mins.essence}`);
@@ -913,29 +1060,44 @@ export class SheetController {
         const availableAlts = ch.formsOrAlternates || [];
         const purchasedAlts = ch.purchasedAlternates || [];
 
-        // Build rows for built-in Sub-Charms from the Charm JSON
+        // Build collapsible rows for built-in Sub-Charms / Keys (collapsed by default unless owned)
         const builtInAltRows = availableAlts
           .map((alt, idx) => {
             const owned = purchasedAlts.find((p) => p.name === alt.name);
+            const altKey = `${ch.uid}::builtin::${alt.name}`;
+            const altExpanded = this.isAltExpanded(altKey, Boolean(owned));
+            const hasDesc = Boolean(alt.description && alt.description.trim());
             const metaBits = [];
             if (alt.prerequisites) metaBits.push(`Prereqs: ${alt.prerequisites}`);
             else if (alt.mins?.essence) metaBits.push(`Essence ${alt.mins.essence}`);
             if (alt.cost) metaBits.push(`Cost: ${alt.cost}`);
 
             return `
-              <div class="alt-sheet-row ${owned ? "alt-owned" : ""}">
+              <div class="alt-sheet-row ${owned ? "alt-owned" : ""} ${altExpanded ? "is-expanded" : "is-collapsed"}" data-alt-row="${escapeHtml(altKey)}">
                 <div class="alt-sheet-main">
-                  <div class="alt-sheet-head">
-                    <strong>${escapeHtml(alt.label || altLabel)}: ${escapeHtml(alt.name)}</strong>
-                    ${metaBits.length ? `<span class="muted small"> · ${escapeHtml(metaBits.join(" · "))}</span>` : ""}
-                  </div>
-                  ${alt.description ? `<div class="alt-item-desc">${escapeHtml(alt.description)}</div>` : ""}
+                  ${
+                    hasDesc
+                      ? `<button type="button" class="alt-toggle-btn" data-toggle-alt="${escapeHtml(altKey)}" aria-expanded="${altExpanded ? "true" : "false"}" title="${altExpanded ? "Collapse" : "Expand"} ${escapeHtml(alt.label || altLabel)}">
+                          <span class="alt-chevron" aria-hidden="true">${altExpanded ? "▾" : "▸"}</span>
+                          <span class="alt-sheet-head">
+                            <strong>${escapeHtml(alt.label || altLabel)}: ${escapeHtml(alt.name)}</strong>
+                            ${owned ? `<span class="alt-owned-tag">Owned</span>` : ""}
+                            ${metaBits.length ? `<span class="muted small"> · ${escapeHtml(metaBits.join(" · "))}</span>` : ""}
+                          </span>
+                        </button>`
+                      : `<div class="alt-sheet-head">
+                          <strong>${escapeHtml(alt.label || altLabel)}: ${escapeHtml(alt.name)}</strong>
+                          ${owned ? `<span class="alt-owned-tag">Owned</span>` : ""}
+                          ${metaBits.length ? `<span class="muted small"> · ${escapeHtml(metaBits.join(" · "))}</span>` : ""}
+                        </div>`
+                  }
+                  ${hasDesc ? `<div class="alt-item-desc">${escapeHtml(alt.description)}</div>` : ""}
                 </div>
                 <div class="alt-sheet-actions">
                   ${
                     owned
-                      ? `<button type="button" class="btn btn-danger btn-sm" data-alt-remove-charm="${escapeHtml(ch.uid)}" data-alt-remove-uid="${escapeHtml(owned.uid)}">Remove</button>`
-                      : `<button type="button" class="btn btn-secondary btn-sm" data-alt-buy-charm="${escapeHtml(ch.uid)}" data-alt-buy-idx="${idx}">+ Buy ${escapeHtml(alt.label || altLabel)}</button>`
+                      ? `<button type="button" class="btn btn-danger btn-sm" data-alt-remove-charm="${escapeHtml(ch.uid)}" data-alt-remove-uid="${escapeHtml(owned.uid)}" data-alt-reset-key="${escapeHtml(altKey)}">Remove</button>`
+                      : `<button type="button" class="btn btn-secondary btn-sm" data-alt-buy-charm="${escapeHtml(ch.uid)}" data-alt-buy-idx="${idx}" data-alt-reset-key="${escapeHtml(altKey)}">+ Buy ${escapeHtml(alt.label || altLabel)}</button>`
                   }
                 </div>
               </div>
@@ -943,65 +1105,97 @@ export class SheetController {
           })
           .join("");
 
-        // Build rows for any user-added custom Sub-Charms not in availableAlts
+        // Build collapsible rows for user-added custom Sub-Charms / Keys (owned, so expanded by default)
         const builtInNames = new Set(availableAlts.map((a) => a.name));
         const customOwnedRows = purchasedAlts
           .filter((p) => !builtInNames.has(p.name))
-          .map(
-            (p) => `
-            <div class="alt-sheet-row alt-owned">
-              <div class="alt-sheet-main">
-                <div class="alt-sheet-head">
-                  <strong>${escapeHtml(p.label || altLabel)}: ${escapeHtml(p.name)}</strong>
-                  ${p.cost ? `<span class="muted small"> · Cost: ${escapeHtml(p.cost)}</span>` : ""}
+          .map((p) => {
+            const altKey = `${ch.uid}::custom::${p.uid}`;
+            const altExpanded = this.isAltExpanded(altKey, true);
+            const hasDesc = Boolean(p.description && p.description.trim());
+            return `
+              <div class="alt-sheet-row alt-owned ${altExpanded ? "is-expanded" : "is-collapsed"}" data-alt-row="${escapeHtml(altKey)}">
+                <div class="alt-sheet-main">
+                  ${
+                    hasDesc
+                      ? `<button type="button" class="alt-toggle-btn" data-toggle-alt="${escapeHtml(altKey)}" aria-expanded="${altExpanded ? "true" : "false"}" title="${altExpanded ? "Collapse" : "Expand"} ${escapeHtml(p.label || altLabel)}">
+                          <span class="alt-chevron" aria-hidden="true">${altExpanded ? "▾" : "▸"}</span>
+                          <span class="alt-sheet-head">
+                            <strong>${escapeHtml(p.label || altLabel)}: ${escapeHtml(p.name)}</strong>
+                            <span class="alt-owned-tag">Owned</span>
+                            ${p.cost ? `<span class="muted small"> · Cost: ${escapeHtml(p.cost)}</span>` : ""}
+                          </span>
+                        </button>`
+                      : `<div class="alt-sheet-head">
+                          <strong>${escapeHtml(p.label || altLabel)}: ${escapeHtml(p.name)}</strong>
+                          <span class="alt-owned-tag">Owned</span>
+                          ${p.cost ? `<span class="muted small"> · Cost: ${escapeHtml(p.cost)}</span>` : ""}
+                        </div>`
+                  }
+                  ${hasDesc ? `<div class="alt-item-desc">${escapeHtml(p.description)}</div>` : ""}
                 </div>
-                ${p.description ? `<div class="alt-item-desc">${escapeHtml(p.description)}</div>` : ""}
+                <div class="alt-sheet-actions">
+                  <button type="button" class="btn btn-danger btn-sm" data-alt-remove-charm="${escapeHtml(ch.uid)}" data-alt-remove-uid="${escapeHtml(p.uid)}" data-alt-reset-key="${escapeHtml(altKey)}">Remove</button>
+                </div>
               </div>
-              <div class="alt-sheet-actions">
-                <button type="button" class="btn btn-danger btn-sm" data-alt-remove-charm="${escapeHtml(ch.uid)}" data-alt-remove-uid="${escapeHtml(p.uid)}">Remove</button>
-              </div>
-            </div>
-          `
-          )
+            `;
+          })
           .join("");
 
-        const hasAlts = builtInAltRows || customOwnedRows;
+        const hasAlts = Boolean(builtInAltRows || customOwnedRows);
         const ownedCount = purchasedAlts.length;
+        const totalAvailAlts = availableAlts.length;
+        const hasBodyContent = Boolean(kwHtml || ch.description || hasAlts);
 
         return `
-          <article class="entry-card">
-            <div class="entry-head">
-              <div style="display:flex; align-items:center; gap:0.5rem; flex-wrap:wrap;">
-                <h3 class="entry-title">${escapeHtml(ch.name)}</h3>
-                <span class="entry-group-pill">${escapeHtml(ch.group)}</span>
-                <span class="min-badge ${check.met ? "met" : "unmet"}" data-charm-min-badge="${escapeHtml(ch.uid)}"${check.matchedAbility ? ` title="Checked via ${escapeHtml(check.matchedAbility)}"` : ""}>${escapeHtml(check.reason)}</span>
-                ${ownedCount > 0 ? `<span class="keyword-pill">${ownedCount} ${escapeHtml(altLabel)}${ownedCount === 1 ? "" : "s"} Owned</span>` : ""}
+          <article class="entry-card sheet-charm-card ${isExpanded ? "is-expanded" : "is-collapsed"}" data-charm-card="${escapeHtml(ch.uid)}">
+            <div class="charm-card-summary" data-charm-summary="${escapeHtml(ch.uid)}">
+              <div class="entry-head">
+                <div class="charm-head-left">
+                  <button
+                    type="button"
+                    class="charm-toggle-btn"
+                    data-toggle-charm="${escapeHtml(ch.uid)}"
+                    aria-expanded="${isExpanded ? "true" : "false"}"
+                    title="${isExpanded ? "Collapse charm details" : "Expand charm details"}"
+                  >
+                    <span class="charm-chevron" aria-hidden="true">${isExpanded ? "▾" : "▸"}</span>
+                    <h3 class="entry-title">${escapeHtml(ch.name)}</h3>
+                  </button>
+                  <span class="entry-group-pill">${escapeHtml(ch.group)}</span>
+                  <span class="min-badge ${check.met ? "met" : "unmet"}" data-charm-min-badge="${escapeHtml(ch.uid)}"${check.matchedAbility ? ` title="Checked via ${escapeHtml(check.matchedAbility)}"` : ""}>${escapeHtml(check.reason)}</span>
+                  ${ownedCount > 0 ? `<span class="keyword-pill">${ownedCount} ${escapeHtml(altLabel)}${ownedCount === 1 ? "" : "s"} Owned</span>` : ""}
+                  ${!ownedCount && totalAvailAlts > 0 ? `<span class="entry-group-pill">${totalAvailAlts} ${escapeHtml(altLabel)}${totalAvailAlts === 1 ? "" : "s"}</span>` : ""}
+                </div>
+                <div class="charm-head-actions">
+                  <button type="button" class="btn btn-sm fav-btn ${ch.isFavorite ? "is-fav" : ""}" data-fav-charm="${escapeHtml(ch.uid)}" title="${ch.isFavorite ? "Remove from Combat Quick-Ref" : "Favorite for Combat Quick-Ref"}" aria-pressed="${ch.isFavorite ? "true" : "false"}">${ch.isFavorite ? "★ Favorited" : "☆ Favorite"}</button>
+                  <button type="button" class="btn btn-secondary btn-sm" data-add-custom-alt="${escapeHtml(ch.uid)}">+ Custom ${escapeHtml(altLabel)}</button>
+                  <button type="button" class="btn btn-danger btn-sm" data-remove-charm="${escapeHtml(ch.uid)}">Remove</button>
+                </div>
               </div>
-              <div style="display:flex; gap:0.35rem; flex-wrap:wrap; align-items:center;">
-                <button type="button" class="btn btn-sm fav-btn ${ch.isFavorite ? "is-fav" : ""}" data-fav-charm="${escapeHtml(ch.uid)}" title="${ch.isFavorite ? "Remove from Combat Quick-Ref" : "Favorite for Combat Quick-Ref"}" aria-pressed="${ch.isFavorite ? "true" : "false"}">${ch.isFavorite ? "★ Favorited" : "☆ Favorite"}</button>
-                <button type="button" class="btn btn-secondary btn-sm" data-add-custom-alt="${escapeHtml(ch.uid)}">+ Custom ${escapeHtml(altLabel)}</button>
-                <button type="button" class="btn btn-danger btn-sm" data-remove-charm="${escapeHtml(ch.uid)}">Remove</button>
+              <div class="entry-meta">
+                ${ch.cost ? `<span><strong>Cost:</strong> ${escapeHtml(ch.cost)}</span>` : ""}
+                ${ch.type ? `<span><strong>Type:</strong> ${escapeHtml(ch.type)}</span>` : ""}
+                ${ch.duration ? `<span><strong>Duration:</strong> ${escapeHtml(ch.duration)}</span>` : ""}
+                ${minsParts.length ? `<span><strong>Mins:</strong> ${escapeHtml(minsParts.join(", "))}</span>` : ""}
+                ${ch.prerequisites?.length ? `<span><strong>Prereqs:</strong> ${escapeHtml(ch.prerequisites.join(", "))}</span>` : ""}
+                ${ch.page ? `<span><strong>Ref:</strong> ${escapeHtml(ch.page)}</span>` : ""}
               </div>
             </div>
-            <div class="entry-meta">
-              ${ch.cost ? `<span><strong>Cost:</strong> ${escapeHtml(ch.cost)}</span>` : ""}
-              ${ch.type ? `<span><strong>Type:</strong> ${escapeHtml(ch.type)}</span>` : ""}
-              ${ch.duration ? `<span><strong>Duration:</strong> ${escapeHtml(ch.duration)}</span>` : ""}
-              ${minsParts.length ? `<span><strong>Mins:</strong> ${escapeHtml(minsParts.join(", "))}</span>` : ""}
-              ${ch.prerequisites?.length ? `<span><strong>Prereqs:</strong> ${escapeHtml(ch.prerequisites.join(", "))}</span>` : ""}
-              ${ch.page ? `<span><strong>Ref:</strong> ${escapeHtml(ch.page)}</span>` : ""}
+            <div class="charm-card-body">
+              ${kwHtml ? `<div class="keyword-row">${kwHtml}</div>` : ""}
+              ${ch.description ? `<p class="entry-desc">${escapeHtml(ch.description)}</p>` : ""}
+              ${
+                hasAlts
+                  ? `<div class="alt-sheet-list">
+                      <div class="alt-section-label">Available &amp; Purchased ${escapeHtml(altLabel)}s</div>
+                      ${builtInAltRows}
+                      ${customOwnedRows}
+                    </div>`
+                  : ""
+              }
+              ${!hasBodyContent ? `<div class="muted small" style="margin-top:0.45rem;">No additional description.</div>` : ""}
             </div>
-            ${kwHtml ? `<div class="keyword-row">${kwHtml}</div>` : ""}
-            ${ch.description ? `<p class="entry-desc">${escapeHtml(ch.description)}</p>` : ""}
-            ${
-              hasAlts
-                ? `<div class="alt-sheet-list">
-                    <div class="alt-section-label">Available &amp; Purchased ${escapeHtml(altLabel)}s</div>
-                    ${builtInAltRows}
-                    ${customOwnedRows}
-                  </div>`
-                : ""
-            }
           </article>
         `;
       })
@@ -1412,8 +1606,9 @@ export class SheetController {
         isFavorite: false,
         isExcellency: false,
       });
+      this.charmPage = Math.max(1, Math.ceil(this.character.charms.length / this.charmPageSize));
       this.scheduleSave();
-      this.render();
+      this.refreshCharmsSection();
       this.showToast(`Added "${name.trim()}".`);
     });
 
@@ -1687,6 +1882,98 @@ export class SheetController {
   }
 
   bindCharmListEvents() {
+    // Expand / Collapse All button
+    this.root.querySelector("#btn-toggle-all-charms")?.addEventListener("click", () => {
+      const list = this.character?.charms || [];
+      if (!list.length) return;
+      const allExpanded = list.every((ch) => this.expandedCharms.has(ch.uid));
+      if (allExpanded) {
+        this.expandedCharms.clear();
+      } else {
+        for (const ch of list) this.expandedCharms.add(ch.uid);
+      }
+      this.refreshCharmsSection();
+    });
+
+    // Per-page selector
+    this.root.querySelector("#charm-page-size")?.addEventListener("change", (e) => {
+      const nextSize = Number(e.target.value);
+      if (!CHARM_PAGE_SIZES.includes(nextSize)) return;
+      this.charmPageSize = nextSize;
+      this.charmPage = 1;
+      try {
+        localStorage.setItem(CHARM_PAGE_SIZE_STORAGE_KEY, String(nextSize));
+      } catch {
+        // Ignore storage restrictions
+      }
+      this.refreshCharmsSection();
+    });
+
+    // Pagination buttons (top & bottom)
+    this.root.querySelectorAll("[data-charm-page]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        if (btn.disabled) return;
+        const target = Number(btn.dataset.charmPage);
+        if (!Number.isFinite(target)) return;
+        this.charmPage = target;
+        this.refreshCharmsSection({ scrollToTop: btn.dataset.charmPageScroll === "1" });
+      });
+    });
+
+    // Individual charm collapse/expand (click chevron/title or anywhere on the 2-line summary except action buttons)
+    const toggleCharm = (uid, summaryEl) => {
+      if (!uid) return;
+      if (this.expandedCharms.has(uid)) {
+        this.expandedCharms.delete(uid);
+      } else {
+        this.expandedCharms.add(uid);
+      }
+      const card = summaryEl?.closest(".sheet-charm-card");
+      if (card) {
+        const expanded = this.expandedCharms.has(uid);
+        card.classList.toggle("is-expanded", expanded);
+        card.classList.toggle("is-collapsed", !expanded);
+        const toggleBtn = card.querySelector(".charm-toggle-btn");
+        if (toggleBtn) {
+          toggleBtn.setAttribute("aria-expanded", String(expanded));
+          toggleBtn.title = expanded ? "Collapse charm details" : "Expand charm details";
+          const chev = toggleBtn.querySelector(".charm-chevron");
+          if (chev) chev.textContent = expanded ? "▾" : "▸";
+        }
+      }
+      const toggleAllBtn = this.root.querySelector("#btn-toggle-all-charms");
+      if (toggleAllBtn) {
+        const list = this.character?.charms || [];
+        const allExpanded = list.length > 0 && list.every((ch) => this.expandedCharms.has(ch.uid));
+        toggleAllBtn.textContent = allExpanded ? "Collapse All" : "Expand All";
+      }
+    };
+
+    this.root.querySelectorAll("[data-charm-summary]").forEach((summaryEl) => {
+      summaryEl.addEventListener("click", (e) => {
+        if (e.target.closest(".charm-head-actions")) return;
+        toggleCharm(summaryEl.dataset.charmSummary, summaryEl);
+      });
+    });
+
+    // Individual Key / Sub-Charm collapse/expand
+    this.root.querySelectorAll("[data-toggle-alt]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const altKey = btn.dataset.toggleAlt;
+        const row = btn.closest(".alt-sheet-row");
+        const currentlyExpanded = row ? row.classList.contains("is-expanded") : false;
+        const nextExpanded = !currentlyExpanded;
+        this.toggledAltStates.set(altKey, nextExpanded);
+        if (row) {
+          row.classList.toggle("is-expanded", nextExpanded);
+          row.classList.toggle("is-collapsed", !nextExpanded);
+        }
+        btn.setAttribute("aria-expanded", String(nextExpanded));
+        const chev = btn.querySelector(".alt-chevron");
+        if (chev) chev.textContent = nextExpanded ? "▾" : "▸";
+      });
+    });
+
     // Toggle Favorite for Combat Quick-Ref
     this.root.querySelectorAll("[data-fav-charm]").forEach((btn) => {
       btn.addEventListener("click", () => {
@@ -1694,20 +1981,22 @@ export class SheetController {
         if (!ch) return;
         ch.isFavorite = !ch.isFavorite;
         this.scheduleSave();
-        this.render();
+        this.refreshCharmsSection();
       });
     });
 
     // Remove base charm
     this.root.querySelectorAll("[data-remove-charm]").forEach((btn) => {
       btn.addEventListener("click", () => {
-        this.character.charms = this.character.charms.filter((ch) => ch.uid !== btn.dataset.removeCharm);
+        const uid = btn.dataset.removeCharm;
+        this.character.charms = this.character.charms.filter((ch) => ch.uid !== uid);
+        this.expandedCharms.delete(uid);
         this.scheduleSave();
-        this.render();
+        this.refreshCharmsSection();
       });
     });
 
-    // Buy built-in Sub-Charm
+    // Buy built-in Sub-Charm / Key
     this.root.querySelectorAll("[data-alt-buy-charm]").forEach((btn) => {
       btn.addEventListener("click", () => {
         const ch = this.character.charms.find((x) => x.uid === btn.dataset.altBuyCharm);
@@ -1723,13 +2012,16 @@ export class SheetController {
           prerequisites: alt.prerequisites || "",
           description: alt.description || "",
         });
+        if (btn.dataset.altResetKey) {
+          this.toggledAltStates.delete(btn.dataset.altResetKey);
+        }
         this.scheduleSave();
-        this.render();
+        this.refreshCharmsSection();
         this.showToast(`Added ${alt.label || this.splatData?.exaltTypeInfo?.alternateFormLabel || "Sub-Charm"}: "${alt.name}".`);
       });
     });
 
-    // Remove purchased Sub-Charm
+    // Remove purchased Sub-Charm / Key
     this.root.querySelectorAll("[data-alt-remove-charm]").forEach((btn) => {
       btn.addEventListener("click", () => {
         const ch = this.character.charms.find((x) => x.uid === btn.dataset.altRemoveCharm);
@@ -1737,12 +2029,15 @@ export class SheetController {
         ch.purchasedAlternates = (ch.purchasedAlternates || []).filter(
           (a) => a.uid !== btn.dataset.altRemoveUid
         );
+        if (btn.dataset.altResetKey) {
+          this.toggledAltStates.delete(btn.dataset.altResetKey);
+        }
         this.scheduleSave();
-        this.render();
+        this.refreshCharmsSection();
       });
     });
 
-    // Add custom Sub-Charm to any owned charm
+    // Add custom Sub-Charm / Key to any owned charm
     this.root.querySelectorAll("[data-add-custom-alt]").forEach((btn) => {
       btn.addEventListener("click", () => {
         const ch = this.character.charms.find((x) => x.uid === btn.dataset.addCustomAlt);
@@ -1762,8 +2057,9 @@ export class SheetController {
           prerequisites: "",
           description: desc.trim(),
         });
+        this.expandedCharms.add(ch.uid);
         this.scheduleSave();
-        this.render();
+        this.refreshCharmsSection();
         this.showToast(`Added ${altLbl}: "${name.trim()}".`);
       });
     });
@@ -1788,12 +2084,7 @@ export class SheetController {
       isExcellency: (item.keywords || []).includes("Excellency"),
     });
     this.scheduleSave();
-    const listEl = this.root.querySelector("#sheet-charms-list");
-    if (listEl) listEl.innerHTML = this.renderSheetCharmsList();
-    const cntEl = this.root.querySelector("#sheet-charm-count");
-    if (cntEl) cntEl.textContent = String(this.character.charms.length);
-    this.bindCharmListEvents();
-    this.updateLiveCounters();
+    this.refreshCharmsSection();
     this.renderPickerResults();
     const altLbl = this.splatData?.exaltTypeInfo?.alternateFormLabel || "Sub-Charm";
     const altNote = purchasedAlternates.length ? ` (+${purchasedAlternates.length} ${altLbl}${purchasedAlternates.length === 1 ? "" : "s"})` : "";
