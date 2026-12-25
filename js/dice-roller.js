@@ -98,13 +98,47 @@ export class DiceRollerController {
     return worst;
   }
 
+  getSubAbilities() {
+    const raw = this.character?.customAbilities;
+    if (!Array.isArray(raw)) return [];
+    return raw.map((ca, idx) => ({
+      value: `sub:${ca.id || idx}`,
+      id: ca.id || String(idx),
+      name: (ca.name || "").trim() || "Unnamed Sub-Ability",
+      rating: Number(ca.rating) || 0,
+    }));
+  }
+
+  resolveSelectedAbility() {
+    const sel = this.state.ability || "Melee";
+    if (sel.startsWith("sub:")) {
+      const sub = this.getSubAbilities().find((x) => x.value === sel);
+      if (sub) {
+        return { value: sub.value, name: sub.name, rating: sub.rating, isSub: true };
+      }
+      // Sub-ability was deleted or user switched characters; fall back cleanly
+      this.state.ability = "Melee";
+      return {
+        value: "Melee",
+        name: "Melee",
+        rating: Number(this.character?.abilities?.Melee) || 0,
+        isSub: false,
+      };
+    }
+    return {
+      value: sel,
+      name: sel,
+      rating: Number(this.character?.abilities?.[sel]) || 0,
+      isSub: false,
+    };
+  }
+
   computeEffectivePool() {
     const s = this.state;
     let base = 0;
     if (s.mode === "trait" && this.character) {
-      base =
-        (Number(this.character.attributes?.[s.attr]) || 0) +
-        (Number(this.character.abilities?.[s.ability]) || 0);
+      const ab = this.resolveSelectedAbility();
+      base = (Number(this.character.attributes?.[s.attr]) || 0) + ab.rating;
     } else {
       base = Number(s.customPool) || 0;
     }
@@ -164,10 +198,11 @@ export class DiceRollerController {
     const totalSuccesses = rolledSuccesses + totalAuto;
     const isBotch = totalSuccesses === 0 && ones > 0;
 
+    const resolvedAb = s.mode === "trait" && this.character ? this.resolveSelectedAbility() : null;
     const title =
       s.label ||
-      (s.mode === "trait" && this.character
-        ? `${s.attr} + ${s.ability}`
+      (resolvedAb
+        ? `${s.attr} + ${resolvedAb.name}`
         : `Custom Pool (${totalDice}d)`);
 
     const entry = {
@@ -195,6 +230,7 @@ export class DiceRollerController {
     const hasChar = Boolean(this.character);
     if (!hasChar && s.mode === "trait") s.mode = "custom";
     const { totalDice, totalAuto, woundPen } = this.computeEffectivePool();
+    const subAbilities = hasChar ? this.getSubAbilities() : [];
     const latest = this.history[0] || null;
 
     this.drawer.innerHTML = `
@@ -223,12 +259,29 @@ export class DiceRollerController {
                   </select>
                 </div>
                 <div class="field">
-                  <label>Ability</label>
+                  <label>Ability / Sub-Ability</label>
                   <select id="dice-ability" class="select input-sm">
-                    ${STANDARD_ABILITIES.map(
-                      (ab) =>
-                        `<option value="${ab}" ${ab === s.ability ? "selected" : ""}>${ab} (${this.character.abilities?.[ab] ?? 0})</option>`
-                    ).join("")}
+                    ${
+                      subAbilities.length
+                        ? `<optgroup label="Standard Abilities">
+                            ${STANDARD_ABILITIES.map(
+                              (ab) =>
+                                `<option value="${escapeHtml(ab)}" ${ab === s.ability ? "selected" : ""}>${escapeHtml(ab)} (${this.character.abilities?.[ab] ?? 0})</option>`
+                            ).join("")}
+                          </optgroup>
+                          <optgroup label="Sub-Abilities">
+                            ${subAbilities
+                              .map(
+                                (sub) =>
+                                  `<option value="${escapeHtml(sub.value)}" ${sub.value === s.ability ? "selected" : ""}>${escapeHtml(sub.name)} (${sub.rating})</option>`
+                              )
+                              .join("")}
+                          </optgroup>`
+                        : STANDARD_ABILITIES.map(
+                            (ab) =>
+                              `<option value="${escapeHtml(ab)}" ${ab === s.ability ? "selected" : ""}>${escapeHtml(ab)} (${this.character.abilities?.[ab] ?? 0})</option>`
+                          ).join("")
+                    }
                   </select>
                 </div>
               </div>`
