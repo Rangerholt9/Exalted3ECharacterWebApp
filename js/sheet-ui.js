@@ -6,6 +6,14 @@
 import {
   ATTRIBUTE_GROUPS,
   STANDARD_ABILITIES,
+  WEAPON_ABILITIES,
+  RANGE_BANDS,
+  RANGED_ACCURACY_PRESETS,
+  RANGED_WEIGHT_PROFILES,
+  isRangedWeapon,
+  getDefaultRangeAcc,
+  normalizeRangeAcc,
+  rangeAccEquals,
   makeId,
   createBlankCharacter,
   normalizeCharacter,
@@ -800,31 +808,83 @@ export class SheetController {
     if (!list.length) {
       return `<div class="muted small">No weapons added yet. Click <strong>+ Add Weapon</strong> to track attacks &amp; hot-swap in combat.</div>`;
     }
-    const abilities = ["Melee", "Brawl", "Martial Arts", "Archery", "Thrown", "Other"];
     return list
-      .map(
-        (w) => `
-        <div class="equip-card equip-card-weapon ${w.isPrimary ? "is-primary" : ""}" data-equip-card="${escapeHtml(w.id)}">
+      .map((w) => {
+        const ranged = isRangedWeapon(w);
+        const rangeAcc = ranged ? normalizeRangeAcc(w.rangeAcc, w.ability) : null;
+        const abilityOptions = WEAPON_ABILITIES.map(
+          ({ value, label }) =>
+            `<option value="${escapeHtml(value)}" ${value === w.ability ? "selected" : ""}>${escapeHtml(label)}</option>`
+        ).join("");
+        const hasKnownAbility = WEAPON_ABILITIES.some((a) => a.value === w.ability);
+        const extraAbilityOpt =
+          !hasKnownAbility && w.ability
+            ? `<option value="${escapeHtml(w.ability)}" selected>${escapeHtml(w.ability)}</option>`
+            : "";
+
+        const statsBlock = ranged
+          ? `
+          <div class="equip-ranged-presets">
+            <select class="select input-sm equip-preset-sel" data-wpn-weight-preset="${escapeHtml(w.id)}" aria-label="Apply weapon category damage and overwhelming">
+              <option value="">Category Preset…</option>
+              ${Object.entries(RANGED_WEIGHT_PROFILES)
+                .map(([key, p]) => `<option value="${escapeHtml(key)}">${escapeHtml(p.label)}</option>`)
+                .join("")}
+            </select>
+            <select class="select input-sm equip-preset-sel" data-wpn-range-preset="${escapeHtml(w.id)}" aria-label="Apply ranged accuracy preset">
+              <option value="">Range Table Preset…</option>
+              ${Object.entries(RANGED_ACCURACY_PRESETS)
+                .map(([key, p]) => `<option value="${escapeHtml(key)}">${escapeHtml(p.label)}</option>`)
+                .join("")}
+            </select>
+          </div>
+          <div class="equip-stats-row equip-stats-2">
+            <label class="equip-stat-field"><span>Damage (+)</span><input type="number" inputmode="numeric" class="input input-sm" data-wpn-num="${escapeHtml(w.id)}" data-prop="damage" value="${w.damage}" min="0" /></label>
+            <label class="equip-stat-field"><span>Overwhelming</span><input type="number" inputmode="numeric" class="input input-sm" data-wpn-num="${escapeHtml(w.id)}" data-prop="overwhelming" value="${w.overwhelming}" min="1" /></label>
+          </div>
+          <div class="equip-range-box">
+            <div class="equip-range-header">
+              <span>Ranged Accuracy by Range</span>
+              <span class="equip-range-hint">* Extreme requires Charms/magic · blank = N/A</span>
+            </div>
+            <div class="equip-range-grid">
+              ${RANGE_BANDS.map(({ key, label }) => {
+                const v = rangeAcc[key];
+                const valAttr = v === null || v === undefined ? "" : String(v);
+                return `
+                  <label class="equip-range-cell">
+                    <span>${escapeHtml(label)}</span>
+                    <input type="number" step="1" class="input input-sm" data-wpn-range="${escapeHtml(w.id)}" data-range-key="${escapeHtml(key)}" value="${escapeHtml(valAttr)}" placeholder="—" aria-label="${escapeHtml(label)} accuracy" />
+                  </label>
+                `;
+              }).join("")}
+            </div>
+          </div>`
+          : `
+          <div class="equip-stats-row">
+            <label class="equip-stat-field"><span>Acc</span><input type="number" step="1" class="input input-sm" data-wpn-num="${escapeHtml(w.id)}" data-prop="accuracy" value="${w.accuracy}" /></label>
+            <label class="equip-stat-field"><span>Dmg</span><input type="number" inputmode="numeric" class="input input-sm" data-wpn-num="${escapeHtml(w.id)}" data-prop="damage" value="${w.damage}" /></label>
+            <label class="equip-stat-field"><span>Def</span><input type="number" step="1" class="input input-sm" data-wpn-num="${escapeHtml(w.id)}" data-prop="defense" value="${w.defense}" /></label>
+            <label class="equip-stat-field"><span>Ovw</span><input type="number" inputmode="numeric" class="input input-sm" data-wpn-num="${escapeHtml(w.id)}" data-prop="overwhelming" value="${w.overwhelming}" min="1" /></label>
+          </div>`;
+
+        return `
+        <div class="equip-card equip-card-weapon ${ranged ? "is-ranged" : ""} ${w.isPrimary ? "is-primary" : ""}" data-equip-card="${escapeHtml(w.id)}">
           <div class="equip-card-top">
             <button type="button" class="btn btn-sm fav-btn equip-primary-btn ${w.isPrimary ? "is-fav" : ""}" data-wpn-primary="${escapeHtml(w.id)}" title="Set as Primary Weapon (syncs with Combat)">
               ${w.isPrimary ? "★ Primary" : "☆ Primary"}
             </button>
-            <input type="text" class="input input-sm equip-name-input" data-wpn-str="${escapeHtml(w.id)}" data-prop="name" value="${escapeHtml(w.name)}" placeholder="Weapon name (e.g., Orichalcum Daiklave)" aria-label="Weapon name" />
+            <input type="text" class="input input-sm equip-name-input" data-wpn-str="${escapeHtml(w.id)}" data-prop="name" value="${escapeHtml(w.name)}" placeholder="${ranged ? "Weapon name (e.g., Chakram, Powerbow)" : "Weapon name (e.g., Orichalcum Daiklave)"}" aria-label="Weapon name" />
             <select class="select input-sm equip-ability-sel" data-wpn-str="${escapeHtml(w.id)}" data-prop="ability" title="Attack Ability" aria-label="Attack Ability">
-              ${abilities.map((ab) => `<option value="${ab}" ${ab === w.ability ? "selected" : ""}>${ab}</option>`).join("")}
+              ${abilityOptions}${extraAbilityOpt}
             </select>
             <button type="button" class="btn btn-danger btn-sm equip-del-btn" data-wpn-del="${escapeHtml(w.id)}" aria-label="Remove weapon">✕</button>
           </div>
-          <div class="equip-stats-row">
-            <label class="equip-stat-field"><span>Acc</span><input type="number" inputmode="numeric" class="input input-sm" data-wpn-num="${escapeHtml(w.id)}" data-prop="accuracy" value="${w.accuracy}" /></label>
-            <label class="equip-stat-field"><span>Dmg</span><input type="number" inputmode="numeric" class="input input-sm" data-wpn-num="${escapeHtml(w.id)}" data-prop="damage" value="${w.damage}" /></label>
-            <label class="equip-stat-field"><span>Def</span><input type="number" inputmode="numeric" class="input input-sm" data-wpn-num="${escapeHtml(w.id)}" data-prop="defense" value="${w.defense}" /></label>
-            <label class="equip-stat-field"><span>Ovw</span><input type="number" inputmode="numeric" class="input input-sm" data-wpn-num="${escapeHtml(w.id)}" data-prop="overwhelming" value="${w.overwhelming}" min="1" /></label>
-          </div>
-          <input type="text" class="input input-sm equip-tags-input" data-wpn-str="${escapeHtml(w.id)}" data-prop="tags" value="${escapeHtml(w.tags || "")}" placeholder="Tags / notes (e.g., Artifact, Lethal, Balanced, Attune 5m)" aria-label="Weapon tags and notes" />
+          ${statsBlock}
+          <input type="text" class="input input-sm equip-tags-input" data-wpn-str="${escapeHtml(w.id)}" data-prop="tags" value="${escapeHtml(w.tags || "")}" placeholder="${ranged ? "Tags / notes (e.g., Lethal, Cutting, Medium range, Concealable)" : "Tags / notes (e.g., Artifact, Lethal, Balanced, Attune 5m)"}" aria-label="Weapon tags and notes" />
         </div>
-      `
-      )
+      `;
+      })
       .join("");
   }
 
@@ -1650,10 +1710,26 @@ export class SheetController {
       const evt = el.tagName === "SELECT" ? "change" : "input";
       el.addEventListener(evt, () => {
         const w = this.character.weapons.find((x) => x.id === el.dataset.wpnStr);
-        if (w) {
-          w[el.dataset.prop] = el.value;
+        if (!w) return;
+        const prop = el.dataset.prop;
+        const prevAbility = w.ability;
+        const wasRanged = isRangedWeapon(w);
+        w[prop] = el.value;
+        if (prop === "ability") {
+          const nowRanged = isRangedWeapon(w);
+          if (nowRanged) {
+            if (!w.rangeAcc || !wasRanged) {
+              w.rangeAcc = getDefaultRangeAcc(w.ability);
+              if (!wasRanged) w.defense = 0;
+            } else if (rangeAccEquals(w.rangeAcc, getDefaultRangeAcc(prevAbility))) {
+              w.rangeAcc = getDefaultRangeAcc(w.ability);
+            }
+          }
           this.scheduleSave();
+          this.render();
+          return;
         }
+        this.scheduleSave();
       });
     });
     this.root.querySelectorAll("[data-wpn-num]").forEach((el) => {
@@ -1663,6 +1739,47 @@ export class SheetController {
           w[el.dataset.prop] = Number(el.value) || 0;
           this.scheduleSave();
         }
+      });
+    });
+    this.root.querySelectorAll("[data-wpn-range]").forEach((el) => {
+      el.addEventListener("input", () => {
+        const w = this.character.weapons.find((x) => x.id === el.dataset.wpnRange);
+        if (!w) return;
+        if (!w.rangeAcc || typeof w.rangeAcc !== "object") {
+          w.rangeAcc = getDefaultRangeAcc(w.ability);
+        }
+        const key = el.dataset.rangeKey;
+        const raw = el.value.trim();
+        if (raw === "") {
+          w.rangeAcc[key] = null;
+        } else {
+          const parsed = Number(raw);
+          if (Number.isFinite(parsed)) {
+            w.rangeAcc[key] = parsed;
+          }
+        }
+        this.scheduleSave();
+      });
+    });
+    this.root.querySelectorAll("[data-wpn-range-preset]").forEach((el) => {
+      el.addEventListener("change", () => {
+        const preset = RANGED_ACCURACY_PRESETS[el.value];
+        const w = this.character.weapons.find((x) => x.id === el.dataset.wpnRangePreset);
+        if (!preset || !w) return;
+        w.rangeAcc = { ...preset.ranges };
+        this.scheduleSave();
+        this.render();
+      });
+    });
+    this.root.querySelectorAll("[data-wpn-weight-preset]").forEach((el) => {
+      el.addEventListener("change", () => {
+        const prof = RANGED_WEIGHT_PROFILES[el.value];
+        const w = this.character.weapons.find((x) => x.id === el.dataset.wpnWeightPreset);
+        if (!prof || !w) return;
+        w.damage = prof.damage;
+        w.overwhelming = prof.overwhelming;
+        this.scheduleSave();
+        this.render();
       });
     });
     this.root.querySelectorAll("[data-wpn-del]").forEach((btn) => {

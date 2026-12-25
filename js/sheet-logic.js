@@ -44,6 +44,108 @@ export const STANDARD_ABILITIES = [
   "War",
 ];
 
+export const WEAPON_ABILITIES = [
+  { value: "Melee", label: "Melee" },
+  { value: "Brawl", label: "Brawl" },
+  { value: "Martial Arts", label: "Martial Arts" },
+  { value: "Archery", label: "Archery (Ranged)" },
+  { value: "Thrown", label: "Thrown" },
+  { value: "Other", label: "Other" },
+  { value: "Other (Ranged)", label: "Other (Ranged)" },
+];
+
+export const RANGED_WEAPON_ABILITIES = new Set([
+  "Archery",
+  "Thrown",
+  "Ranged",
+  "Other (Ranged)",
+]);
+
+export const RANGE_BANDS = [
+  { key: "close", label: "Close", shortLabel: "Close" },
+  { key: "short", label: "Short", shortLabel: "Short" },
+  { key: "medium", label: "Medium", shortLabel: "Med" },
+  { key: "long", label: "Long", shortLabel: "Long" },
+  { key: "extreme", label: "Extreme*", shortLabel: "Ext*" },
+];
+
+export const RANGED_ACCURACY_PRESETS = {
+  mortalThrown: {
+    label: "Mortal Thrown (+4/+3/+2/-1/-3)",
+    ranges: { close: 4, short: 3, medium: 2, long: -1, extreme: -3 },
+  },
+  artifactThrown: {
+    label: "Artifact Thrown (+5/+4/+3/0/-2)",
+    ranges: { close: 5, short: 4, medium: 3, long: 0, extreme: -2 },
+  },
+  mortalArchery: {
+    label: "Mortal Archery (-2/+4/+2/0/-2)",
+    ranges: { close: -2, short: 4, medium: 2, long: 0, extreme: -2 },
+  },
+  artifactArchery: {
+    label: "Artifact Archery (-1/+5/+3/+1/-1)",
+    ranges: { close: -1, short: 5, medium: 3, long: 1, extreme: -1 },
+  },
+  mortalFlame: {
+    label: "Mortal Flame (0/+4/—/—/—)",
+    ranges: { close: 0, short: 4, medium: null, long: null, extreme: null },
+  },
+  artifactFlame: {
+    label: "Artifact Flame (+1/+5/—/—/—)",
+    ranges: { close: 1, short: 5, medium: null, long: null, extreme: null },
+  },
+};
+
+export const RANGED_WEIGHT_PROFILES = {
+  mortalLight: { label: "Mortal Light (Dmg +7, Ovw 1)", damage: 7, overwhelming: 1 },
+  mortalMedium: { label: "Mortal Medium (Dmg +9, Ovw 1)", damage: 9, overwhelming: 1 },
+  mortalHeavy: { label: "Mortal Heavy (Dmg +11, Ovw 1)", damage: 11, overwhelming: 1 },
+  artifactLight: { label: "Artifact Light (Dmg +10, Ovw 3)", damage: 10, overwhelming: 3 },
+  artifactMedium: { label: "Artifact Medium (Dmg +12, Ovw 4)", damage: 12, overwhelming: 4 },
+  artifactHeavy: { label: "Artifact Heavy (Dmg +14, Ovw 5)", damage: 14, overwhelming: 5 },
+};
+
+export function isRangedWeapon(weapon) {
+  return Boolean(weapon && RANGED_WEAPON_ABILITIES.has(weapon.ability));
+}
+
+export function getDefaultRangeAcc(ability = "Thrown") {
+  if (ability === "Archery") {
+    return { ...RANGED_ACCURACY_PRESETS.mortalArchery.ranges };
+  }
+  return { ...RANGED_ACCURACY_PRESETS.mortalThrown.ranges };
+}
+
+export function normalizeRangeAcc(rawRangeAcc, ability = "Thrown") {
+  const defaults = getDefaultRangeAcc(ability);
+  if (!rawRangeAcc || typeof rawRangeAcc !== "object") {
+    return defaults;
+  }
+  const out = {};
+  for (const { key } of RANGE_BANDS) {
+    const val = rawRangeAcc[key];
+    if (val === null || val === undefined || val === "") {
+      out[key] = null;
+    } else {
+      const n = Number(val);
+      out[key] = Number.isFinite(n) ? n : defaults[key];
+    }
+  }
+  return out;
+}
+
+export function rangeAccEquals(a, b) {
+  if (!a || !b) return false;
+  return RANGE_BANDS.every(({ key }) => (a[key] ?? null) === (b[key] ?? null));
+}
+
+export function formatSignedStat(val) {
+  if (val === null || val === undefined || val === "") return "—";
+  const n = Number(val);
+  if (!Number.isFinite(n)) return "—";
+  return n > 0 ? `+${n}` : String(n);
+}
+
 export function makeId(prefix = "id") {
   if (typeof crypto !== "undefined" && crypto.randomUUID) {
     return `${prefix}-${crypto.randomUUID().slice(0, 8)}`;
@@ -106,6 +208,7 @@ export function createBlankCharacter(splatSource = null, splatData = null) {
       limit: 0,
       healthDamage: [],
       activeWeaponId: "",
+      activeRangeBand: "short",
       activeArmorId: "",
       armorSoak: 0,
       armorHardness: 0,
@@ -137,17 +240,26 @@ export function normalizeCharacter(raw) {
     merits: Array.isArray(raw.merits) ? raw.merits : [],
     intimacies: Array.isArray(raw.intimacies) ? raw.intimacies : [],
     weapons: Array.isArray(raw.weapons)
-      ? raw.weapons.map((w) => ({
-          id: w.id || makeId("wpn"),
-          name: w.name || "",
-          ability: w.ability || "Melee",
-          accuracy: Number(w.accuracy) || 0,
-          damage: Number(w.damage) || 0,
-          defense: Number(w.defense) || 0,
-          overwhelming: Number(w.overwhelming) || 1,
-          tags: w.tags || "",
-          isPrimary: Boolean(w.isPrimary),
-        }))
+      ? raw.weapons.map((w) => {
+          const ability = w.ability || "Melee";
+          const ranged = RANGED_WEAPON_ABILITIES.has(ability);
+          return {
+            id: w.id || makeId("wpn"),
+            name: w.name || "",
+            ability,
+            accuracy: Number(w.accuracy) || 0,
+            damage: Number(w.damage) || 0,
+            defense: Number(w.defense) || 0,
+            overwhelming: Number(w.overwhelming) || 1,
+            rangeAcc: ranged
+              ? normalizeRangeAcc(w.rangeAcc, ability)
+              : w.rangeAcc && typeof w.rangeAcc === "object"
+              ? normalizeRangeAcc(w.rangeAcc, ability)
+              : null,
+            tags: w.tags || "",
+            isPrimary: Boolean(w.isPrimary),
+          };
+        })
       : [],
     armors: Array.isArray(raw.armors)
       ? raw.armors.map((a) => ({

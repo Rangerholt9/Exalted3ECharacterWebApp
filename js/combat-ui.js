@@ -3,7 +3,7 @@
  * Syncs bidirectionally with the active character from SheetController.
  */
 
-import { computeDerivedStats, computeFreeExcellencies, makeId, getActiveWeapon, getActiveArmor } from "./sheet-logic.js";
+import { computeDerivedStats, computeFreeExcellencies, makeId, getActiveWeapon, getActiveArmor, RANGE_BANDS, isRangedWeapon, normalizeRangeAcc, formatSignedStat } from "./sheet-logic.js";
 
 const ANIMA_LEVELS = ["Dim", "Glowing", "Burning", "Bonfire"];
 const DMG_ORDER = { A: 3, L: 2, B: 1, "": 0 };
@@ -54,6 +54,7 @@ export class CombatController {
     if (typeof cb.armorSoak !== "number") cb.armorSoak = 0;
     if (typeof cb.armorHardness !== "number") cb.armorHardness = 0;
     if (typeof cb.armorMobility !== "number") cb.armorMobility = 0;
+    if (!RANGE_BANDS.some((b) => b.key === cb.activeRangeBand)) cb.activeRangeBand = "short";
     if (typeof cb.weaponName !== "string") cb.weaponName = "";
     if (typeof cb.weaponDefense !== "number") cb.weaponDefense = 0;
     if (typeof cb.weaponAccuracy !== "number") cb.weaponAccuracy = 0;
@@ -220,10 +221,28 @@ export class CombatController {
     const effArmorHardness = activeArmor ? (Number(activeArmor.hardness) || 0) : (Number(cb.armorHardness) || 0);
     const effArmorMobility = activeArmor ? (Number(activeArmor.mobility) || 0) : (Number(cb.armorMobility) || 0);
 
+    const activeIsRanged = isRangedWeapon(activeWeapon);
+    const activeRangeAcc = activeIsRanged ? normalizeRangeAcc(activeWeapon.rangeAcc, activeWeapon.ability) : null;
+    if (activeIsRanged && activeRangeAcc[cb.activeRangeBand] === null) {
+      const firstAvail = RANGE_BANDS.find((b) => activeRangeAcc[b.key] !== null);
+      if (firstAvail) cb.activeRangeBand = firstAvail.key;
+    }
+    const activeBandObj = RANGE_BANDS.find((b) => b.key === cb.activeRangeBand) || RANGE_BANDS[1];
+    const activeBandAcc = activeIsRanged ? activeRangeAcc[activeBandObj.key] : null;
+    const isOutOfRange = activeIsRanged && activeBandAcc === null;
+
     const effWeaponName = activeWeapon ? (activeWeapon.name || "Unnamed Weapon") : (cb.weaponName || "");
-    const effWeaponAcc = activeWeapon ? (Number(activeWeapon.accuracy) || 0) : (Number(cb.weaponAccuracy) || 0);
+    const effWeaponAcc = activeIsRanged
+      ? (activeBandAcc ?? 0)
+      : activeWeapon
+      ? (Number(activeWeapon.accuracy) || 0)
+      : (Number(cb.weaponAccuracy) || 0);
     const effWeaponDmg = activeWeapon ? (Number(activeWeapon.damage) || 0) : (Number(cb.weaponDamage) || 0);
-    const effWeaponDef = activeWeapon ? (Number(activeWeapon.defense) || 0) : (Number(cb.weaponDefense) || 0);
+    const effWeaponDef = activeIsRanged
+      ? 0
+      : activeWeapon
+      ? (Number(activeWeapon.defense) || 0)
+      : (Number(cb.weaponDefense) || 0);
     const effWeaponOvw = activeWeapon ? (Number(activeWeapon.overwhelming) || 1) : (Number(cb.weaponOverwhelming) || 1);
 
     const dex = Number(c.attributes.Dexterity) || 1;
@@ -235,9 +254,15 @@ export class CombatController {
       Number(c.abilities.Archery) || 0,
       Number(c.abilities.Thrown) || 0
     );
+    const bestRanged = Math.max(
+      Number(c.abilities.Archery) || 0,
+      Number(c.abilities.Thrown) || 0
+    );
     const wpnAbilityRating =
       activeWeapon && activeWeapon.ability && c.abilities[activeWeapon.ability] !== undefined
         ? Number(c.abilities[activeWeapon.ability]) || 0
+        : activeIsRanged
+        ? bestRanged
         : bestCombat;
 
     // Parry uses the active weapon's melee/brawl/MA ability when applicable, else derived base parry
@@ -551,6 +576,30 @@ export class CombatController {
             </div>
           </div>
 
+          ${
+            activeIsRanged
+              ? `<div class="combat-range-box">
+                  <div class="combat-range-head">
+                    <span>Active Range Band</span>
+                    <span class="muted small">${activeBandObj.key === "extreme" ? "* Extreme requires Charms/magic" : "Tap range to update Withering Acc"}</span>
+                  </div>
+                  <div class="combat-range-bar" role="group" aria-label="Weapon Range Band">
+                    ${RANGE_BANDS.map(({ key, label }) => {
+                      const val = activeRangeAcc[key];
+                      const disabled = val === null;
+                      const isSel = key === activeBandObj.key && !disabled;
+                      return `
+                        <button type="button" class="combat-range-btn ${isSel ? "active" : ""}" data-range-band="${escapeHtml(key)}" ${disabled ? "disabled" : ""}>
+                          <span class="cr-lbl">${escapeHtml(label)}</span>
+                          <strong class="cr-val">${escapeHtml(formatSignedStat(val))}</strong>
+                        </button>
+                      `;
+                    }).join("")}
+                  </div>
+                </div>`
+              : ""
+          }
+
           <div class="gear-grid">
             <div class="field">
               <label>Armor Soak</label>
@@ -566,20 +615,31 @@ export class CombatController {
             </div>
             <div class="field">
               <label>Weapon Label</label>
-              <input type="text" class="input input-sm" data-gear-wpn-str="name" value="${escapeHtml(effWeaponName)}" placeholder="e.g., Daiklave" />
+              <input type="text" class="input input-sm" data-gear-wpn-str="name" value="${escapeHtml(effWeaponName)}" placeholder="${activeIsRanged ? "e.g., Chakram" : "e.g., Daiklave"}" />
             </div>
-            <div class="field">
-              <label>Weapon Acc</label>
-              <input type="number" class="input input-sm" data-gear-wpn="accuracy" value="${effWeaponAcc}" min="-5" max="15" />
-            </div>
+            ${
+              activeIsRanged
+                ? `<div class="field">
+                    <label>Acc (${escapeHtml(activeBandObj.label)})</label>
+                    <input type="number" step="1" class="input input-sm" data-gear-range-acc="${escapeHtml(activeBandObj.key)}" value="${activeBandAcc === null ? "" : activeBandAcc}" placeholder="—" min="-10" max="15" />
+                  </div>`
+                : `<div class="field">
+                    <label>Weapon Acc</label>
+                    <input type="number" step="1" class="input input-sm" data-gear-wpn="accuracy" value="${effWeaponAcc}" min="-10" max="15" />
+                  </div>`
+            }
             <div class="field">
               <label>Weapon Dmg</label>
               <input type="number" class="input input-sm" data-gear-wpn="damage" value="${effWeaponDmg}" min="0" max="30" />
             </div>
-            <div class="field">
-              <label>Weapon Def</label>
-              <input type="number" class="input input-sm" data-gear-wpn="defense" value="${effWeaponDef}" min="-5" max="10" />
-            </div>
+            ${
+              activeIsRanged
+                ? ""
+                : `<div class="field">
+                    <label>Weapon Def</label>
+                    <input type="number" step="1" class="input input-sm" data-gear-wpn="defense" value="${effWeaponDef}" min="-5" max="10" />
+                  </div>`
+            }
             <div class="field">
               <label>Overwhelming</label>
               <input type="number" class="input input-sm" data-gear-wpn="overwhelming" value="${effWeaponOvw}" min="1" max="15" />
@@ -588,14 +648,14 @@ export class CombatController {
 
           <div class="attack-summary">
             <div class="attack-summary-stats">
-              <span><strong>Withering:</strong> ${witheringPool}d</span> ·
+              <span><strong>Withering${activeIsRanged ? ` (${escapeHtml(activeBandObj.label)})` : ""}:</strong> ${isOutOfRange ? "N/A" : `${witheringPool}d`}</span> ·
               <span><strong>Raw Dmg:</strong> ${witheringDmg} (Ovw ${effWeaponOvw})</span> ·
-              <span><strong>Decisive:</strong> ${decisivePool}d</span>
+              <span><strong>Decisive:</strong> ${isOutOfRange ? "N/A" : `${decisivePool}d`}</span>
             </div>
             <div class="attack-summary-btns">
-              <button type="button" class="btn btn-secondary btn-sm" data-quick-roll="withering" data-pool="${witheringPool}" data-dbl="10">🎲 Withering</button>
+              <button type="button" class="btn btn-secondary btn-sm" data-quick-roll="withering" data-pool="${witheringPool}" data-dbl="10" ${isOutOfRange ? "disabled" : ""}>🎲 Withering</button>
               <button type="button" class="btn btn-secondary btn-sm" data-quick-roll="damage" data-pool="${witheringDmg}" data-dbl="0">🎲 Dmg</button>
-              <button type="button" class="btn btn-secondary btn-sm" data-quick-roll="decisive" data-pool="${decisivePool}" data-dbl="10">🎲 Decisive</button>
+              <button type="button" class="btn btn-secondary btn-sm" data-quick-roll="decisive" data-pool="${decisivePool}" data-dbl="10" ${isOutOfRange ? "disabled" : ""}>🎲 Decisive</button>
             </div>
           </div>
         </div>
@@ -839,6 +899,26 @@ export class CombatController {
       cb.activeWeaponId = e.target.value;
       this.saveAndRender();
     });
+    this.root.querySelectorAll("[data-range-band]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        if (btn.disabled) return;
+        cb.activeRangeBand = btn.dataset.rangeBand;
+        this.saveAndRender();
+      });
+    });
+    this.root.querySelectorAll("[data-gear-range-acc]").forEach((input) => {
+      input.addEventListener("change", () => {
+        const activeWeapon = getActiveWeapon(this.character);
+        if (!activeWeapon) return;
+        if (!activeWeapon.rangeAcc || typeof activeWeapon.rangeAcc !== "object") {
+          activeWeapon.rangeAcc = normalizeRangeAcc(null, activeWeapon.ability);
+        }
+        const key = input.dataset.gearRangeAcc;
+        const raw = input.value.trim();
+        activeWeapon.rangeAcc[key] = raw === "" ? null : Number(raw) || 0;
+        this.saveAndRender();
+      });
+    });
     this.root.querySelector("#combat-armor-swap")?.addEventListener("change", (e) => {
       cb.activeArmorId = e.target.value;
       this.saveAndRender();
@@ -910,10 +990,13 @@ export class CombatController {
         const doubleAt = Number(btn.dataset.dbl);
         const activeW = getActiveWeapon(this.character);
         const rawName = activeW ? activeW.name : cb.weaponName;
-        const wName = rawName ? `${rawName} — ` : "";
+        const bandObj = isRangedWeapon(activeW)
+          ? RANGE_BANDS.find((b) => b.key === cb.activeRangeBand) || RANGE_BANDS[1]
+          : null;
+        const wName = rawName ? `${rawName}${bandObj ? ` (${bandObj.label})` : ""} — ` : bandObj ? `${bandObj.label} — ` : "";
         const labels = {
           withering: `${wName}Withering Attack`,
-          damage: `${wName}Damage Roll`,
+          damage: `${rawName ? `${rawName} — ` : ""}Damage Roll`,
           decisive: `${wName}Decisive Attack`,
         };
         this.onRollPool({ pool, label: labels[kind] || "Combat Roll", doubleAt });
