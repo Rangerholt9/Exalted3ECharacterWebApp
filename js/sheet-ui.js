@@ -804,24 +804,24 @@ export class SheetController {
     return list
       .map(
         (w) => `
-        <div class="equip-card ${w.isPrimary ? "is-primary" : ""}">
+        <div class="equip-card equip-card-weapon ${w.isPrimary ? "is-primary" : ""}" data-equip-card="${escapeHtml(w.id)}">
           <div class="equip-card-top">
-            <button type="button" class="btn btn-sm fav-btn ${w.isPrimary ? "is-fav" : ""}" data-wpn-primary="${escapeHtml(w.id)}" title="Set as Primary Weapon (syncs with Combat)">
+            <button type="button" class="btn btn-sm fav-btn equip-primary-btn ${w.isPrimary ? "is-fav" : ""}" data-wpn-primary="${escapeHtml(w.id)}" title="Set as Primary Weapon (syncs with Combat)">
               ${w.isPrimary ? "★ Primary" : "☆ Primary"}
             </button>
-            <input type="text" class="input input-sm" data-wpn-str="${escapeHtml(w.id)}" data-prop="name" value="${escapeHtml(w.name)}" placeholder="Weapon name (e.g., Orichalcum Daiklave)" />
-            <select class="select input-sm equip-ability-sel" data-wpn-str="${escapeHtml(w.id)}" data-prop="ability" title="Attack Ability">
+            <input type="text" class="input input-sm equip-name-input" data-wpn-str="${escapeHtml(w.id)}" data-prop="name" value="${escapeHtml(w.name)}" placeholder="Weapon name (e.g., Orichalcum Daiklave)" aria-label="Weapon name" />
+            <select class="select input-sm equip-ability-sel" data-wpn-str="${escapeHtml(w.id)}" data-prop="ability" title="Attack Ability" aria-label="Attack Ability">
               ${abilities.map((ab) => `<option value="${ab}" ${ab === w.ability ? "selected" : ""}>${ab}</option>`).join("")}
             </select>
-            <button type="button" class="btn btn-danger btn-sm" data-wpn-del="${escapeHtml(w.id)}">✕</button>
+            <button type="button" class="btn btn-danger btn-sm equip-del-btn" data-wpn-del="${escapeHtml(w.id)}" aria-label="Remove weapon">✕</button>
           </div>
           <div class="equip-stats-row">
-            <label class="equip-stat-field"><span>Acc</span><input type="number" class="input input-sm" data-wpn-num="${escapeHtml(w.id)}" data-prop="accuracy" value="${w.accuracy}" /></label>
-            <label class="equip-stat-field"><span>Dmg</span><input type="number" class="input input-sm" data-wpn-num="${escapeHtml(w.id)}" data-prop="damage" value="${w.damage}" /></label>
-            <label class="equip-stat-field"><span>Def</span><input type="number" class="input input-sm" data-wpn-num="${escapeHtml(w.id)}" data-prop="defense" value="${w.defense}" /></label>
-            <label class="equip-stat-field"><span>Ovw</span><input type="number" class="input input-sm" data-wpn-num="${escapeHtml(w.id)}" data-prop="overwhelming" value="${w.overwhelming}" min="1" /></label>
+            <label class="equip-stat-field"><span>Acc</span><input type="number" inputmode="numeric" class="input input-sm" data-wpn-num="${escapeHtml(w.id)}" data-prop="accuracy" value="${w.accuracy}" /></label>
+            <label class="equip-stat-field"><span>Dmg</span><input type="number" inputmode="numeric" class="input input-sm" data-wpn-num="${escapeHtml(w.id)}" data-prop="damage" value="${w.damage}" /></label>
+            <label class="equip-stat-field"><span>Def</span><input type="number" inputmode="numeric" class="input input-sm" data-wpn-num="${escapeHtml(w.id)}" data-prop="defense" value="${w.defense}" /></label>
+            <label class="equip-stat-field"><span>Ovw</span><input type="number" inputmode="numeric" class="input input-sm" data-wpn-num="${escapeHtml(w.id)}" data-prop="overwhelming" value="${w.overwhelming}" min="1" /></label>
           </div>
-          <input type="text" class="input input-sm" data-wpn-str="${escapeHtml(w.id)}" data-prop="tags" value="${escapeHtml(w.tags || "")}" placeholder="Tags / notes (e.g., Artifact, Lethal, Balanced, Attune 5m)" />
+          <input type="text" class="input input-sm equip-tags-input" data-wpn-str="${escapeHtml(w.id)}" data-prop="tags" value="${escapeHtml(w.tags || "")}" placeholder="Tags / notes (e.g., Artifact, Lethal, Balanced, Attune 5m)" aria-label="Weapon tags and notes" />
         </div>
       `
       )
@@ -836,20 +836,20 @@ export class SheetController {
     return list
       .map(
         (a) => `
-        <div class="equip-card ${a.isPrimary ? "is-primary" : ""}">
+        <div class="equip-card equip-card-armor ${a.isPrimary ? "is-primary" : ""}" data-equip-card="${escapeHtml(a.id)}">
           <div class="equip-card-top">
-            <button type="button" class="btn btn-sm fav-btn ${a.isPrimary ? "is-fav" : ""}" data-arm-primary="${escapeHtml(a.id)}" title="Set as Primary Armor (syncs with Combat)">
+            <button type="button" class="btn btn-sm fav-btn equip-primary-btn ${a.isPrimary ? "is-fav" : ""}" data-arm-primary="${escapeHtml(a.id)}" title="Set as Primary Armor (syncs with Combat)">
               ${a.isPrimary ? "★ Primary" : "☆ Primary"}
             </button>
-            <input type="text" class="input input-sm" data-arm-str="${escapeHtml(a.id)}" data-prop="name" value="${escapeHtml(a.name)}" placeholder="Armor name (e.g., Reinforced Buff Jacket)" />
-            <button type="button" class="btn btn-danger btn-sm" data-arm-del="${escapeHtml(a.id)}">✕</button>
+            <input type="text" class="input input-sm equip-name-input" data-arm-str="${escapeHtml(a.id)}" data-prop="name" value="${escapeHtml(a.name)}" placeholder="Armor name (e.g., Reinforced Buff Jacket)" aria-label="Armor name" />
+            <button type="button" class="btn btn-danger btn-sm equip-del-btn" data-arm-del="${escapeHtml(a.id)}" aria-label="Remove armor">✕</button>
           </div>
           <div class="equip-stats-row equip-stats-3">
-            <label class="equip-stat-field"><span>Soak</span><input type="number" class="input input-sm" data-arm-num="${escapeHtml(a.id)}" data-prop="soak" value="${a.soak}" min="0" /></label>
-            <label class="equip-stat-field"><span>Hardness</span><input type="number" class="input input-sm" data-arm-num="${escapeHtml(a.id)}" data-prop="hardness" value="${a.hardness}" min="0" /></label>
-            <label class="equip-stat-field"><span>Mobility</span><input type="number" class="input input-sm" data-arm-num="${escapeHtml(a.id)}" data-prop="mobility" value="${a.mobility}" min="0" /></label>
+            <label class="equip-stat-field"><span>Soak</span><input type="number" inputmode="numeric" class="input input-sm" data-arm-num="${escapeHtml(a.id)}" data-prop="soak" value="${a.soak}" min="0" /></label>
+            <label class="equip-stat-field"><span>Hardness</span><input type="number" inputmode="numeric" class="input input-sm" data-arm-num="${escapeHtml(a.id)}" data-prop="hardness" value="${a.hardness}" min="0" /></label>
+            <label class="equip-stat-field"><span>Mobility</span><input type="number" inputmode="numeric" class="input input-sm" data-arm-num="${escapeHtml(a.id)}" data-prop="mobility" value="${a.mobility}" min="0" /></label>
           </div>
-          <input type="text" class="input input-sm" data-arm-str="${escapeHtml(a.id)}" data-prop="tags" value="${escapeHtml(a.tags || "")}" placeholder="Tags / notes (e.g., Medium, Artifact, Silent, Attune 4m)" />
+          <input type="text" class="input input-sm equip-tags-input" data-arm-str="${escapeHtml(a.id)}" data-prop="tags" value="${escapeHtml(a.tags || "")}" placeholder="Tags / notes (e.g., Medium, Artifact, Silent, Attune 4m)" aria-label="Armor tags and notes" />
         </div>
       `
       )
@@ -1630,6 +1630,7 @@ export class SheetController {
       if (isFirst) this.character.combat.activeWeaponId = w.id;
       this.scheduleSave();
       this.render();
+      this.root.querySelector(`[data-equip-card="${w.id}"]`)?.scrollIntoView({ behavior: "smooth", block: "nearest" });
     });
     this.root.querySelectorAll("[data-wpn-primary]").forEach((btn) => {
       btn.addEventListener("click", () => {
@@ -1693,6 +1694,7 @@ export class SheetController {
       if (isFirst) this.character.combat.activeArmorId = a.id;
       this.scheduleSave();
       this.render();
+      this.root.querySelector(`[data-equip-card="${a.id}"]`)?.scrollIntoView({ behavior: "smooth", block: "nearest" });
     });
     this.root.querySelectorAll("[data-arm-primary]").forEach((btn) => {
       btn.addEventListener("click", () => {

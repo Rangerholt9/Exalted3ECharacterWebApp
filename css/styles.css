@@ -2531,3 +2531,181 @@ code {
     display: block !important;
   }
 }
+
+
+/* =========================================================
+   Mobile-Aware Equipment (Weapons & Armor) & Overflow Guards
+   ========================================================= */
+
+.card {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.card-title-row {
+  flex-wrap: wrap;
+}
+
+.field {
+  min-width: 0;
+}
+
+.field .input,
+.field .select {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.equip-grid {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+}
+
+.equip-panel,
+.equip-card,
+.equip-stat-field {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.equip-stats-row {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.equip-stats-row.equip-stats-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.equip-stat-field .input,
+.equip-tags-input {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.hotswap-grid {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+}
+
+.gear-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+@media (max-width: 960px) {
+  .equip-grid,
+  .details-grid,
+  .hotswap-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .gear-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .app-main {
+    padding: 0.85rem 0.7rem 2.5rem;
+  }
+
+  .card {
+    padding: 0.85rem 0.8rem;
+  }
+
+  .equip-panel {
+    padding: 0.6rem;
+  }
+
+  .equip-card {
+    padding: 0.6rem;
+    gap: 0.55rem;
+  }
+
+  .equip-card-weapon .equip-card-top {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: 0.45rem;
+    align-items: center;
+  }
+
+  .equip-card-weapon .equip-primary-btn {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .equip-card-weapon .equip-ability-sel {
+    grid-column: 2;
+    grid-row: 1;
+    width: 100%;
+    max-width: none;
+    min-width: 0;
+  }
+
+  .equip-card-weapon .equip-del-btn {
+    grid-column: 3;
+    grid-row: 1;
+  }
+
+  .equip-card-weapon .equip-name-input {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    width: 100%;
+    min-width: 0;
+  }
+
+  .equip-card-armor .equip-card-top {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 0.45rem;
+    align-items: center;
+  }
+
+  .equip-card-armor .equip-primary-btn {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .equip-card-armor .equip-del-btn {
+    grid-column: 3;
+    grid-row: 1;
+  }
+
+  .equip-card-armor .equip-name-input {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    width: 100%;
+    min-width: 0;
+  }
+
+  .equip-stats-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.5rem;
+  }
+
+  .equip-stats-row.equip-stats-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.45rem;
+  }
+
+  .equip-card .input,
+  .equip-card .select {
+    font-size: 16px;
+    min-height: 38px;
+    padding: 0.4rem 0.55rem;
+  }
+
+  .equip-stat-field .input {
+    text-align: center;
+  }
+
+  .equip-card .btn-sm {
+    min-height: 36px;
+    padding: 0.35rem 0.6rem;
+  }
+}
+
+@media (max-width: 380px) {
+  .equip-stats-row.equip-stats-3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
