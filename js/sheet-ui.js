@@ -533,7 +533,7 @@ export class SheetController {
               ${info.supernalType ? ` · <span class="supernal-legend">★ = ${escapeHtml((info.supernalLabel || "Supernal").replace(/\s+Ability$/i, ""))}</span>` : ""}
             </div>
           </div>
-          <div class="abilities-grid">
+          <div class="abilities-grid" style="--abil-rows-3:${Math.ceil(STANDARD_ABILITIES.length / 3)}; --abil-rows-2:${Math.ceil(STANDARD_ABILITIES.length / 2)};">
             ${STANDARD_ABILITIES.map((ab) => {
               const isCasteOption = c.caste && (castes[c.caste] || []).includes(ab);
               const isSupernal = info.supernalType && c.supernalAbility === ab;
@@ -1075,22 +1075,33 @@ export class SheetController {
       );
     }
 
+    const isAutoSupernalCaste = Boolean(effectiveTagInfo?.isSupernalCaste);
+    const supernalLabel =
+      effectiveTagInfo?.supernalLabel ||
+      this.splatData?.exaltTypeInfo?.supernalLabel ||
+      "Supernal Ability";
     const effTag = effectiveTagInfo?.tag || tag;
     const inheritedFrom = effectiveTagInfo?.inheritedFrom || "";
-    const inheritedCaste = Boolean(inheritedFrom && effTag === "caste" && tag !== "caste");
-    const inheritedFavored = Boolean(inheritedFrom && effTag === "favored" && tag !== "favored");
+    const isCasteActive = tag === "caste" || isAutoSupernalCaste;
+    const isFavoredActive = !isAutoSupernalCaste && tag === "favored";
+    const inheritedCaste = Boolean(!isCasteActive && inheritedFrom && effTag === "caste");
+    const inheritedFavored = Boolean(!isCasteActive && !isFavoredActive && inheritedFrom && effTag === "favored");
 
-    const casteTitle = inheritedCaste
+    const casteTitle = isAutoSupernalCaste
+      ? `Automatic Caste (${supernalLabel})`
+      : inheritedCaste
       ? `Inherited Caste from ${inheritedFrom} (shared slot — click to mark explicitly)`
       : "Toggle Caste";
-    const favoredTitle = inheritedFavored
+    const favoredTitle = isAutoSupernalCaste
+      ? `Automatically a Caste Ability while selected as ${supernalLabel}`
+      : inheritedFavored
       ? `Inherited Favored from ${inheritedFrom} (shared slot — click to mark explicitly)`
       : "Toggle Favored";
 
     const cfHtml = showCF
       ? `<div class="cf-group">
-          <button type="button" class="cf-btn ${tag === "caste" ? "active-caste" : ""} ${inheritedCaste ? "inherited-caste" : ""} ${isCasteHint && tag !== "caste" && !inheritedCaste ? "hint-caste" : ""}" data-tag-kind="${kind}" data-tag-name="${escapeHtml(name)}" data-tag-val="caste" title="${escapeHtml(casteTitle)}">C</button>
-          <button type="button" class="cf-btn ${tag === "favored" ? "active-favored" : ""} ${inheritedFavored ? "inherited-favored" : ""}" data-tag-kind="${kind}" data-tag-name="${escapeHtml(name)}" data-tag-val="favored" title="${escapeHtml(favoredTitle)}">F</button>
+          <button type="button" class="cf-btn ${isCasteActive ? "active-caste" : ""} ${isAutoSupernalCaste ? "auto-supernal-caste" : ""} ${inheritedCaste ? "inherited-caste" : ""} ${isCasteHint && !isCasteActive && !inheritedCaste ? "hint-caste" : ""}" data-tag-kind="${kind}" data-tag-name="${escapeHtml(name)}" data-tag-val="caste" title="${escapeHtml(casteTitle)}">C</button>
+          <button type="button" class="cf-btn ${isFavoredActive ? "active-favored" : ""} ${inheritedFavored ? "inherited-favored" : ""}" data-tag-kind="${kind}" data-tag-name="${escapeHtml(name)}" data-tag-val="favored" title="${escapeHtml(favoredTitle)}">F</button>
         </div>`
       : "";
 
@@ -2088,6 +2099,9 @@ export class SheetController {
       this.character.presetId = firstPreset?.id || "default";
       const firstCaste = Object.keys(data?.exaltTypeInfo?.castes || {})[0] || "";
       this.character.caste = firstCaste;
+      if (!data?.exaltTypeInfo?.supernalType) {
+        this.character.supernalAbility = "";
+      }
       if (data?.exaltTypeInfo?.startingEssence && this.character.essence < data.exaltTypeInfo.startingEssence) {
         this.character.essence = data.exaltTypeInfo.startingEssence;
       }
@@ -2126,9 +2140,13 @@ export class SheetController {
       this.render();
     });
 
-    // Supernal change
+    // Supernal / Apocalyptic / Primordial Ability change (automatically Caste)
     this.root.querySelector("#sheet-supernal-select")?.addEventListener("change", (e) => {
-      this.character.supernalAbility = e.target.value;
+      const nextSupernal = e.target.value;
+      this.character.supernalAbility = nextSupernal;
+      if (nextSupernal && this.character.abilityTags?.[nextSupernal] === "favored") {
+        this.character.abilityTags[nextSupernal] = "";
+      }
       this.scheduleSave();
       this.render();
     });
@@ -2174,6 +2192,22 @@ export class SheetController {
         const kind = btn.dataset.tagKind;
         const name = btn.dataset.tagName;
         const val = btn.dataset.tagVal;
+        const info = this.splatData?.exaltTypeInfo || {};
+        if (
+          kind === "ability" &&
+          info.charmType !== "attribute" &&
+          info.supernalType &&
+          this.character.supernalAbility === name
+        ) {
+          const supLabel = info.supernalLabel || "Supernal Ability";
+          if (this.character.abilityTags[name] === "favored") {
+            this.character.abilityTags[name] = "";
+            this.scheduleSave();
+            this.render();
+          }
+          this.showToast(`${name} is automatically a Caste Ability while selected as your ${supLabel}.`);
+          return;
+        }
         const tagMap = kind === "attribute" ? this.character.attributeTags : this.character.abilityTags;
         tagMap[name] = tagMap[name] === val ? "" : val;
         this.scheduleSave();

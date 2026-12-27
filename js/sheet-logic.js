@@ -1106,7 +1106,13 @@ export function computeAbilityTagState(character, splatData) {
       else if (tag === "favored") favoredCount++;
     }
     for (const ab of STANDARD_ABILITIES) {
-      standardEffective[ab] = { tag: "", ownTag: "", inheritedFrom: "" };
+      standardEffective[ab] = {
+        tag: "",
+        ownTag: "",
+        isSupernalCaste: false,
+        supernalLabel: "",
+        inheritedFrom: "",
+      };
     }
     for (const ca of customAbilities) {
       customEffective[ca.id] = {
@@ -1126,7 +1132,16 @@ export function computeAbilityTagState(character, splatData) {
   };
 
   const normTag = (t) => (t === "caste" || t === "favored" ? t : "");
-  const brawlOwnTag = normTag(abTags.Brawl);
+
+  // Selected Supernal / Apocalyptic / Primordial / etc. Ability is automatically a Caste Ability
+  const supernalAb =
+    Boolean(info.supernalType) && STANDARD_ABILITIES.includes(character?.supernalAbility)
+      ? character.supernalAbility
+      : "";
+  const supernalLabel = info.supernalLabel || "Supernal Ability";
+  const getStdDirectTag = (ab) => (ab === supernalAb ? "caste" : normTag(abTags[ab]));
+
+  const brawlOwnTag = getStdDirectTag("Brawl");
 
   // When Brawl is Caste/Favored, Martial Arts (and its Sub-Abilities) share Brawl's slot.
   const getSlotKey = (stdAbility) => {
@@ -1140,12 +1155,12 @@ export function computeAbilityTagState(character, splatData) {
     familySlots.set(key, pickHigherTag(familySlots.get(key) || "", tag));
   };
 
-  const parentGroupTag = new Map(); // stdAbility -> highest explicit tag on stdAbility or its children
+  const parentGroupTag = new Map(); // stdAbility -> highest explicit/auto tag on stdAbility or its children
   for (const ab of STANDARD_ABILITIES) {
-    const own = normTag(abTags[ab]);
-    if (own) {
-      addSlotTag(getSlotKey(ab), own);
-      parentGroupTag.set(ab, pickHigherTag(parentGroupTag.get(ab) || "", own));
+    const direct = getStdDirectTag(ab);
+    if (direct) {
+      addSlotTag(getSlotKey(ab), direct);
+      parentGroupTag.set(ab, pickHigherTag(parentGroupTag.get(ab) || "", direct));
     }
   }
 
@@ -1171,37 +1186,46 @@ export function computeAbilityTagState(character, splatData) {
 
   for (const ab of STANDARD_ABILITIES) {
     const ownTag = normTag(abTags[ab]);
-    let effectiveTag = ownTag;
+    const isSupernalCaste = ab === supernalAb;
+    let effectiveTag = isSupernalCaste ? "caste" : ownTag;
     let inheritedFrom = "";
 
-    if (ab === "Martial Arts") {
-      if (brawlOwnTag) {
-        const merged = pickHigherTag(effectiveTag, brawlOwnTag);
-        if (!ownTag || (brawlOwnTag === "caste" && ownTag !== "caste")) {
-          effectiveTag = merged;
-          inheritedFrom = "Brawl";
+    if (!isSupernalCaste) {
+      if (ab === "Martial Arts") {
+        if (brawlOwnTag) {
+          const merged = pickHigherTag(effectiveTag, brawlOwnTag);
+          if (!ownTag || (brawlOwnTag === "caste" && ownTag !== "caste")) {
+            effectiveTag = merged;
+            inheritedFrom = "Brawl";
+          }
         }
-      }
-      const maGroup = parentGroupTag.get("Martial Arts") || "";
-      if (maGroup) {
-        const merged = pickHigherTag(effectiveTag, maGroup);
-        if (merged !== effectiveTag) {
-          effectiveTag = merged;
-          if (!inheritedFrom) inheritedFrom = "Martial Arts Sub-Ability";
+        const maGroup = parentGroupTag.get("Martial Arts") || "";
+        if (maGroup) {
+          const merged = pickHigherTag(effectiveTag, maGroup);
+          if (merged !== effectiveTag) {
+            effectiveTag = merged;
+            if (!inheritedFrom) inheritedFrom = "Martial Arts Sub-Ability";
+          }
         }
-      }
-    } else {
-      const childTag = parentGroupTag.get(ab) || "";
-      if (childTag) {
-        const merged = pickHigherTag(effectiveTag, childTag);
-        if (merged !== effectiveTag) {
-          effectiveTag = merged;
-          inheritedFrom = `${ab} Sub-Ability`;
+      } else {
+        const childTag = parentGroupTag.get(ab) || "";
+        if (childTag) {
+          const merged = pickHigherTag(effectiveTag, childTag);
+          if (merged !== effectiveTag) {
+            effectiveTag = merged;
+            inheritedFrom = `${ab} Sub-Ability`;
+          }
         }
       }
     }
 
-    standardEffective[ab] = { tag: effectiveTag, ownTag, inheritedFrom };
+    standardEffective[ab] = {
+      tag: effectiveTag,
+      ownTag,
+      isSupernalCaste,
+      supernalLabel: isSupernalCaste ? supernalLabel : "",
+      inheritedFrom,
+    };
   }
 
   for (const ca of customAbilities) {
@@ -1211,7 +1235,7 @@ export function computeAbilityTagState(character, splatData) {
     let inheritedFrom = "";
 
     if (parent) {
-      const parentOwn = normTag(abTags[parent]);
+      const parentOwn = getStdDirectTag(parent);
       const parentGroup = parentGroupTag.get(parent) || "";
 
       if (parent === "Martial Arts" && brawlOwnTag) {
