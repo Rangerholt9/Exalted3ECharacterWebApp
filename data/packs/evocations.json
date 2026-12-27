@@ -11290,17 +11290,17 @@
       ]
     },
     "Eyebright": {
-      "rating": null,
-      "material": null,
-      "type": null,
+      "rating": 3,
+      "material": "Moonsilver",
+      "type": "Lamellar Armor",
       "attunement": 5,
-      "description": "",
+      "description": "Medium Armor (Soak +8, Hardness 7, Mobility −1; 2 hearthstone sockets; L 318). Grants 360-degree vision (+1 success on sight rolls opposing Stealth) and ignores impairments to the wearer's own eyes (not darkness/fog). Uses Insight into each foe equal to the highest intensity of any combat-relevant Intimacy of theirs the wearer knows.",
       "evocations": [
         {
           "id": "enfolding-sentinels-prescience",
           "name": "Enfolding Sentinel's Prescience",
           "group": "Eyebright",
-          "cost": "5m",
+          "cost": "3m",
           "type": "Supplemental",
           "keywords": [
             "Resonant"
@@ -11311,11 +11311,9 @@
             "essence": 1
           },
           "aspect": null,
-          "prerequisites": [
-            "Heart-Evading Sidestep"
-          ],
-          "page": "",
-          "description": "",
+          "prerequisites": [],
+          "page": "L 318",
+          "description": "Reroll non-1 failures on Join Battle equal to highest Insight into any opponent. Resonant: Also reroll 1s until they cease to appear.",
           "formsOrAlternates": []
         },
         {
@@ -11325,8 +11323,8 @@
           "cost": "1i",
           "type": "Reflexive",
           "keywords": [
-            "Uniform",
-            "Perilous"
+            "Perilous",
+            "Uniform"
           ],
           "duration": "Instant",
           "mins": {
@@ -11337,8 +11335,8 @@
           "prerequisites": [
             "Enfolding Sentinel's Prescience"
           ],
-          "page": "",
-          "description": "",
+          "page": "L 319",
+          "description": "Add (Insight/2, round up) to Defense against an attacker you have Insight into.",
           "formsOrAlternates": []
         },
         {
@@ -11359,8 +11357,8 @@
           "prerequisites": [
             "Ever-Wary Fox Technique"
           ],
-          "page": "",
-          "description": "",
+          "page": "L 319",
+          "description": "After succeeding on a Perception roll enhanced by Ever-Wary Fox Technique, reflexively read the attacker's intentions for a combat-relevant Intimacy. Free awakening upon detecting a concealed foe with its prerequisite. Resonant: Reroll (Essence) failed dice.",
           "formsOrAlternates": []
         },
         {
@@ -11380,10 +11378,10 @@
           },
           "aspect": null,
           "prerequisites": [
-            "Enfolding Sentinel's Presence"
+            "Enfolding Sentinel's Prescience"
           ],
-          "page": "",
-          "description": "",
+          "page": "L 319",
+          "description": "Gain 1 Initiative after successfully defending against an opponent you have Insight into. Resonant: Attacker at close range also loses 1 Initiative.",
           "formsOrAlternates": []
         },
         {
@@ -11402,8 +11400,8 @@
           "prerequisites": [
             "Sapphire Warrior Intuition"
           ],
-          "page": "",
-          "description": "",
+          "page": "L 319",
+          "description": "Ignore (Insight) points of onslaught penalty from foes you have Insight into; battle groups you have Insight into do not add Size to attack or damage against you.",
           "formsOrAlternates": []
         },
         {
@@ -11425,18 +11423,18 @@
             "Knowing the Hunter's Soul",
             "Thousand-Eyed Sword Dancer"
           ],
-          "page": "",
-          "description": "",
+          "page": "L 319",
+          "description": "Reflexively aim each turn at a foe you have Insight into; ignore environmental penalties detecting them and add (Insight) non-Charm dice against their Stealth/disguises. Can activate reflexively when detecting a concealed foe with Ever-Wary Fox Technique. Resonant: +1 Evasion.",
           "formsOrAlternates": []
         }
       ]
     },
     "Far-Ranging Eye": {
-      "rating": null,
-      "material": null,
-      "type": null,
+      "rating": 3,
+      "material": "Moonsilver",
+      "type": "Infinite Chakram",
       "attunement": 5,
-      "description": "",
+      "description": "Light Thrown (Medium) weapon (Acc: Close +5, Short +4, Medium +3, Long +0, Extreme −2; +10 DMG, OVW 3; Lethal, Cutting; 1 hearthstone socket; returns when thrown; L 319). Awakens Eye-of-Strife Meditation for free on attunement.",
       "evocations": [
         {
           "id": "eye-of-strife-meditation",
@@ -11452,8 +11450,8 @@
           },
           "aspect": null,
           "prerequisites": [],
-          "page": "",
-          "description": "",
+          "page": "L 320",
+          "description": "Add (Perception/2, round up) non-Charm dice to Investigation involving violence or Tracking a target struck by this weapon within the last (Essence + Perception) days.",
           "formsOrAlternates": []
         },
         {
@@ -11472,8 +11470,8 @@
           "prerequisites": [
             "Eye-of-Strife Meditation"
           ],
-          "page": "",
-          "description": "",
+          "page": "L 320",
+          "description": "Reroll 1s until they stop on Join Battle; treat Initiative as (Essence + 3) higher against round-one ambushes.",
           "formsOrAlternates": []
         },
         {
@@ -11495,8 +11493,8 @@
           "prerequisites": [
             "Blinking Eye Omen"
           ],
-          "page": "",
-          "description": "",
+          "page": "L 320",
+          "description": "Reflexively aim at a foe you hold a Major/Defining Tie of suspicion/distrust toward, or whom you witnessed making a surprise attack on you or someone you have a positive Tie to. Resonant: At Essence 3+, take two aim actions if both conditions apply.",
           "formsOrAlternates": []
         },
         {
@@ -11517,8 +11515,8 @@
           "prerequisites": [
             "Razor Vigil Meditation"
           ],
-          "page": "",
-          "description": "",
+          "page": "L 320",
+          "description": "Instantly roll read intentions or profile character within medium range with +(Thrown) non-Charm dice. Success enables Razor Vigil Meditation against them this scene and Eye-of-Strife tracking as if struck.",
           "formsOrAlternates": []
         },
         {
@@ -11537,8 +11535,8 @@
           "prerequisites": [
             "Soul-Piercing Lens"
           ],
-          "page": "",
-          "description": "",
+          "page": "L 320",
+          "description": "Once/day while sleeping, roll (Perception + [Investigation or Socialize]) vs Guile of someone examined today with Soul-Piercing Lens to learn a useful secret/plan. Awakens free when uncovering a hidden plot against you or a positive Tie.",
           "formsOrAlternates": []
         },
         {
@@ -11560,8 +11558,8 @@
           "prerequisites": [
             "Reflections on Adversity"
           ],
-          "page": "",
-          "description": "",
+          "page": "L 321",
+          "description": "After succeeding with Soul-Piercing Lens against ongoing magical disguise/concealment, roll Initiative as an unblockable/undodgeable gambit vs difficulty (effect's min Essence + 2) to dispel it (cannot end shapeshifting, resplendent destinies, or instant/permanent effects). Resonant: Halve gambit Initiative cost, round down.",
           "formsOrAlternates": []
         },
         {
@@ -11581,20 +11579,20 @@
           },
           "aspect": null,
           "prerequisites": [
-            "Reflection on Adversity"
+            "Reflections on Adversity"
           ],
-          "page": "",
-          "description": "",
+          "page": "L 321",
+          "description": "Resonant only. Requires Initiative 12+. Make one decisive attack against up to (Perception + 1) foes in short range (can strike concealed targets at +3 Defense if spare targets remain), dividing Initiative evenly (round up). Damaged concealed foes must beat damage levels with (Dexterity + Stealth) or lose concealment. Enables Razor Vigil Meditation and Reflections on Adversity against struck targets.",
           "formsOrAlternates": []
         }
       ]
     },
     "The Hundred Rings of Hadam-Ul": {
-      "rating": null,
-      "material": null,
-      "type": null,
+      "rating": 3,
+      "material": "Moonsilver",
+      "type": "Dire Chain",
       "attunement": 5,
-      "description": "",
+      "description": "Medium weapon (+3 ACC, +12 DMG, +1 DEF, OVW 4; Bashing, Disarming, Flexible, Grappling, Martial Arts, Reaching; 2 hearthstone sockets; L 321). Awakens Serpent Ornament Embrace for free on attunement.",
       "evocations": [
         {
           "id": "serpent-ornament-embrace",
@@ -11610,8 +11608,8 @@
           },
           "aspect": null,
           "prerequisites": [],
-          "page": "",
-          "description": "",
+          "page": "L 321",
+          "description": "Shrink the dire chain into Concealable moonsilver jewelry; activate again to reflexively ready and restore full size.",
           "formsOrAlternates": []
         },
         {
@@ -11634,8 +11632,8 @@
           "prerequisites": [
             "Serpent Ornament Embrace"
           ],
-          "page": "",
-          "description": "",
+          "page": "L 322",
+          "description": "When a grappled foe attacks anyone, make a decisive counterattack adding rounds of control (max Strength) to damage. Resonant: Essence 3 repurchase lets you pay +1wp to clash instead.",
           "formsOrAlternates": []
         },
         {
@@ -11657,8 +11655,8 @@
           "prerequisites": [
             "Serpent Ornament Embrace"
           ],
-          "page": "",
-          "description": "",
+          "page": "L 322",
+          "description": "Make a grapple gambit out to medium range with +(higher of Essence or 3) dice on the control roll; target stays in place, drag costs only 1 round of control and can pull target 1 band without moving. Utility 30-ft stretch waives WP cost. Resonant: Restrain actions cost only 1 round of control.",
           "formsOrAlternates": []
         },
         {
@@ -11668,7 +11666,8 @@
           "cost": "4m",
           "type": "Supplemental",
           "keywords": [
-            "Decisive-only"
+            "Decisive-only",
+            "Resonant"
           ],
           "duration": "Instant",
           "mins": {
@@ -11679,8 +11678,8 @@
           "prerequisites": [
             "Prey-Seizing Span"
           ],
-          "page": "",
-          "description": "",
+          "page": "L 322",
+          "description": "Decisive throw adds (rounds of control) attack extra successes as damage dice and throws up to 1 range band away (max long). Resonant: Throw 2 bands on 5+ damage.",
           "formsOrAlternates": []
         },
         {
@@ -11702,8 +11701,8 @@
           "prerequisites": [
             "Silver Python Spiral"
           ],
-          "page": "",
-          "description": "",
+          "page": "L 322",
+          "description": "Resonant only. Add a free full Excellency to a grapple attack roll and grapple Legendary Size foes. Each 10 on attack/Initiative rolls rerolls 1 failed control die. Spend 3 rounds of control to knock foe prone.",
           "formsOrAlternates": []
         },
         {
@@ -11726,18 +11725,18 @@
             "Scathing Torment Coils (x2)",
             "Sun-Swallowing Maw"
           ],
-          "page": "",
-          "description": "",
+          "page": "L 322",
+          "description": "Resonant only. Activate after winning a grapple's Initiative roll; if control succeeds, the chain animates with its own Initiative (control roll as Join Battle) to maintain the grapple autonomously, freeing you to act. Uses your pools for grapple actions and can channel artifact Evocations. Traits: Parry (Strength + 1), Evasion (Wits + 1), Soak 16, Hardness 10, (Essence + Stamina + Strength) −0 HL; never loses control rounds from attacks/damage (ends for the day if filled).",
           "formsOrAlternates": []
         }
       ]
     },
     "Nightbane": {
-      "rating": null,
-      "material": null,
-      "type": null,
+      "rating": 3,
+      "material": "Moonsilver",
+      "type": "Powerbow",
       "attunement": 5,
-      "description": "",
+      "description": "Medium Archery (Long) weapon (Acc: Close −1, Short +5, Medium +3, Long +1, Extreme −1; +12 DMG, OVW 4; Lethal; 1 hearthstone socket; L 323). Reroll 1s until they stop on diagnosis rolls and Craft/Survival rolls to make or gather medicines.",
       "evocations": [
         {
           "id": "argent-panacea-arrow",
@@ -11756,8 +11755,8 @@
           },
           "aspect": null,
           "prerequisites": [],
-          "page": "",
-          "description": "",
+          "page": "L 323",
+          "description": "Make an (Intelligence + [lower of Archery or Medicine]) gambit vs poison remaining duration or disease morbidity (no Initiative roll needed out of combat). Success purges poison or grants an immediate (Stamina + Resistance) roll vs disease morbidity with no risk of worsening. Resonant: Gain 1wp if upholding a Major/Defining Principle.",
           "formsOrAlternates": []
         },
         {
@@ -11778,8 +11777,8 @@
           },
           "aspect": null,
           "prerequisites": [],
-          "page": "",
-          "description": "",
+          "page": "L 324",
+          "description": "Against fae or creatures of darkness, add (Essence) post-soak withering damage or (Essence) decisive damage (aggravated). Also extends Nightbane's reroll-1s attunement bonus to Awareness/Survival detecting or tracking them. Resonant: Damage bonus becomes (higher of Essence or 3).",
           "formsOrAlternates": []
         },
         {
@@ -11798,8 +11797,8 @@
           "prerequisites": [
             "Hundred Devils Purgation"
           ],
-          "page": "",
-          "description": "",
+          "page": "L 324",
+          "description": "Apply Hundred Devils Purgation and its Awareness/Survival tracking bonus against foes you witnessed violating one of your Defining Principles.",
           "formsOrAlternates": []
         },
         {
@@ -11823,8 +11822,8 @@
             "Argent Panacea Arrow",
             "Hundred Devils Purgation"
           ],
-          "page": "",
-          "description": "",
+          "page": "L 324",
+          "description": "Make a (Dexterity + [lower of Archery or Presence]) gambit (difficulty: Intimacy + 1) vs target's Resolve (or Defense if higher) to completely erode a known negative Tie or opposing Principle (target may pay 1wp to only weaken it 1 step; no Initiative roll out of combat). Resonant: At Essence 3+, can target Derangements to lower intensity 1 step for the story.",
           "formsOrAlternates": []
         },
         {
@@ -11846,8 +11845,8 @@
           "prerequisites": [
             "Nightmare's End Arrow"
           ],
-          "page": "",
-          "description": "",
+          "page": "L 324",
+          "description": "Resonant only. Make a (Dexterity + [lower of Archery or Occult]) gambit vs difficulty (curse/shaping creator's Essence) to break a curse or reverse a shaping effect (no Initiative roll out of combat). If you know shaping-undoing magic (e.g., Crimson-and-Silver Rebirth) and the creator is in combat, steal 1wp from them.",
           "formsOrAlternates": []
         },
         {
@@ -11870,18 +11869,18 @@
             "Curse-Breaking Quarrel",
             "Fallen Moonbeam Judgment"
           ],
-          "page": "",
-          "description": "",
+          "page": "L 325",
+          "description": "Resonant only. Decisive attack vs fae, creature of darkness, or Defining Principle violator, adding attack extra successes as damage dice. Incapacitating them or dealing (Willpower) damage (or current temporary WP if you know Insidious Lunar Transformation) permanently shapes them into a non-Legendary/non-Minuscule animal (uses lower of own or animal pools/Resolve/Guile). Once/day (trivial foes don't count and waive WP).",
           "formsOrAlternates": []
         }
       ]
     },
     "Night's Sweet Whisper": {
-      "rating": null,
-      "material": null,
-      "type": null,
-      "attunement": 5,
-      "description": "",
+      "rating": 3,
+      "material": "Moonsilver",
+      "type": "Panpipes",
+      "attunement": 2,
+      "description": "Exceptional instrument (no hearthstone sockets; L 325). Fae suffer −2 Resolve against Performance inspire/instill/persuade rolls played on it. Silver-Voiced Nightingale stylists deal aggravated decisive kiai damage to fae.",
       "evocations": [
         {
           "id": "moonlit-serenity-paean",
@@ -11896,11 +11895,9 @@
             "essence": 1
           },
           "aspect": null,
-          "prerequisites": [
-            "Refrain of the Gentle Moon"
-          ],
-          "page": "",
-          "description": "",
+          "prerequisites": [],
+          "page": "L 325",
+          "description": "On a (Charisma + Performance) persuade roll to prevent harm to yourself or a positive Tie, waive the non-spoken Resolve bonus and count as supported by a Minor Intimacy (Major for fae; −1 Resolve if target already has equal/higher supporting Intimacy). Reduces Beast-King Dictates and Taboo-Enforcing Beast cost by 2m each when combined.",
           "formsOrAlternates": []
         },
         {
@@ -11920,8 +11917,8 @@
             "Crossroads Walker Entreaty",
             "Moonlit Serenity Paean"
           ],
-          "page": "",
-          "description": "",
+          "page": "L 326",
+          "description": "While playing with Crossroads Walker Entreaty and taking no non-reflexive actions, fae cannot attack or harm you even by spending WP. Can extend Crossroads Walker Entreaty to Indefinite against fae.",
           "formsOrAlternates": []
         },
         {
@@ -11943,8 +11940,8 @@
           "prerequisites": [
             "Moonlit Serenity Paean"
           ],
-          "page": "",
-          "description": "",
+          "page": "L 326",
+          "description": "Roll (Charisma + Performance) with +(higher of Essence or 3) dice to inspire peace (no non-spoken penalty). Affected targets lose (1 + extra successes) Initiative immediately and 1 Initiative at end of each turn. Reduces Charismatic Lunar Trick and Heart-Stirring Expression by 2m each. Once/scene. Resonant: Gain up to (Charisma) Initiative lost by targets on the initial roll.",
           "formsOrAlternates": []
         },
         {
@@ -11953,7 +11950,9 @@
           "group": "Night's Sweet Whisper",
           "cost": "-",
           "type": "Permanent",
-          "keywords": [],
+          "keywords": [
+            "Aggravated"
+          ],
           "duration": "Permanent",
           "mins": {
             "trait": null,
@@ -11964,8 +11963,8 @@
             "Battle Anthem of the Lunar Exalted",
             "Refrain of the Gentle Moon"
           ],
-          "page": "",
-          "description": "",
+          "page": "L 326",
+          "description": "Allies under Battle Anthem of the Lunar Exalted gain +(Performance) natural soak and bolster positive Ties to groups they defend; against fae, anthem damage dice become auto-successes and decisive attacks deal aggravated damage.",
           "formsOrAlternates": []
         },
         {
@@ -11987,8 +11986,8 @@
             "Refrain of the Gentle Moon",
             "Wild Fury Awakening"
           ],
-          "page": "",
-          "description": "",
+          "page": "L 326",
+          "description": "Add (Performance) non-Charm dice to Wild Fury Awakening and Pack-Calling Cry; called animals' natural weapons count as iron vs fae. With Cold Iron Cadence, reflexively activate Battle Anthem of the Lunar Exalted alongside Wild Fury Awakening. Resonant: Take 1 reflexive Charisma command action/turn for a Wild Fury Awakening battle group while playing.",
           "formsOrAlternates": []
         },
         {
@@ -12008,8 +12007,8 @@
             "Harmony-With-Reality Technique",
             "Refrain of the Gentle Moon"
           ],
-          "page": "",
-          "description": "",
+          "page": "L 326",
+          "description": "Roll ([Charisma or Wits] + Performance) for Harmony-With-Reality Technique and use it outside territories for groups you hold a positive Defining Tie to. Once/story, upholding a Major/Defining Tie to a community by stabilizing the Wyld grants 3wp and removes 1 Limit.",
           "formsOrAlternates": []
         },
         {
@@ -12031,18 +12030,18 @@
           "prerequisites": [
             "Refrain of the Gentle Moon"
           ],
-          "page": "",
-          "description": "",
+          "page": "L 327",
+          "description": "Make a (Charisma + Performance) gambit (difficulty: fae's higher of Essence or WP; compatible with inspire magic) vs a fae's Resolve out to long range. Success transforms it into a harmless shape for a year and a day with Defining Principles of nonviolence and believing it has always been that form (once/story, reset by major influence triumph over a nontrivial fae). Resonant: Difficulty uses current temporary WP instead of permanent.",
           "formsOrAlternates": []
         }
       ]
     },
     "Phaessa and Deinon": {
-      "rating": null,
-      "material": null,
-      "type": null,
+      "rating": 3,
+      "material": "Moonsilver",
+      "type": "Short Daiklaves",
       "attunement": 5,
-      "description": "",
+      "description": "Paired Light weapons (+5 ACC, +10 DMG, +0 DEF, OVW 4; Lethal, Melee, Balanced; 2 hearthstone sockets, 1 each; L 327). Tracks Waxing (+1 non-Charm die to threaten and withering damage; triggered by incapacitating a foe) or Waning (+1 non-Charm die to Stealth and decisive damage; triggered by an Initiative Break); mutually exclusive, resets at scene end. Resonant wielders choose Waxing or Waning on winning Join Battle.",
       "evocations": [
         {
           "id": "unsheathe-the-crescent-moon",
@@ -12061,8 +12060,8 @@
           },
           "aspect": null,
           "prerequisites": [],
-          "page": "",
-          "description": "",
+          "page": "L 327",
+          "description": "Turn blades Waxing after rushing a nontrivial foe, or Waning after entering concealment against one. Awakens free on dropping a higher-Initiative foe below you while Waxing or incapacitating a nontrivial foe with a decisive attack while Waning. Resonant: At Essence 3+, pay +1a to shift state without an action (Waxing if anima remains above dim, else Waning).",
           "formsOrAlternates": []
         },
         {
@@ -12081,8 +12080,8 @@
           "prerequisites": [
             "Unsheathe the Crescent Moon"
           ],
-          "page": "",
-          "description": "",
+          "page": "L 328",
+          "description": "Reroll (higher of Essence or 3) failed dice on rush/oppose-disengage while Waxing, or on disengage/oppose-rush while Waning.",
           "formsOrAlternates": []
         },
         {
@@ -12103,8 +12102,8 @@
           "prerequisites": [
             "Unsheathe the Crescent Moon"
           ],
-          "page": "",
-          "description": "",
+          "page": "L 328",
+          "description": "Gain +1 non-Charm Resolve or Guile (once/day; no reset needed for Resolve while Waxing or Guile while Waning). Resonant: Meditate or dream to consult the two blades' moon gods for tactical advice.",
           "formsOrAlternates": []
         },
         {
@@ -12123,8 +12122,8 @@
           "prerequisites": [
             "Moon-Crossing Cloud Mobility"
           ],
-          "page": "",
-          "description": "",
+          "page": "L 328",
+          "description": "While Waxing, each 10 on an Appearance command or influence roll rerolls a failed die. While Waning, reroll 1s on Stealth rolls until they stop.",
           "formsOrAlternates": []
         },
         {
@@ -12147,8 +12146,8 @@
             "Finding the Needle's Eye",
             "Unsheathe the Crescent Moon"
           ],
-          "page": "",
-          "description": "",
+          "page": "L 328",
+          "description": "Requires Waxing or Waning; attack out to medium range. Waxing: Withering attack; crashing foe inflicts (1 + damage 10s) dice Hardness-ignoring lethal damage at end of his next turn if still crashed. Waning: Decisive attack; creates a one-time close-range cold hazard (diff Strength, Damage 1 + damage 10s) inflicting −1 to actions/Defense for (damage levels) rounds. Resonant: Count attack roll 10s too.",
           "formsOrAlternates": []
         },
         {
@@ -12168,18 +12167,19 @@
             "Selenic Psyche Reinforcement",
             "any Charm this Evocation enhances"
           ],
-          "page": "",
-          "description": "",
+          "page": "L 329",
+          "description": "Claw That Rends the Veil can enhance these blades; while Waxing, flurry Argent Guardian Yantra with attacks at no penalty; while Waning, waive Demon-Drinking Fang's mote cost.",
           "formsOrAlternates": []
         },
         {
           "id": "chiaroscuro-conflagration-crescendo",
           "name": "Chiaroscuro Conflagration Crescendo",
           "group": "Phaessa and Deinon",
-          "cost": "10m, 1wp (+1-3a)",
+          "cost": "10m, 2i, 1wp (+1-3a)",
           "type": "Reflexive",
           "keywords": [
             "Mute",
+            "Perilous",
             "Resonant"
           ],
           "duration": "One scene",
@@ -12191,20 +12191,20 @@
           "prerequisites": [
             "Selenic Psyche Reinforcement",
             "Silver-and-Shadow Regalia",
-            "Ranging Moonbeam"
+            "Ranging Moonbeam Strike"
           ],
-          "page": "",
-          "description": "",
+          "page": "L 329",
+          "description": "Resonant only; awakens free after completing a task for the swords' moon gods. Trigger when blades shift Waxing/Waning via incapacitating or crashing a nontrivial foe (once/scene). Waxing: Reflexive threaten vs all who see you (spend 1/2/3a to double 9s/8s/7s); beaten foes lose 5i, suffer −3 attacks/Defense vs you while Waxing, and battle groups suffer −3 rout and lose Size bonuses vs you. Waning: Reflexive Stealth (spend 1/2/3a to double 9s/8s/7s); ignore Stealth penalties, hide without cover except bright open ground, and increase unexpected attack Defense penalty by 1.",
           "formsOrAlternates": []
         }
       ]
     },
     "The Ichneumon Blades": {
-      "rating": null,
-      "material": null,
-      "type": null,
+      "rating": 4,
+      "material": "Moonsilver",
+      "type": "Slayer Khatars",
       "attunement": 5,
-      "description": "",
+      "description": "Paired Light Brawl weapons (+5 ACC, +10 DMG, +0 DEF, OVW 3; Lethal, Piercing, Worn; 2 hearthstone sockets, 1 each; L 329). Waive the Defense penalty for making piercing attacks.",
       "evocations": [
         {
           "id": "silver-wasp-sting",
@@ -12225,8 +12225,8 @@
           },
           "aspect": null,
           "prerequisites": [],
-          "page": "",
-          "description": "",
+          "page": "L 330",
+          "description": "Decisive attack dealing 3+ damage embeds 1 splinter (max higher of Essence or 3, cap 5), raising victim's wound penalty by 1 each until surgically removed (diff 3 Int + Medicine, 1 hr, 1 unavoidable lethal level per splinter). Piercing attacks ignore (Dexterity) Hardness. Dissonant: Wound penalty capped at −4. Resonant: Waive piercing attack Initiative cost.",
           "formsOrAlternates": []
         },
         {
@@ -12245,8 +12245,8 @@
           "prerequisites": [
             "Silver Wasp Sting"
           ],
-          "page": "",
-          "description": "",
+          "page": "L 330",
+          "description": "Add +1 non-Charm die per embedded splinter to notice, track, profile, case the scene of, or read the intentions of the victim.",
           "formsOrAlternates": []
         },
         {
@@ -12268,8 +12268,8 @@
           "prerequisites": [
             "Wicked Mother's Eye"
           ],
-          "page": "",
-          "description": "",
+          "page": "L 331",
+          "description": "Roll (Manipulation + [Occult or Presence]) vs Resolve of a splintered foe whose general location you know to inflict a chosen Derangement (Minor at 1–2 splinters, Major at 3–4, Defining at 5; lingers at Minor until story end after removal). Joining battle vs wielder forces a WP roll vs the Derangement or lose (intensity) Initiative. Once/story per target. Resonant: Gain 1wp on affecting a nontrivial target.",
           "formsOrAlternates": []
         },
         {
@@ -12291,8 +12291,8 @@
           "prerequisites": [
             "Silver Wasp Sting"
           ],
-          "page": "",
-          "description": "",
+          "page": "L 331",
+          "description": "After crashing a splintered foe with a withering attack, roll (splinters + damage 10s) dice Hardness-ignoring lethal damage; spines inflict −1 mobility penalty and future splinters immediately roll 1 die Hardness-ignoring damage until all are removed (surgery becomes diff 5, −4 mundane penalty, 1 day). Once per target until cleared.",
           "formsOrAlternates": []
         },
         {
@@ -12302,8 +12302,7 @@
           "cost": "4m",
           "type": "Reflexive",
           "keywords": [
-            "Decisive-only",
-            "Resonant"
+            "Decisive-only"
           ],
           "duration": "Instant",
           "mins": {
@@ -12315,18 +12314,42 @@
             "Argent Brood Eruption",
             "Whispering Wound Infestation"
           ],
-          "page": "",
-          "description": "",
+          "page": "L 331",
+          "description": "When a decisive attack kills a splintered human, reanimate him as a loyal zombie rolled into battle immediately (−1m cost per splinter past the first).",
+          "formsOrAlternates": []
+        },
+        {
+          "id": "ravening-swarm-consumption",
+          "name": "Ravening Swarm Consumption",
+          "group": "The Ichneumon Blades",
+          "cost": "8m, 4i, 1wp",
+          "type": "Simple",
+          "keywords": [
+            "Dissonant",
+            "Perilous",
+            "Resonant"
+          ],
+          "duration": "Instant",
+          "mins": {
+            "trait": null,
+            "essence": 3
+          },
+          "aspect": null,
+          "prerequisites": [
+            "Wasp-of-the-Labyrinth Trick"
+          ],
+          "page": "L 331",
+          "description": "Opposed (Manipulation + Brawl) vs (Stamina + Resistance) against a splintered foe in medium range (can activate reflexively at any range after Whispering Wound Infestation) to inflict a supernatural disease (morbidity: splinters + 3, 1-day interval; kills even Exalted Healing). Minor: +1 wound penalty, +1 mundane surgery diff; Major: botch/WP loss rolls 1 die Hardness-ignoring lethal, +1 diff even with magic; Defining: 1 die Hardness-ignoring lethal per active scene, surgery requires magic and rolls +2 dice lethal. Erupted splinters deal (splinters) dice/day. Death alerts wielder and allows free Wasp-of-the-Labyrinth Trick. Once/story per target. Resonant: Resets wielder's attack. Dissonant: Cannot awaken.",
           "formsOrAlternates": []
         }
       ]
     },
     "Penumbra Gleam": {
-      "rating": null,
-      "material": null,
-      "type": null,
+      "rating": 4,
+      "material": "Moonsilver",
+      "type": "Thunderbolt Shield",
       "attunement": 5,
-      "description": "",
+      "description": "Medium Melee Shield (+3 ACC, +12 DMG, +1 DEF, OVW 4; Bashing; 1 hearthstone socket; L 332). Awakens Meditation in Silver for free on attunement.",
       "evocations": [
         {
           "id": "meditation-in-silver",
@@ -12345,8 +12368,8 @@
           },
           "aspect": null,
           "prerequisites": [],
-          "page": "",
-          "description": "",
+          "page": "L 332",
+          "description": "After hours of drilling, roll (Perception + Integrity) instill vs self to erode pride or build humility/self-frustration, banking Reflection equal to successes (max Perception + Melee; stackable without recommitting). Spend up to (Perception/2, round up) Reflection on a Melee attack to reroll non-1 failures, or spend Reflection in place of Initiative for full defense. Resonant: With Major/Defining self-doubt/inadequacy Intimacy, +(higher of Essence or 3) max Reflection.",
           "formsOrAlternates": []
         },
         {
@@ -12368,8 +12391,8 @@
           "prerequisites": [
             "Meditation in Silver"
           ],
-          "page": "",
-          "description": "",
+          "page": "L 333",
+          "description": "Upon blocking an attack, steal 1 Initiative from the attacker and gain 1 Reflection. Resonant: At Essence 3+, pay +1wp to steal Initiative equal to (Parry − attack successes), max (Perception).",
           "formsOrAlternates": []
         },
         {
@@ -12391,8 +12414,8 @@
           "prerequisites": [
             "Flawed Strike Mockery"
           ],
-          "page": "",
-          "description": "",
+          "page": "L 333",
+          "description": "Upon blocking an attack, roll (Perception + Melee) vs attacker's Resolve; success inflicts −3 on rolls against you this scene and a Minor Tie of self-loathing (WP resists Tie, not penalty). Resonant: Add (Parry − attack successes) non-Charm dice to the roll.",
           "formsOrAlternates": []
         },
         {
@@ -12413,8 +12436,8 @@
           "prerequisites": [
             "Flawed Strike Mockery"
           ],
-          "page": "",
-          "description": "",
+          "page": "L 333",
+          "description": "When an attack beats your Parry, penalize its damage roll by the attack roll's 1s (max Perception).",
           "formsOrAlternates": []
         },
         {
@@ -12437,8 +12460,8 @@
           "prerequisites": [
             "Fault-Finding Defense"
           ],
-          "page": "",
-          "description": "",
+          "page": "L 333",
+          "description": "Add +1 Parry per Reflection spent (max Perception/2); foe may pay 1wp to ignore. Resonant: Cannot be resisted if you took full defense on your turn. Dissonant: Costs 2 Reflection per +1 Parry.",
           "formsOrAlternates": []
         },
         {
@@ -12449,7 +12472,7 @@
           "type": "Reflexive",
           "keywords": [
             "Clash",
-            "Decisive-Only",
+            "Decisive-only",
             "Resonant"
           ],
           "duration": "Instant",
@@ -12459,21 +12482,21 @@
           },
           "aspect": null,
           "prerequisites": [
-            "Silver Phantom Phalanx",
-            "Broken Sword Echo"
+            "Broken Sword Echo",
+            "Silver Phantom Phalanx"
           ],
-          "page": "",
-          "description": "",
+          "page": "L 333",
+          "description": "Resonant only. Clash an attack with a decisive attack using the attacker's Initiative for damage (does not reset yours); spend up to (Perception/2) Reflection for bonus attack and damage dice, and duplicate any Supplemental/Reflexive magic on the attack for (min Essence + 3) Reflection each. Combines with Broken Sword Echo. Once/scene (reset by crashing a foe by blocking his decisive attack).",
           "formsOrAlternates": []
         }
       ]
     },
     "Seven Furies Caged": {
-      "rating": null,
-      "material": null,
-      "type": null,
-      "attunement": 5,
-      "description": "",
+      "rating": 4,
+      "material": "Moonsilver",
+      "type": "Articulated Plate",
+      "attunement": 6,
+      "description": "Heavy Armor (Soak +11, Hardness 10, Mobility −2; 2 hearthstone sockets; L 333). Add the wearer's current wound penalty to the armor's soak and Hardness.",
       "evocations": [
         {
           "id": "jubilant-loss-of-control",
@@ -12482,8 +12505,7 @@
           "cost": "4m",
           "type": "Supplemental",
           "keywords": [
-            "Decisive-only",
-            "Protean"
+            "Decisive-only"
           ],
           "duration": "Instant",
           "mins": {
@@ -12492,8 +12514,8 @@
           },
           "aspect": null,
           "prerequisites": [],
-          "page": "",
-          "description": "",
+          "page": "L 334",
+          "description": "Convert wound penalties to bonus dice on Join Battle; if you win and make a decisive attack on turn 1, convert wound penalties to bonus dice on the attack and add them as damage dice.",
           "formsOrAlternates": []
         },
         {
@@ -12515,8 +12537,8 @@
             "Jubilant Loss of Control",
             "Relentless Lunar Fury"
           ],
-          "page": "",
-          "description": "",
+          "page": "L 334",
+          "description": "While Relentless Lunar Fury is active, gain +1 Strength dot and convert wound penalties to bonus dice on feats of strength. Resonant: +1 decisive damage die during Relentless Lunar Fury.",
           "formsOrAlternates": []
         },
         {
@@ -12538,8 +12560,8 @@
           "prerequisites": [
             "Jubilant Loss of Control"
           ],
-          "page": "",
-          "description": "",
+          "page": "L 334",
+          "description": "Add (Stamina) to Hardness vs decisive damage (usable while crashed if damaged in −4 levels, applying only this bonus). Negating an attack grants a reflexive ([Appearance or Charisma] + Presence) threaten converting wound penalties to bonus dice. Resonant: Usable while crashed with damage in −2 levels.",
           "formsOrAlternates": []
         },
         {
@@ -12561,8 +12583,8 @@
           "prerequisites": [
             "Jubilant Loss of Control"
           ],
-          "page": "",
-          "description": "",
+          "page": "L 334",
+          "description": "Add (Strength) dice to an attack against a foe who dealt you decisive damage since your last turn; add (wound penalty) post-soak withering damage or (wound penalty) attack extra successes as decisive damage. Resonant: Also works against foes with a lower wound penalty than yours.",
           "formsOrAlternates": []
         },
         {
@@ -12583,10 +12605,34 @@
           "prerequisites": [
             "Harnessed Fury Mantra",
             "Invincible Berserker Approach",
-            "Unrelenting Destroyer"
+            "Unrelenting Destroyer Fury"
           ],
-          "page": "",
-          "description": "",
+          "page": "L 335",
+          "description": "Requires Relentless Lunar Fury; can flurry with feat of strength, rush, or threaten. Roll (Stamina + Strength) converting wound penalties to bonus dice and gain Initiative equal to successes. Once/scene (reset by overkilling a nontrivial foe by 5+ levels). Resonant: Gaining 10+ Initiative resets your attack.",
+          "formsOrAlternates": []
+        },
+        {
+          "id": "bleeding-behemoth-rampage",
+          "name": "Bleeding Behemoth Rampage",
+          "group": "Seven Furies Caged",
+          "cost": "-",
+          "type": "Permanent",
+          "keywords": [
+            "Decisive-only",
+            "Resonant"
+          ],
+          "duration": "Permanent",
+          "mins": {
+            "trait": null,
+            "essence": 3
+          },
+          "aspect": null,
+          "prerequisites": [
+            "Blood Moon Ascendant",
+            "Frenzied Desperation Strike"
+          ],
+          "page": "L 334",
+          "description": "Add wound penalty to Frenzied Desperation Strike's damage and post-reset Initiative; resets the first time you take −4 damage in a scene. Resonant: Waive WP cost during Relentless Lunar Fury.",
           "formsOrAlternates": []
         },
         {
@@ -12610,42 +12656,18 @@
             "Blood Moon Ascendant",
             "Knife-Biting Attitude"
           ],
-          "page": "",
-          "description": "",
-          "formsOrAlternates": []
-        },
-        {
-          "id": "bleeding-behemoth-rampage",
-          "name": "Bleeding Behemoth Rampage",
-          "group": "Seven Furies Caged",
-          "cost": "-",
-          "type": "Permanent",
-          "keywords": [
-            "Decisive-only",
-            "Resonant"
-          ],
-          "duration": "Permanent",
-          "mins": {
-            "trait": null,
-            "essence": 4
-          },
-          "aspect": null,
-          "prerequisites": [
-            "Blood Moon Ascendant",
-            "Frenzied Desperation Strike"
-          ],
-          "page": "",
-          "description": "",
+          "page": "L 335",
+          "description": "When using Knife-Biting Attitude, make a decisive counterattack after attacker's damage roll using only Knife-Biting Attitude's gathered Initiative (ignores Hardness; does not reset base Initiative; usable while crashed during Relentless Lunar Fury). Resonant: May include full Initiative (resets to base if successful).",
           "formsOrAlternates": []
         }
       ]
     },
     "Death at the Root": {
-      "rating": null,
-      "material": null,
-      "type": null,
+      "rating": 5,
+      "material": "Moonsilver",
+      "type": "Grand Grimcleaver",
       "attunement": 5,
-      "description": "",
+      "description": "Heavy Melee weapon (+1 ACC, +14 DMG, +0 DEF, OVW 5; Lethal, Chopping, Reaching, Two-Handed; 3 hearthstone sockets; L 335). Awakens Sever the Flow for free on attunement and can destroy hearthstones without prior examination/prerequisites.",
       "evocations": [
         {
           "id": "sever-the-flow",
@@ -12664,8 +12686,8 @@
           },
           "aspect": null,
           "prerequisites": [],
-          "page": "",
-          "description": "",
+          "page": "L 336",
+          "description": "In a demesne/manse (not N/A), roll (Intelligence + [Craft (Geomancy) or Melee]) vs difficulty (Merit rating) to suppress its magical properties within close range (+1 range band per 2 successes) for the scene. Resonant: 3+ extra successes resets your attack.",
           "formsOrAlternates": []
         },
         {
@@ -12687,8 +12709,8 @@
           "prerequisites": [
             "Sever the Flow"
           ],
-          "page": "",
-          "description": "",
+          "page": "L 337",
+          "description": "Trigger after dealing decisive damage or succeeding on Sever the Flow to add +1 raw withering damage and +1 Overwhelming, stacking up to (Essence) times (or Merit rating in a demesne/manse; unlimited in N/A sites).",
           "formsOrAlternates": []
         },
         {
@@ -12709,8 +12731,8 @@
           "prerequisites": [
             "Welling Sap Strike"
           ],
-          "page": "",
-          "description": "",
+          "page": "L 337",
+          "description": "While Welling Sap Strike is active, add its stacked damage bonus to a decisive attack.",
           "formsOrAlternates": []
         },
         {
@@ -12732,8 +12754,8 @@
           "prerequisites": [
             "World-Breaker's Blade"
           ],
-          "page": "",
-          "description": "",
+          "page": "L 337",
+          "description": "Make a gambit (diff 5 lesser / 8 greater) to shatter a foe's hearthstone and break their site attunement; +(Essence) dice to attack and Initiative rolls if from a site you disrupted with Sever the Flow. Resonant: Shattering a weapon-socketed stone also disarms the weapon.",
           "formsOrAlternates": []
         },
         {
@@ -12755,8 +12777,8 @@
             "Sever the Flow",
             "Spell-Rending Talon"
           ],
-          "page": "",
-          "description": "",
+          "page": "L 338",
+          "description": "Waive Spell-Rending Talon's cost on chopping attacks; can counter a spell being cast, stripping 1 sorcerous mote per 2 damage levels dealt. Resonant: Strip 1 sorcerous mote per 1 damage level.",
           "formsOrAlternates": []
         },
         {
@@ -12777,8 +12799,8 @@
           "prerequisites": [
             "Sever the Flow"
           ],
-          "page": "",
-          "description": "",
+          "page": "L 338",
+          "description": "Pay +1wp to extend Sever the Flow's suppression to (Essence + Strength) days. Awakens free on disrupting a greater demesne/manse or shattering a greater hearthstone. Resonant: 5+ extra successes at a geomantic focal point suppresses the entire site and shatters its Linked hearthstones.",
           "formsOrAlternates": []
         },
         {
@@ -12800,8 +12822,8 @@
             "Cutting the World-Root",
             "Dragon's Egg Cracked"
           ],
-          "page": "",
-          "description": "",
+          "page": "L 338",
+          "description": "After suppressing a site with Cutting the World-Root by (Merit rating) extra successes, pay +10m, 1wp to grow a Steady duplicate of its hearthstone in an empty grimcleaver socket over 1 day (shatters if removed). Once/story.",
           "formsOrAlternates": []
         },
         {
@@ -12824,8 +12846,8 @@
             "Cutting the World-Root",
             "Dweomer-Cleaving Edge"
           ],
-          "page": "",
-          "description": "",
+          "page": "L 338",
+          "description": "Resonant only. Pay +1wp to use Sever the Flow vs sorcerous workings (diff Circle x 3): permanently negates Terrestrial workings, suppresses Celestial/Solar workings for (Essence + Strength) days (if the working used a demesne/manse as Means, permanently destroys Celestial or suppresses Solar for Essence months).",
           "formsOrAlternates": []
         },
         {
@@ -12846,18 +12868,18 @@
           "prerequisites": [
             "World-Soul Harvest"
           ],
-          "page": "",
-          "description": "",
+          "page": "L 338",
+          "description": "Resonant only. Against a site completely suppressed by Cutting the World-Root, undertake an extended (Intelligence + Craft [Geomancy]) action (diff Merit rating, goal 40, 1-day interval) to permanently destroy the demesne/manse. Once/story; failure bars retrying on that site.",
           "formsOrAlternates": []
         }
       ]
     },
     "Weirdflame": {
-      "rating": null,
-      "material": null,
-      "type": null,
+      "rating": 5,
+      "material": "Moonsilver",
+      "type": "Firewand",
       "attunement": 5,
-      "description": "",
+      "description": "Medium Archery (Short) Flame weapon (Acc: Close +1, Short +5, Medium +3, Long +1, Extreme −1; +12 DMG, OVW 4; Lethal, One-Handed, Mounted, Slow; 1 hearthstone socket; L 339). Awakens Spark of Madness for free on attunement.",
       "evocations": [
         {
           "id": "spark-of-madness",
@@ -12875,8 +12897,8 @@
           },
           "aspect": null,
           "prerequisites": [],
-          "page": "",
-          "description": "",
+          "page": "L 339",
+          "description": "Accept a chosen Major Derangement for 1 day (cannot end early) to remove Weirdflame's Slow tag and need for ammunition.",
           "formsOrAlternates": []
         },
         {
@@ -12899,8 +12921,8 @@
           "prerequisites": [
             "Spark of Madness"
           ],
-          "page": "",
-          "description": "",
+          "page": "L 339",
+          "description": "Make a difficulty 5 shaping gambit inflicting a 1-day mutation: Humanity-Immolating Pyre (Hideous, −2 non-fear social rolls, perceived as monster vs diff 3 Perception + Occult), Limb-Twisting Molt (−3 on rolls using that limb/organ; stackable per body part), or Melting Face Curse (erases identifying features vs diff Manipulation + Essence with magic). Can buy custom transformations (3xp/1bp). Resonant: Make a damaging decisive attack instead; if damage beats difficulty, forgo 3 levels to inflict a transformation.",
           "formsOrAlternates": []
         },
         {
@@ -12920,8 +12942,8 @@
             "Sharing Luna's Gifts",
             "Wyld-Flame Crucible"
           ],
-          "page": "",
-          "description": "",
+          "page": "L 340",
+          "description": "Deliver Sharing Luna's Gifts and Insidious Lunar Transformation via Weirdflame, waiving health-level costs; Wyld-Flame Crucible upgrades apply to Insidious Lunar Transformation. Awakens free on failing a roll vs Spark of Madness's Derangement.",
           "formsOrAlternates": []
         },
         {
@@ -12943,8 +12965,8 @@
           "prerequisites": [
             "Wyld-Flame Crucible"
           ],
-          "page": "",
-          "description": "",
+          "page": "L 340",
+          "description": "Double 9s on threaten/instill/inspire tormenting a Wyld-Flame Crucible victim; beating Resolve inflicts Minor hysteria for (1 + extra successes) days or the transformation's duration. Resonant: Double 8s.",
           "formsOrAlternates": []
         },
         {
@@ -12963,8 +12985,8 @@
           "prerequisites": [
             "Wyld-Flame Crucible"
           ],
-          "page": "",
-          "description": "",
+          "page": "L 340",
+          "description": "When aiming at a foe, lower the difficulty of your next Wyld-Flame Crucible gambit against him by 2.",
           "formsOrAlternates": []
         },
         {
@@ -12985,8 +13007,8 @@
           "prerequisites": [
             "Mad-Fire Ultimatum"
           ],
-          "page": "",
-          "description": "",
+          "page": "L 341",
+          "description": "Wyld-Flame Crucible lasts (Essence x 2) days (or Essence months on mortals), or Indefinite if cost is committed against equal/lower Essence foes. Resonant: Permanently transform mortals whose WP < your Essence without committing motes.",
           "formsOrAlternates": []
         },
         {
@@ -13009,8 +13031,8 @@
             "Ruined Phoenix Crucible",
             "Twisting Ash Brand"
           ],
-          "page": "",
-          "description": "",
+          "page": "L 341",
+          "description": "Resonant only. Unextinguishable medium-range hazard (diff Essence, Damage 4L/round, resisted by lower of normal pool or Wits + Integrity; immune if Spark of Madness active; ends if crashed). Each damage level reduces Wyld-Flame Crucible gambit difficulty vs that victim by 1; at 0, further damage inflicts a free transformation.",
           "formsOrAlternates": []
         }
       ]
@@ -13788,6 +13810,2354 @@
           ],
           "page": "Inf 458",
           "description": "Like two suns comingling, Emerald Sunset brings together the Essence of Creation and Hell into a grand and terrible union.\nDissonant: Dissonant characters cannot awaken this Evocation. The wielder immolates a willing Second or Third Circle Demon within short range, mantling its Essence in the form of a gold-green halo. Emerald Sunset is wreathed in hellfire, and a faint image of the demon towers over its wielder. She gains the following benefits:\n• She adds (demon’s Essence/2, rounded up) to her withering attack’s raw damage and Overwhelming, and on Initiative rolls for Verdigris Grief Punishment.\n• She regains two additional motes at the start of each of her turn.\n• She counts as fulfilling an additional condition for Baleful Sunset Glare and for Weeping Sky Lamentation’s Initiative recovery.\n• She can use Supreme Authority Proclamation as if the mantled demon were her arrow, without causing any harm to it.\n• She can use any Eclipse Charm known to the demon, and can use offensive Eclipse Charms that are normally incompatible with ranged attacks with Emerald Sunset as long as this makes sense.\n• She counts as a demon of the same Circle whenever it’s advantageous for her.\n• Demons with Ties of fear, awe or similar towards her cannot attack her, even at the order of a sorcerer who’s bound them. The absorbed demon has no independent existence while mantled. It can’t take action or be targeted by other effects. It reforms without any ill effect when this Evocation ends\nResonant: The wielder can use Supreme Authority Proclamation reflexively together with this Evocation, drawing on the mantled demon for both.\nReset: Once per scene.",
+          "formsOrAlternates": []
+        }
+      ]
+    },
+    "Azure Scorpion Gauntlets": {
+      "rating": 3,
+      "material": "Moonsilver",
+      "type": "Razor Claws",
+      "attunement": 5,
+      "description": "Light Brawl/Thrown (Medium) weapons (+5 ACC, +10 DMG, +0 DEF, OVW 3; Lethal, Concealable, Flexible, Worn; 2 hearthstone sockets; MFS 92). Blades fire on moonsilver chains out to medium range, count as exceptional grappling hooks, and extend/retract reflexively. Houses the bound scorpion-spirit Smiling Yathe.",
+      "evocations": [
+        {
+          "id": "distant-claw-retrieval",
+          "name": "Distant Claw Retrieval",
+          "group": "Azure Scorpion Gauntlets",
+          "cost": "3m",
+          "type": "Reflexive",
+          "keywords": [
+            "Dissonant",
+            "Resonant"
+          ],
+          "duration": "Instant",
+          "mins": {
+            "trait": null,
+            "essence": 1
+          },
+          "aspect": null,
+          "prerequisites": [],
+          "page": "MFS 93",
+          "description": "On your turn, fire blades to retrieve a carryable unattended object within medium range via diff 2 (Dexterity + Thrown) (must also beat Parry of foes in close range of it; fragile items may break). Adds disarm Initiative extra successes as non-Charm dice on the same turn. Resonant: Gain 1i if tactically advantageous. Dissonant: Object arrives at start of next turn.",
+          "formsOrAlternates": []
+        },
+        {
+          "id": "prey-dragging-barb",
+          "name": "Prey-Dragging Barb",
+          "group": "Azure Scorpion Gauntlets",
+          "cost": "3m, 2i",
+          "type": "Supplemental",
+          "keywords": [
+            "Decisive-only",
+            "Resonant"
+          ],
+          "duration": "Instant",
+          "mins": {
+            "trait": null,
+            "essence": 1
+          },
+          "aspect": null,
+          "prerequisites": [
+            "Distant Claw Retrieval"
+          ],
+          "page": "MFS 93",
+          "description": "Target damaged by a decisive Thrown attack is pulled 1 range band toward you and knocked prone (2 bands on 4+ damage). Resonant: At Essence 3+, 2+ damage pulls 2 bands.",
+          "formsOrAlternates": []
+        },
+        {
+          "id": "scorpion-soul-communion",
+          "name": "Scorpion-Soul Communion",
+          "group": "Azure Scorpion Gauntlets",
+          "cost": "-",
+          "type": "Permanent",
+          "keywords": [],
+          "duration": "Permanent",
+          "mins": {
+            "trait": null,
+            "essence": 1
+          },
+          "aspect": null,
+          "prerequisites": [],
+          "page": "MFS 93",
+          "description": "Meditate to converse with Smiling Yathe and use his domains (poison, spirits, emotional vulnerabilities, gauntlets' history) as Lore backgrounds; holds a Defining Tie to wielder. Awakens free by upholding a Major/Defining Intimacy via ruthless pragmatism, cruelty, or mockery.",
+          "formsOrAlternates": []
+        },
+        {
+          "id": "flying-scorpion-chain",
+          "name": "Flying Scorpion Chain",
+          "group": "Azure Scorpion Gauntlets",
+          "cost": "3m, 1wp",
+          "type": "Simple",
+          "keywords": [
+            "Dissonant",
+            "Resonant"
+          ],
+          "duration": "Instant",
+          "mins": {
+            "trait": null,
+            "essence": 2
+          },
+          "aspect": null,
+          "prerequisites": [
+            "Prey-Dragging Barb"
+          ],
+          "page": "MFS 93",
+          "description": "Anchor blades in medium range with diff 4 (Dexterity + Thrown) to pull yourself up to 2 bands as your movement (no roll/WP out of combat; safe controlled descent if dangling). Resonant: Can flurry, ignoring flurry penalties if flurried with a post-move attack. Dissonant: Must reflexively disengage using the Thrown roll if enemies are in close range.",
+          "formsOrAlternates": []
+        },
+        {
+          "id": "thousand-venoms-sting",
+          "name": "Thousand Venoms Sting",
+          "group": "Azure Scorpion Gauntlets",
+          "cost": "5m, 3a, 1wp",
+          "type": "Supplemental",
+          "keywords": [
+            "Decisive-only",
+            "Dissonant",
+            "Resonant"
+          ],
+          "duration": "Instant",
+          "mins": {
+            "trait": null,
+            "essence": 3
+          },
+          "aspect": null,
+          "prerequisites": [
+            "Flying Scorpion Chain",
+            "Scorpion-Soul Communion"
+          ],
+          "page": "MFS 94",
+          "description": "Decisive attack inflicts poison (1L/round, Duration Essence + Strength rounds, −2 penalty; target's onslaught subtracts successes from resistance roll, max Strength; compatible with Adder Fang Method + Protean). Resonant: Poison doubles 10s (9s vs crashed). Dissonant: Duration is (Strength).",
+          "formsOrAlternates": []
+        },
+        {
+          "id": "the-scorpion-awakens",
+          "name": "The Scorpion Awakens",
+          "group": "Azure Scorpion Gauntlets",
+          "cost": "- (10m, 1wp)",
+          "type": "Permanent",
+          "keywords": [],
+          "duration": "Permanent",
+          "mins": {
+            "trait": null,
+            "essence": 3
+          },
+          "aspect": null,
+          "prerequisites": [
+            "Divine Soul-Beast Exaltation",
+            "Thousand Venoms Sting"
+          ],
+          "page": "MFS 94",
+          "description": "Pay 10m, 1wp with Divine Soul-Beast Exaltation to manifest Smiling Yathe (naturally material spirit familiar; waives Thousand Venoms Sting's anima cost while active). Awakens free when wielder and Yathe share mutual positive Defining Ties. Yathe Traits: Ess 3, WP 8, JB 10, HL −0/−1x10/−2x10/−4x5/Incap, Speed +2, Pincer 13d (13L/3), Sting 9d (17L/5, poison 3i/round 5r −2, ignores 4+extra soak), Grapple 9d/10 control, Ev 4/Parry 5, Soak/Hardness 15/10, Ambush Hunter, Burrow, Cruelty's Reward, Grasping Claws, Impenetrable Armor, Night Vision, Swift Skittering.",
+          "formsOrAlternates": []
+        }
+      ]
+    },
+    "The Hungering Fangs": {
+      "rating": 3,
+      "material": "Moonsilver",
+      "type": "Short Daiklaves",
+      "attunement": 5,
+      "description": "Paired tonfa-hilted Light Melee weapons (+5 ACC, +10 DMG, +0 DEF, OVW 4; Lethal, Balanced; 2 hearthstone sockets; MFS 95). Gain +1 Accuracy and +1 Overwhelming against Essence 5+ foes, behemoths, or comparable unique monsters.",
+      "evocations": [
+        {
+          "id": "lessons-of-the-hunt",
+          "name": "Lessons of the Hunt",
+          "group": "The Hungering Fangs",
+          "cost": "1m per specialty",
+          "type": "Reflexive",
+          "keywords": [
+            "Decisive-only",
+            "Resonant",
+            "Stackable"
+          ],
+          "duration": "Indefinite",
+          "mins": {
+            "trait": null,
+            "essence": 1
+          },
+          "aspect": null,
+          "prerequisites": [],
+          "page": "MFS 95",
+          "description": "When a decisive attack incapacitates a challenging foe, gain up to (higher of Essence or 3) thematic specialties (can incur XP debt to keep permanently; total capped at limit). Resonant: +1 max specialties.",
+          "formsOrAlternates": []
+        },
+        {
+          "id": "beast-slayers-wisdom",
+          "name": "Beast-Slayer's Wisdom",
+          "group": "The Hungering Fangs",
+          "cost": "-",
+          "type": "Permanent",
+          "keywords": [
+            "Resonant"
+          ],
+          "duration": "Permanent",
+          "mins": {
+            "trait": null,
+            "essence": 1
+          },
+          "aspect": null,
+          "prerequisites": [
+            "Lessons of the Hunt"
+          ],
+          "page": "MFS 96",
+          "description": "Gain a Lore background tied to foes defeated with Lessons of the Hunt while wielding the blades, doubling 9s on applicable Lore rolls (once/session reset). Resonant: Double 8s.",
+          "formsOrAlternates": []
+        },
+        {
+          "id": "seek-the-dreaded-lair",
+          "name": "Seek the Dreaded Lair",
+          "group": "The Hungering Fangs",
+          "cost": "2m, 1wp",
+          "type": "Supplemental",
+          "keywords": [
+            "Resonant"
+          ],
+          "duration": "Indefinite",
+          "mins": {
+            "trait": null,
+            "essence": 1
+          },
+          "aspect": null,
+          "prerequisites": [
+            "Beast-Slayer's Wisdom"
+          ],
+          "page": "MFS 97",
+          "description": "Tracking a challenging foe adds (target's Essence) dice and banks extra successes to spend on Awareness/Join Battle, Stealth, Threaten, or Lore fact rolls vs that quarry (and attacks/Defense if holding Lessons of the Hunt from a prior defeat of them). Resonant: Also spend banked successes for up to (higher of Essence or 3) decisive damage dice vs them.",
+          "formsOrAlternates": []
+        },
+        {
+          "id": "hunter-of-mysteries",
+          "name": "Hunter of Mysteries",
+          "group": "The Hungering Fangs",
+          "cost": "-",
+          "type": "Permanent",
+          "keywords": [],
+          "duration": "Permanent",
+          "mins": {
+            "trait": null,
+            "essence": 2
+          },
+          "aspect": null,
+          "prerequisites": [
+            "Seek the Dreaded Lair"
+          ],
+          "page": "MFS 97",
+          "description": "Using Lessons of the Hunt reveals one advantageous/major secret of the defeated foe. Awakens free on incapacitating a foe holding a secret threatening you or a Major/Defining Intimacy.",
+          "formsOrAlternates": []
+        },
+        {
+          "id": "preys-strength-embodiment",
+          "name": "Prey's Strength Embodiment",
+          "group": "The Hungering Fangs",
+          "cost": "- (1m per mutation dot)",
+          "type": "Permanent",
+          "keywords": [],
+          "duration": "Permanent",
+          "mins": {
+            "trait": null,
+            "essence": 2
+          },
+          "aspect": null,
+          "prerequisites": [
+            "Lessons of the Hunt"
+          ],
+          "page": "MFS 97",
+          "description": "Take mutation dots reflecting defeated prey in place of Lessons of the Hunt specialties; Lunars with Perfected Hybrid Interaction may add them to its repertoire for 2xp/dot.",
+          "formsOrAlternates": []
+        },
+        {
+          "id": "slain-legend-arete",
+          "name": "Slain Legend Arete",
+          "group": "The Hungering Fangs",
+          "cost": "- (3m per Charm, Evocation, or spell)",
+          "type": "Permanent",
+          "keywords": [
+            "Resonant"
+          ],
+          "duration": "Permanent",
+          "mins": {
+            "trait": null,
+            "essence": 3
+          },
+          "aspect": null,
+          "prerequisites": [
+            "Hunter of Mysteries",
+            "Prey's Strength Embodiment"
+          ],
+          "page": "MFS 97",
+          "description": "Gain up to (Essence) of the defeated foe's Eclipse Charms, eligible spells/Charms, or compatible short-daiklave Evocations while wielding the blades; can buy them permanently (8xp for Eclipse; first purchase free). Can manifest a Stolen Power Bezoar hearthstone in the blades without using a socket. Resonant: May also gain eligible native Charms of your Exalt type reflecting the quarry.",
+          "formsOrAlternates": []
+        }
+      ]
+    },
+    "Magpie's Wing": {
+      "rating": 3,
+      "material": "Moonsilver",
+      "type": "Skycutter",
+      "attunement": 5,
+      "description": "Medium Thrown (Long) weapon (Acc: Close +5, Short +4, Medium +3, Long +0, Extreme −2; +12 DMG, OVW 4; Lethal, Cutting; returns unless botched; 1 hearthstone socket; MFS 98). Secret compartment acts as exceptional equipment for hiding egg/hearthstone-sized items. Awakens Corvid's Many Secrets for free on attunement.",
+      "evocations": [
+        {
+          "id": "corvids-many-secrets",
+          "name": "Corvid's Many Secrets",
+          "group": "Magpie's Wing",
+          "cost": "-",
+          "type": "Permanent",
+          "keywords": [],
+          "duration": "Permanent",
+          "mins": {
+            "trait": null,
+            "essence": 1
+          },
+          "aspect": null,
+          "prerequisites": [],
+          "page": "MFS 98",
+          "description": "Choose 2 tricks (buy more for 1bp/3xp each): Chained Talon Blade (ready action -> lethal Melee fighting chain +2 ACC/+9 DMG/+1 DEF, grappling hook); Eager Accomplice Draw (reflexively ready 1/round); Ever-Expanding Compartment (holds one-handed/worn items); Hidden Talon Trick (ready action -> Concealable knife +4 ACC/+7 DMG); Jeweled Egg's Nest (compartment acts as hearthstone socket); Quicksilver Pinion Trick (detachable feather: exceptional lockpick/forgery pen or Concealable Medium Thrown dart +7 DMG).",
+          "formsOrAlternates": []
+        },
+        {
+          "id": "magpies-hidden-hoard",
+          "name": "Magpie's Hidden Hoard",
+          "group": "Magpie's Wing",
+          "cost": "-",
+          "type": "Permanent",
+          "keywords": [],
+          "duration": "Permanent",
+          "mins": {
+            "trait": null,
+            "essence": 1
+          },
+          "aspect": null,
+          "prerequisites": [
+            "Squirrel's Cunning Technique"
+          ],
+          "page": "MFS 99",
+          "description": "Waive Squirrel's Cunning Technique's cost when hiding items inside Magpie's Wing's compartment.",
+          "formsOrAlternates": []
+        },
+        {
+          "id": "covetous-talon-swoop",
+          "name": "Covetous Talon Swoop",
+          "group": "Magpie's Wing",
+          "cost": "4m",
+          "type": "Simple",
+          "keywords": [
+            "Mute",
+            "Resonant"
+          ],
+          "duration": "Instant",
+          "mins": {
+            "trait": null,
+            "essence": 2
+          },
+          "aspect": null,
+          "prerequisites": [
+            "Corvid's Many Secrets"
+          ],
+          "page": "MFS 99",
+          "description": "Make a Larceny theft/pickpocket roll out to short range by throwing the skycutter (botch doesn't return), or extend a ranged-theft Charm by +1 range band (or to medium). Resonant: Gain 1i on combat success.",
+          "formsOrAlternates": []
+        },
+        {
+          "id": "expansive-avarice",
+          "name": "Expansive Avarice",
+          "group": "Magpie's Wing",
+          "cost": "-",
+          "type": "Permanent",
+          "keywords": [],
+          "duration": "Permanent",
+          "mins": {
+            "trait": null,
+            "essence": 2
+          },
+          "aspect": null,
+          "prerequisites": [
+            "Hidden Wonders Cloak",
+            "Magpie's Hidden Hoard"
+          ],
+          "page": "MFS 99",
+          "description": "Waive Many-Pockets Meditation's cost when storing items in the compartment via Hidden Wonders Cloak (others can still retrieve them); Ever-Expanding Compartment adds +(Essence) stored items.",
+          "formsOrAlternates": []
+        },
+        {
+          "id": "ingenuity-of-the-magpie",
+          "name": "Ingenuity of the Magpie",
+          "group": "Magpie's Wing",
+          "cost": "1wp",
+          "type": "Supplemental",
+          "keywords": [],
+          "duration": "Instant",
+          "mins": {
+            "trait": null,
+            "essence": 3
+          },
+          "aspect": null,
+          "prerequisites": [
+            "Covetous Talon Swoop"
+          ],
+          "page": "MFS 99",
+          "description": "Add a free full Excellency to a roll gaining an exceptional equipment bonus from Magpie's Wing. Once/scene.",
+          "formsOrAlternates": []
+        },
+        {
+          "id": "greed-lines-the-nest",
+          "name": "Greed Lines the Nest",
+          "group": "Magpie's Wing",
+          "cost": "3m, 1wp",
+          "type": "Reflexive",
+          "keywords": [
+            "Decisive-only",
+            "Dissonant",
+            "Resonant"
+          ],
+          "duration": "Until the stolen object is retrieved",
+          "mins": {
+            "trait": null,
+            "essence": 3
+          },
+          "aspect": null,
+          "prerequisites": [
+            "Ingenuity of the Magpie"
+          ],
+          "page": "MFS 99",
+          "description": "Once/round, reflexively make a disarm gambit against any stealable item that fits in the compartment, trapping it inside (others need magic-enhanced diff 7 lockpicking or Str 5+ feat of strength, 2i unflurriable in combat; can pair with Expansive Avarice to store via Many-Pockets Meditation). Automatically breaks stolen artifact attunement if you know an attunement-breaking Charm like Flashing Steel Reversal. Resonant: Unopenable in combat unless crashed/incapacitated. Dissonant: Simple type.",
+          "formsOrAlternates": []
+        }
+      ]
+    },
+    "Ajelin of Accursed Silver": {
+      "rating": 5,
+      "material": "Moonsilver",
+      "type": "Daiklave",
+      "attunement": 5,
+      "description": "Medium Melee weapon (+3 ACC, +12 DMG, +1 DEF, OVW 4; Lethal, Balanced; 3 protected hearthstone sockets; Resonant with Abyssals too; MFS 100). Fuses to wielder's arm (undisarmable, arm immune to severing; ready action to retract/draw; diff 5 Wits + Integrity to unattune, once/session). Uses Enmity = strongest applicable hatred/rage/weapon-self Intimacy. Replaces Limit Break with Berserk Anger/Deliberate Cruelty (+1 Enmity while in Limit Break).",
+      "evocations": [
+        {
+          "id": "accursed-blade-embodiment",
+          "name": "Accursed Blade Embodiment",
+          "group": "Ajelin of Accursed Silver",
+          "cost": "5m, 1wp",
+          "type": "Simple",
+          "keywords": [
+            "Dual",
+            "Resonant"
+          ],
+          "duration": "One scene",
+          "mins": {
+            "trait": null,
+            "essence": 1
+          },
+          "aspect": null,
+          "prerequisites": [],
+          "page": "MFS 101",
+          "description": "Gain +1 Accuracy, ignore (Enmity) soak and Hardness, add (Enmity) decisive damage vs crashed foes, and +1 to Enmity's Resolve bonus; cannot voluntarily weaken Enmity or unattune for the session. Resonant: At Essence 3+, activate reflexively on winning Join Battle (waive WP if Defining Enmity).",
+          "formsOrAlternates": []
+        },
+        {
+          "id": "sheathed-in-moonsilver",
+          "name": "Sheathed in Moonsilver",
+          "group": "Ajelin of Accursed Silver",
+          "cost": "5m, 1wp",
+          "type": "Reflexive",
+          "keywords": [
+            "Dual",
+            "Resonant"
+          ],
+          "duration": "One scene",
+          "mins": {
+            "trait": null,
+            "essence": 1
+          },
+          "aspect": null,
+          "prerequisites": [
+            "Accursed Blade Embodiment"
+          ],
+          "page": "MFS 101",
+          "description": "Gain +1 Parry and (Enmity) armored soak immune to mundane piercing/bypassing (WP waived during Accursed Blade Embodiment). Resonant: Soak cannot be reduced/bypassed by magic.",
+          "formsOrAlternates": []
+        },
+        {
+          "id": "a-swords-purpose",
+          "name": "A Sword's Purpose",
+          "group": "Ajelin of Accursed Silver",
+          "cost": "5m",
+          "type": "Supplemental",
+          "keywords": [
+            "Decisive-only",
+            "Resonant"
+          ],
+          "duration": "Instant",
+          "mins": {
+            "trait": null,
+            "essence": 1
+          },
+          "aspect": null,
+          "prerequisites": [
+            "Accursed Blade Embodiment"
+          ],
+          "page": "MFS 101",
+          "description": "Reroll (Enmity) failed decisive damage dice; increasing a nontrivial foe's wound penalty refunds motes up to his new wound penalty (capped by motes spent on the attack). Resonant: Usable after rolling damage.",
+          "formsOrAlternates": []
+        },
+        {
+          "id": "mastering-cursed-silver",
+          "name": "Mastering Cursed Silver",
+          "group": "Ajelin of Accursed Silver",
+          "cost": "-",
+          "type": "Permanent",
+          "keywords": [],
+          "duration": "Permanent",
+          "mins": {
+            "trait": null,
+            "essence": 1
+          },
+          "aspect": null,
+          "prerequisites": [
+            "Last Warrior's Unity"
+          ],
+          "page": "MFS 101",
+          "description": "Awakens free if prerequisites met. No roll to unattune, reflexive draw/withdraw, Accursed Blade Embodiment doesn't block weakening Intimacies, and once/session suffering a drawback from choosing nonviolence rolls (higher of Essence or 3) dice to shed Limit.",
+          "formsOrAlternates": []
+        },
+        {
+          "id": "armored-blade-beast-transformation",
+          "name": "Armored Blade-Beast Transformation",
+          "group": "Ajelin of Accursed Silver",
+          "cost": "-",
+          "type": "Permanent",
+          "keywords": [
+            "Resonant"
+          ],
+          "duration": "Permanent",
+          "mins": {
+            "trait": null,
+            "essence": 2
+          },
+          "aspect": null,
+          "prerequisites": [
+            "Invulnerable Moonsilver Carapace",
+            "Sheathed in Moonsilver"
+          ],
+          "page": "MFS 102",
+          "description": "Awakens free if prerequisites met. Sheathed in Moonsilver's armored soak stacks with unfused Invulnerable Moonsilver Carapace. Resonant: Activate Invulnerable Moonsilver Carapace reflexively with Accursed Blade Embodiment.",
+          "formsOrAlternates": []
+        },
+        {
+          "id": "unhesitating-blade",
+          "name": "Unhesitating Blade",
+          "group": "Ajelin of Accursed Silver",
+          "cost": "4m, 1wp",
+          "type": "Reflexive",
+          "keywords": [
+            "Decisive-only",
+            "Dissonant",
+            "Resonant"
+          ],
+          "duration": "Instant",
+          "mins": {
+            "trait": null,
+            "essence": 2
+          },
+          "aspect": null,
+          "prerequisites": [
+            "A Sword's Purpose"
+          ],
+          "page": "MFS 102",
+          "description": "Reflexive decisive attack vs a crashed foe or one with Initiative < (yours + Enmity); if damaged, he cannot act until the tick after you next round (WP waived alongside Accursed Blade Embodiment; once/scene, reset by crashing a higher-Initiative foe while un-crashed). Resonant: Double Enmity for eligibility. Dissonant: Delay capped at (Enmity) ticks.",
+          "formsOrAlternates": []
+        },
+        {
+          "id": "harbinger-of-slaughter",
+          "name": "Harbinger of Slaughter",
+          "group": "Ajelin of Accursed Silver",
+          "cost": "6m, 1wp",
+          "type": "Supplemental",
+          "keywords": [
+            "Decisive-only",
+            "Dissonant",
+            "Resonant"
+          ],
+          "duration": "Instant",
+          "mins": {
+            "trait": null,
+            "essence": 3
+          },
+          "aspect": null,
+          "prerequisites": [
+            "Unhesitating Blade"
+          ],
+          "page": "MFS 102",
+          "description": "Requires Initiative 12+. Add (Enmity) decisive damage dice and convert up to (Enmity) attack extra successes to damage dice; incapacitating a nontrivial foe rolls Join Battle with +(Enmity) non-Charm dice. Once/scene (reset by dealing 7+ decisive damage to a nontrivial foe). Resonant: Convert up to (Enmity x 2) extra successes. Dissonant: Halve Join Battle Initiative, round up.",
+          "formsOrAlternates": []
+        },
+        {
+          "id": "living-weapon-perfection",
+          "name": "Living Weapon Perfection",
+          "group": "Ajelin of Accursed Silver",
+          "cost": "- (+5m, 1ahl)",
+          "type": "Permanent",
+          "keywords": [
+            "Resonant"
+          ],
+          "duration": "Permanent",
+          "mins": {
+            "trait": null,
+            "essence": 4
+          },
+          "aspect": null,
+          "prerequisites": [
+            "Harbinger of Slaughter",
+            "Sheathed in Moonsilver"
+          ],
+          "page": "MFS 102",
+          "description": "Resonant only. Pay +5m, 1ahl with Accursed Blade Embodiment to enter Ajelin's Limit Break for the scene (without resetting Limit; Mastering Cursed Silver can avoid via diff 7 Wits + Integrity), apply its decisive damage bonus to all decisive attacks, add (Enmity) to base Initiative and Initiative Breaks, gain immunity to crippling effects, and treat anti-battle/anti-Enmity influence as unacceptable.",
+          "formsOrAlternates": []
+        }
+      ]
+    },
+    "Moonreaver": {
+      "rating": 4,
+      "material": "Moonsilver",
+      "type": "Grimscythe",
+      "attunement": 5,
+      "description": "Heavy Melee weapon (+1 ACC, +14 DMG, +0 DEF, OVW 5; Lethal, Piercing, Reaching, Two-Handed; 2 hearthstone sockets; MFS 103). Tears rifts to an icy othermoon; awakens Cold Breath of the Moon for free on attunement.",
+      "evocations": [
+        {
+          "id": "cold-breath-of-the-moon",
+          "name": "Cold Breath of the Moon",
+          "group": "Moonreaver",
+          "cost": "3m",
+          "type": "Supplemental",
+          "keywords": [
+            "Dual",
+            "Resonant"
+          ],
+          "duration": "Instant",
+          "mins": {
+            "trait": null,
+            "essence": 1
+          },
+          "aspect": null,
+          "prerequisites": [],
+          "page": "MFS 103",
+          "description": "Add 1 decisive or post-soak withering damage die. Dealing any decisive or 5+ withering damage inflicts a −2 environmental penalty on all rolls until end of target's next turn (re-application extends by 1 turn instead of stacking). Resonant: Penalty is −3.",
+          "formsOrAlternates": []
+        },
+        {
+          "id": "lost-to-the-night",
+          "name": "Lost to the Night",
+          "group": "Moonreaver",
+          "cost": "4m",
+          "type": "Simple",
+          "keywords": [
+            "Resonant"
+          ],
+          "duration": "Instant",
+          "mins": {
+            "trait": null,
+            "essence": 1
+          },
+          "aspect": null,
+          "prerequisites": [
+            "Cold Breath of the Moon"
+          ],
+          "page": "MFS 104",
+          "description": "Flurriable. Banish an unattended liftable/wearable mundane object to the frozen othermoon for the scene or permanently (significant durable objects need Int + Melee at half demolition diff, round up, temporary only); reflexive to banish a slain foe's corpse. Resonant: Essence 3 repurchase allows permanent banishment of roll-requiring objects or temporary banishment of artifacts (diff Artifact + 2).",
+          "formsOrAlternates": []
+        },
+        {
+          "id": "rimed-by-lunar-ice",
+          "name": "Rimed by Lunar Ice",
+          "group": "Moonreaver",
+          "cost": "- (+3m)",
+          "type": "Permanent",
+          "keywords": [
+            "Dual",
+            "Resonant"
+          ],
+          "duration": "Permanent",
+          "mins": {
+            "trait": null,
+            "essence": 2
+          },
+          "aspect": null,
+          "prerequisites": [
+            "Cold Breath of the Moon"
+          ],
+          "page": "MFS 104",
+          "description": "Pay +3m on Cold Breath of the Moon vs an already-chilled foe to raise damage bonus to +2 decisive or +(higher of Essence or 3) withering, and strip 1i on damage. Resonant: Gain that 1i after resetting.",
+          "formsOrAlternates": []
+        },
+        {
+          "id": "freedom-is-a-scythe",
+          "name": "Freedom Is A Scythe",
+          "group": "Moonreaver",
+          "cost": "2m, 1wp",
+          "type": "Simple",
+          "keywords": [
+            "Dissonant",
+            "Uniform"
+          ],
+          "duration": "Instant",
+          "mins": {
+            "trait": null,
+            "essence": 2
+          },
+          "aspect": null,
+          "prerequisites": [
+            "Lost to the Night",
+            "Rimed by Lunar Ice"
+          ],
+          "page": "MFS 104",
+          "description": "Teleport up to 2 range bands horizontally via the othermoon as your movement (must disengage if leaving close range) and optionally attack a close foe (Cold Breath penalty subtracts from his Defense, soak, and Hardness). Wielder takes 1 die Hardness-ignoring lethal cold damage (inflicting Cold Breath if damaged). Dissonant: Doesn't penalize Defense.",
+          "formsOrAlternates": []
+        },
+        {
+          "id": "moonlit-horizon-reaper",
+          "name": "Moonlit Horizon Reaper",
+          "group": "Moonreaver",
+          "cost": "5m, 1i, 1wp",
+          "type": "Simple",
+          "keywords": [
+            "Dissonant",
+            "Perilous",
+            "Resonant"
+          ],
+          "duration": "One scene",
+          "mins": {
+            "trait": null,
+            "essence": 3
+          },
+          "aspect": null,
+          "prerequisites": [
+            "Freedom Is A Scythe"
+          ],
+          "page": "MFS 104",
+          "description": "Surround yourself with short-range cold rifts (diff Strength, 1L/round; inflicts Cold Breath); unarmed attackers/grapplers take 1 die Hardness-ignoring decisive damage + Cold Breath; Cold Breath bonus damage vs chilled foes converts to auto-successes; 1s on ranged attacks vs you subtract successes. Resonant: Reflexively banish trivial close foes to freeze on the othermoon. Dissonant: Pay 1i/turn to maintain.",
+          "formsOrAlternates": []
+        },
+        {
+          "id": "beneath-a-strange-sky",
+          "name": "Beneath a Strange Sky",
+          "group": "Moonreaver",
+          "cost": "5m, 1wp",
+          "type": "Reflexive",
+          "keywords": [
+            "Dissonant",
+            "Resonant",
+            "Withering-only"
+          ],
+          "duration": "One scene",
+          "mins": {
+            "trait": null,
+            "essence": 4
+          },
+          "aspect": null,
+          "prerequisites": [
+            "Moonlit Horizon Reaper"
+          ],
+          "page": "MFS 105",
+          "description": "After crashing a chilled foe, add Cold Breath's penalty to awarded Initiative and drag him (plus chosen short-range trivial foes) onto the othermoon (diff 5, 4L/round cold hazard inflicting Cold Breath, auto-incapacitates trivial foes; Moonlit Horizon Reaper instead adds +1 diff/damage and makes you immune). Ends at scene end, incapacitation, or foe withdrawing. Resonant: Essence 5 repurchase lets you bring short-range allies for 5i/ally + 1wp. Dissonant: Supplemental, declared before attack roll.",
+          "formsOrAlternates": []
+        }
+      ]
+    },
+    "Night Hag's Braid": {
+      "rating": 4,
+      "material": "Moonsilver",
+      "type": "Direlash",
+      "attunement": 5,
+      "description": "Light Melee weapon (+5 ACC, +10 DMG, +0 DEF, OVW 3; Lethal, Disarming, Grappling, Flexible, Reaching; 1 hearthstone socket; MFS 105). Awakens Accursed Lash for free on attunement.",
+      "evocations": [
+        {
+          "id": "accursed-lash",
+          "name": "Accursed Lash",
+          "group": "Night Hag's Braid",
+          "cost": "5m",
+          "type": "Supplemental",
+          "keywords": [
+            "Dual",
+            "Psyche",
+            "Resonant"
+          ],
+          "duration": "Instant",
+          "mins": {
+            "trait": null,
+            "essence": 1
+          },
+          "aspect": null,
+          "prerequisites": [],
+          "page": "MFS 106",
+          "description": "Reroll up to (Essence) 6s on damage. Dealing 3+ decisive damage or crashing target curses him for the scene (unresistable): up to (Essence) 6s subtract successes on Attribute + Ability rolls, 6s count as 1s for botches, and −1 Resolve/Guile. Resonant: +1 auto-success on attack roll.",
+          "formsOrAlternates": []
+        },
+        {
+          "id": "night-hags-feast",
+          "name": "Night Hag's Feast",
+          "group": "Night Hag's Braid",
+          "cost": "-",
+          "type": "Permanent",
+          "keywords": [],
+          "duration": "Permanent",
+          "mins": {
+            "trait": null,
+            "essence": 1
+          },
+          "aspect": null,
+          "prerequisites": [
+            "Accursed Lash",
+            "Terrestrial Circle Sorcery"
+          ],
+          "page": "MFS 106",
+          "description": "Bank 1 curse point per success subtracted by a cursed foe's 6s (max Essence + Occult, lost at scene end), spendable as sorcerous motes. Repurchase (Ess 2): spend as motes for this weapon's Evocations and Occult magic. Third purchase (Ess 2): spend 4 curse points as 1wp for spells/above.",
+          "formsOrAlternates": []
+        },
+        {
+          "id": "fever-dream-arcana",
+          "name": "Fever Dream Arcana",
+          "group": "Night Hag's Braid",
+          "cost": "- (+2i or +4i)",
+          "type": "Permanent",
+          "keywords": [
+            "Perilous",
+            "Resonant"
+          ],
+          "duration": "Permanent",
+          "mins": {
+            "trait": null,
+            "essence": 2
+          },
+          "aspect": null,
+          "prerequisites": [
+            "Accursed Lash",
+            "Shadow-Hands Invocation"
+          ],
+          "page": "MFS 106",
+          "description": "Pay +2i with Shadow-Hands Invocation (+4i for scene-long repurchase) to flurry Shape Sorcery with an attack. Resonant: Waive Initiative cost when flurrying Shape Sorcery with a disarm/distract gambit (instant version only, usable while crashed).",
+          "formsOrAlternates": []
+        },
+        {
+          "id": "witch-scourge-terror",
+          "name": "Witch-Scourge Terror",
+          "group": "Night Hag's Braid",
+          "cost": "-",
+          "type": "Permanent",
+          "keywords": [],
+          "duration": "Permanent",
+          "mins": {
+            "trait": null,
+            "essence": 2
+          },
+          "aspect": null,
+          "prerequisites": [
+            "Accursed Lash",
+            "any one Charm this Evocation enhances"
+          ],
+          "page": "MFS 107",
+          "description": "Deliver Devil's-Eye Brand (waive WP 1/day; gambit diff 3 vs cursed; +1 hr/day per subtracted success) and Insidious Lunar Transformation (waive HL cost; diff 3 vs cursed; +1 day per subtracted success) via the direlash; victims count as cursed for Evocations.",
+          "formsOrAlternates": []
+        },
+        {
+          "id": "baleful-omen-strike",
+          "name": "Baleful Omen Strike",
+          "group": "Night Hag's Braid",
+          "cost": "3m, 1wp, 0+ curse points",
+          "type": "Supplemental",
+          "keywords": [
+            "Decisive-only",
+            "Dissonant",
+            "Resonant"
+          ],
+          "duration": "Instant",
+          "mins": {
+            "trait": null,
+            "essence": 3
+          },
+          "aspect": null,
+          "prerequisites": [
+            "Night Hag's Feast (x3)"
+          ],
+          "page": "MFS 107",
+          "description": "Against a cursed foe, add banked curse points to decisive damage or gambit Initiative roll, and spend curse points for +1 die each (also pays gambit Initiative cost); incapacitating refunds spent points and nontrivial kills bank (target's Essence) more. Once/scene (reset by banking 3+ from one roll). Resonant: Make a crashed decisive attack using only spent curse points (min 1; no Initiative/reset). Dissonant: Base and spent bonuses capped at 5 dice each.",
+          "formsOrAlternates": []
+        },
+        {
+          "id": "nightmare-oubliette-affliction",
+          "name": "Nightmare Oubliette Affliction",
+          "group": "Night Hag's Braid",
+          "cost": "10m, 1wp",
+          "type": "Simple",
+          "keywords": [
+            "Psyche",
+            "Resonant",
+            "Uniform"
+          ],
+          "duration": "One scene",
+          "mins": {
+            "trait": null,
+            "essence": 4
+          },
+          "aspect": null,
+          "prerequisites": [
+            "Baleful Omen Strike"
+          ],
+          "page": "MFS 108",
+          "description": "Resonant only. Cursed foes suffer flurry penalties even on single actions (including Simple Charms) and hold a Major Tie of fear to you (Defining if existing); hitting a cursed foe with the lash or a spell grants 1 curse point (max 1/tick); Shape Sorcery gains +1sm per cursed foe in short range.",
+          "formsOrAlternates": []
+        }
+      ]
+    },
+    "Fond Remembrance": {
+      "rating": 5,
+      "material": "Moonsilver",
+      "type": "Reaper Daiklave",
+      "attunement": 5,
+      "description": "Medium Melee weapon (+3 ACC, +12 DMG, +1 DEF, OVW 4; Lethal, Balanced; 2 hearthstone sockets; MFS 108). Enables false memory gambits (diff: target's base Resolve) inserting or substituting the wielder into a scene-length past memory (or reconstructing an erased one). Psyche effect (Major Derangement for healing magic); contradictory evidence lets victim pay 5wp (or 5 − Intimacy) to recall the truth for one scene.",
+      "evocations": [
+        {
+          "id": "heartfelt-memory-feint",
+          "name": "Heartfelt Memory Feint",
+          "group": "Fond Remembrance",
+          "cost": "5m",
+          "type": "Supplemental",
+          "keywords": [
+            "Decisive-only",
+            "Psyche",
+            "Resonant"
+          ],
+          "duration": "Instant",
+          "mins": {
+            "trait": null,
+            "essence": 1
+          },
+          "aspect": null,
+          "prerequisites": [],
+          "page": "MFS 109",
+          "description": "A successful false memory gambit also instills/alters an Intimacy tied to the change; foes resisting in combat lose (Essence) Initiative. Resonant: Declare reflexively after attack roll, before damage.",
+          "formsOrAlternates": []
+        },
+        {
+          "id": "false-life-monologue",
+          "name": "False Life Monologue",
+          "group": "Fond Remembrance",
+          "cost": "3m, 2i",
+          "type": "Reflexive",
+          "keywords": [
+            "Perilous",
+            "Psyche",
+            "Resonant"
+          ],
+          "duration": "One scene",
+          "mins": {
+            "trait": null,
+            "essence": 2
+          },
+          "aspect": null,
+          "prerequisites": [
+            "Heartfelt Memory Feint"
+          ],
+          "page": "MFS 109",
+          "description": "Treat any Intimacy linked to a Fond Remembrance false memory as a Principle of belief in it; foes spending WP to resist influence leveraging it lose (Essence) Initiative. Resonant: Once/scene, gain 1wp on a supported influence success vs a nontrivial character.",
+          "formsOrAlternates": []
+        },
+        {
+          "id": "recollections-edge",
+          "name": "Recollection's Edge",
+          "group": "Fond Remembrance",
+          "cost": "3m, 2i",
+          "type": "Supplemental",
+          "keywords": [
+            "Dissonant",
+            "Psyche",
+            "Resonant",
+            "Withering-only"
+          ],
+          "duration": "Instant",
+          "mins": {
+            "trait": null,
+            "essence": 2
+          },
+          "aspect": null,
+          "prerequisites": [
+            "Heartfelt Memory Feint"
+          ],
+          "page": "MFS 110",
+          "description": "Double 9s on withering damage; crashing a foe lets you pay the Initiative cost to inflict a false memory gambit. Resonant: On 5+ damage without crashing, pay cost and roll Initiative as per the gambit. Dissonant: Double max (lower of Essence or Strength) 9s and must always roll Initiative.",
+          "formsOrAlternates": []
+        },
+        {
+          "id": "shattered-mosaic-reconstruction",
+          "name": "Shattered Mosaic Reconstruction",
+          "group": "Fond Remembrance",
+          "cost": "-",
+          "type": "Permanent",
+          "keywords": [
+            "Decisive-only"
+          ],
+          "duration": "Permanent",
+          "mins": {
+            "trait": null,
+            "essence": 2
+          },
+          "aspect": null,
+          "prerequisites": [
+            "Recollection's Edge"
+          ],
+          "page": "MFS 110",
+          "description": "Reduce false memory gambit Initiative cost by (Intimacy) against targets holding an Intimacy linked to a false memory.",
+          "formsOrAlternates": []
+        },
+        {
+          "id": "scars-of-the-past",
+          "name": "Scars of the Past",
+          "group": "Fond Remembrance",
+          "cost": "-",
+          "type": "Permanent",
+          "keywords": [],
+          "duration": "Permanent",
+          "mins": {
+            "trait": null,
+            "essence": 2
+          },
+          "aspect": null,
+          "prerequisites": [
+            "Heartfelt Memory Feint",
+            "Nightmare Scar Memento"
+          ],
+          "page": "MFS 110",
+          "description": "Apply Nightmare Scar Memento to anyone with false memories (All Your Yesterdays memories impose Major fear Ties); toggle reflexively.",
+          "formsOrAlternates": []
+        },
+        {
+          "id": "never-forget-me",
+          "name": "Never Forget Me",
+          "group": "Fond Remembrance",
+          "cost": "-",
+          "type": "Permanent",
+          "keywords": [],
+          "duration": "Permanent",
+          "mins": {
+            "trait": null,
+            "essence": 3
+          },
+          "aspect": null,
+          "prerequisites": [
+            "False Life Monologue"
+          ],
+          "page": "MFS 110",
+          "description": "Characters with Intimacies linked to a false memory must enter a Decision Point and cite an equal/greater Intimacy tied to contradictory evidence to spend WP resisting the false memory.",
+          "formsOrAlternates": []
+        },
+        {
+          "id": "cutting-reminiscence",
+          "name": "Cutting Reminiscence",
+          "group": "Fond Remembrance",
+          "cost": "5m, 3i, 1wp",
+          "type": "Simple",
+          "keywords": [
+            "Decisive-only",
+            "Dissonant",
+            "Psyche"
+          ],
+          "duration": "Instant",
+          "mins": {
+            "trait": null,
+            "essence": 3
+          },
+          "aspect": null,
+          "prerequisites": [
+            "Never Forget Me",
+            "Shattered Mosaic Reconstruction"
+          ],
+          "page": "MFS 110",
+          "description": "Make a false memory gambit adding attack extra successes as Initiative roll dice; the roll also deals decisive damage even if it misses gambit difficulty, resetting Initiative on hit instead of paying cost (cannot crash self). Dissonant: Cap bonus dice at (Manipulation).",
+          "formsOrAlternates": []
+        },
+        {
+          "id": "all-your-yesterdays",
+          "name": "All Your Yesterdays",
+          "group": "Fond Remembrance",
+          "cost": "1m, 1wp",
+          "type": "Simple",
+          "keywords": [
+            "Decisive-only",
+            "Dissonant",
+            "Psyche"
+          ],
+          "duration": "Instant",
+          "mins": {
+            "trait": null,
+            "essence": 3
+          },
+          "aspect": null,
+          "prerequisites": [
+            "Cutting Reminiscence"
+          ],
+          "page": "MFS 110",
+          "description": "False memory gambit whose ripples rewrite all connected past/subsequent memories (Defining Derangement; WP only recalls 1 scene; +1–3 diff for precision). Heartfelt Memory Feint instills an unresistable Major Intimacy; can activate Cutting Reminiscence reflexively. Dissonant: Cannot awaken.",
+          "formsOrAlternates": []
+        },
+        {
+          "id": "unshakable-belief-affliction",
+          "name": "Unshakable Belief Affliction",
+          "group": "Fond Remembrance",
+          "cost": "10m, 1wp (5m, 1wp)",
+          "type": "Reflexive",
+          "keywords": [
+            "Psyche",
+            "Resonant"
+          ],
+          "duration": "Indefinite",
+          "mins": {
+            "trait": null,
+            "essence": 4
+          },
+          "aspect": null,
+          "prerequisites": [
+            "All Your Yesterdays"
+          ],
+          "page": "MFS 111",
+          "description": "Resonant only. When strengthening a false-memory Intimacy to Defining (5m, 1wp if via Heartfelt Memory Feint), lock it against weakening/alteration until the false memory is broken. Once/story per target.",
+          "formsOrAlternates": []
+        },
+        {
+          "id": "history-rewritten",
+          "name": "History Rewritten",
+          "group": "Fond Remembrance",
+          "cost": "25m, 1wp",
+          "type": "Simple",
+          "keywords": [
+            "Decisive-only",
+            "Psyche",
+            "Resonant"
+          ],
+          "duration": "Instant",
+          "mins": {
+            "trait": null,
+            "essence": 5
+          },
+          "aspect": null,
+          "prerequisites": [
+            "Unshakable Belief Affliction"
+          ],
+          "page": "MFS 111",
+          "description": "Resonant only. Mass All Your Yesterdays gambit (story-length memory span) against chosen targets within (Essence) bands (mortals within Essence x 5 miles; diff highest present Resolve; out of combat rolls Manipulation + Melee vs mortals only). Once/story.",
+          "formsOrAlternates": []
+        },
+        {
+          "id": "sorrowful-departure",
+          "name": "Sorrowful Departure",
+          "group": "Fond Remembrance",
+          "cost": "-",
+          "type": "Permanent",
+          "keywords": [
+            "Psyche"
+          ],
+          "duration": "Permanent",
+          "mins": {
+            "trait": null,
+            "essence": 5
+          },
+          "aspect": null,
+          "prerequisites": [
+            "Mind-Blanking Fear Technique",
+            "Never Forget Me"
+          ],
+          "page": "MFS 111",
+          "description": "When someone spends WP to see through a false memory, reflexively trigger Mind-Blanking Fear Technique to erase all real and fake memories of you (doesn't alert you to resistance; free and automatic vs trivial characters).",
+          "formsOrAlternates": []
+        }
+      ]
+    },
+    "The Shifter's Skin": {
+      "rating": 3,
+      "material": "Moonsilver",
+      "type": "Chain Shirt",
+      "attunement": 5,
+      "description": "Light Armor (Soak +5, Hardness 4, Mobility −0; Concealable, Silent; 1 hearthstone socket; MFS 112). Reduces cost to shift into animal shapes (including Charms like Emerald Grasshopper Form) by 1m. Listed Evocations are Lunar-specific.",
+      "evocations": [
+        {
+          "id": "ever-changing-hunt",
+          "name": "Ever-Changing Hunt",
+          "group": "The Shifter's Skin",
+          "cost": "1wp",
+          "type": "Simple",
+          "keywords": [],
+          "duration": "Indefinite",
+          "mins": {
+            "trait": null,
+            "essence": 1
+          },
+          "aspect": null,
+          "prerequisites": [],
+          "page": "MFS 112",
+          "description": "Temporarily gain one eligible shape-taking Lunar Charm (any shape-taking Charm substitutes for shape-taking prerequisites). Once/story (reset by learning it normally via XP debt, waiving training time). Awakens free on upholding a Major/Defining Intimacy during a sacred hunt.",
+          "formsOrAlternates": []
+        },
+        {
+          "id": "shifters-claw-strike",
+          "name": "Shifter's Claw Strike",
+          "group": "The Shifter's Skin",
+          "cost": "3m",
+          "type": "Supplemental",
+          "keywords": [
+            "Dual",
+            "Resonant"
+          ],
+          "duration": "Instant",
+          "mins": {
+            "trait": null,
+            "essence": 1
+          },
+          "aspect": null,
+          "prerequisites": [],
+          "page": "MFS 112",
+          "description": "With animal/mutation natural weapons, add up to (Strength) extra successes to withering Overwhelming (in addition to raw damage) or +1 decisive damage die; reduce total cost of Protean-benefiting Charms on the attack by (Essence/2, round up). Resonant: Once/scene when attacking on the tick you shift/manifest the mutation, foe must beat attack roll with (Wits + Awareness) or suffer a surprise attack (−2 Defense).",
+          "formsOrAlternates": []
+        },
+        {
+          "id": "stolen-skins-unshed",
+          "name": "Stolen Skins Unshed",
+          "group": "The Shifter's Skin",
+          "cost": "- (1wp)",
+          "type": "Permanent",
+          "keywords": [
+            "Stackable"
+          ],
+          "duration": "Permanent",
+          "mins": {
+            "trait": null,
+            "essence": 1
+          },
+          "aspect": null,
+          "prerequisites": [
+            "Life of the Hummingbird"
+          ],
+          "page": "MFS 113",
+          "description": "Life of the Hummingbird lasts 1 day and gets the armor's 1m discount; pay 1wp to imprint up to (higher of Essence or 3) borrowed shapes indefinitely. With repurchase, trigger Life of the Hummingbird whenever fulfilling a sacred-hunt Charm's condition without having declared the hunt or if disqualified.",
+          "formsOrAlternates": []
+        },
+        {
+          "id": "mercurial-predator-transformation",
+          "name": "Mercurial Predator Transformation",
+          "group": "The Shifter's Skin",
+          "cost": "-",
+          "type": "Permanent",
+          "keywords": [
+            "Dual"
+          ],
+          "duration": "Permanent",
+          "mins": {
+            "trait": null,
+            "essence": 2
+          },
+          "aspect": null,
+          "prerequisites": [
+            "Quicksilver Second Face",
+            "Shifter's Claw Strike"
+          ],
+          "page": "MFS 113",
+          "description": "Shifting into an animal form via Quicksilver Second Face and attacking on the same tick adds +2 to withering Initiative gained or post-reset base Initiative.",
+          "formsOrAlternates": []
+        },
+        {
+          "id": "shape-dancers-defense",
+          "name": "Shape-Dancer's Defense",
+          "group": "The Shifter's Skin",
+          "cost": "- (+1wp)",
+          "type": "Permanent",
+          "keywords": [
+            "Uniform"
+          ],
+          "duration": "Permanent",
+          "mins": {
+            "trait": null,
+            "essence": 2
+          },
+          "aspect": null,
+          "prerequisites": [
+            "Ever-Evolving Defense",
+            "Mercurial Predator Transformation"
+          ],
+          "page": "MFS 113",
+          "description": "Pay +1wp to activate Quicksilver Second Face after an enemy's attack roll against you. Resonant: Waive surcharge once/day.",
+          "formsOrAlternates": []
+        },
+        {
+          "id": "chrysalis-self-evolution",
+          "name": "Chrysalis-Self Evolution",
+          "group": "The Shifter's Skin",
+          "cost": "-",
+          "type": "Permanent",
+          "keywords": [
+            "Resonant"
+          ],
+          "duration": "Permanent",
+          "mins": {
+            "trait": null,
+            "essence": 3
+          },
+          "aspect": null,
+          "prerequisites": [
+            "Constant Quicksilver Rearrangement",
+            "Mercurial Predator Transformation",
+            "Shape-Dancer's Defense"
+          ],
+          "page": "MFS 113",
+          "description": "While Constant Quicksilver Rearrangement is active: +(Essence) Hardness in animal shapes, Mercurial Predator Transformation bonus becomes +3, Shifter's Claw Strike's Protean discount can reduce Initiative costs (dropping Perilous at 0i), and renewing Constant Quicksilver Rearrangement waives WP.",
+          "formsOrAlternates": []
+        }
+      ]
+    },
+    "Shadow Moth Raiment": {
+      "rating": 4,
+      "material": "Moonsilver",
+      "type": "Silken Armor",
+      "attunement": 5,
+      "description": "Light Armor (Soak +5, Hardness 4, Mobility −0; Silent; no hearthstone sockets; MFS 114). Does not count as armor for Martial Arts compatibility; emits black shadow moths.",
+      "evocations": [
+        {
+          "id": "fluttering-step",
+          "name": "Fluttering Step",
+          "group": "Shadow Moth Raiment",
+          "cost": "2m",
+          "type": "Supplemental",
+          "keywords": [
+            "Perilous",
+            "Resonant",
+            "Uniform"
+          ],
+          "duration": "Instant",
+          "mins": {
+            "trait": null,
+            "essence": 1
+          },
+          "aspect": null,
+          "prerequisites": [],
+          "page": "MFS 114",
+          "description": "Add 1 auto-success to rush or disengage; gain +1 Evasion until next turn against each foe whose opposed roll you beat. Resonant: Both bonuses are non-Charm.",
+          "formsOrAlternates": []
+        },
+        {
+          "id": "shadow-wing-escape",
+          "name": "Shadow-Wing Escape",
+          "group": "Shadow Moth Raiment",
+          "cost": "3m",
+          "type": "Reflexive",
+          "keywords": [
+            "Dissonant",
+            "Withering-only"
+          ],
+          "duration": "Instant",
+          "mins": {
+            "trait": null,
+            "essence": 1
+          },
+          "aspect": null,
+          "prerequisites": [
+            "Fluttering Step"
+          ],
+          "page": "MFS 114",
+          "description": "After a withering attack beats Evasion, penalize its damage roll by −2 (−3 with Fluttering Step's Evasion bonus); taking 0 damage counts as dodging and reveals you are up to short range away (clear path). Repurchase (Ess 2): pay +2m, 2i vs decisive attacks. Dissonant: Repurchase once/scene (reset by landing an unexpected attack on a nontrivial foe).",
+          "formsOrAlternates": []
+        },
+        {
+          "id": "moth-shroud-feint",
+          "name": "Moth Shroud Feint",
+          "group": "Shadow Moth Raiment",
+          "cost": "3m",
+          "type": "Reflexive",
+          "keywords": [
+            "Resonant",
+            "Uniform"
+          ],
+          "duration": "Instant",
+          "mins": {
+            "trait": null,
+            "essence": 1
+          },
+          "aspect": null,
+          "prerequisites": [
+            "Shadow-Wing Escape"
+          ],
+          "page": "MFS 115",
+          "description": "After dodging an attack, inflict −3 vision rolls on the attacker until end of his next turn and make your first attack on him a surprise attack (−2 Defense; ends if attacking another). Repurchase (Ess 2): pay +2i to blind all foes in short range. Resonant: Activate after the attack roll.",
+          "formsOrAlternates": []
+        },
+        {
+          "id": "stance-concealing-camouflage",
+          "name": "Stance-Concealing Camouflage",
+          "group": "Shadow Moth Raiment",
+          "cost": "-",
+          "type": "Permanent",
+          "keywords": [
+            "Resonant"
+          ],
+          "duration": "Permanent",
+          "mins": {
+            "trait": null,
+            "essence": 1
+          },
+          "aspect": null,
+          "prerequisites": [
+            "Any two Form Charms"
+          ],
+          "page": "MFS 115",
+          "description": "Awakens free if prerequisites met. While in a Form, reflexively switch to a different Form (once/scene, reset by entering a different Form). Resonant: Essence 4 repurchase lets you pay +1wp to enter a Form reflexively even when not in one.",
+          "formsOrAlternates": []
+        },
+        {
+          "id": "silver-moth-stance",
+          "name": "Silver Moth Stance",
+          "group": "Shadow Moth Raiment",
+          "cost": "-",
+          "type": "Permanent",
+          "keywords": [],
+          "duration": "Permanent",
+          "mins": {
+            "trait": null,
+            "essence": 2
+          },
+          "aspect": null,
+          "prerequisites": [
+            "Stance-Concealing Camouflage",
+            "any one Charm this Evocation enhances"
+          ],
+          "page": "MFS 115",
+          "description": "While in any Form Charm, always receive the Protean benefits of Cryptic Unknown Beast, Cunning Prey Reversal, Midnight Phantom Movement, and Nimble Squirrel Evasion.",
+          "formsOrAlternates": []
+        },
+        {
+          "id": "thousand-twilit-wings-form",
+          "name": "Thousand Twilit Wings Form",
+          "group": "Shadow Moth Raiment",
+          "cost": "10m, 1wp",
+          "type": "Simple",
+          "keywords": [
+            "Form",
+            "Uniform"
+          ],
+          "duration": "One scene",
+          "mins": {
+            "trait": null,
+            "essence": 3
+          },
+          "aspect": null,
+          "prerequisites": [
+            "Moth Shroud Feint (x2)",
+            "Shadow-Wing Escape (x2)",
+            "Silver Moth Stance"
+          ],
+          "page": "MFS 115",
+          "description": "Can activate reflexively once/scene. Grants flight/hovering; 1s on non-AoE attacks vs your Evasion subtract successes from both attack and damage rolls; −3 successes on opposing Perception rolls; waives Initiative surcharges on Moth Shroud Feint and Shadow-Wing Escape repurchases.",
+          "formsOrAlternates": []
+        }
+      ]
+    },
+    "The Oud of Infinite Strings": {
+      "rating": 3,
+      "material": "Moonsilver",
+      "type": "Oud",
+      "attunement": 2,
+      "description": "Exceptional instrument (no hearthstone sockets; MFS 116). Also exceptional equipment for Larceny and Stealth against listeners (can flurry while performing). Lunars may use Performance for Manipulation-based influence made/enhanced with Lunar Charms (must still speak during/after).",
+      "evocations": [
+        {
+          "id": "suspicion-silencing-tune",
+          "name": "Suspicion-Silencing Tune",
+          "group": "The Oud of Infinite Strings",
+          "cost": "4m",
+          "type": "Simple",
+          "keywords": [
+            "Mute",
+            "Resonant"
+          ],
+          "duration": "One performance",
+          "mins": {
+            "trait": null,
+            "essence": 1
+          },
+          "aspect": null,
+          "prerequisites": [],
+          "page": "MFS 117",
+          "description": "While playing, listeners treat Intimacies inspiring disbelief/suspicion (except Ties to specific individuals) as 1 step weaker (suppressing Minor) and halve implausibility penalties (round down) for you/allies. Can flurry other actions with playing. Resonant: Convert oud equipment bonus to 1 non-Charm success.",
+          "formsOrAlternates": []
+        },
+        {
+          "id": "subtle-virtuoso-strumming",
+          "name": "Subtle Virtuoso Strumming",
+          "group": "The Oud of Infinite Strings",
+          "cost": "-",
+          "type": "Permanent",
+          "keywords": [],
+          "duration": "Instant",
+          "mins": {
+            "trait": null,
+            "essence": 1
+          },
+          "aspect": null,
+          "prerequisites": [
+            "Suspicion-Silencing Tune",
+            "any one Charm this Evocation enhances"
+          ],
+          "page": "MFS 117",
+          "description": "Convey Glance-Oration Technique or Subtle Speech Method (still needs shared language for Resolve) through oud music; mimic other instruments with Many-Voiced Mockingbird Attitude; project oud sound with Voice-Hurling Method.",
+          "formsOrAlternates": []
+        },
+        {
+          "id": "troubadour-trickster-cunning",
+          "name": "Troubadour-Trickster Cunning",
+          "group": "The Oud of Infinite Strings",
+          "cost": "-",
+          "type": "Permanent",
+          "keywords": [],
+          "duration": "Permanent",
+          "mins": {
+            "trait": null,
+            "essence": 1
+          },
+          "aspect": null,
+          "prerequisites": [
+            "Any one Charm this Evocation enhances"
+          ],
+          "page": "MFS 117",
+          "description": "Reduce the mote cost of Falling Leaf Distraction, Fox-Tailed Trickster's Grace, Grows-in-the-Telling Technique, and Uncertain Sky Ambiguity by 2m each.",
+          "formsOrAlternates": []
+        },
+        {
+          "id": "sentry-distracting-song",
+          "name": "Sentry-Distracting Song",
+          "group": "The Oud of Infinite Strings",
+          "cost": "- (2m per round or minute)",
+          "type": "Permanent",
+          "keywords": [
+            "Dissonant",
+            "Mute",
+            "Stackable"
+          ],
+          "duration": "Permanent",
+          "mins": {
+            "trait": null,
+            "essence": 2
+          },
+          "aspect": null,
+          "prerequisites": [
+            "Suspicion-Silencing Tune"
+          ],
+          "page": "MFS 117",
+          "description": "While performing an oud Evocation, mask up to (Manipulation) specific sounds within long range (or Essence + Manipulation bands with Infinite Strings Reverberation). Hearing masked sound requires diff 7+ (Perception + Awareness) with a Defining Intimacy or superhuman hearing (diff 4+ if source is in plain view); speakers may pay 1wp (Major/Defining Intimacy) to be heard for ~10s/1 roll. Dissonant: Pay 1wp on first use per scene.",
+          "formsOrAlternates": []
+        },
+        {
+          "id": "infinite-strings-reverberation",
+          "name": "Infinite Strings Reverberation",
+          "group": "The Oud of Infinite Strings",
+          "cost": "4m",
+          "type": "Supplemental",
+          "keywords": [
+            "Resonant"
+          ],
+          "duration": "Instant or One performance",
+          "mins": {
+            "trait": null,
+            "essence": 2
+          },
+          "aspect": null,
+          "prerequisites": [
+            "Sentry-Distracting Song"
+          ],
+          "page": "MFS 118",
+          "description": "Extend music range to (Essence + Manipulation) bands, ignoring distance/noise penalties, and pierce magical silence via (Manipulation + Performance) vs effect difficulty/roll. Resonant: Pay +1m for One scene duration.",
+          "formsOrAlternates": []
+        },
+        {
+          "id": "false-world-fugue",
+          "name": "False World Fugue",
+          "group": "The Oud of Infinite Strings",
+          "cost": "- (+1wp)",
+          "type": "Permanent",
+          "keywords": [
+            "Mute"
+          ],
+          "duration": "Permanent",
+          "mins": {
+            "trait": null,
+            "essence": 3
+          },
+          "aspect": null,
+          "prerequisites": [
+            "Butterfly Eyes Mirage",
+            "Sentry-Distracting Song"
+          ],
+          "page": "MFS 118",
+          "description": "Pay +1wp on Butterfly Eyes Mirage to affect multiple targets (same concealed thing; no multi-target penalty; always Protean) while continuing to perform; reduces Sentry-Distracting Song to 1m/round or minute. Can reflexively activate Suspicion-Silencing Tune alongside.",
+          "formsOrAlternates": []
+        }
+      ]
+    },
+    "Resplendent Dream Brush": {
+      "rating": 3,
+      "material": "Moonsilver",
+      "type": "Brush",
+      "attunement": 2,
+      "description": "Exceptional painting tool requiring no paint (no hearthstone sockets; MFS 118). Awakens Painter of Dreams for free on attunement. Several Evocations invoke an emotion-based Intimacy (weakening it 1 step, once/day per Intimacy); in the Wyld, draw on bordermarches (Minor), middlemarches (Major), or deep Wyld (Defining) instead.",
+      "evocations": [
+        {
+          "id": "painter-of-dreams",
+          "name": "Painter of Dreams",
+          "group": "Resplendent Dream Brush",
+          "cost": "-",
+          "type": "Permanent",
+          "keywords": [],
+          "duration": "Permanent",
+          "mins": {
+            "trait": null,
+            "essence": 1
+          },
+          "aspect": null,
+          "prerequisites": [],
+          "page": "MFS 119",
+          "description": "Artists hold a Minor Tie of respect and fae hold a Minor Tie of fascination toward you (toggleable); add brush equipment bonus to Socialize with them. Invoking a related Intimacy reduces a Craft (Painting) roll's cost by (Intimacy) silver points or (Intimacy/2, round up) gold points.",
+          "formsOrAlternates": []
+        },
+        {
+          "id": "argent-brush-flourish",
+          "name": "Argent Brush Flourish",
+          "group": "Resplendent Dream Brush",
+          "cost": "-",
+          "type": "Permanent",
+          "keywords": [],
+          "duration": "Permanent",
+          "mins": {
+            "trait": null,
+            "essence": 1
+          },
+          "aspect": null,
+          "prerequisites": [
+            "Beast-God Idolatry",
+            "Painter of Dreams"
+          ],
+          "page": "MFS 119",
+          "description": "Convey any inspire or instill roll (and persuade at Essence 2+) via Beast-God Idolatry paintings depicting you/your shape; once/day invoke a related Intimacy to waive its WP cost.",
+          "formsOrAlternates": []
+        },
+        {
+          "id": "fantasy-given-form",
+          "name": "Fantasy Given Form",
+          "group": "Resplendent Dream Brush",
+          "cost": "3m, 1wp",
+          "type": "Simple",
+          "keywords": [
+            "Resonant"
+          ],
+          "duration": "One project",
+          "mins": {
+            "trait": null,
+            "essence": 2
+          },
+          "aspect": null,
+          "prerequisites": [
+            "Painter of Dreams"
+          ],
+          "page": "MFS 119",
+          "description": "Invoke an Intimacy (Minor basic / Major major; +1 step if large/complex/rare) to paint an exceptional mundane object into reality via Craft (Painting) with +(Intimacy) non-Charm dice and no raw materials. Once/scene, waive cost of a project-accelerating Charm. Resonant: Accelerated projects finish instantly.",
+          "formsOrAlternates": []
+        },
+        {
+          "id": "landscape-correcting-brushstroke",
+          "name": "Landscape-Correcting Brushstroke",
+          "group": "Resplendent Dream Brush",
+          "cost": "3m, 2i",
+          "type": "Simple",
+          "keywords": [
+            "Dissonant",
+            "Perilous",
+            "Resonant"
+          ],
+          "duration": "Instant",
+          "mins": {
+            "trait": null,
+            "essence": 2
+          },
+          "aspect": null,
+          "prerequisites": [
+            "Fantasy Given Form"
+          ],
+          "page": "MFS 120",
+          "description": "Invoke an Intimacy to paint short-range difficult terrain around a point within medium range for the scene (roll Craft [Painting] vs Dex + Athletics of enemies inside). Resonant: +(higher of Essence or 3) non-Charm dice. Dissonant: Close range only.",
+          "formsOrAlternates": []
+        },
+        {
+          "id": "within-a-painted-world",
+          "name": "Within a Painted World",
+          "group": "Resplendent Dream Brush",
+          "cost": "-",
+          "type": "Permanent",
+          "keywords": [],
+          "duration": "Permanent",
+          "mins": {
+            "trait": null,
+            "essence": 2
+          },
+          "aspect": null,
+          "prerequisites": [
+            "Crossing Midnight's Threshold",
+            "Painter of Dreams"
+          ],
+          "page": "MFS 120",
+          "description": "Turn a painting into an enterable dream-realm via Crossing Midnight's Threshold (no meditation needed; holds Essence + Craft [Painting] people; Essence 3 repurchase pays +5m for 10x capacity), granting read intentions/Investigation insight into the painting and waiving XP costs for workings confined inside. Can activate Secure Den Technique reflexively without rolling.",
+          "formsOrAlternates": []
+        },
+        {
+          "id": "painted-peril-approach",
+          "name": "Painted Peril Approach",
+          "group": "Resplendent Dream Brush",
+          "cost": "- (+2i, 1wp)",
+          "type": "Permanent",
+          "keywords": [
+            "Dissonant",
+            "Perilous"
+          ],
+          "duration": "Instant",
+          "mins": {
+            "trait": null,
+            "essence": 3
+          },
+          "aspect": null,
+          "prerequisites": [
+            "Landscape-Correcting Brushstroke"
+          ],
+          "page": "MFS 120",
+          "description": "Pay +2i, 1wp on Landscape-Correcting Brushstroke to create a scene-long environmental hazard (diff Intimacy + 2, Damage [Intimacy + 3]L/round) instead of difficult terrain. Dissonant: Cannot awaken.",
+          "formsOrAlternates": []
+        },
+        {
+          "id": "world-canvas-miracle",
+          "name": "World-Canvas Miracle",
+          "group": "Resplendent Dream Brush",
+          "cost": "10m, 1wp (+5wxp)",
+          "type": "Simple",
+          "keywords": [
+            "Resonant",
+            "Shaping (Mind, Terrain)"
+          ],
+          "duration": "One project",
+          "mins": {
+            "trait": null,
+            "essence": 3
+          },
+          "aspect": null,
+          "prerequisites": [
+            "Painted Peril Approach"
+          ],
+          "page": "MFS 120",
+          "description": "Resonant only. Invoke a Defining Intimacy for a superior Craft (Painting) project permanently altering natural terrain within (Essence x 5) miles without harming people/structures and revising everyone else's memories (senseable via occult magic/fae; painting takes Str 5 diff 10 demolition to stop). In the Wyld, reshape freely and spend 5wxp to anchor Creation. Lunars can claim up to (Essence) extra territories via Boundary-Marking Meditation. Once/story.",
+          "formsOrAlternates": []
+        }
+      ]
+    },
+    "Thousand-Winged Fiddle": {
+      "rating": 3,
+      "material": "Moonsilver",
+      "type": "Fiddle",
+      "attunement": 2,
+      "description": "Exceptional instrument (no hearthstone sockets; bonus die becomes an auto-success vs insects/insectoids; MFS 121). Compatible with Silver-Voiced Nightingale style. Awakens Cadence of the Locust for free on attunement.",
+      "evocations": [
+        {
+          "id": "cadence-of-the-locust",
+          "name": "Cadence of the Locust",
+          "group": "Thousand-Winged Fiddle",
+          "cost": "- (2m)",
+          "type": "Permanent",
+          "keywords": [],
+          "duration": "Permanent",
+          "mins": {
+            "trait": null,
+            "essence": 1
+          },
+          "aspect": null,
+          "prerequisites": [],
+          "page": "MFS 122",
+          "description": "Communicate one-way with insects/insectoids via music (ignores lack-of-language Resolve bonus); pay 2m for +(higher of Essence or 3) dice (non-Charm for grasshoppers) on insect communication, Survival, influence, or command rolls (can use Charisma + Performance). Locust/grasshopper swarms use beetle traits (Flight 3, Jumping 7; inflict −3 movement and 1i/round loss at close range).",
+          "formsOrAlternates": []
+        },
+        {
+          "id": "stridulating-strings-technique",
+          "name": "Stridulating Strings Technique",
+          "group": "Thousand-Winged Fiddle",
+          "cost": "-",
+          "type": "Permanent",
+          "keywords": [],
+          "duration": "Permanent",
+          "mins": {
+            "trait": null,
+            "essence": 1
+          },
+          "aspect": null,
+          "prerequisites": [
+            "Cadence of the Locust",
+            "any one Charm this Evocation enhances"
+          ],
+          "page": "MFS 122",
+          "description": "Upgrades insect uses of Pack-Calling Cry (+(Essence) non-Charm dice; called insects gain +3 dice, grasshoppers +3 auto-successes), Pack Instinct Affirmation (Wits 3 benefit in any shape; +1 Tie step for grasshoppers), Sense-Borrowing Method (play instead of meditating; free on grasshoppers), and Hundred-Eyed Watcher (no Minuscule penalty; auto-successes for grasshoppers; non-Charm while controlling).",
+          "formsOrAlternates": []
+        },
+        {
+          "id": "dulcet-song-of-battle",
+          "name": "Dulcet Song of Battle",
+          "group": "Thousand-Winged Fiddle",
+          "cost": "3m",
+          "type": "Reflexive",
+          "keywords": [],
+          "duration": "Indefinite",
+          "mins": {
+            "trait": null,
+            "essence": 1
+          },
+          "aspect": null,
+          "prerequisites": [
+            "Voice of the Night Bird"
+          ],
+          "page": "MFS 123",
+          "description": "Voice of the Night Bird kiais made with the fiddle use light artifact traits (+5/+4/+3/+0/−2 ACC, +10 DMG, OVW 3; Bashing, Martial Arts, Thrown [Short], Natural), or medium artifact traits (+12 DMG, OVW 4) with Mastery.",
+          "formsOrAlternates": []
+        },
+        {
+          "id": "swarm-summoning-song",
+          "name": "Swarm-Summoning Song",
+          "group": "Thousand-Winged Fiddle",
+          "cost": "- (+2i)",
+          "type": "Permanent",
+          "keywords": [],
+          "duration": "Permanent",
+          "mins": {
+            "trait": null,
+            "essence": 2
+          },
+          "aspect": null,
+          "prerequisites": [
+            "Cadence of the Locust",
+            "Thousandfold Wasp Dance"
+          ],
+          "page": "MFS 123",
+          "description": "Thousandfold Wasp Dance never harms allies; pay +2i for +2 hazard Damage. Resonant: With +2i surcharge, swarm counts as difficult terrain for enemies.",
+          "formsOrAlternates": []
+        },
+        {
+          "id": "apocalypse-swarm-virtuoso",
+          "name": "Apocalypse Swarm Virtuoso",
+          "group": "Thousand-Winged Fiddle",
+          "cost": "-",
+          "type": "Permanent",
+          "keywords": [],
+          "duration": "Permanent",
+          "mins": {
+            "trait": null,
+            "essence": 3
+          },
+          "aspect": null,
+          "prerequisites": [
+            "Stridulating Strings Technique",
+            "Wild Fury Awakening"
+          ],
+          "page": "MFS 123",
+          "description": "Insect battle groups summoned with Wild Fury Awakening arrive in 1 round, gain elite Drill, Might 2 (3 for grasshoppers), +1 Size, +(Essence) Magnitude, +3 dice to pools (+4 if <6, max 14), +3 Damage and OVW (Essence), +2 Evasion/Parry (+3 if <3, max 7), +5 soak (max 15), Hardness (Essence + 2), ignore Tiny/Minuscule damage drawbacks, and grant Protean in any shape. Cost drops to 5m, 1wp for grasshoppers.",
+          "formsOrAlternates": []
+        }
+      ]
+    },
+    "Cloak of Forgotten Midnights": {
+      "rating": 4,
+      "material": "Moonsilver",
+      "type": "Cloak",
+      "attunement": 5,
+      "description": "Sorcerous relic cloak (no hearthstone sockets; can be taken as a sorcerous initiation; MFS 124). Exceptional equipment for Stealth in darkness and Occult regarding darkness/night/moon spirits or fae. Shaping Rituals: Mystical Focus (commit up to 10m after a scene; release up to Essence + 2 per Shape Sorcery, x2 for control spell, 1/day); Night-Witch Arcana (+(Essence)sm when shaping in hiding-grade darkness, 1/scene unless concealed from spell targets); Sorcerer's Mantle (+(stunt + 2)sm when stunting with the cloak, 1/scene or unlimited for control spell).",
+      "evocations": [
+        {
+          "id": "one-with-night",
+          "name": "One With Night",
+          "group": "Cloak of Forgotten Midnights",
+          "cost": "-",
+          "type": "Permanent",
+          "keywords": [
+            "Resonant"
+          ],
+          "duration": "Permanent",
+          "mins": {
+            "trait": null,
+            "essence": 1
+          },
+          "aspect": null,
+          "prerequisites": [],
+          "page": "MFS 124",
+          "description": "Ignore all lighting/darkness vision penalties (including magical darkness) and add the darkness penalty as bonus dice to Shape Sorcery. Resonant: Non-Charm dice for your control spell.",
+          "formsOrAlternates": []
+        },
+        {
+          "id": "gloaming-shroud",
+          "name": "Gloaming Shroud",
+          "group": "Cloak of Forgotten Midnights",
+          "cost": "3m",
+          "type": "Reflexive",
+          "keywords": [
+            "Resonant",
+            "Uniform"
+          ],
+          "duration": "Instant",
+          "mins": {
+            "trait": null,
+            "essence": 1
+          },
+          "aspect": null,
+          "prerequisites": [
+            "One With Night"
+          ],
+          "page": "MFS 124",
+          "description": "Inflict −1 vision penalty on a roll opposing you (attacker loses 1i on failure); against foes already penalized by darkness/poor lighting/No Moon anima, convert up to 3 points of penalty to subtracted successes instead. Resonant: Usable after the roll vs already-penalized foes.",
+          "formsOrAlternates": []
+        },
+        {
+          "id": "hidden-moon-mantle",
+          "name": "Hidden Moon Mantle",
+          "group": "Cloak of Forgotten Midnights",
+          "cost": "-",
+          "type": "Permanent",
+          "keywords": [],
+          "duration": "Permanent",
+          "mins": {
+            "trait": null,
+            "essence": 1
+          },
+          "aspect": null,
+          "prerequisites": [
+            "One With Night",
+            "Subtle Silver Declaration"
+          ],
+          "page": "MFS 125",
+          "description": "Disguises the cloak as mundane fabric (unpierceable without magic or seeing your Tell); integrates into your Tell in animal shapes.",
+          "formsOrAlternates": []
+        },
+        {
+          "id": "queen-of-darkness",
+          "name": "Queen of Darkness",
+          "group": "Cloak of Forgotten Midnights",
+          "cost": "-",
+          "type": "Permanent",
+          "keywords": [],
+          "duration": "Permanent",
+          "mins": {
+            "trait": null,
+            "essence": 1
+          },
+          "aspect": null,
+          "prerequisites": [
+            "Any one Charm this Evocation enhances"
+          ],
+          "page": "MFS 125",
+          "description": "Reduce Clouds Cover Moon, Noonday Shadow Tread, and Subtle Chameleon Practice by 2m each; waive Shifting Penumbra Stance's anima cost.",
+          "formsOrAlternates": []
+        },
+        {
+          "id": "veiled-in-midnight",
+          "name": "Veiled in Midnight",
+          "group": "Cloak of Forgotten Midnights",
+          "cost": "5m, 1wp",
+          "type": "Simple",
+          "keywords": [
+            "Mute",
+            "Resonant"
+          ],
+          "duration": "One scene",
+          "mins": {
+            "trait": null,
+            "essence": 2
+          },
+          "aspect": null,
+          "prerequisites": [
+            "Gloaming Shroud"
+          ],
+          "page": "MFS 125",
+          "description": "Flurriable with Shape Sorcery. Emit moving medium-range darkness inflicting −3 vision to foes only (mundane light fails; supernatural light cannot lower penalty below Essence/2, round up); night/moon/darkness spirits and fae hold a Minor Tie of reverence. Resonant: Supernatural light cannot pierce it.",
+          "formsOrAlternates": []
+        },
+        {
+          "id": "endless-walpurgisnacht-revel",
+          "name": "Endless Walpurgisnacht Revel",
+          "group": "Cloak of Forgotten Midnights",
+          "cost": "- (+10m)",
+          "type": "Permanent",
+          "keywords": [
+            "Mute"
+          ],
+          "duration": "Permanent",
+          "mins": {
+            "trait": null,
+            "essence": 3
+          },
+          "aspect": null,
+          "prerequisites": [
+            "Queen of Darkness",
+            "Veiled in Midnight"
+          ],
+          "page": "MFS 125",
+          "description": "Pay +10m on Veiled in Midnight (once/day) for long range, 1-hour duration, counting as sunset/night (shortening demon-summoning rituals to 1 hr), +1sm/turn inside, and no anima Stealth penalty inside. Reflexively activate Shifting Penumbra Stance and Subtle Chameleon Practice for free.",
+          "formsOrAlternates": []
+        }
+      ]
+    },
+    "Inkwarden, Seal of Chi-E-Su": {
+      "rating": 4,
+      "material": "Moonsilver",
+      "type": "Seal",
+      "attunement": 2,
+      "description": "Inkless moonsilver seal (no hearthstone sockets; MFS 126). Stamps any design the bearer concentrates on; attempts to forge the bearer's seal suffer −4 penalty (min difficulty 5 even with magic). Exceptional equipment for forging other inked seals.",
+      "evocations": [
+        {
+          "id": "masterpiece-acclaiming-mark",
+          "name": "Masterpiece-Acclaiming Mark",
+          "group": "Inkwarden, Seal of Chi-E-Su",
+          "cost": "1m, 1wp",
+          "type": "Simple",
+          "keywords": [
+            "Resonant"
+          ],
+          "duration": "Indefinite",
+          "mins": {
+            "trait": null,
+            "essence": 1
+          },
+          "aspect": null,
+          "prerequisites": [],
+          "page": "MFS 126",
+          "description": "After believing a mundane item's story via an instill roll vs your Resolve (or your own diff 5 Charisma + Performance if not your own creation), stamp it (up to higher of Essence or 3 objects) to project that roll as an instill Principle of belief in its legend to first-time observers/users. Resonant: +(higher of Essence or 3) non-Charm dice on the initial roll.",
+          "formsOrAlternates": []
+        },
+        {
+          "id": "spirit-binders-seal",
+          "name": "Spirit-Binder's Seal",
+          "group": "Inkwarden, Seal of Chi-E-Su",
+          "cost": "-",
+          "type": "Permanent",
+          "keywords": [],
+          "duration": "Permanent",
+          "mins": {
+            "trait": null,
+            "essence": 1
+          },
+          "aspect": null,
+          "prerequisites": [
+            "Any one Charm this Evocation enhances"
+          ],
+          "page": "MFS 127",
+          "description": "Reduce Chains-of-Silver Geas, Crossroads Walker Entreaty, Keeper of Midnight's Gates, and Perceiving the Hidden World by 2m each while displaying Inkwarden.",
+          "formsOrAlternates": []
+        },
+        {
+          "id": "evil-sealing-stamp",
+          "name": "Evil-Sealing Stamp",
+          "group": "Inkwarden, Seal of Chi-E-Su",
+          "cost": "-",
+          "type": "Permanent",
+          "keywords": [],
+          "duration": "Permanent",
+          "mins": {
+            "trait": null,
+            "essence": 2
+          },
+          "aspect": null,
+          "prerequisites": [
+            "Argent Guardian Yantra",
+            "Spirit-Binder's Seal"
+          ],
+          "page": "MFS 127",
+          "description": "Waive Argent Guardian Yantra's anima cost, extend its duration to Indefinite, and allow you to cross/leave the ward without ending it.",
+          "formsOrAlternates": []
+        },
+        {
+          "id": "myth-made-real",
+          "name": "Myth Made Real",
+          "group": "Inkwarden, Seal of Chi-E-Su",
+          "cost": "- (5m, 1wp)",
+          "type": "Permanent",
+          "keywords": [
+            "Dissonant"
+          ],
+          "duration": "Permanent",
+          "mins": {
+            "trait": null,
+            "essence": 2
+          },
+          "aspect": null,
+          "prerequisites": [
+            "Masterpiece-Acclaiming Mark"
+          ],
+          "page": "MFS 127",
+          "description": "Once/story, if an item's story aligns with one of your Defining Intimacies, spend 5m, 1wp on Masterpiece-Acclaiming Mark so it can be attuned to awaken Artifact-3-tier Evocations (no artifact combat traits/indestructibility; intended recipient's first Evocation is free). Dissonant: Requires Essence 3.",
+          "formsOrAlternates": []
+        },
+        {
+          "id": "labyrinth-oath-binding",
+          "name": "Labyrinth-Oath Binding",
+          "group": "Inkwarden, Seal of Chi-E-Su",
+          "cost": "- (+5m)",
+          "type": "Permanent",
+          "keywords": [],
+          "duration": "Permanent",
+          "mins": {
+            "trait": null,
+            "essence": 3
+          },
+          "aspect": null,
+          "prerequisites": [
+            "Argent Sphinx Enigma",
+            "Evil-Sealing Stamp"
+          ],
+          "page": "MFS 127",
+          "description": "Pay +5m on Argent Sphinx Enigma vs spirits/fae: may roll Bureaucracy or Linguistics; target gets no insight on success and failure penalizes all rolls; Initiative successes >= target's Essence incapacitates them until attacked; escape difficulty rises to 7 and flurrying subtracts successes instead of dice.",
+          "formsOrAlternates": []
+        },
+        {
+          "id": "seal-of-enduring-legend",
+          "name": "Seal of Enduring Legend",
+          "group": "Inkwarden, Seal of Chi-E-Su",
+          "cost": "- (+10m)",
+          "type": "Permanent",
+          "keywords": [
+            "Resonant"
+          ],
+          "duration": "Permanent",
+          "mins": {
+            "trait": null,
+            "essence": 3
+          },
+          "aspect": null,
+          "prerequisites": [
+            "Myth Made Real"
+          ],
+          "page": "MFS 128",
+          "description": "Resonant only. Pay +10m on Myth Made Real to make the blessing permanent without committing motes and render the item indestructible; first attuner waives XP for their first Evocation.",
+          "formsOrAlternates": []
+        }
+      ]
+    },
+    "Neritoum, the All-Beast Avatar": {
+      "rating": 5,
+      "material": "Moonsilver",
+      "type": "Warstrider",
+      "attunement": 15,
+      "description": "Moonsilver Warstrider (Soak 15, Hardness 10, Damage Track −0x5/−1x5/−2x10/−4x10, Speed +2, 3 hearthstone sockets; MFS 128). Waives warstrider specialty requirements for Lunars; reshapes into any animal form the Lunar shifts into (waives shift cost; uses higher soak/Hardness and animal abilities/pools; stays Legendary Size while counting Tiny/Minuscule for Protean; enter Minuscule/Legendary shapes for 4m if you know the Charm; mutation Charms modify the warstrider). Listed Evocations are Lunar-specific.",
+      "evocations": [
+        {
+          "id": "apex-beast-evolution",
+          "name": "Apex Beast Evolution",
+          "group": "Neritoum, the All-Beast Avatar",
+          "cost": "-",
+          "type": "Permanent",
+          "keywords": [],
+          "duration": "Permanent",
+          "mins": {
+            "trait": null,
+            "essence": 2
+          },
+          "aspect": null,
+          "prerequisites": [],
+          "page": "MFS 129",
+          "description": "Reduce shapeshifting cost by 2m; receive a 2m discount (once per action) on Instant Lunar Charms whose Protean benefit you qualify for.",
+          "formsOrAlternates": []
+        },
+        {
+          "id": "ever-shifting-titan-activation",
+          "name": "Ever-Shifting Titan Activation",
+          "group": "Neritoum, the All-Beast Avatar",
+          "cost": "-",
+          "type": "Permanent",
+          "keywords": [],
+          "duration": "Permanent",
+          "mins": {
+            "trait": null,
+            "essence": 2
+          },
+          "aspect": null,
+          "prerequisites": [
+            "Apex Beast Evolution",
+            "any one Charm this Evocation enhances"
+          ],
+          "page": "MFS 129",
+          "description": "Ever-Evolving Defense can convert Initiative to motes (or Neritoum's pool); Perfected Hybrid Interaction gives 2 mutation dots/mote; Quicksilver Second Face costs −1i (drops Perilous at 0i); Scale-Shedding Escape penalizes all enemies regardless of Initiative.",
+          "formsOrAlternates": []
+        },
+        {
+          "id": "mirror-shell-adaptation",
+          "name": "Mirror-Shell Adaptation",
+          "group": "Neritoum, the All-Beast Avatar",
+          "cost": "5m",
+          "type": "Supplemental",
+          "keywords": [
+            "Mute",
+            "Resonant"
+          ],
+          "duration": "Instant",
+          "mins": {
+            "trait": null,
+            "essence": 2
+          },
+          "aspect": null,
+          "prerequisites": [
+            "Apex Beast Evolution"
+          ],
+          "page": "MFS 129",
+          "description": "Warstrider Stealth penalty subtracts dice instead of successes, or is ignored completely when paired with a Protean-benefiting Lunar Charm. Resonant: Double 9s on Stealth.",
+          "formsOrAlternates": []
+        },
+        {
+          "id": "stalking-behemoth-camouflage",
+          "name": "Stalking Behemoth Camouflage",
+          "group": "Neritoum, the All-Beast Avatar",
+          "cost": "-",
+          "type": "Permanent",
+          "keywords": [],
+          "duration": "Permanent",
+          "mins": {
+            "trait": null,
+            "essence": 2
+          },
+          "aspect": null,
+          "prerequisites": [
+            "Mirror-Shell Adaptation",
+            "Subtle Chameleon Practice"
+          ],
+          "page": "MFS 130",
+          "description": "Reduce Subtle Chameleon Practice by 5m and extend its duration to Indefinite.",
+          "formsOrAlternates": []
+        },
+        {
+          "id": "one-flesh-symbiosis",
+          "name": "One Flesh Symbiosis",
+          "group": "Neritoum, the All-Beast Avatar",
+          "cost": "-",
+          "type": "Permanent",
+          "keywords": [
+            "Resonant"
+          ],
+          "duration": "Permanent",
+          "mins": {
+            "trait": null,
+            "essence": 2
+          },
+          "aspect": null,
+          "prerequisites": [
+            "Apex Beast Evolution",
+            "Halting the Scarlet Flow"
+          ],
+          "page": "MFS 130",
+          "description": "Halting the Scarlet Flow gains +1 round (or +1 healed level out of combat) and heals both Lunar and Neritoum. Resonant: +2 rounds/levels.",
+          "formsOrAlternates": []
+        },
+        {
+          "id": "infinite-inchoate-potential",
+          "name": "Infinite Inchoate Potential",
+          "group": "Neritoum, the All-Beast Avatar",
+          "cost": "-",
+          "type": "Permanent",
+          "keywords": [],
+          "duration": "Permanent",
+          "mins": {
+            "trait": null,
+            "essence": 3
+          },
+          "aspect": null,
+          "prerequisites": [
+            "Ever-Shifting Titan Activation"
+          ],
+          "page": "MFS 130",
+          "description": "Neritoum gains a 10m battery spendable on its Evocations and Protean-benefiting Lunar Charms (recharge by meditating in cockpit).",
+          "formsOrAlternates": []
+        },
+        {
+          "id": "quicksilver-subtlety-refinement",
+          "name": "Quicksilver Subtlety Refinement",
+          "group": "Neritoum, the All-Beast Avatar",
+          "cost": "-",
+          "type": "Permanent",
+          "keywords": [],
+          "duration": "Permanent",
+          "mins": {
+            "trait": null,
+            "essence": 3
+          },
+          "aspect": null,
+          "prerequisites": [
+            "Ever-Shifting Titan Activation",
+            "Mirror-Shell Adaptation"
+          ],
+          "page": "MFS 130",
+          "description": "All motes spent on Protean-benefiting Lunar Charms while piloting Neritoum are Mute.",
+          "formsOrAlternates": []
+        },
+        {
+          "id": "behemoth-heart-empowerment",
+          "name": "Behemoth-Heart Empowerment",
+          "group": "Neritoum, the All-Beast Avatar",
+          "cost": "-",
+          "type": "Permanent",
+          "keywords": [],
+          "duration": "Permanent",
+          "mins": {
+            "trait": null,
+            "essence": 4
+          },
+          "aspect": null,
+          "prerequisites": [
+            "Infinite Inchoate Potential",
+            "Undaunted Behemoth Avatar"
+          ],
+          "page": "MFS 130",
+          "description": "Awakens free if prerequisites met. Neritoum gains five extra −1 health levels, Speed Bonus +3, and +2 difficulty to special warstrider gambits against it.",
+          "formsOrAlternates": []
+        },
+        {
+          "id": "unseen-devastation-strike",
+          "name": "Unseen Devastation Strike",
+          "group": "Neritoum, the All-Beast Avatar",
+          "cost": "8m, 2i, 1wp",
+          "type": "Supplemental",
+          "keywords": [
+            "Decisive-only",
+            "Resonant"
+          ],
+          "duration": "Instant",
+          "mins": {
+            "trait": null,
+            "essence": 4
+          },
+          "aspect": null,
+          "prerequisites": [
+            "Quicksilver Subtlety Refinement"
+          ],
+          "page": "MFS 130",
+          "description": "Decisive surprise attack vs lower-Initiative or Legendary Size foe becomes an ambush; double 9s on damage vs Legendary Size. Enhancing a warstrider devastating action reduces cost to 5m, preserves concealment, and ignores once/scene limit (reset by incapacitating a nontrivial foe with an unexpected attack or a Legendary Size foe). Resonant: Double 9s vs all foes, 8s vs Legendary Size.",
+          "formsOrAlternates": []
+        },
+        {
+          "id": "apocalyptic-titan-beast-ascendancy",
+          "name": "Apocalyptic Titan-Beast Ascendancy",
+          "group": "Neritoum, the All-Beast Avatar",
+          "cost": "-",
+          "type": "Permanent",
+          "keywords": [],
+          "duration": "Permanent",
+          "mins": {
+            "trait": null,
+            "essence": 5
+          },
+          "aspect": null,
+          "prerequisites": [
+            "Behemoth-Heart Empowerment",
+            "God-Monster Transcendence"
+          ],
+          "page": "MFS 131",
+          "description": "Awakens free if prerequisites met. Allows activating God-Monster Transcendence while piloting Neritoum.",
           "formsOrAlternates": []
         }
       ]

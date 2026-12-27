@@ -6088,9 +6088,12 @@
       ]
     },
     "Centipede": {
-      "weapons": "",
-      "armor": "",
-      "complementaryAbilities": [],
+      "weapons": "Unarmed (rapid punches and kicks), fighting chains, hook swords, iron boots, seven-section staffs, and tiger claws. Iron Boots profile: Light (+4 ACC, +7 DMG, +0 DEF, OVW 1; Bashing, Brawl, Smashing, Worn).",
+      "armor": "Compatible with light armor.",
+      "complementaryAbilities": [
+        "Athletics",
+        "Dodge"
+      ],
       "isHomebrew": false,
       "charms": [
         {
@@ -6297,12 +6300,16 @@
           "description": "Centering herself for a moment to perceive every possible angle of attack, the stylist unleashes countless strikes, her anima banner taking the form of many arms and legs to express the fullness of her prowess. When she uses Motion of Myriad Legs, she may pay a seven-mote, three-anima surcharge to add one to the maximum number of attacks she can make and add (Essence/2, rounded up) dice of damage to each attack. If she deals damage with at least two attacks before making the final attack, it’s unblockable. With three damaging attacks, the final attack becomes unblockable and undodgeable. With four damaging attacks, the final attack becomes an ambush (Exalted, p. 203). If the stylist savages a grappled enemy, she may expend up to (Strength) rounds of control, adding that many dice to the damage of each attack.\nMastery: Non-Excellency Charms need only have their cost paid once to apply to all attacks the stylist makes.\nTerrestrial: This Charm can only be used against crashed enemies and can’t inflict ambushes.",
           "formsOrAlternates": []
         }
-      ]
+      ],
+      "description": "A rapid-fire Eastern style built around relentless multi-strike barrages, elusive footwork, clinging grapples, onslaught stacking, and envenomed finishing blows (Lunars: Fangs at the Gate, p. 298)."
     },
     "Falcon": {
-      "weapons": "",
-      "armor": "",
-      "complementaryAbilities": [],
+      "weapons": "Unarmed (all limbs and headbutts; stuntable to lethal with Falcon Charms), cestus, iron boots, tiger claws, and bashing medium/heavy improvised weapons.",
+      "armor": "Compatible with light armor.",
+      "complementaryAbilities": [
+        "Athletics",
+        "Dodge"
+      ],
       "isHomebrew": false,
       "charms": [
         {
@@ -6530,12 +6537,18 @@
           "description": "The stylist executes a signature finishing move that expresses her ferocious spirit in an unbelievable display of speed and power, flinging her foe to the ground before dealing the final blow. To use this Charm, she must have 5+ rounds of control over a grapple. After throwing an enemy into a hard surface, she lunges toward him and reflexively makes a decisive attack. Any stunt bonus awarded is also added to the damage roll, and if the throw was decisive, her Initiative doesn’t reset until after this attack. She can activate Raking Talon Kick reflexively to enhance it. If the stylist threw her enemy beyond close range using Neck-Piercing Hook or a similar effect, she leaps into close range with him before attacking. This counts as her movement action.\nMastery: If the stylist hits, she may reflexively rush the struck enemy or disengage from him with a leap, automatically succeeding on the roll. This doesn’t count as her movement action.\nTerrestrial: This Charm can only be used against crashed enemies and is incompatible with withering throws.",
           "formsOrAlternates": []
         }
-      ]
+      ],
+      "description": "A flamboyant Southern aerial-grappling style focused on vertical leaps, diving strikes from higher elevation, punishing throws and slams, and acrobatic follow-ups (Lunars: Fangs at the Gate, p. 300)."
     },
     "Laughing Monster": {
-      "weapons": "",
-      "armor": "",
-      "complementaryAbilities": [],
+      "weapons": "Unarmed (open-handed slaps, elbows, sweeping kicks; stuntable to lethal with Laughing Monster Charms), staff, war fan, and whip.",
+      "armor": "Incompatible with armor.",
+      "complementaryAbilities": [
+        "Dodge",
+        "Occult",
+        "Presence",
+        "Socialize"
+      ],
       "isHomebrew": false,
       "charms": [
         {
@@ -6771,12 +6784,16 @@
           "description": "Locking together a million fingers in a squirming net of self-defeat, the stylist fades from existence, leaving only the sound of her mocking laughter and the enraged bellows of her foes. When she uses Laughing Monster Form, she may pay a seven-mote, one-Willpower surcharge to dematerialize, diffusing into a cloud of madness. Allies within short range gain Laughing Monster Form’s benefits, and the stylist can use Reflexive and Supplemental Laughing Monster Charms to benefit their attacks or dodges. The stylist can attack dematerialized characters within short range. She can also attack materialized characters afflicted by Unitary Being Forge within short range. She can use Shuffling the Pieces to snatch imps from enemies within short range and can discharge them through the attacks of allies within short range. However, enemies capable of striking the dematerialized can attack her as though she were one range band closer to them, rending her cloud-body. The stylist rematerializes, ending this Charm’s benefits, if there are no nontrivial enemies within short range when her turn ends. To dematerialize again, she must reuse Laughing Monster Form.\nTerrestrial: The stylist remains vulnerable to materialized enemies’ attacks, but gains +2 Evasion against them if not enhanced by magic capable of striking the dematerialized.",
           "formsOrAlternates": []
         }
-      ]
+      ],
+      "description": "A chaotic, fae-derived trickster style centered on misdirection, counterattacks, gambits, turning allies against one another, and weaponizing enemies' negative Intimacies (Lunars: Fangs at the Gate, p. 303)."
     },
     "Swaying Grass Dance": {
-      "weapons": "",
-      "armor": "",
-      "complementaryAbilities": [],
+      "weapons": "Unarmed (kicks, knees, punches, elbows, headbutts; stuntable to lethal with style Charms), batons, iron boots, and knives.",
+      "armor": "Incompatible with armor.",
+      "complementaryAbilities": [
+        "Dodge",
+        "Performance"
+      ],
       "isHomebrew": false,
       "charms": [
         {
@@ -7009,7 +7026,8 @@
           "description": "The tall grass’ music grows louder as the wind blows through it, mounting to a dramatic crescendo. Hearing this song and moving to its rhythm, the dancer achieves an incomparable battle rhythm. She gains (lowest of Appearance, Manipulation, or Performance) Evasion. If she can hear music from another character or source, she adds the highest instead. If she dodges, and the attack rolls fewer successes than this Charm’s Evasion, her attacker resets to base Initiative. Alternatively, the dancer can employ the technique named Serval Leaps from Tall Grass to reflexively clash an attack from close range with a decisive attack. If she can hear music from another character or source, she adds her enemy’s 1s on the attack as dice of damage.\nMastery: The dancer can use Serval Leaps from Tall Grass to clash ambushes.\nTerrestrial: Serval Leaps from Tall Grass counts as the dancer’s attack for the round.",
           "formsOrAlternates": []
         }
-      ]
+      ],
+      "description": "A rebel fighting art disguised as rhythmic dancing, emphasizing feints, concealed footwork, prone fighting, sweeping knockdowns, and flowing reactive disengagement (Lunars: Fangs at the Gate, p. 306)."
     },
     "Throne Shadow": {
       "weapons": "Unarmed (open palm strikes, pushes, low kicks, forearms, elbows, knees), fighting chains, rope darts, seven-section staffs, staffs, and wind-and-fire wheels",
@@ -7448,8 +7466,8 @@
       ]
     },
     "Bear": {
-      "weapons": "",
-      "armor": "",
+      "weapons": "Unarmed only (punches, open-handed strikes, headbutts; stuntable to lethal with Bear Charms).",
+      "armor": "Incompatible with armor.",
       "complementaryAbilities": [],
       "isHomebrew": false,
       "charms": [
@@ -7659,12 +7677,17 @@
           "description": "The stylist exerts overwhelming pressure, building to this style’s signature technique: breaking an enemy’s fighting spirit and maiming his flesh with monstrous force. To use this Charm, the stylist must have 5+ rounds of grapple control. Her enemies have until her next turn to stop her from unleashing her finishing move. They can do so either by breaking the grapple or crashing the stylist, ending this Charm. If the stylist isn’t stopped, on her next turn, she takes all of the grappled foe’s Initiative, crashing him. This uses her entire turn. If her enemy has any crippling penalties from this style’s Charms, he suffers levels of damage equal to his total penalty unless he accepts a crippling injury, which doesn’t count toward the once-per-story limit (Exalted, p. 201).\nReset: Once per scene unless reset by dealing 10+ decisive damage with a savaging attack.\nMastery: Successfully crashing her foe lets the stylist reflexively make a decisive savaging attack against him.\nTerrestrial: The stylist can’t steal more than (Strength + rounds of grapple control) Initiative.",
           "formsOrAlternates": []
         }
-      ]
+      ],
+      "description": "A brutal Northeastern grappling art built around brute strength, heavy soak, clinching holds, stacking crippling penalties, and crushing finishers (Many-Faced Strangers, p. 68)."
     },
     "Monkey": {
-      "weapons": "",
-      "armor": "",
-      "complementaryAbilities": [],
+      "weapons": "Unarmed (slaps, claw strikes, rolling ground kicks), batons, staffs, seven-section staffs, and similarly shaped improvised weapons.",
+      "armor": "Incompatible with armor.",
+      "complementaryAbilities": [
+        "Athletics",
+        "Performance",
+        "Presence"
+      ],
       "isHomebrew": false,
       "charms": [
         {
@@ -7873,12 +7896,16 @@
           "description": "Monkey grandmasters speak of the Four Gates, meridians of Essence thought to be wellsprings of passion and virtue. The style’s finishing move is a strike to one of these gates that seals its wellspring. The stylist strikes one of her target’s gates using one of the gambits below, making a decisive attack. All of these gambits have difficulty equal to the target’s Resolve, modified by any applicable Intimacies. Success alters her target’s mood or behavior for the rest of the scene: Monkey Mocks the Crown: The Crown Gate, located in the brow, is said to be the font of reason, wisdom, and self-discipline. This gambit reduces its victim to humiliating capering. They must take an action each turn to engage in some demeaning frivolity, requiring him to flurry to take other actions. He can still take actions that couldn’t normally be flurried, like using Simple Charms, though he must humiliate himself as he does so. Anyone who sees this and has a Tie to the gambit’s victim that’s inconsistent with his debasing behavior weakens the Tie’s intensity by one unless they spend one Willpower. Monkey Spills the Chalice: The Chalice Gate, located in the heart, is seen as the seat of empathy, love, and mercy, the gate that governs strong relationships. This gambit renders its victim incapable of considering or prioritizing the needs of others. Any positive Ties he has are suppressed. He can’t use defend other actions, distract gambits, or other forms of teamwork. Unless he thinks continuing to fight is in his best interest, he’ll attempt to retreat, negotiate a surrender, or otherwise advance his own interests over anyone else’s. Monkey Fouls the Throne: The Throne Gate, located in the navel, is thought to be the source of ambition, will, and drive. This gambit renders its victim incapable of restraint. He suffers −2 Defense, Guile, and Resolve. At the end of each of his turns, he loses five Initiative unless he made a decisive attack or spent at least seven motes or one Willpower on an attack. He can’t disengage, withdraw, or take full defense actions. Monkey Plucks the Root: The Root Gate, located in the groin, is said to be the seat of courage, wrathful passions, and fighting spirit. This gambit breaks its victim’s will to fight. He gains a Major Tie of fear toward the stylist, or strengthens an existing Tie to Defining. At the end of each of his turns, he loses five Initiative unless he took a movement action to move away from the stylist or rolled Stealth to establish concealment. He can’t attack, threaten, or rush the stylist. These gambits are both Psyche effects and crippling effects. They can be resisted for two Willpower. Those who do so must roll Initiative, losing one Initiative for each die that rolls a failure. Doing so renders them immune to this Charm’s gambits for the rest of the scene. This Charm is compatible with Monkey Charms that enhance disarm or distract gambits. It can be used against enemies without the relevant anatomy with appropriate stunting.\nSpecial activation rules: When the stylist uses Lost Monkey Escapade, she can use this Charm reflexively for the attack.\nMastery: The stylist inflicts decisive damage equal to her extra successes on the gambit’s Initiative roll.\nTerrestrial: The gambit’s effect ends if the victim crashes or incapacitates the stylist.",
           "formsOrAlternates": []
         }
-      ]
+      ],
+      "description": "An acrobatic, mocking style focused on disarm and distract gambits, unpredictable tumbling, taunts (compatible with verbal distract Charms like Laughing Devil Distraction via stunting), and Four Gates crippling strikes (Many-Faced Strangers, p. 70)."
     },
     "Rat": {
-      "weapons": "",
-      "armor": "",
-      "complementaryAbilities": [],
+      "weapons": "Unarmed (rapid punches, claws, eye gouges, low kicks; stuntable to lethal with Rat Charms), hand needles/kakute, knives, and tiger claws. Hand Needle/Kakute profile: Light (+4 ACC, +7 DMG, +0 DEF, OVW 1; Lethal, Martial Arts, Concealable, Grappling, Worn).",
+      "armor": "Incompatible with armor.",
+      "complementaryAbilities": [
+        "Dodge",
+        "Stealth"
+      ],
       "isHomebrew": false,
       "charms": [
         {
@@ -8086,11 +8113,12 @@
           "description": "The Rat master strikes from every direction, an all-consuming blur of steel and shed blood. To use this Charm, the stylist must have Initiative 10+. She makes two decisive attacks against a single enemy, plus additional attacks as below, to a maximum of (Wits + 1).\n• Against diseased enemies, additional attacks equal to the disease’s intensity.\n• An additional attack if she attacks from concealment, or two more attacks for an ambush.\n• An additional attack if she’s disengaged from her target since her last turn.\n• An additional attack while in Rat Form. The stylist’s Initiative doesn’t reset normally — instead, after each attack, she loses one Initiative for each die that shows a success on the damage roll. This can’t reduce her below her base Initiative. If the stylist attacks from concealment, she doesn’t lose it until she’s completed this flurry, giving all her attacks the benefit of being unexpected.\nSpecial activation rules: The stylist can use this Charm reflexively with Red-Eyes-Darting Strike, applying its benefits to each attack.\nMastery: Each successful attack adds one die of damage to all successive attacks.\nTerrestrial: The stylist can’t make more than (Essence + 1) attacks, maximum 6.",
           "formsOrAlternates": []
         }
-      ]
+      ],
+      "description": "A ruthless hit-and-run assassin style combining rapid stealth-disengage cycles, unexpected ambushes, and escalating battlefield disease/infection mechanics (Many-Faced Strangers, p. 73)."
     },
     "Thousand Blades": {
-      "weapons": "",
-      "armor": "",
+      "weapons": "No fixed style weapons; choose one close-range artifact weapon type as your signature weapon (e.g., daiklaves, goremauls, direlances, razor parasols). Special: Does not require the Martial Artist Merit.",
+      "armor": "Compatible with medium armor.",
       "complementaryAbilities": [],
       "isHomebrew": false,
       "charms": [
@@ -8303,12 +8331,16 @@
           "description": "Calling upon her bond to each weapon in her arsenal, the Thousand Blades master wreathes them in their own iconic displays of power. The stylist may pay a ten-mote, one-Willpower surcharge when she uses Thousand Blades Form to gain the following benefits:\n• She adds (Arsenal/2, rounded up) to her base Initiative and to the Initiative she receives for crashing enemies.\n• With Arsenal 3+, she may pay three Initiative to make a decisive counterattack once per round. With Arsenal 5+, she may reflexively clash instead of counterattacking.\n• She can defend against environmental hazards with Parry instead of an opposed roll.\n• Weapons wielded with Thousand Blades Unsheathed can’t be disarmed or damaged. While using this Charm, the stylist’s weapons radiate light as a bonfire anima (Exalted, p. 175)\nSpecial activation rules: If the stylist uses Thousand Daiklave Wings together with this Charm, she waives that Charm’s Willpower cost.\nMastery: Weapons wielded with Thousand Blades Unsheathed are immune to Shaping effects. With Arsenal 5+, the stylist can block unblockable attacks.\nTerrestrial: The stylist adds only +1 to her base Initiative and Initiative Breaks. Counterattacking or clashing counts as her attack for the round.",
           "formsOrAlternates": []
         }
-      ]
+      ],
+      "description": "An esoteric First Age art of telekinetically wielding floating artifact weapons with Essence alone. Uses an Arsenal rating equal to the number of signature weapons currently wielded via Thousand Blades Unsheathed, capped at 5 (6 in Thousand Blades Form) (Many-Faced Strangers, p. 76)."
     },
     "Toad": {
-      "weapons": "",
-      "armor": "",
-      "complementaryAbilities": [],
+      "weapons": "Unarmed only (single powerful punches, palm strikes, and kicks); incompatible with weapons.",
+      "armor": "Incompatible with armor.",
+      "complementaryAbilities": [
+        "Resistance",
+        "Medicine"
+      ],
       "isHomebrew": false,
       "charms": [
         {
@@ -8318,7 +8350,8 @@
           "cost": "3m",
           "type": "Reflexive",
           "keywords": [
-            "Mastery. Withering-only"
+            "Mastery",
+            "Withering-only"
           ],
           "duration": "Instant",
           "mins": {
@@ -8521,7 +8554,8 @@
           "description": "Breathing in Essence through every pore of her skin, the stylist becomes all but invincible with Toad Style’s ultimate technique. The stylist gains Hardness (Stamina + Resistance) and only suffers onslaught penalties from attacks that damage her. Her Hardness can’t be reduced or bypassed, and damage dice added by magic and other effects aren’t counted when determined if a decisive attack beats her Hardness — only her attacker’s Initiative. (If an attack’s damage doesn’t include the attacker’s Initiative, use the lower of his damage dice and his actual Initiative.) This defense is strongest against poisoned enemies. They subtract the poison’s penalty from their attacks’ effective damage to determine whether it beats her Hardness, and from both withering and decisive damage rolls against her. While crashed, any withering or decisive damage they deal to her is halved, rounded down. However, this technique has a single flaw. There is one point on the stylist’s body that, when struck, will break this defense. Spotting this weak point requires a (Perception + [Martial Arts or Medicine]) roll as a miscellaneous action. Its base difficulty is (stylist’s Stamina + 2), but the stylist’s onslaught penalty subtracts from the difficulty. Once an enemy spots the weakness, he or one of his allies can strike it with a gambit. The gambit’s difficulty is again (stylist’s Stamina + 2), reduced by her onslaught. If successful, this Charm ends.\nReset: Once per scene.\nSpecial activation rules: The stylist can use this Charm reflexively when she enters Toad Form.\nMastery: Once per scene, the stylist can negate all decisive damage from a single source, even uncountable damage. She must declare this defense before the attack is rolled. Doing so ends this Charm.\nTerrestrial: The base difficulty of the Perception roll and gambit to exploit the defense’s weakness are only (stylist’s Stamina).",
           "formsOrAlternates": []
         }
-      ]
+      ],
+      "description": "An iron-skinned defensive art emphasizing unarmored soak, Hardness, arrow-frog poison delivery and enhancement, and punishing foes who fail to overcome the stylist's resilience (Many-Faced Strangers, p. 79)."
     },
     "Hungry Ghost": {
       "weapons": "",
