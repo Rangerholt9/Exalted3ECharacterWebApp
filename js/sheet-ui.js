@@ -33,6 +33,11 @@ import {
   normalizeListPageSizes,
   isSectionVisibleForCharacter,
   getVisibleSectionOrder,
+  getSplatExclusiveSectionId,
+  getAvailableSectionsForCharacter,
+  createDefaultPages,
+  normalizeNotebookPages,
+  hasNonIdentityChanges,
   LUNAR_FORM_CATEGORIES,
   SIDEREAL_CONSTELLATIONS,
   DESTINY_STATUSES,
@@ -70,7 +75,8 @@ export class SheetController {
     this.splatData = null;
     this.saveTimer = null;
 
-    // Sheet layout reorder & Merits/Specialties/Intimacies pagination state
+    // Character Notebook Edit/Play Mode, pages & pagination state
+    this.editMode = false;
     this.compactReorderMode = false;
     this.msiPage = { merits: 1, specialties: 1, intimacies: 1 };
     this._activeDragCleanup = null;
@@ -105,6 +111,7 @@ export class SheetController {
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape") {
         this.root.querySelector("#picker-modal")?.classList.add("hidden");
+        this.root.querySelector("#theme-modal")?.classList.add("hidden");
       }
     });
   }
@@ -166,6 +173,7 @@ export class SheetController {
     this.toggledAltStates.clear();
     this.charmPage = 1;
     this.msiPage = { merits: 1, specialties: 1, intimacies: 1 };
+    this.editMode = true;
     this.compactReorderMode = false;
     this.expandedLunarForms.clear();
     this.expandedDestinies.clear();
@@ -186,6 +194,7 @@ export class SheetController {
     this.toggledAltStates.clear();
     this.charmPage = 1;
     this.msiPage = { merits: 1, specialties: 1, intimacies: 1 };
+    this.editMode = false;
     this.compactReorderMode = false;
     this.expandedLunarForms.clear();
     this.expandedDestinies.clear();
@@ -247,6 +256,97 @@ export class SheetController {
     }
   }
 
+  // ---- Notebook Page Helpers ----
+  ensureNotebookPages() {
+    const c = this.character;
+    if (!c) return { pages: [], activePage: null };
+    c.pages = normalizeNotebookPages(c.pages, c.sectionOrder);
+    if (!c.pages.some((p) => p.id === c.activePageId)) {
+      c.activePageId = c.pages[0].id;
+    }
+    const activePage = c.pages.find((p) => p.id === c.activePageId) || c.pages[0];
+    return { pages: c.pages, activePage };
+  }
+
+  getActivePageVisibleSections() {
+    const { activePage } = this.ensureNotebookPages();
+    if (!activePage) return [];
+    return activePage.sections.filter((id) => isSectionVisibleForCharacter(id, this.character));
+  }
+
+  getSectionPageCount(secId) {
+    const { pages } = this.ensureNotebookPages();
+    return pages.filter((p) => p.sections.includes(secId)).length;
+  }
+
+  hasCustomNotebookLayout() {
+    const { pages } = this.ensureNotebookPages();
+    if (pages.length !== 1 || pages[0].name !== "Main") return true;
+    const vis = this.getActivePageVisibleSections();
+    const defVis = DEFAULT_SECTION_ORDER.filter((id) => isSectionVisibleForCharacter(id, this.character));
+    return vis.length !== defVis.length || !vis.every((id, idx) => id === defVis[idx]);
+  }
+
+  applyLockState(scope = this.root) {
+    if (!this.root || !this.character) return;
+    const isEditing = Boolean(this.editMode);
+    const splatLocked = !isEditing && hasNonIdentityChanges(this.character);
+
+    this.root.classList.toggle("notebook-locked", !isEditing);
+    this.root.classList.toggle("notebook-editing", isEditing);
+
+    const sectionsRoot = scope.querySelector("#sheet-sections-container") || scope;
+    if (!sectionsRoot) return;
+
+    sectionsRoot
+      .querySelectorAll("input, select, textarea, button.dot-btn, button.cf-btn, button[data-step]")
+      .forEach((el) => {
+        if (el.closest('[data-play-interactive="1"]') || el.dataset.playInteractive === "1") {
+          return;
+        }
+        if (el.id === "sheet-splat-select") {
+          if (splatLocked) {
+            el.disabled = true;
+            el.dataset.lockDisabled = "1";
+            el.title = "Locked — enter Edit Mode to change Exalt Type";
+          } else {
+            if (el.dataset.lockDisabled === "1") {
+              el.disabled = false;
+              delete el.dataset.lockDisabled;
+            }
+            el.title = "";
+          }
+          return;
+        }
+
+        if (!isEditing) {
+          if (el.tagName === "TEXTAREA") {
+            el.readOnly = true;
+            el.dataset.lockReadonly = "1";
+            el.classList.add("is-locked-field");
+          } else if (!el.disabled) {
+            el.disabled = true;
+            el.dataset.lockDisabled = "1";
+          }
+        } else {
+          if (el.dataset.lockReadonly === "1") {
+            el.readOnly = false;
+            delete el.dataset.lockReadonly;
+            el.classList.remove("is-locked-field");
+          }
+          if (el.dataset.lockDisabled === "1") {
+            el.disabled = false;
+            delete el.dataset.lockDisabled;
+          }
+        }
+      });
+
+    const lockBadge = this.root.querySelector("#sheet-splat-lock-badge");
+    if (lockBadge) {
+      lockBadge.classList.toggle("hidden", !splatLocked);
+    }
+  }
+
   // ---- Main Render ----
   render() {
     if (!this.character) return;
@@ -258,17 +358,22 @@ export class SheetController {
     const c = this.character;
     c.sectionOrder = normalizeSectionOrder(c.sectionOrder);
     c.listPageSizes = normalizeListPageSizes(c.listPageSizes);
+    const { pages, activePage } = this.ensureNotebookPages();
+    const activePageIdx = pages.findIndex((p) => p.id === activePage.id);
 
     const info = this.splatData?.exaltTypeInfo || {};
     const presets = this.splatData?.chargenPresets || [];
     const castes = info.castes || {};
     const exaltSources = this.getAllExaltSources();
+    const resolvedTheme = getResolvedTheme(c);
 
     const budget = computeChargenBudget(c, this.splatData);
     const derived = computeDerivedStats(c, this.splatData);
-    const visibleOrder = getVisibleSectionOrder(c);
-    const hasCustomOrder = this.hasCustomVisibleSectionOrder();
+    const availableSections = getAvailableSectionsForCharacter(c);
+    const visibleOrder = this.getActivePageVisibleSections();
+    const hasCustomLayout = this.hasCustomNotebookLayout();
     const sectionLabels = Object.fromEntries(SHEET_SECTIONS.map((s) => [s.id, s.label]));
+    const splatLocked = !this.editMode && hasNonIdentityChanges(c);
 
     const sectionHtmlMap = {
       identity: `
@@ -287,7 +392,10 @@ export class SheetController {
               <input type="text" class="input" data-field="player" value="${escapeHtml(c.player)}" />
             </div>
             <div class="field">
-              <label>Exalt Type</label>
+              <label>
+                Exalt Type
+                <span id="sheet-splat-lock-badge" class="splat-lock-badge ${splatLocked ? "" : "hidden"}" title="Enter Edit Mode to change Exalt Type">🔒</span>
+              </label>
               <select id="sheet-splat-select" class="select">
                 ${exaltSources
                   .map(
@@ -377,39 +485,6 @@ export class SheetController {
         </div>
       `,
 
-      theme: `
-        <details class="card sheet-section theme-customizer" id="theme-customizer-panel">
-          <summary>
-            <div style="display:flex; align-items:center; gap:0.5rem; flex-wrap:wrap;">
-              <strong class="gold-text">🎨 Theme &amp; Colors</strong>
-              <span class="entry-group-pill">${escapeHtml(getResolvedTheme(c).themeLabel)}</span>
-              ${getResolvedTheme(c).hasOverrides ? `<span class="keyword-pill">Custom Override Active</span>` : ""}
-            </div>
-            <span class="muted small">Click to customize colors</span>
-          </summary>
-          <div class="theme-customizer-body">
-            <div class="theme-grid">
-              ${THEME_FIELDS.map(({ key, label }) => {
-                const val = getResolvedTheme(c).theme[key] || "#000000";
-                return `
-                  <div class="theme-field">
-                    <label for="theme-hex-${key}">${escapeHtml(label)}</label>
-                    <div class="theme-swatch-row">
-                      <input type="color" class="theme-color-picker" data-theme-color="${key}" value="${escapeHtml(val)}" aria-label="${escapeHtml(label)} color picker" />
-                      <input type="text" id="theme-hex-${key}" class="input input-sm theme-hex-input" data-theme-hex="${key}" value="${escapeHtml(val)}" maxlength="7" placeholder="#rrggbb" />
-                    </div>
-                  </div>
-                `;
-              }).join("")}
-            </div>
-            <div style="margin-top:0.85rem; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:0.5rem;">
-              <span class="muted small">Overrides are saved per character and included in JSON exports.</span>
-              <button type="button" id="btn-reset-theme" class="btn btn-secondary btn-sm">Reset to Splat Theme</button>
-            </div>
-          </div>
-        </details>
-      `,
-
       attributes: `
         <div class="card sheet-section">
           <div class="card-title-row">
@@ -473,7 +548,7 @@ export class SheetController {
           <div class="sub-section">
             <div class="card-title-row">
               <h3>Sub-Abilities (Craft Specialties, Martial Arts Styles, etc.)</h3>
-              <button id="btn-add-custom-ability" class="btn btn-secondary btn-sm">+ Add Sub-Ability</button>
+              <button id="btn-add-custom-ability" class="btn btn-secondary btn-sm edit-only">+ Add Sub-Ability</button>
             </div>
             <div id="custom-abilities-list" class="mini-list">
               ${this.renderCustomAbilitiesList()}
@@ -486,7 +561,7 @@ export class SheetController {
         <div class="card sheet-section msi-card" data-msi-card="merits">
           <div class="card-title-row">
             <h2>Merits (<span data-msi-count="merits">${c.merits.length}</span>)</h2>
-            <button id="btn-add-merit" class="btn btn-secondary btn-sm">+ Add Merit</button>
+            <button id="btn-add-merit" class="btn btn-secondary btn-sm edit-only">+ Add Merit</button>
           </div>
           <div data-msi-toolbar="merits">${this.renderMsiToolbar("merits")}</div>
           <div id="merits-list" class="msi-grid msi-grid-3">
@@ -500,7 +575,7 @@ export class SheetController {
         <div class="card sheet-section msi-card" data-msi-card="specialties">
           <div class="card-title-row">
             <h2>Specialties (<span data-msi-count="specialties">${c.specialties.length}</span>)</h2>
-            <button id="btn-add-specialty" class="btn btn-secondary btn-sm">+ Add Specialty</button>
+            <button id="btn-add-specialty" class="btn btn-secondary btn-sm edit-only">+ Add Specialty</button>
           </div>
           <div data-msi-toolbar="specialties">${this.renderMsiToolbar("specialties")}</div>
           <div id="specialties-list" class="msi-grid msi-grid-3">
@@ -514,7 +589,7 @@ export class SheetController {
         <div class="card sheet-section msi-card" data-msi-card="intimacies">
           <div class="card-title-row">
             <h2>Intimacies (<span data-msi-count="intimacies">${c.intimacies.length}</span>)</h2>
-            <button id="btn-add-intimacy" class="btn btn-secondary btn-sm">+ Add Intimacy</button>
+            <button id="btn-add-intimacy" class="btn btn-secondary btn-sm edit-only">+ Add Intimacy</button>
           </div>
           <div data-msi-toolbar="intimacies">${this.renderMsiToolbar("intimacies")}</div>
           <div id="intimacies-list" class="msi-grid msi-grid-2">
@@ -546,7 +621,7 @@ export class SheetController {
         <div class="card sheet-section" id="sheet-charms-section">
           <div class="card-title-row">
             <h2>Charms, Spells &amp; Evocations (<span id="sheet-charm-count">${c.charms.length}</span>)</h2>
-            <div style="display:flex; gap:0.45rem; flex-wrap:wrap;">
+            <div style="display:flex; gap:0.45rem; flex-wrap:wrap;" class="edit-only">
               <button id="btn-open-picker" class="btn btn-primary btn-sm">+ Pick from Database</button>
               <button id="btn-add-custom-charm" class="btn btn-secondary btn-sm">+ Add Ad-Hoc Entry</button>
             </div>
@@ -564,7 +639,7 @@ export class SheetController {
         <div class="card sheet-section">
           <div class="card-title-row">
             <h2>Experience &amp; Advancement</h2>
-            <div style="display:flex; gap:0.4rem; flex-wrap:wrap;">
+            <div style="display:flex; gap:0.4rem; flex-wrap:wrap;" class="edit-only">
               <button type="button" id="btn-xp-earn" class="btn btn-primary btn-sm">+ Earn XP</button>
               <button type="button" id="btn-xp-spend" class="btn btn-secondary btn-sm">− Spend XP</button>
             </div>
@@ -585,7 +660,7 @@ export class SheetController {
             <div class="equip-panel">
               <div class="card-title-row">
                 <h3>Weapons</h3>
-                <button type="button" id="btn-add-weapon" class="btn btn-secondary btn-sm">+ Add Weapon</button>
+                <button type="button" id="btn-add-weapon" class="btn btn-secondary btn-sm edit-only">+ Add Weapon</button>
               </div>
               <div id="weapons-list" class="mini-list">
                 ${this.renderWeaponsList()}
@@ -596,7 +671,7 @@ export class SheetController {
             <div class="equip-panel">
               <div class="card-title-row">
                 <h3>Armor</h3>
-                <button type="button" id="btn-add-armor" class="btn btn-secondary btn-sm">+ Add Armor</button>
+                <button type="button" id="btn-add-armor" class="btn btn-secondary btn-sm edit-only">+ Add Armor</button>
               </div>
               <div id="armors-list" class="mini-list">
                 ${this.renderArmorsList()}
@@ -628,8 +703,8 @@ export class SheetController {
               <textarea id="sheet-appearance" class="input notes-area" data-field="appearance" rows="3" placeholder="Physical traits, attire, Caste Mark, Tell, iconic anima imagery...">${escapeHtml(c.appearance || "")}</textarea>
             </div>
             <div class="field">
-              <label for="sheet-notes">General Notes</label>
-              <textarea id="sheet-notes" class="input notes-area" data-field="notes" rows="3" placeholder="Campaign notes, allies, goals, miscellaneous reminders...">${escapeHtml(c.notes || "")}</textarea>
+              <label for="sheet-notes">General Notes <span class="muted small">(always editable)</span></label>
+              <textarea id="sheet-notes" class="input notes-area" data-field="notes" data-play-interactive="1" rows="3" placeholder="Campaign notes, allies, goals, session reminders...">${escapeHtml(c.notes || "")}</textarea>
             </div>
           </div>
 
@@ -641,32 +716,92 @@ export class SheetController {
       `,
     };
 
-    const orderedSectionsHtml = visibleOrder
-      .map((secId, idx) => {
-        const bodyHtml = sectionHtmlMap[secId] || "";
-        const label = sectionLabels[secId] || secId;
-        return `
-          <div class="sheet-section-shell" data-section-id="${escapeHtml(secId)}">
-            <div class="section-move-bar">
-              <button
-                type="button"
-                class="section-drag-handle"
-                data-section-drag="${escapeHtml(secId)}"
-                title="Drag to reorder section"
-                aria-label="Drag ${escapeHtml(label)} to reorder"
-              >
-                <span class="drag-grip" aria-hidden="true">⋮⋮</span>
-                <span class="section-move-label">${escapeHtml(label)}</span>
-              </button>
-              <div class="section-move-btns">
-                <button type="button" class="btn btn-secondary btn-sm section-move-btn" data-section-move="${escapeHtml(secId)}" data-dir="-1" ${idx === 0 ? "disabled" : ""} title="Move section up" aria-label="Move ${escapeHtml(label)} up">↑</button>
-                <button type="button" class="btn btn-secondary btn-sm section-move-btn" data-section-move="${escapeHtml(secId)}" data-dir="1" ${idx === visibleOrder.length - 1 ? "disabled" : ""} title="Move section down" aria-label="Move ${escapeHtml(label)} down">↓</button>
+    const orderedSectionsHtml = visibleOrder.length
+      ? visibleOrder
+          .map((secId, idx) => {
+            const bodyHtml = sectionHtmlMap[secId] || "";
+            const label = sectionLabels[secId] || secId;
+            return `
+              <div class="sheet-section-shell" data-section-id="${escapeHtml(secId)}">
+                <div class="section-move-bar edit-only">
+                  <button
+                    type="button"
+                    class="section-drag-handle"
+                    data-section-drag="${escapeHtml(secId)}"
+                    title="Drag to reorder section on this page"
+                    aria-label="Drag ${escapeHtml(label)} to reorder"
+                  >
+                    <span class="drag-grip" aria-hidden="true">⋮⋮</span>
+                    <span class="section-move-label">${escapeHtml(label)}</span>
+                  </button>
+                  <div class="section-move-btns">
+                    <button type="button" class="btn btn-secondary btn-sm section-move-btn" data-section-move="${escapeHtml(secId)}" data-dir="-1" ${idx === 0 ? "disabled" : ""} title="Move section up" aria-label="Move ${escapeHtml(label)} up">↑</button>
+                    <button type="button" class="btn btn-secondary btn-sm section-move-btn" data-section-move="${escapeHtml(secId)}" data-dir="1" ${idx === visibleOrder.length - 1 ? "disabled" : ""} title="Move section down" aria-label="Move ${escapeHtml(label)} down">↓</button>
+                    <button type="button" class="btn btn-danger btn-sm section-move-btn" data-section-remove="${escapeHtml(secId)}" title="Remove section from this page (keeps character data)" aria-label="Remove ${escapeHtml(label)} from this page">✕</button>
+                  </div>
+                </div>
+                <div class="section-shell-body">
+                  ${bodyHtml}
+                </div>
               </div>
-            </div>
-            <div class="section-shell-body">
-              ${bodyHtml}
+            `;
+          })
+          .join("")
+      : `<div class="card empty-state notebook-empty-page">
+          <strong>"${escapeHtml(activePage.name)}" has no sections yet.</strong>
+          <div class="muted small" style="margin-top:0.35rem;">
+            ${this.editMode ? "Click any section chip above to add it to this page." : 'Switch to <strong>✏️ Edit Mode</strong> to add sections to this page.'}
+          </div>
+        </div>`;
+
+    const sidebarPagesHtml = pages
+      .map((p, idx) => {
+        const isActive = p.id === activePage.id;
+        const visCount = p.sections.filter((id) => isSectionVisibleForCharacter(id, c)).length;
+        return `
+          <div class="notebook-page-item ${isActive ? "is-active" : ""}">
+            <button
+              type="button"
+              class="notebook-page-btn ${isActive ? "is-active" : ""}"
+              data-nb-select-page="${escapeHtml(p.id)}"
+              aria-current="${isActive ? "page" : "false"}"
+            >
+              <span class="nb-page-name">${escapeHtml(p.name)}</span>
+              <span class="nb-page-count">${visCount}</span>
+            </button>
+            <div class="nb-page-actions edit-only">
+              <button type="button" class="btn btn-secondary btn-sm nb-icon-btn" data-nb-rename-page="${escapeHtml(p.id)}" title="Rename page" aria-label="Rename ${escapeHtml(p.name)}">✎</button>
+              <button type="button" class="btn btn-secondary btn-sm nb-icon-btn" data-nb-move-page="${escapeHtml(p.id)}" data-dir="-1" ${idx === 0 ? "disabled" : ""} title="Move page up" aria-label="Move ${escapeHtml(p.name)} earlier">↑</button>
+              <button type="button" class="btn btn-secondary btn-sm nb-icon-btn" data-nb-move-page="${escapeHtml(p.id)}" data-dir="1" ${idx === pages.length - 1 ? "disabled" : ""} title="Move page down" aria-label="Move ${escapeHtml(p.name)} later">↓</button>
+              <button type="button" class="btn btn-danger btn-sm nb-icon-btn" data-nb-del-page="${escapeHtml(p.id)}" ${pages.length <= 1 ? "disabled" : ""} title="Delete page (keeps character data)" aria-label="Delete ${escapeHtml(p.name)}">✕</button>
             </div>
           </div>
+        `;
+      })
+      .join("");
+
+    const sectionChipsHtml = availableSections
+      .map((sec) => {
+        const onPage = activePage.sections.includes(sec.id);
+        const pageCount = this.getSectionPageCount(sec.id);
+        const countBadge =
+          pageCount === 0
+            ? `<span class="chip-meta chip-unused">hidden</span>`
+            : pageCount > 1
+            ? `<span class="chip-meta">${pageCount} pgs</span>`
+            : "";
+        return `
+          <button
+            type="button"
+            class="section-toggle-chip ${onPage ? "is-included" : ""}"
+            data-page-toggle-section="${escapeHtml(sec.id)}"
+            aria-pressed="${onPage ? "true" : "false"}"
+            title="${onPage ? "Remove from this page" : "Add to this page"}"
+          >
+            <span class="chip-mark">${onPage ? "✓" : "+"}</span>
+            <span>${escapeHtml(sec.shortLabel || sec.label)}</span>
+            ${countBadge}
+          </button>
         `;
       })
       .join("");
@@ -685,35 +820,139 @@ export class SheetController {
               .join("")}
           </select>
           <button id="btn-new-char" class="btn btn-primary btn-sm">+ New</button>
-          <button id="btn-toggle-reorder-mode" type="button" class="btn ${this.compactReorderMode ? "btn-primary" : "btn-secondary"} btn-sm" title="Collapse sections to compact bars for quick drag-and-drop rearranging">
-            ${this.compactReorderMode ? "✓ Done Rearranging" : "↕ Rearrange"}
+          <button
+            id="btn-toggle-edit-mode"
+            type="button"
+            class="btn ${this.editMode ? "btn-primary" : "btn-secondary"} btn-sm edit-mode-toggle-btn"
+            aria-pressed="${this.editMode ? "true" : "false"}"
+            title="${this.editMode ? "Lock sheet for Play Mode" : "Unlock sheet to edit stats, pages & sections"}"
+          >
+            ${this.editMode ? "🔒 Lock Sheet (Play)" : "✏️ Edit Mode"}
           </button>
-          <button id="btn-reset-layout" type="button" class="btn btn-secondary btn-sm ${hasCustomOrder || this.compactReorderMode ? "" : "hidden"}" title="Restore default section order">
-            Reset Layout
-          </button>
-          <button id="btn-print-char" class="btn btn-secondary btn-sm">🖨 Print / PDF</button>
+          <button id="btn-print-char" class="btn btn-secondary btn-sm" title="Print current notebook page">🖨 Print / PDF</button>
           <button id="btn-export-char" class="btn btn-secondary btn-sm">Export JSON</button>
           <button id="btn-import-char" class="btn btn-secondary btn-sm">Import JSON</button>
           <input type="file" id="char-import-input" accept=".json,application/json" hidden />
-          <button id="btn-delete-char" class="btn btn-danger btn-sm">Delete</button>
+          <button id="btn-delete-char" class="btn btn-danger btn-sm edit-only">Delete</button>
         </div>
-        <span id="sheet-save-status" class="muted small">Saved locally</span>
+        <div class="topbar-status-cluster">
+          <span class="mode-status-pill ${this.editMode ? "is-editing" : "is-locked"}">
+            ${this.editMode ? "✏️ Edit Mode" : "🔒 Play Mode"}
+          </span>
+          <span id="sheet-save-status" class="muted small">Saved locally</span>
+        </div>
       </div>
 
-      <!-- Sticky Freeform Chargen Budget Bar -->
-      <div id="chargen-budget-bar" class="budget-bar">
-        ${this.renderBudgetBarInner(budget)}
+      <!-- Sticky Freeform Chargen Budget Bar (Edit Mode Only) -->
+      ${
+        this.editMode
+          ? `<div id="chargen-budget-bar" class="budget-bar">
+              ${this.renderBudgetBarInner(budget)}
+            </div>`
+          : ""
+      }
+
+      <!-- Character Notebook Layout (Left Sidebar on Desktop / Compact Top Bar on Mobile) -->
+      <div class="notebook-layout">
+        <aside class="notebook-sidebar card" aria-label="Notebook Pages & Theme">
+          <div class="notebook-sidebar-head">
+            <div class="nb-head-title">
+              <strong>📓 Pages</strong>
+              <span class="muted small">(${pages.length})</span>
+            </div>
+            <button type="button" id="btn-nb-add-page" class="btn btn-primary btn-sm edit-only" title="Create a new notebook page">+ Page</button>
+          </div>
+
+          <nav class="notebook-page-list" aria-label="Character notebook pages">
+            ${sidebarPagesHtml}
+          </nav>
+
+          <div class="notebook-sidebar-footer">
+            <button type="button" id="btn-open-theme-modal" class="btn btn-secondary btn-sm nb-theme-btn" title="Customize character theme colors">
+              <span class="nb-theme-dot" style="background:${escapeHtml(resolvedTheme.theme.gold || "#e0b354")};"></span>
+              <span>🎨 Theme &amp; Colors</span>
+              ${resolvedTheme.hasOverrides ? `<span class="nb-theme-badge">Custom</span>` : ""}
+            </button>
+            <div class="nb-edit-footer-btns edit-only">
+              <button id="btn-toggle-reorder-mode" type="button" class="btn ${this.compactReorderMode ? "btn-primary" : "btn-secondary"} btn-sm" title="Collapse sections to compact bars for quick drag-and-drop rearranging">
+                ${this.compactReorderMode ? "✓ Done Rearranging" : "↕ Compact Reorder"}
+              </button>
+              <button id="btn-reset-layout" type="button" class="btn btn-secondary btn-sm ${hasCustomLayout ? "" : "hidden"}" title="Reset notebook back to default single Main page">
+                Reset Notebook
+              </button>
+            </div>
+          </div>
+        </aside>
+
+        <div class="notebook-content">
+          <!-- Page Section Editor Bar (Edit Mode Only) -->
+          ${
+            this.editMode
+              ? `<div class="page-sections-editor card">
+                  <div class="page-editor-top">
+                    <div class="page-editor-title">
+                      <strong>Editing Page:</strong>
+                      <span class="gold-text">${escapeHtml(activePage.name)}</span>
+                      <span class="muted small">(${visibleOrder.length} section${visibleOrder.length === 1 ? "" : "s"})</span>
+                    </div>
+                    <div class="page-editor-mobile-actions">
+                      <button type="button" class="btn btn-secondary btn-sm" data-nb-rename-page="${escapeHtml(activePage.id)}">✎ Rename</button>
+                      <button type="button" class="btn btn-secondary btn-sm" data-nb-move-page="${escapeHtml(activePage.id)}" data-dir="-1" ${activePageIdx === 0 ? "disabled" : ""} title="Move page earlier">←</button>
+                      <button type="button" class="btn btn-secondary btn-sm" data-nb-move-page="${escapeHtml(activePage.id)}" data-dir="1" ${activePageIdx === pages.length - 1 ? "disabled" : ""} title="Move page later">→</button>
+                      <button type="button" class="btn btn-danger btn-sm" data-nb-del-page="${escapeHtml(activePage.id)}" ${pages.length <= 1 ? "disabled" : ""}>Delete Page</button>
+                    </div>
+                  </div>
+                  <div class="section-chips-row" role="group" aria-label="Toggle sections on this page">
+                    ${sectionChipsHtml}
+                  </div>
+                </div>`
+              : ""
+          }
+
+          <!-- Compact Rearrange Mode Hint Banner -->
+          <div id="rearrange-banner" class="rearrange-banner ${this.editMode && this.compactReorderMode ? "" : "hidden"}">
+            <span><strong>Rearrange Mode:</strong> Drag any block by <code>⋮⋮</code> or tap <strong>↑ / ↓</strong> to reorder sections on <strong>${escapeHtml(activePage.name)}</strong>.</span>
+            <button type="button" id="btn-rearrange-done" class="btn btn-primary btn-sm">Done</button>
+          </div>
+
+          <!-- Active Page Sections -->
+          <div id="sheet-sections-container" class="sheet-sections-container ${this.editMode && this.compactReorderMode ? "is-rearrange-mode" : ""}">
+            ${orderedSectionsHtml}
+          </div>
+        </div>
       </div>
 
-      <!-- Compact Rearrange Mode Hint Banner -->
-      <div id="rearrange-banner" class="rearrange-banner ${this.compactReorderMode ? "" : "hidden"}">
-        <span><strong>Rearrange Mode:</strong> Drag any block by <code>⋮⋮</code> or tap <strong>↑ / ↓</strong>. Your layout saves automatically with this character and exports with JSON.</span>
-        <button type="button" id="btn-rearrange-done" class="btn btn-primary btn-sm">Done</button>
-      </div>
-
-      <!-- Movable Character Sheet Sections -->
-      <div id="sheet-sections-container" class="sheet-sections-container ${this.compactReorderMode ? "is-rearrange-mode" : ""}">
-        ${orderedSectionsHtml}
+      <!-- Theme & Colors Modal -->
+      <div id="theme-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="theme-modal-title">
+        <div class="modal-backdrop" data-close-theme-modal></div>
+        <div class="modal-dialog theme-modal-dialog card">
+          <div class="card-title-row">
+            <div style="display:flex; align-items:center; gap:0.5rem; flex-wrap:wrap;">
+              <h2 id="theme-modal-title">🎨 Theme &amp; Colors</h2>
+              <span class="entry-group-pill">${escapeHtml(resolvedTheme.themeLabel)}</span>
+              ${resolvedTheme.hasOverrides ? `<span class="keyword-pill">Custom Override Active</span>` : ""}
+            </div>
+            <button type="button" class="btn btn-secondary btn-sm" data-close-theme-modal>Close ✕</button>
+          </div>
+          <div class="theme-grid" style="margin-top:0.5rem;">
+            ${THEME_FIELDS.map(({ key, label }) => {
+              const val = resolvedTheme.theme[key] || "#000000";
+              return `
+                <div class="theme-field">
+                  <label for="theme-hex-${key}">${escapeHtml(label)}</label>
+                  <div class="theme-swatch-row">
+                    <input type="color" class="theme-color-picker" data-theme-color="${key}" value="${escapeHtml(val)}" aria-label="${escapeHtml(label)} color picker" />
+                    <input type="text" id="theme-hex-${key}" class="input input-sm theme-hex-input" data-theme-hex="${key}" value="${escapeHtml(val)}" maxlength="7" placeholder="#rrggbb" />
+                  </div>
+                </div>
+              `;
+            }).join("")}
+          </div>
+          <div style="margin-top:0.95rem; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:0.5rem;">
+            <span class="muted small">Overrides are saved per character and included in JSON exports.</span>
+            <button type="button" id="btn-reset-theme" class="btn btn-secondary btn-sm">Reset to Splat Theme</button>
+          </div>
+        </div>
       </div>
 
       <!-- Charm Picker Modal -->
@@ -746,6 +985,7 @@ export class SheetController {
     `;
 
     this.bindEvents();
+    this.applyLockState();
   }
 
   renderBudgetBarInner(b) {
@@ -852,7 +1092,7 @@ export class SheetController {
             </div>
             <input type="text" class="input input-sm" data-ca-name="${escapeHtml(ca.id)}" value="${escapeHtml(ca.name)}" placeholder="e.g., Craft (Weaponsmithing)" />
             <div class="dot-track">${dots}</div>
-            <button type="button" class="btn btn-danger btn-sm" data-ca-del="${escapeHtml(ca.id)}">✕</button>
+            <button type="button" class="btn btn-danger btn-sm edit-only" data-ca-del="${escapeHtml(ca.id)}">✕</button>
           </div>
         `;
       })
@@ -943,7 +1183,7 @@ export class SheetController {
         ? `${rangeBase} · Grouped by Ability · ★ Pinned first`
         : `${rangeBase} · ★ Pinned first`;
     return `
-      <div class="msi-toolbar">
+      <div class="msi-toolbar" data-play-interactive="1">
         <span class="muted small msi-range-text" data-msi-range="${kind}">${rangeText}</span>
         <div class="msi-toolbar-right">
           <label class="msi-pagesize-wrap muted small">
@@ -977,7 +1217,7 @@ export class SheetController {
     const st = this.getMsiState(kind);
     if (st.totalPages <= 1) return "";
     return `
-      <div class="msi-bottom-pager">
+      <div class="msi-bottom-pager" data-play-interactive="1">
         <button type="button" class="btn btn-secondary btn-sm" data-msi-page-kind="${kind}" data-msi-page="${st.page - 1}" ${st.page <= 1 ? "disabled" : ""}>‹ Prev</button>
         <span class="muted small">Page ${st.page} / ${st.totalPages}</span>
         <button type="button" class="btn btn-secondary btn-sm" data-msi-page-kind="${kind}" data-msi-page="${st.page + 1}" ${st.page >= st.totalPages ? "disabled" : ""}>Next ›</button>
@@ -1026,6 +1266,7 @@ export class SheetController {
     if (pagerEl) pagerEl.innerHTML = this.renderMsiPager(kind);
 
     this.bindMsiCardEvents(kind, { bindPageSize: !keepPageSizeInput });
+    this.applyLockState(this.root.querySelector(`[data-msi-card="${kind}"]`) || this.root);
 
     if (focusItemId) {
       const selMap = {
@@ -1055,10 +1296,10 @@ export class SheetController {
         return `
           <div class="mini-row mini-row-stack msi-item-card ${m.isFavorite ? "is-favorited" : ""}">
             <div class="mini-row-top">
-              <button type="button" class="btn btn-sm fav-btn mini-icon-btn ${m.isFavorite ? "is-fav" : ""}" data-msi-fav="merits" data-item-id="${escapeHtml(m.id)}" title="${m.isFavorite ? "Unstar (remove from top)" : "Star to show first"}" aria-pressed="${m.isFavorite ? "true" : "false"}">${m.isFavorite ? "★" : "☆"}</button>
+              <button type="button" class="btn btn-sm fav-btn mini-icon-btn ${m.isFavorite ? "is-fav" : ""}" data-play-interactive="1" data-msi-fav="merits" data-item-id="${escapeHtml(m.id)}" title="${m.isFavorite ? "Unstar (remove from top)" : "Star to show first"}" aria-pressed="${m.isFavorite ? "true" : "false"}">${m.isFavorite ? "★" : "☆"}</button>
               <input type="text" class="input input-sm" data-merit-name="${escapeHtml(m.id)}" value="${escapeHtml(m.name)}" placeholder="Merit name (e.g., Artifact)" />
               <div class="dot-track">${dots}</div>
-              <button type="button" class="btn btn-danger btn-sm mini-icon-btn" data-merit-del="${escapeHtml(m.id)}" aria-label="Remove merit">✕</button>
+              <button type="button" class="btn btn-danger btn-sm mini-icon-btn edit-only" data-merit-del="${escapeHtml(m.id)}" aria-label="Remove merit">✕</button>
             </div>
             <input type="text" class="input input-sm" data-merit-notes="${escapeHtml(m.id)}" value="${escapeHtml(m.notes || "")}" placeholder="Details / notes (optional)" />
           </div>
@@ -1113,11 +1354,11 @@ export class SheetController {
         (sp) => `
         <div class="mini-row mini-row-stack msi-item-card specialty-card ${sp.isFavorite ? "is-favorited" : ""}">
           <div class="mini-row-top">
-            <button type="button" class="btn btn-sm fav-btn mini-icon-btn ${sp.isFavorite ? "is-fav" : ""}" data-msi-fav="specialties" data-item-id="${escapeHtml(sp.id)}" title="${sp.isFavorite ? "Unstar (remove from top)" : "Star to show first"}" aria-pressed="${sp.isFavorite ? "true" : "false"}">${sp.isFavorite ? "★" : "☆"}</button>
+            <button type="button" class="btn btn-sm fav-btn mini-icon-btn ${sp.isFavorite ? "is-fav" : ""}" data-play-interactive="1" data-msi-fav="specialties" data-item-id="${escapeHtml(sp.id)}" title="${sp.isFavorite ? "Unstar (remove from top)" : "Star to show first"}" aria-pressed="${sp.isFavorite ? "true" : "false"}">${sp.isFavorite ? "★" : "☆"}</button>
             <select class="select input-sm specialty-ability-sel" data-spec-ability="${escapeHtml(sp.id)}" aria-label="Specialty Ability or Sub-Ability">
               ${buildAbilityOptions(sp)}
             </select>
-            <button type="button" class="btn btn-danger btn-sm mini-icon-btn" data-spec-del="${escapeHtml(sp.id)}" aria-label="Remove specialty">✕</button>
+            <button type="button" class="btn btn-danger btn-sm mini-icon-btn edit-only" data-spec-del="${escapeHtml(sp.id)}" aria-label="Remove specialty">✕</button>
           </div>
           <input type="text" class="input input-sm" data-spec-name="${escapeHtml(sp.id)}" value="${escapeHtml(sp.name)}" placeholder="Specialty (e.g., Daiklaves, Weaponsmithing)" />
         </div>
@@ -1134,7 +1375,7 @@ export class SheetController {
         (it) => `
         <div class="mini-row mini-row-stack msi-item-card intimacy-card ${it.isFavorite ? "is-favorited" : ""}">
           <div class="mini-row-top">
-            <button type="button" class="btn btn-sm fav-btn mini-icon-btn ${it.isFavorite ? "is-fav" : ""}" data-msi-fav="intimacies" data-item-id="${escapeHtml(it.id)}" title="${it.isFavorite ? "Unstar (remove from top)" : "Star to show first"}" aria-pressed="${it.isFavorite ? "true" : "false"}">${it.isFavorite ? "★" : "☆"}</button>
+            <button type="button" class="btn btn-sm fav-btn mini-icon-btn ${it.isFavorite ? "is-fav" : ""}" data-play-interactive="1" data-msi-fav="intimacies" data-item-id="${escapeHtml(it.id)}" title="${it.isFavorite ? "Unstar (remove from top)" : "Star to show first"}" aria-pressed="${it.isFavorite ? "true" : "false"}">${it.isFavorite ? "★" : "☆"}</button>
             <select class="select input-sm" data-int-intensity="${escapeHtml(it.id)}" aria-label="Intimacy intensity">
               ${["Defining", "Major", "Minor"]
                 .map((lvl) => `<option value="${lvl}" ${lvl === it.intensity ? "selected" : ""}>${lvl}</option>`)
@@ -1145,7 +1386,7 @@ export class SheetController {
                 .map((t) => `<option value="${t}" ${t === it.type ? "selected" : ""}>${t}</option>`)
                 .join("")}
             </select>
-            <button type="button" class="btn btn-danger btn-sm mini-icon-btn" data-int-del="${escapeHtml(it.id)}" aria-label="Remove intimacy">✕</button>
+            <button type="button" class="btn btn-danger btn-sm mini-icon-btn edit-only" data-int-del="${escapeHtml(it.id)}" aria-label="Remove intimacy">✕</button>
           </div>
           <textarea class="input input-sm intimacy-textarea" rows="2" data-int-text="${escapeHtml(it.id)}" placeholder="e.g., My Circle (Fierce Loyalty) — full phrasing or context...">${escapeHtml(it.text)}</textarea>
         </div>
@@ -1175,7 +1416,7 @@ export class SheetController {
 
         const statsBlock = ranged
           ? `
-          <div class="equip-ranged-presets">
+          <div class="equip-ranged-presets edit-only">
             <select class="select input-sm equip-preset-sel" data-wpn-weight-preset="${escapeHtml(w.id)}" aria-label="Apply weapon category damage and overwhelming">
               <option value="">Category Preset…</option>
               ${Object.entries(RANGED_WEIGHT_PROFILES)
@@ -1222,14 +1463,14 @@ export class SheetController {
         return `
         <div class="equip-card equip-card-weapon ${ranged ? "is-ranged" : ""} ${w.isPrimary ? "is-primary" : ""}" data-equip-card="${escapeHtml(w.id)}">
           <div class="equip-card-top">
-            <button type="button" class="btn btn-sm fav-btn equip-primary-btn ${w.isPrimary ? "is-fav" : ""}" data-wpn-primary="${escapeHtml(w.id)}" title="Set as Primary Weapon (syncs with Combat)">
+            <button type="button" class="btn btn-sm fav-btn equip-primary-btn ${w.isPrimary ? "is-fav" : ""}" data-play-interactive="1" data-wpn-primary="${escapeHtml(w.id)}" title="Set as Primary Weapon (syncs with Combat)">
               ${w.isPrimary ? "★ Primary" : "☆ Primary"}
             </button>
             <input type="text" class="input input-sm equip-name-input" data-wpn-str="${escapeHtml(w.id)}" data-prop="name" value="${escapeHtml(w.name)}" placeholder="${ranged ? "Weapon name (e.g., Chakram, Powerbow)" : "Weapon name (e.g., Orichalcum Daiklave)"}" aria-label="Weapon name" />
             <select class="select input-sm equip-ability-sel" data-wpn-str="${escapeHtml(w.id)}" data-prop="ability" title="Attack Ability" aria-label="Attack Ability">
               ${abilityOptions}${extraAbilityOpt}
             </select>
-            <button type="button" class="btn btn-danger btn-sm equip-del-btn" data-wpn-del="${escapeHtml(w.id)}" aria-label="Remove weapon">✕</button>
+            <button type="button" class="btn btn-danger btn-sm equip-del-btn edit-only" data-wpn-del="${escapeHtml(w.id)}" aria-label="Remove weapon">✕</button>
           </div>
           ${statsBlock}
           <input type="text" class="input input-sm equip-tags-input" data-wpn-str="${escapeHtml(w.id)}" data-prop="tags" value="${escapeHtml(w.tags || "")}" placeholder="${ranged ? "Tags / notes (e.g., Lethal, Cutting, Medium range, Concealable)" : "Tags / notes (e.g., Artifact, Lethal, Balanced, Attune 5m)"}" aria-label="Weapon tags and notes" />
@@ -1249,11 +1490,11 @@ export class SheetController {
         (a) => `
         <div class="equip-card equip-card-armor ${a.isPrimary ? "is-primary" : ""}" data-equip-card="${escapeHtml(a.id)}">
           <div class="equip-card-top">
-            <button type="button" class="btn btn-sm fav-btn equip-primary-btn ${a.isPrimary ? "is-fav" : ""}" data-arm-primary="${escapeHtml(a.id)}" title="Set as Primary Armor (syncs with Combat)">
+            <button type="button" class="btn btn-sm fav-btn equip-primary-btn ${a.isPrimary ? "is-fav" : ""}" data-play-interactive="1" data-arm-primary="${escapeHtml(a.id)}" title="Set as Primary Armor (syncs with Combat)">
               ${a.isPrimary ? "★ Primary" : "☆ Primary"}
             </button>
             <input type="text" class="input input-sm equip-name-input" data-arm-str="${escapeHtml(a.id)}" data-prop="name" value="${escapeHtml(a.name)}" placeholder="Armor name (e.g., Reinforced Buff Jacket)" aria-label="Armor name" />
-            <button type="button" class="btn btn-danger btn-sm equip-del-btn" data-arm-del="${escapeHtml(a.id)}" aria-label="Remove armor">✕</button>
+            <button type="button" class="btn btn-danger btn-sm equip-del-btn edit-only" data-arm-del="${escapeHtml(a.id)}" aria-label="Remove armor">✕</button>
           </div>
           <div class="equip-stats-row equip-stats-3">
             <label class="equip-stat-field"><span>Soak</span><input type="number" inputmode="numeric" class="input input-sm" data-arm-num="${escapeHtml(a.id)}" data-prop="soak" value="${a.soak}" min="0" /></label>
@@ -1318,7 +1559,7 @@ export class SheetController {
                   <strong>${escapeHtml(e.note || (e.kind === "spend" ? "Advancement" : "Session Award"))}</strong>
                   <span class="muted small">· ${escapeHtml(e.date || "")}</span>
                 </div>
-                <button type="button" class="btn btn-danger btn-sm" data-xp-del="${escapeHtml(e.id)}">✕</button>
+                <button type="button" class="btn btn-danger btn-sm edit-only" data-xp-del="${escapeHtml(e.id)}">✕</button>
               </div>`
                 )
                 .join("")
@@ -1361,7 +1602,7 @@ export class SheetController {
 
     const allExpanded = pg.list.every((ch) => this.expandedCharms.has(ch.uid));
     return `
-      <div class="charm-list-toolbar">
+      <div class="charm-list-toolbar" data-play-interactive="1">
         <div class="charm-toolbar-group">
           <button type="button" id="btn-toggle-all-charms" class="btn btn-secondary btn-sm">
             ${allExpanded ? "Collapse All" : "Expand All"}
@@ -1418,7 +1659,7 @@ export class SheetController {
     }
 
     return `
-      <div class="charm-pagination" role="navigation" aria-label="Charms pagination">
+      <div class="charm-pagination" data-play-interactive="1" role="navigation" aria-label="Charms pagination">
         <button type="button" class="btn btn-secondary btn-sm" data-charm-page="${pg.page - 1}" data-charm-page-scroll="1" ${pg.page <= 1 ? "disabled" : ""}>‹ Prev</button>
         <div class="charm-page-numbers">${buttonsHtml.join("")}</div>
         <button type="button" class="btn btn-secondary btn-sm" data-charm-page="${pg.page + 1}" data-charm-page-scroll="1" ${pg.page >= pg.totalPages ? "disabled" : ""}>Next ›</button>
@@ -1437,6 +1678,7 @@ export class SheetController {
     if (bottomPagerEl) bottomPagerEl.innerHTML = this.renderCharmPaginationBar();
     this.bindCharmListEvents();
     this.updateLiveCounters();
+    this.applyLockState(this.root.querySelector("#sheet-charms-section") || this.root);
 
     if (scrollToTop) {
       const section = this.root.querySelector("#sheet-charms-section");
@@ -1504,7 +1746,7 @@ export class SheetController {
                   }
                   ${hasDesc ? `<div class="alt-item-desc">${escapeHtml(alt.description)}</div>` : ""}
                 </div>
-                <div class="alt-sheet-actions">
+                <div class="alt-sheet-actions edit-only">
                   ${
                     owned
                       ? `<button type="button" class="btn btn-danger btn-sm" data-alt-remove-charm="${escapeHtml(ch.uid)}" data-alt-remove-uid="${escapeHtml(owned.uid)}" data-alt-reset-key="${escapeHtml(altKey)}">Remove</button>`
@@ -1545,7 +1787,7 @@ export class SheetController {
                   }
                   ${hasDesc ? `<div class="alt-item-desc">${escapeHtml(p.description)}</div>` : ""}
                 </div>
-                <div class="alt-sheet-actions">
+                <div class="alt-sheet-actions edit-only">
                   <button type="button" class="btn btn-danger btn-sm" data-alt-remove-charm="${escapeHtml(ch.uid)}" data-alt-remove-uid="${escapeHtml(p.uid)}" data-alt-reset-key="${escapeHtml(altKey)}">Remove</button>
                 </div>
               </div>
@@ -1579,9 +1821,9 @@ export class SheetController {
                   ${!ownedCount && totalAvailAlts > 0 ? `<span class="entry-group-pill">${totalAvailAlts} ${escapeHtml(altLabel)}${totalAvailAlts === 1 ? "" : "s"}</span>` : ""}
                 </div>
                 <div class="charm-head-actions">
-                  <button type="button" class="btn btn-sm fav-btn ${ch.isFavorite ? "is-fav" : ""}" data-fav-charm="${escapeHtml(ch.uid)}" title="${ch.isFavorite ? "Remove from Combat Quick-Ref" : "Favorite for Combat Quick-Ref"}" aria-pressed="${ch.isFavorite ? "true" : "false"}">${ch.isFavorite ? "★ Favorited" : "☆ Favorite"}</button>
-                  <button type="button" class="btn btn-secondary btn-sm" data-add-custom-alt="${escapeHtml(ch.uid)}">+ Custom ${escapeHtml(altLabel)}</button>
-                  <button type="button" class="btn btn-danger btn-sm" data-remove-charm="${escapeHtml(ch.uid)}">Remove</button>
+                  <button type="button" class="btn btn-sm fav-btn ${ch.isFavorite ? "is-fav" : ""}" data-play-interactive="1" data-fav-charm="${escapeHtml(ch.uid)}" title="${ch.isFavorite ? "Remove from Combat Quick-Ref" : "Favorite for Combat Quick-Ref"}" aria-pressed="${ch.isFavorite ? "true" : "false"}">${ch.isFavorite ? "★ Favorited" : "☆ Favorite"}</button>
+                  <button type="button" class="btn btn-secondary btn-sm edit-only" data-add-custom-alt="${escapeHtml(ch.uid)}">+ Custom ${escapeHtml(altLabel)}</button>
+                  <button type="button" class="btn btn-danger btn-sm edit-only" data-remove-charm="${escapeHtml(ch.uid)}">Remove</button>
                 </div>
               </div>
               <div class="entry-meta">
@@ -1750,12 +1992,20 @@ export class SheetController {
           const opt = this.root.querySelector(`#char-select option[value="${this.character.id}"]`);
           if (opt) opt.textContent = `${input.value || "Unnamed"} (${this.character.splatName || this.character.splatId})`;
         }
+        if (input.dataset.field === "notes" && !this.editMode) {
+          this.applyLockState();
+        }
         this.scheduleSave();
       });
     });
 
-    // Splat change
+    // Splat change (locked outside Edit Mode once any non-Identity change exists)
     this.root.querySelector("#sheet-splat-select")?.addEventListener("change", async (e) => {
+      if (!this.editMode && hasNonIdentityChanges(this.character)) {
+        e.target.value = this.character.splatKey;
+        this.showToast("Enter Edit Mode to change Exalt Type.", true);
+        return;
+      }
       const { src, data } = await this.resolveSplatData(e.target.value, "");
       if (!src) return;
       this.character.splatKey = src.sourceKey;
@@ -1768,6 +2018,16 @@ export class SheetController {
       this.character.caste = firstCaste;
       if (data?.exaltTypeInfo?.startingEssence && this.character.essence < data.exaltTypeInfo.startingEssence) {
         this.character.essence = data.exaltTypeInfo.startingEssence;
+      }
+      // If the new Exalt Type has an exclusive section not yet on any page, add it to the active page
+      const splatSec = getSplatExclusiveSectionId(this.character);
+      if (splatSec) {
+        const { pages, activePage } = this.ensureNotebookPages();
+        if (!pages.some((p) => p.sections.includes(splatSec)) && activePage) {
+          const charmsIdx = activePage.sections.indexOf("charms");
+          if (charmsIdx >= 0) activePage.sections.splice(charmsIdx, 0, splatSec);
+          else activePage.sections.push(splatSec);
+        }
       }
       this.scheduleSave();
       this.render();
@@ -1902,6 +2162,25 @@ export class SheetController {
       });
     });
 
+    // Edit / Play Mode Toggle
+    this.root.querySelector("#btn-toggle-edit-mode")?.addEventListener("click", () => {
+      this.editMode = !this.editMode;
+      if (!this.editMode) this.compactReorderMode = false;
+      this.render();
+    });
+
+    // Theme & Colors Modal Open / Close
+    this.root.querySelector("#btn-open-theme-modal")?.addEventListener("click", () => {
+      this.root.querySelector("#theme-modal")?.classList.remove("hidden");
+    });
+    this.root.querySelectorAll("[data-close-theme-modal]").forEach((el) => {
+      el.addEventListener("click", () => {
+        this.root.querySelector("#theme-modal")?.classList.add("hidden");
+      });
+    });
+
+    // Notebook Page Management & Section Reordering
+    this.bindNotebookPageEvents();
     // Section Reordering (Drag & Drop + Up/Down buttons + Compact Rearrange Mode)
     this.bindSectionReorderEvents();
 
@@ -2173,6 +2452,10 @@ export class SheetController {
         const hexInput = this.root.querySelector(`[data-theme-hex="${key}"]`);
         if (hexInput) hexInput.value = val;
         applyCharacterTheme(this.character);
+        if (key === "gold") {
+          const dot = this.root.querySelector(".nb-theme-dot");
+          if (dot) dot.style.background = val;
+        }
         this.scheduleSave();
       });
     });
@@ -2188,6 +2471,10 @@ export class SheetController {
         const picker = this.root.querySelector(`[data-theme-color="${key}"]`);
         if (picker) picker.value = val;
         applyCharacterTheme(this.character);
+        if (key === "gold") {
+          const dot = this.root.querySelector(".nb-theme-dot");
+          if (dot) dot.style.background = val;
+        }
         this.scheduleSave();
       });
     });
@@ -2196,6 +2483,7 @@ export class SheetController {
       applyCharacterTheme(this.character);
       this.scheduleSave();
       this.render();
+      this.root.querySelector("#theme-modal")?.classList.remove("hidden");
       this.showToast("Reset colors to splat theme.");
     });
 
@@ -2370,27 +2658,130 @@ export class SheetController {
     }
   }
 
-  hasCustomVisibleSectionOrder() {
-    const visible = getVisibleSectionOrder(this.character);
-    const defaultVisible = DEFAULT_SECTION_ORDER.filter((id) =>
-      isSectionVisibleForCharacter(id, this.character)
-    );
-    return !visible.every((id, idx) => id === defaultVisible[idx]);
+  bindNotebookPageEvents() {
+    const c = this.character;
+    if (!c) return;
+
+    // Select page
+    this.root.querySelectorAll("[data-nb-select-page]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const targetId = btn.dataset.nbSelectPage;
+        if (!targetId || c.activePageId === targetId) return;
+        c.activePageId = targetId;
+        this.scheduleSave();
+        this.render();
+      });
+    });
+
+    // Add new page (Edit Mode)
+    this.root.querySelector("#btn-nb-add-page")?.addEventListener("click", () => {
+      if (!this.editMode) return;
+      const { pages } = this.ensureNotebookPages();
+      const suggested = `Page ${pages.length + 1}`;
+      const rawName = prompt("Name for the new notebook page (e.g., Combat, Backstory, Social):", suggested);
+      if (rawName === null) return;
+      const name = rawName.trim() || suggested;
+      const newPage = { id: makeId("page"), name, sections: [] };
+      pages.push(newPage);
+      c.activePageId = newPage.id;
+      this.compactReorderMode = false;
+      this.scheduleSave();
+      this.render();
+      this.showToast(`Created page "${name}". Toggle sections above to populate it.`);
+    });
+
+    // Rename page (Edit Mode)
+    this.root.querySelectorAll("[data-nb-rename-page]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        if (!this.editMode) return;
+        const { pages } = this.ensureNotebookPages();
+        const page = pages.find((p) => p.id === btn.dataset.nbRenamePage);
+        if (!page) return;
+        const rawName = prompt("Rename notebook page:", page.name);
+        if (rawName === null || !rawName.trim()) return;
+        page.name = rawName.trim();
+        this.scheduleSave();
+        this.render();
+      });
+    });
+
+    // Move page earlier / later (Edit Mode)
+    this.root.querySelectorAll("[data-nb-move-page]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        if (!this.editMode || btn.disabled) return;
+        const { pages } = this.ensureNotebookPages();
+        const idx = pages.findIndex((p) => p.id === btn.dataset.nbMovePage);
+        const nextIdx = idx + Number(btn.dataset.dir);
+        if (idx < 0 || nextIdx < 0 || nextIdx >= pages.length) return;
+        [pages[idx], pages[nextIdx]] = [pages[nextIdx], pages[idx]];
+        this.scheduleSave();
+        this.render();
+      });
+    });
+
+    // Delete page (Edit Mode; never deletes character data)
+    this.root.querySelectorAll("[data-nb-del-page]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        if (!this.editMode || btn.disabled) return;
+        const { pages } = this.ensureNotebookPages();
+        if (pages.length <= 1) return;
+        const page = pages.find((p) => p.id === btn.dataset.nbDelPage);
+        if (!page) return;
+        if (!confirm(`Delete page "${page.name}"? (Your character stats and data are kept safely.)`)) return;
+        c.pages = pages.filter((p) => p.id !== page.id);
+        if (c.activePageId === page.id) {
+          c.activePageId = c.pages[0].id;
+        }
+        this.scheduleSave();
+        this.render();
+        this.showToast(`Deleted page "${page.name}".`);
+      });
+    });
+
+    // Toggle section on active page via chips (Edit Mode; allows same section on multiple pages)
+    this.root.querySelectorAll("[data-page-toggle-section]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        if (!this.editMode) return;
+        const secId = btn.dataset.pageToggleSection;
+        const { activePage } = this.ensureNotebookPages();
+        if (!activePage || !secId) return;
+        const idx = activePage.sections.indexOf(secId);
+        if (idx >= 0) {
+          activePage.sections.splice(idx, 1);
+        } else {
+          activePage.sections.push(secId);
+        }
+        this.scheduleSave();
+        this.render();
+      });
+    });
+
+    // Remove section from active page via move bar X button (Edit Mode)
+    this.root.querySelectorAll("[data-section-remove]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        if (!this.editMode) return;
+        const secId = btn.dataset.sectionRemove;
+        const { activePage } = this.ensureNotebookPages();
+        if (!activePage || !secId) return;
+        activePage.sections = activePage.sections.filter((id) => id !== secId);
+        this.scheduleSave();
+        this.render();
+      });
+    });
   }
 
-  updateVisibleSectionOrder(nextVisibleOrder) {
-    const full = normalizeSectionOrder(this.character.sectionOrder);
+  updateActivePageVisibleOrder(nextVisibleOrder) {
+    const { activePage } = this.ensureNotebookPages();
+    if (!activePage) return;
     const visSet = new Set(nextVisibleOrder);
     let vIdx = 0;
-    const merged = full.map((id) => (visSet.has(id) ? nextVisibleOrder[vIdx++] : id));
-    this.character.sectionOrder = normalizeSectionOrder(merged);
+    activePage.sections = activePage.sections.map((id) => (visSet.has(id) ? nextVisibleOrder[vIdx++] : id));
   }
 
   applySectionOrderToDom({ highlightId = null, scrollToId = null } = {}) {
     const container = this.root.querySelector("#sheet-sections-container");
     if (!container || !this.character) return;
-    this.character.sectionOrder = normalizeSectionOrder(this.character.sectionOrder);
-    const visibleOrder = getVisibleSectionOrder(this.character);
+    const visibleOrder = this.getActivePageVisibleSections();
 
     const shellsById = new Map();
     container.querySelectorAll(":scope > .sheet-section-shell").forEach((el) => {
@@ -2407,10 +2798,9 @@ export class SheetController {
       if (downBtn) downBtn.disabled = idx === visibleOrder.length - 1;
     });
 
-    const hasCustomOrder = this.hasCustomVisibleSectionOrder();
     const resetBtn = this.root.querySelector("#btn-reset-layout");
     if (resetBtn) {
-      resetBtn.classList.toggle("hidden", !hasCustomOrder && !this.compactReorderMode);
+      resetBtn.classList.toggle("hidden", !this.hasCustomNotebookLayout());
     }
 
     if (highlightId) {
@@ -2430,63 +2820,68 @@ export class SheetController {
   }
 
   moveSection(secId, delta) {
-    const visibleOrder = getVisibleSectionOrder(this.character);
+    if (!this.editMode) return;
+    const visibleOrder = this.getActivePageVisibleSections();
     const idx = visibleOrder.indexOf(secId);
     const nextIdx = idx + delta;
     if (idx < 0 || nextIdx < 0 || nextIdx >= visibleOrder.length) return;
     [visibleOrder[idx], visibleOrder[nextIdx]] = [visibleOrder[nextIdx], visibleOrder[idx]];
-    this.updateVisibleSectionOrder(visibleOrder);
+    this.updateActivePageVisibleOrder(visibleOrder);
     this.applySectionOrderToDom({ highlightId: secId, scrollToId: secId });
     this.scheduleSave();
   }
 
   setCompactReorderMode(enabled) {
-    this.compactReorderMode = Boolean(enabled);
+    this.compactReorderMode = Boolean(enabled) && this.editMode;
     const container = this.root.querySelector("#sheet-sections-container");
     const banner = this.root.querySelector("#rearrange-banner");
     const toggleBtn = this.root.querySelector("#btn-toggle-reorder-mode");
-    const resetBtn = this.root.querySelector("#btn-reset-layout");
     if (container) container.classList.toggle("is-rearrange-mode", this.compactReorderMode);
     if (banner) banner.classList.toggle("hidden", !this.compactReorderMode);
     if (toggleBtn) {
       toggleBtn.classList.toggle("btn-primary", this.compactReorderMode);
       toggleBtn.classList.toggle("btn-secondary", !this.compactReorderMode);
-      toggleBtn.textContent = this.compactReorderMode ? "✓ Done Rearranging" : "↕ Rearrange";
-    }
-    if (resetBtn) {
-      const hasCustomOrder = this.hasCustomVisibleSectionOrder();
-      resetBtn.classList.toggle("hidden", !hasCustomOrder && !this.compactReorderMode);
+      toggleBtn.textContent = this.compactReorderMode ? "✓ Done Rearranging" : "↕ Compact Reorder";
     }
   }
 
   bindSectionReorderEvents() {
     this.root.querySelector("#btn-toggle-reorder-mode")?.addEventListener("click", () => {
+      if (!this.editMode) return;
       this.setCompactReorderMode(!this.compactReorderMode);
     });
     this.root.querySelector("#btn-rearrange-done")?.addEventListener("click", () => {
       this.setCompactReorderMode(false);
     });
     this.root.querySelector("#btn-reset-layout")?.addEventListener("click", () => {
+      if (!this.editMode) return;
+      if (!confirm("Reset notebook back to a single default Main page? (Your character data will not be deleted.)")) {
+        return;
+      }
+      this.character.pages = createDefaultPages();
+      this.character.activePageId = this.character.pages[0].id;
       this.character.sectionOrder = [...DEFAULT_SECTION_ORDER];
-      this.applySectionOrderToDom();
+      this.compactReorderMode = false;
       this.scheduleSave();
-      this.showToast("Reset section layout to default.");
+      this.render();
+      this.showToast("Reset notebook to default Main page.");
     });
 
     // Up / Down buttons
     this.root.querySelectorAll("[data-section-move]").forEach((btn) => {
       btn.addEventListener("click", () => {
-        if (btn.disabled) return;
+        if (!this.editMode || btn.disabled) return;
         this.moveSection(btn.dataset.sectionMove, Number(btn.dataset.dir));
       });
     });
 
-    // Pointer-based Drag-and-Drop (works seamlessly on Desktop Mouse + Mobile Touch)
+    // Pointer-based Drag-and-Drop (Desktop Mouse + Mobile Touch, Edit Mode Only)
     const container = this.root.querySelector("#sheet-sections-container");
-    if (!container) return;
+    if (!container || !this.editMode) return;
 
     container.querySelectorAll("[data-section-drag]").forEach((handle) => {
       handle.addEventListener("pointerdown", (e) => {
+        if (!this.editMode) return;
         if (e.pointerType === "mouse" && e.button !== 0) return;
         const secId = handle.dataset.sectionDrag;
         const shell = handle.closest(".sheet-section-shell");
@@ -2502,7 +2897,6 @@ export class SheetController {
         const shellRect = shell.getBoundingClientRect();
         const label = handle.querySelector(".section-move-label")?.textContent || secId;
 
-        // Floating drag ghost following pointer
         const ghost = document.createElement("div");
         ghost.className = "section-drag-ghost";
         ghost.innerHTML = `<span class="drag-grip" aria-hidden="true">⋮⋮</span> <strong>${escapeHtml(label)}</strong>`;
@@ -2512,7 +2906,6 @@ export class SheetController {
         ghost.style.top = `${e.clientY - 22}px`;
         document.body.appendChild(ghost);
 
-        // Zero-height glowing drop indicator line between sections
         const indicator = document.createElement("div");
         indicator.className = "section-drop-indicator";
 
@@ -2583,7 +2976,7 @@ export class SheetController {
           cleanup();
           if (targetIdx < 0) return;
 
-          const visibleOrder = getVisibleSectionOrder(this.character);
+          const visibleOrder = this.getActivePageVisibleSections();
           const fromIdx = visibleOrder.indexOf(secId);
           if (fromIdx < 0) return;
 
@@ -2592,7 +2985,7 @@ export class SheetController {
 
           visibleOrder.splice(fromIdx, 1);
           visibleOrder.splice(adjustedTarget, 0, secId);
-          this.updateVisibleSectionOrder(visibleOrder);
+          this.updateActivePageVisibleOrder(visibleOrder);
           this.applySectionOrderToDom({ highlightId: secId });
           this.scheduleSave();
         };
@@ -2636,7 +3029,7 @@ export class SheetController {
                   <div class="exalt-sub-row exalt-action-row">
                     <input type="text" class="input input-sm" data-lf-act-name="${escapeHtml(f.id)}" data-act-id="${escapeHtml(ac.id)}" value="${escapeHtml(ac.name)}" placeholder="Action (e.g., Senses, Stealth)" aria-label="Action name" />
                     <input type="text" class="input input-sm" data-lf-act-pool="${escapeHtml(f.id)}" data-act-id="${escapeHtml(ac.id)}" value="${escapeHtml(ac.pool)}" placeholder="Pool / note (e.g., 6 dice)" aria-label="Action pool" />
-                    <button type="button" class="btn btn-danger btn-sm mini-icon-btn" data-lf-act-del="${escapeHtml(f.id)}" data-act-id="${escapeHtml(ac.id)}" aria-label="Remove action">✕</button>
+                    <button type="button" class="btn btn-danger btn-sm mini-icon-btn edit-only" data-lf-act-del="${escapeHtml(f.id)}" data-act-id="${escapeHtml(ac.id)}" aria-label="Remove action">✕</button>
                   </div>
                 `
                   )
@@ -2651,7 +3044,7 @@ export class SheetController {
                     <input type="text" class="input input-sm" data-lf-atk-name="${escapeHtml(f.id)}" data-atk-id="${escapeHtml(at.id)}" value="${escapeHtml(at.name)}" placeholder="Attack (e.g., Bite, Grapple)" aria-label="Attack name" />
                     <input type="text" class="input input-sm" data-lf-atk-pool="${escapeHtml(f.id)}" data-atk-id="${escapeHtml(at.id)}" value="${escapeHtml(at.pool)}" placeholder="Pool (e.g., 6 dice)" aria-label="Attack dice pool" />
                     <input type="text" class="input input-sm" data-lf-atk-details="${escapeHtml(f.id)}" data-atk-id="${escapeHtml(at.id)}" value="${escapeHtml(at.details)}" placeholder="Damage / Control (e.g., Damage 14, 5d control)" aria-label="Attack damage or control details" />
-                    <button type="button" class="btn btn-danger btn-sm mini-icon-btn" data-lf-atk-del="${escapeHtml(f.id)}" data-atk-id="${escapeHtml(at.id)}" aria-label="Remove attack">✕</button>
+                    <button type="button" class="btn btn-danger btn-sm mini-icon-btn edit-only" data-lf-atk-del="${escapeHtml(f.id)}" data-atk-id="${escapeHtml(at.id)}" aria-label="Remove attack">✕</button>
                   </div>
                 `
                   )
@@ -2670,8 +3063,8 @@ export class SheetController {
                       ${f.isActive ? `<span class="keyword-pill">★ Active Form</span>` : ""}
                     </div>
                     <div class="charm-head-actions">
-                      <button type="button" class="btn btn-sm fav-btn ${f.isActive ? "is-fav" : ""}" data-lf-active="${escapeHtml(f.id)}" title="${f.isActive ? "Revert to True Form" : "Mark as Active Shape"}">${f.isActive ? "★ Active" : "☆ Assume"}</button>
-                      <button type="button" class="btn btn-danger btn-sm" data-lf-del="${escapeHtml(f.id)}">Remove</button>
+                      <button type="button" class="btn btn-sm fav-btn ${f.isActive ? "is-fav" : ""}" data-play-interactive="1" data-lf-active="${escapeHtml(f.id)}" title="${f.isActive ? "Revert to True Form" : "Mark as Active Shape"}">${f.isActive ? "★ Active" : "☆ Assume"}</button>
+                      <button type="button" class="btn btn-danger btn-sm edit-only" data-lf-del="${escapeHtml(f.id)}">Remove</button>
                     </div>
                   </div>
                   <div class="entry-meta">
@@ -2717,7 +3110,7 @@ export class SheetController {
                   <div class="exalt-subbox">
                     <div class="card-title-row">
                       <h4>Actions</h4>
-                      <button type="button" class="btn btn-secondary btn-sm" data-lf-add-act="${escapeHtml(f.id)}">+ Add Action</button>
+                      <button type="button" class="btn btn-secondary btn-sm edit-only" data-lf-add-act="${escapeHtml(f.id)}">+ Add Action</button>
                     </div>
                     <div class="exalt-sub-list">${actionsHtml}</div>
                   </div>
@@ -2726,7 +3119,7 @@ export class SheetController {
                   <div class="exalt-subbox">
                     <div class="card-title-row">
                       <h4>Combat</h4>
-                      <button type="button" class="btn btn-secondary btn-sm" data-lf-add-atk="${escapeHtml(f.id)}">+ Add Attack</button>
+                      <button type="button" class="btn btn-secondary btn-sm edit-only" data-lf-add-atk="${escapeHtml(f.id)}">+ Add Attack</button>
                     </div>
                     <div class="exalt-sub-list" style="margin-bottom:0.55rem;">${attacksHtml}</div>
                     <div class="exalt-stat-grid-5">
@@ -2767,7 +3160,7 @@ export class SheetController {
               ? `<button type="button" id="btn-lf-toggle-all" class="btn btn-secondary btn-sm">${allExpanded ? "Collapse All" : "Expand All"}</button>`
               : ""
           }
-          <button type="button" id="btn-add-lunar-form" class="btn btn-primary btn-sm">+ Add Form</button>
+          <button type="button" id="btn-add-lunar-form" class="btn btn-primary btn-sm edit-only">+ Add Form</button>
         </div>
       </div>
       <div class="muted small" style="margin-bottom:0.65rem;">
@@ -2784,6 +3177,7 @@ export class SheetController {
     if (!sec) return;
     sec.innerHTML = this.renderLunarFormsSectionInner();
     this.bindLunarFormsEvents();
+    this.applyLockState(sec);
     if (focusFormId) {
       const inp = sec.querySelector(`[data-lf-str="${focusFormId}"][data-prop="name"]`);
       if (inp) {
@@ -3054,10 +3448,10 @@ export class SheetController {
                       ${isWearing ? `<span class="keyword-pill">★ Wearing</span>` : ""}
                     </div>
                     <div class="charm-head-actions">
-                      <button type="button" class="btn btn-sm fav-btn ${isWearing ? "is-fav" : ""}" data-dest-wear="${escapeHtml(d.id)}" ${d.status === "Lost" ? "disabled" : ""} title="${isWearing ? "Slough off destiny reflexively" : "Don this destiny (misc. action, 1/scene)"}">
+                      <button type="button" class="btn btn-sm fav-btn ${isWearing ? "is-fav" : ""}" data-play-interactive="1" data-dest-wear="${escapeHtml(d.id)}" ${d.status === "Lost" ? "disabled" : ""} title="${isWearing ? "Slough off destiny reflexively" : "Don this destiny (misc. action, 1/scene)"}">
                         ${isWearing ? "★ Wearing" : "☆ Wear"}
                       </button>
-                      <button type="button" class="btn btn-danger btn-sm" data-dest-del="${escapeHtml(d.id)}">Discard</button>
+                      <button type="button" class="btn btn-danger btn-sm edit-only" data-dest-del="${escapeHtml(d.id)}">Discard</button>
                     </div>
                   </div>
                   ${
@@ -3079,7 +3473,7 @@ export class SheetController {
                     </div>
                     <div class="field">
                       <label>Cover Status</label>
-                      <select class="select input-sm" data-dest-status="${escapeHtml(d.id)}">
+                      <select class="select input-sm" data-play-interactive="1" data-dest-status="${escapeHtml(d.id)}">
                         ${DESTINY_STATUSES.map(
                           (st) => `<option value="${st}" ${st === d.status ? "selected" : ""}>${st}</option>`
                         ).join("")}
@@ -3116,7 +3510,7 @@ export class SheetController {
               ? `<button type="button" id="btn-dest-toggle-all" class="btn btn-secondary btn-sm">${allExpanded ? "Collapse All" : "Expand All"}</button>`
               : ""
           }
-          <button type="button" id="btn-add-destiny" class="btn btn-primary btn-sm">+ Add Destiny</button>
+          <button type="button" id="btn-add-destiny" class="btn btn-primary btn-sm edit-only">+ Add Destiny</button>
         </div>
       </div>
 
@@ -3143,6 +3537,7 @@ export class SheetController {
     if (!sec) return;
     sec.innerHTML = this.renderDestiniesSectionInner();
     this.bindDestiniesEvents();
+    this.applyLockState(sec);
     if (focusDestId) {
       const inp = sec.querySelector(`[data-dest-str="${focusDestId}"][data-prop="name"]`);
       if (inp) {
@@ -3283,7 +3678,7 @@ export class SheetController {
         const st = dmg[idx] || "";
         const sym = st === "B" ? "/" : st === "L" ? "X" : st === "A" ? "✱" : "";
         cells.push(
-          `<button type="button" class="health-cell ${st ? `dmg-${st}` : ""}" data-db-hl="${idx}" title="Click to cycle: Empty → / (B) → X (L) → ✱ (A)">
+          `<button type="button" class="health-cell ${st ? `dmg-${st}` : ""}" data-play-interactive="1" data-db-hl="${idx}" title="Click to cycle: Empty → / (B) → X (L) → ✱ (A)">
             <span class="health-mark">${sym}</span>
           </button>`
         );
@@ -3311,7 +3706,7 @@ export class SheetController {
                     <span>Torment</span>
                   </label>
                   <span class="keyword-pill">${totalDots}•</span>
-                  <button type="button" class="btn btn-danger btn-sm mini-icon-btn" data-db-pwr-del="${escapeHtml(p.id)}" aria-label="Remove power">✕</button>
+                  <button type="button" class="btn btn-danger btn-sm mini-icon-btn edit-only" data-db-pwr-del="${escapeHtml(p.id)}" aria-label="Remove power">✕</button>
                 </div>
                 <div class="exalt-grid-2">
                   ${
@@ -3350,7 +3745,7 @@ export class SheetController {
                   <input type="number" min="0" max="10" inputmode="numeric" class="input input-sm db-dots-input" data-db-mut-num="${escapeHtml(m.id)}" data-prop="dots" value="${m.dots}" aria-label="Mutation dots" />
                 </label>
                 <span class="entry-group-pill">${m.dots}•</span>
-                <button type="button" class="btn btn-danger btn-sm mini-icon-btn" data-db-mut-del="${escapeHtml(m.id)}" aria-label="Remove mutation">✕</button>
+                <button type="button" class="btn btn-danger btn-sm mini-icon-btn edit-only" data-db-mut-del="${escapeHtml(m.id)}" aria-label="Remove mutation">✕</button>
               </div>
               <input type="text" class="input input-sm" data-db-mut-str="${escapeHtml(m.id)}" data-prop="description" value="${escapeHtml(m.description || "")}" placeholder="Effect / mechanical notes (optional)" />
             </div>
@@ -3367,7 +3762,7 @@ export class SheetController {
         </div>
         <div style="display:flex; align-items:center; gap:0.5rem; flex-wrap:wrap;">
           <label class="db-story-toggle small">
-            <input type="checkbox" id="db-used-story" ${db.usedThisStory ? "checked" : ""} />
+            <input type="checkbox" id="db-used-story" data-play-interactive="1" ${db.usedThisStory ? "checked" : ""} />
             <span>Used This Story (1/story)</span>
           </label>
         </div>
@@ -3404,7 +3799,7 @@ export class SheetController {
       <div class="exalt-subbox" style="margin-bottom:0.85rem;">
         <div class="card-title-row">
           <h4>Devil-Body Health Track (${filledBoxes} / ${totalBoxes} filled — replaces normal track)</h4>
-          <button type="button" id="btn-db-heal-all" class="btn btn-secondary btn-sm">Reset Track</button>
+          <button type="button" id="btn-db-heal-all" data-play-interactive="1" class="btn btn-secondary btn-sm">Reset Track</button>
         </div>
         <div class="health-tiers">
           <div class="health-tier-row">
@@ -3426,7 +3821,7 @@ export class SheetController {
       <div class="exalt-subbox" style="margin-bottom:0.85rem;">
         <div class="card-title-row">
           <h4>Devil-Body Powers (${sum.powerDotsSpent} / ${sum.powerDotsMax}•)</h4>
-          <div class="db-power-adder">
+          <div class="db-power-adder edit-only">
             <select id="db-power-catalog-select" class="select input-sm" aria-label="Choose Devil-Body Power">
               <option value="">Add Official Power…</option>
               ${DEVIL_BODY_POWERS_CATALOG.map(
@@ -3444,7 +3839,7 @@ export class SheetController {
       <div class="exalt-subbox">
         <div class="card-title-row">
           <h4>Mutations (${sum.mutationDotsSpent} / ${sum.mutationDotsMax}•${sum.hasExtremeTransformation ? " incl. +6 Extreme" : ""})</h4>
-          <button type="button" id="btn-db-add-mutation" class="btn btn-secondary btn-sm">+ Add Mutation</button>
+          <button type="button" id="btn-db-add-mutation" class="btn btn-secondary btn-sm edit-only">+ Add Mutation</button>
         </div>
         <div class="exalt-sub-list">${mutationsHtml}</div>
       </div>
@@ -3456,6 +3851,7 @@ export class SheetController {
     if (!sec) return;
     sec.innerHTML = this.renderDevilBodySectionInner();
     this.bindDevilBodyEvents();
+    this.applyLockState(sec);
   }
 
   bindDevilBodyEvents() {

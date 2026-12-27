@@ -147,20 +147,19 @@ export function formatSignedStat(val) {
 }
 
 export const SHEET_SECTIONS = [
-  { id: "identity", label: "Identity & Core Stats" },
-  { id: "theme", label: "Theme & Colors" },
-  { id: "attributes", label: "Attributes" },
-  { id: "abilities", label: "Abilities & Sub-Abilities" },
-  { id: "merits", label: "Merits" },
-  { id: "specialties", label: "Specialties" },
-  { id: "intimacies", label: "Intimacies" },
-  { id: "lunarForms", label: "Shapeshifting — Spirit & Heart's Blood Forms", splat: "lunar" },
-  { id: "resplendentDestinies", label: "Resplendent Destinies", splat: "sidereal" },
-  { id: "devilBody", label: "Devil-Body Apotheosis", splat: "infernal" },
-  { id: "charms", label: "Charms, Spells & Evocations" },
-  { id: "xp", label: "Experience & Advancement" },
-  { id: "equipment", label: "Equipment — Weapons & Armor" },
-  { id: "details", label: "Character Details & Backstory" },
+  { id: "identity", label: "Identity & Core Stats", shortLabel: "Identity" },
+  { id: "attributes", label: "Attributes", shortLabel: "Attributes" },
+  { id: "abilities", label: "Abilities & Sub-Abilities", shortLabel: "Abilities" },
+  { id: "merits", label: "Merits", shortLabel: "Merits" },
+  { id: "specialties", label: "Specialties", shortLabel: "Specialties" },
+  { id: "intimacies", label: "Intimacies", shortLabel: "Intimacies" },
+  { id: "lunarForms", label: "Shapeshifting — Forms", shortLabel: "Shapeshifting", splat: "lunar" },
+  { id: "resplendentDestinies", label: "Resplendent Destinies", shortLabel: "Destinies", splat: "sidereal" },
+  { id: "devilBody", label: "Devil-Body Apotheosis", shortLabel: "Devil-Body", splat: "infernal" },
+  { id: "charms", label: "Charms, Spells & Evocations", shortLabel: "Charms" },
+  { id: "xp", label: "Experience & Advancement", shortLabel: "Experience" },
+  { id: "equipment", label: "Equipment — Weapons & Armor", shortLabel: "Equipment" },
+  { id: "details", label: "Character Details & Backstory", shortLabel: "Details & Notes" },
 ];
 
 export const DEFAULT_SECTION_ORDER = SHEET_SECTIONS.map((s) => s.id);
@@ -182,11 +181,21 @@ export function resolveSplatKey(character) {
   return null;
 }
 
+export function getSplatExclusiveSectionId(character) {
+  const key = resolveSplatKey(character);
+  const found = SHEET_SECTIONS.find((s) => s.splat && s.splat === key);
+  return found ? found.id : null;
+}
+
 export function isSectionVisibleForCharacter(sectionId, character) {
   const meta = SECTION_BY_ID[sectionId];
   if (!meta) return false;
   if (!meta.splat) return true;
   return resolveSplatKey(character) === meta.splat;
+}
+
+export function getAvailableSectionsForCharacter(character) {
+  return SHEET_SECTIONS.filter((s) => isSectionVisibleForCharacter(s.id, character));
 }
 
 export function normalizeSectionOrder(rawOrder) {
@@ -201,7 +210,6 @@ export function normalizeSectionOrder(rawOrder) {
   if (Array.isArray(rawOrder)) {
     for (const id of rawOrder) {
       if (id === "meritsRow") {
-        // Migrate legacy combined 3-in-1 block into its 3 separate blocks in place
         pushUnique("merits");
         pushUnique("specialties");
         pushUnique("intimacies");
@@ -216,10 +224,125 @@ export function normalizeSectionOrder(rawOrder) {
   return out;
 }
 
+export function normalizePageSections(rawSections) {
+  const out = [];
+  const seen = new Set();
+  const pushUnique = (id) => {
+    if (VALID_SECTION_IDS.has(id) && !seen.has(id)) {
+      out.push(id);
+      seen.add(id);
+    }
+  };
+  if (Array.isArray(rawSections)) {
+    for (const id of rawSections) {
+      if (id === "meritsRow") {
+        pushUnique("merits");
+        pushUnique("specialties");
+        pushUnique("intimacies");
+      } else {
+        pushUnique(id);
+      }
+    }
+  }
+  return out;
+}
+
+export function createDefaultPages(rawSectionOrder = null) {
+  return [
+    {
+      id: "page-main",
+      name: "Main",
+      sections: normalizeSectionOrder(rawSectionOrder),
+    },
+  ];
+}
+
+export function normalizeNotebookPages(rawPages, rawSectionOrder = null) {
+  if (!Array.isArray(rawPages) || rawPages.length === 0) {
+    return createDefaultPages(rawSectionOrder);
+  }
+  const seenIds = new Set();
+  const pages = [];
+  rawPages.forEach((p, idx) => {
+    if (!p || typeof p !== "object") return;
+    let id = typeof p.id === "string" && p.id.trim() ? p.id.trim() : makeId("page");
+    while (seenIds.has(id)) id = makeId("page");
+    seenIds.add(id);
+    const name = typeof p.name === "string" && p.name.trim() ? p.name.trim() : `Page ${idx + 1}`;
+    const sections = normalizePageSections(p.sections);
+    pages.push({ id, name, sections });
+  });
+  return pages.length ? pages : createDefaultPages(rawSectionOrder);
+}
+
 export function getVisibleSectionOrder(character) {
   return normalizeSectionOrder(character?.sectionOrder).filter((id) =>
     isSectionVisibleForCharacter(id, character)
   );
+}
+
+/**
+ * Returns true if the character has any changes outside "Identity & Core Stats".
+ * Used to lock Exalt Type changes outside Edit Mode so users cannot accidentally
+ * break existing traits, charms, or splat-specific data.
+ */
+export function hasNonIdentityChanges(character) {
+  if (!character) return false;
+
+  // Attributes above base 1 or tagged
+  for (const attr of ALL_ATTRIBUTES) {
+    if ((Number(character.attributes?.[attr]) || 1) > 1) return true;
+  }
+  if (Object.values(character.attributeTags || {}).some((v) => Boolean(v))) return true;
+
+  // Abilities above 0 or tagged
+  for (const ab of STANDARD_ABILITIES) {
+    if ((Number(character.abilities?.[ab]) || 0) > 0) return true;
+  }
+  if (Object.values(character.abilityTags || {}).some((v) => Boolean(v))) return true;
+
+  // Lists & collections outside Identity
+  if ((character.customAbilities || []).length > 0) return true;
+  if ((character.merits || []).length > 0) return true;
+  if ((character.specialties || []).length > 0) return true;
+  if ((character.intimacies || []).length > 0) return true;
+  if ((character.charms || []).length > 0) return true;
+  if ((character.weapons || []).length > 0) return true;
+  if ((character.armors || []).length > 0) return true;
+  if ((character.xpLog || []).length > 0) return true;
+  if ((character.lunarForms || []).length > 0) return true;
+  if ((character.resplendentDestinies || []).length > 0) return true;
+
+  // Devil-Body details
+  const db = character.devilBody;
+  if (db) {
+    if (
+      (db.name || "").trim() ||
+      (db.casteTrigger || "").trim() ||
+      (db.vibe || "").trim() ||
+      (db.exemption || "").trim() ||
+      (db.notes || "").trim() ||
+      (db.powers || []).length > 0 ||
+      (db.mutations || []).length > 0 ||
+      db.usedThisStory
+    ) {
+      return true;
+    }
+  }
+
+  // Details & equipment notes
+  if (
+    (character.equipmentNotes || "").trim() ||
+    (character.animaPower || "").trim() ||
+    (character.limitTrigger || "").trim() ||
+    (character.appearance || "").trim() ||
+    (character.notes || "").trim() ||
+    (character.backstory || "").trim()
+  ) {
+    return true;
+  }
+
+  return false;
 }
 
 /* =========================================================
@@ -735,6 +858,8 @@ export function createBlankCharacter(splatSource = null, splatData = null) {
     backstory: "",
     themeOverrides: {}, // Optional per-character CSS hex overrides
     sectionOrder: [...DEFAULT_SECTION_ORDER],
+    pages: createDefaultPages(),
+    activePageId: "page-main",
     listPageSizes: { ...DEFAULT_LIST_PAGE_SIZES, _v: 2 },
     xpLog: [],           // [{ id, date, kind: "earn"|"spend", pool: "regular"|"splat", amount, note }]
     combat: {
@@ -890,12 +1015,18 @@ export function normalizeCharacter(raw) {
     backstory: typeof raw.backstory === "string" ? raw.backstory : "",
     themeOverrides: raw.themeOverrides && typeof raw.themeOverrides === "object" ? { ...raw.themeOverrides } : {},
     sectionOrder: normalizeSectionOrder(raw.sectionOrder),
+    pages: normalizeNotebookPages(raw.pages, raw.sectionOrder),
+    activePageId: "",
     listPageSizes: normalizeListPageSizes(raw.listPageSizes),
     xpLog: Array.isArray(raw.xpLog) ? raw.xpLog : [],
     charms: Array.isArray(raw.charms) ? raw.charms.map((ch) => ({ ...ch, isFavorite: Boolean(ch.isFavorite), formsOrAlternates: Array.isArray(ch.formsOrAlternates) ? ch.formsOrAlternates : [], purchasedAlternates: Array.isArray(ch.purchasedAlternates) ? ch.purchasedAlternates : [] })) : [],
     combat: { ...base.combat, ...(raw.combat || {}) },
   };
   if (!merged.id) merged.id = makeId("char");
+  const rawActiveId = typeof raw.activePageId === "string" ? raw.activePageId : "";
+  merged.activePageId = merged.pages.some((p) => p.id === rawActiveId)
+    ? rawActiveId
+    : merged.pages[0].id;
   return merged;
 }
 

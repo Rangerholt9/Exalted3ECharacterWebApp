@@ -3626,3 +3626,450 @@ body.is-dragging-section {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+
+
+/* =========================================================
+   Character Notebook Layout, Pages Sidebar & Play/Edit Mode
+   ========================================================= */
+
+.topbar-status-cluster {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  flex-wrap: wrap;
+}
+
+.mode-status-pill {
+  font-size: 0.74rem;
+  font-weight: 700;
+  padding: 0.16rem 0.55rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  white-space: nowrap;
+}
+
+.mode-status-pill.is-locked {
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text-muted);
+  border-color: var(--border);
+}
+
+.mode-status-pill.is-editing {
+  background: rgba(var(--accent-rgb), 0.18);
+  color: var(--gold);
+  border-color: var(--border-accent);
+}
+
+.edit-mode-toggle-btn {
+  font-weight: 700;
+}
+
+.splat-lock-badge {
+  margin-left: 0.25rem;
+  font-size: 0.72rem;
+  color: var(--gold);
+}
+
+/* Edit-only controls hidden in Play (Locked) Mode */
+.notebook-locked .edit-only {
+  display: none !important;
+}
+
+/* Restore full rounded top corners when move bars are hidden in Play Mode */
+.notebook-locked .section-shell-body > .card.sheet-section {
+  border-top-left-radius: var(--radius);
+  border-top-right-radius: var(--radius);
+}
+
+/* Crisp, legible read-only styling in Play Mode (no washed-out disabled text) */
+.notebook-locked #sheet-sections-container .input:disabled,
+.notebook-locked #sheet-sections-container .select:disabled,
+.notebook-locked #sheet-sections-container textarea.is-locked-field {
+  opacity: 1;
+  color: var(--text);
+  background: rgba(15, 17, 22, 0.42);
+  border-color: rgba(255, 255, 255, 0.08);
+  cursor: default;
+}
+
+.notebook-locked #sheet-sections-container .select:disabled {
+  background-image: none;
+}
+
+.notebook-locked #sheet-sections-container .dot-btn:disabled {
+  opacity: 1;
+  cursor: default;
+}
+
+.notebook-locked #sheet-sections-container .cf-btn:disabled {
+  cursor: default;
+  opacity: 0.5;
+}
+
+.notebook-locked #sheet-sections-container .cf-btn.active-caste:disabled,
+.notebook-locked #sheet-sections-container .cf-btn.active-favored:disabled {
+  opacity: 1;
+}
+
+.notebook-locked #sheet-sections-container [data-step]:disabled {
+  display: none;
+}
+
+.notebook-locked #sheet-sections-container .stepper {
+  justify-content: center;
+}
+
+.notebook-locked #sheet-sections-container .input::placeholder,
+.notebook-locked #sheet-sections-container textarea.is-locked-field::placeholder {
+  color: rgba(255, 255, 255, 0.22);
+}
+
+/* Desktop 2-Column Notebook Layout */
+.notebook-layout {
+  display: grid;
+  grid-template-columns: 228px minmax(0, 1fr);
+  gap: 1rem;
+  align-items: start;
+}
+
+.notebook-sidebar {
+  position: sticky;
+  top: 76px;
+  padding: 0.85rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  min-width: 0;
+}
+
+.notebook-sidebar-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+  padding-bottom: 0.45rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.nb-head-title {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.3rem;
+  color: var(--gold);
+  font-size: 0.92rem;
+}
+
+.notebook-page-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.notebook-page-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.notebook-page-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.45rem;
+  padding: 0.48rem 0.65rem;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text-muted);
+  font: inherit;
+  font-size: 0.86rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: left;
+  transition: border-color 0.15s, background 0.15s, color 0.15s;
+}
+
+.notebook-page-btn:hover {
+  border-color: var(--gold-dim);
+  color: var(--text);
+}
+
+.notebook-page-btn.is-active {
+  background: rgba(var(--accent-rgb), 0.16);
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+.nb-page-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+}
+
+.nb-page-count {
+  font-size: 0.72rem;
+  padding: 0.05rem 0.4rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.07);
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+
+.notebook-page-btn.is-active .nb-page-count {
+  background: rgba(var(--accent-rgb), 0.24);
+  color: var(--gold);
+}
+
+.nb-page-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.22rem;
+  padding-left: 0.2rem;
+}
+
+.nb-icon-btn {
+  padding: 0.12rem 0.38rem;
+  font-size: 0.74rem;
+  line-height: 1.2;
+  min-width: 24px;
+}
+
+.notebook-sidebar-footer {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  padding-top: 0.6rem;
+  border-top: 1px solid var(--border);
+}
+
+.nb-theme-btn {
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+}
+
+.nb-theme-dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  flex-shrink: 0;
+}
+
+.nb-theme-badge {
+  font-size: 0.66rem;
+  padding: 0.04rem 0.36rem;
+  border-radius: 4px;
+  background: rgba(var(--accent-rgb), 0.2);
+  color: var(--gold);
+  border: 1px solid rgba(var(--accent-rgb), 0.35);
+}
+
+.nb-edit-footer-btns {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.nb-edit-footer-btns .btn {
+  width: 100%;
+}
+
+.notebook-content {
+  min-width: 0;
+  max-width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+/* Edit Mode: Page Sections Editor */
+.page-sections-editor {
+  padding: 0.75rem 0.9rem;
+  border-color: var(--border-accent);
+  background: rgba(var(--accent-rgb), 0.05);
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.page-editor-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.45rem;
+}
+
+.page-editor-title {
+  display: flex;
+  align-items: baseline;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+  font-size: 0.9rem;
+}
+
+.page-editor-mobile-actions {
+  display: none;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.section-chips-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.38rem;
+}
+
+.section-toggle-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.32rem;
+  padding: 0.26rem 0.58rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text-muted);
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s, color 0.15s;
+}
+
+.section-toggle-chip:hover {
+  border-color: var(--gold-dim);
+  color: var(--text);
+}
+
+.section-toggle-chip.is-included {
+  background: rgba(var(--accent-rgb), 0.18);
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+.chip-mark {
+  font-weight: 800;
+}
+
+.chip-meta {
+  font-size: 0.66rem;
+  padding: 0.02rem 0.34rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text-muted);
+}
+
+.chip-meta.chip-unused {
+  color: #f6d18a;
+  background: rgba(230, 162, 60, 0.14);
+}
+
+.notebook-empty-page {
+  padding: 1.75rem 1rem;
+  text-align: center;
+}
+
+/* Theme & Colors Modal */
+.theme-modal-dialog {
+  max-width: 680px;
+  width: min(680px, calc(100vw - 1.5rem));
+}
+
+/* Mobile Compact Top Notebook Bar (<= 860px) */
+@media (max-width: 860px) {
+  .notebook-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.75rem;
+  }
+
+  .notebook-sidebar {
+    position: static;
+    top: auto;
+    padding: 0.6rem 0.7rem;
+    gap: 0.5rem;
+  }
+
+  .notebook-sidebar-head {
+    padding-bottom: 0.35rem;
+  }
+
+  .notebook-page-list {
+    flex-direction: row;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    gap: 0.4rem;
+    padding-bottom: 0.15rem;
+  }
+
+  .notebook-page-item {
+    flex: 0 0 auto;
+  }
+
+  .notebook-page-btn {
+    width: auto;
+    padding: 0.38rem 0.72rem;
+    white-space: nowrap;
+  }
+
+  /* Hide per-tab edit buttons inside horizontal scroll strip on mobile; use page-editor-mobile-actions instead */
+  .notebook-page-item .nb-page-actions {
+    display: none !important;
+  }
+
+  .page-editor-mobile-actions {
+    display: flex;
+  }
+
+  .notebook-sidebar-footer {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    padding-top: 0.45rem;
+    gap: 0.4rem;
+  }
+
+  .nb-theme-btn {
+    width: auto;
+    flex: 1 1 auto;
+  }
+
+  .nb-edit-footer-btns {
+    flex-direction: row;
+    flex-wrap: wrap;
+    flex: 1 1 auto;
+  }
+
+  .nb-edit-footer-btns .btn {
+    width: auto;
+    flex: 1 1 auto;
+  }
+}
+
+@media print {
+  .notebook-layout {
+    display: block !important;
+  }
+
+  .notebook-sidebar,
+  .page-sections-editor,
+  .topbar-status-cluster,
+  .edit-only,
+  #theme-modal {
+    display: none !important;
+  }
+
+  .notebook-locked #sheet-sections-container .input:disabled,
+  .notebook-locked #sheet-sections-container .select:disabled,
+  .notebook-locked #sheet-sections-container textarea.is-locked-field {
+    background: #ffffff !important;
+    color: #111111 !important;
+    border: 1px solid #bbbbbb !important;
+  }
+}
