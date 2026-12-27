@@ -586,10 +586,10 @@ export class SheetController {
       `,
 
       intimacies: `
-        <div class="card sheet-section msi-card" data-msi-card="intimacies">
+        <div class="card sheet-section msi-card" data-msi-card="intimacies" data-play-interactive="1">
           <div class="card-title-row">
             <h2>Intimacies (<span data-msi-count="intimacies">${c.intimacies.length}</span>)</h2>
-            <button id="btn-add-intimacy" class="btn btn-secondary btn-sm edit-only">+ Add Intimacy</button>
+            <button id="btn-add-intimacy" class="btn btn-secondary btn-sm">+ Add Intimacy</button>
           </div>
           <div data-msi-toolbar="intimacies">${this.renderMsiToolbar("intimacies")}</div>
           <div id="intimacies-list" class="msi-grid msi-grid-2">
@@ -655,12 +655,12 @@ export class SheetController {
             <span class="muted small">Mark one Weapon and one Armor as <strong>Primary</strong> to sync with Combat &amp; Motes (hot-swappable anytime).</span>
           </div>
 
-          <div class="equip-grid">
+          <div class="equip-grid" data-play-interactive="1">
             <!-- Weapons -->
             <div class="equip-panel">
               <div class="card-title-row">
                 <h3>Weapons</h3>
-                <button type="button" id="btn-add-weapon" class="btn btn-secondary btn-sm edit-only">+ Add Weapon</button>
+                <button type="button" id="btn-add-weapon" class="btn btn-secondary btn-sm">+ Add Weapon</button>
               </div>
               <div id="weapons-list" class="mini-list">
                 ${this.renderWeaponsList()}
@@ -671,7 +671,7 @@ export class SheetController {
             <div class="equip-panel">
               <div class="card-title-row">
                 <h3>Armor</h3>
-                <button type="button" id="btn-add-armor" class="btn btn-secondary btn-sm edit-only">+ Add Armor</button>
+                <button type="button" id="btn-add-armor" class="btn btn-secondary btn-sm">+ Add Armor</button>
               </div>
               <div id="armors-list" class="mini-list">
                 ${this.renderArmorsList()}
@@ -1386,7 +1386,7 @@ export class SheetController {
                 .map((t) => `<option value="${t}" ${t === it.type ? "selected" : ""}>${t}</option>`)
                 .join("")}
             </select>
-            <button type="button" class="btn btn-danger btn-sm mini-icon-btn edit-only" data-int-del="${escapeHtml(it.id)}" aria-label="Remove intimacy">✕</button>
+            <button type="button" class="btn btn-danger btn-sm mini-icon-btn" data-int-del="${escapeHtml(it.id)}" aria-label="Remove intimacy">✕</button>
           </div>
           <textarea class="input input-sm intimacy-textarea" rows="2" data-int-text="${escapeHtml(it.id)}" placeholder="e.g., My Circle (Fierce Loyalty) — full phrasing or context...">${escapeHtml(it.text)}</textarea>
         </div>
@@ -1416,7 +1416,7 @@ export class SheetController {
 
         const statsBlock = ranged
           ? `
-          <div class="equip-ranged-presets edit-only">
+          <div class="equip-ranged-presets">
             <select class="select input-sm equip-preset-sel" data-wpn-weight-preset="${escapeHtml(w.id)}" aria-label="Apply weapon category damage and overwhelming">
               <option value="">Category Preset…</option>
               ${Object.entries(RANGED_WEIGHT_PROFILES)
@@ -1470,7 +1470,7 @@ export class SheetController {
             <select class="select input-sm equip-ability-sel" data-wpn-str="${escapeHtml(w.id)}" data-prop="ability" title="Attack Ability" aria-label="Attack Ability">
               ${abilityOptions}${extraAbilityOpt}
             </select>
-            <button type="button" class="btn btn-danger btn-sm equip-del-btn edit-only" data-wpn-del="${escapeHtml(w.id)}" aria-label="Remove weapon">✕</button>
+            <button type="button" class="btn btn-danger btn-sm equip-del-btn" data-wpn-del="${escapeHtml(w.id)}" aria-label="Remove weapon">✕</button>
           </div>
           ${statsBlock}
           <input type="text" class="input input-sm equip-tags-input" data-wpn-str="${escapeHtml(w.id)}" data-prop="tags" value="${escapeHtml(w.tags || "")}" placeholder="${ranged ? "Tags / notes (e.g., Lethal, Cutting, Medium range, Concealable)" : "Tags / notes (e.g., Artifact, Lethal, Balanced, Attune 5m)"}" aria-label="Weapon tags and notes" />
@@ -1494,7 +1494,7 @@ export class SheetController {
               ${a.isPrimary ? "★ Primary" : "☆ Primary"}
             </button>
             <input type="text" class="input input-sm equip-name-input" data-arm-str="${escapeHtml(a.id)}" data-prop="name" value="${escapeHtml(a.name)}" placeholder="Armor name (e.g., Reinforced Buff Jacket)" aria-label="Armor name" />
-            <button type="button" class="btn btn-danger btn-sm equip-del-btn edit-only" data-arm-del="${escapeHtml(a.id)}" aria-label="Remove armor">✕</button>
+            <button type="button" class="btn btn-danger btn-sm equip-del-btn" data-arm-del="${escapeHtml(a.id)}" aria-label="Remove armor">✕</button>
           </div>
           <div class="equip-stats-row equip-stats-3">
             <label class="equip-stat-field"><span>Soak</span><input type="number" inputmode="numeric" class="input input-sm" data-arm-num="${escapeHtml(a.id)}" data-prop="soak" value="${a.soak}" min="0" /></label>
@@ -2207,6 +2207,7 @@ export class SheetController {
       this.jumpMsiToItem("intimacies", it.id);
       this.scheduleSave();
       this.refreshMsiCard("intimacies", { focusItemId: it.id });
+      if (!this.editMode) this.applyLockState();
     });
 
     this.bindMsiCardEvents("merits");
@@ -2653,6 +2654,7 @@ export class SheetController {
           this.character.intimacies = this.character.intimacies.filter((x) => x.id !== btn.dataset.intDel);
           this.scheduleSave();
           this.refreshMsiCard("intimacies");
+          if (!this.editMode) this.applyLockState();
         });
       });
     }
