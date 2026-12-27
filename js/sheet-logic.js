@@ -151,7 +151,9 @@ export const SHEET_SECTIONS = [
   { id: "theme", label: "Theme & Colors" },
   { id: "attributes", label: "Attributes" },
   { id: "abilities", label: "Abilities & Sub-Abilities" },
-  { id: "meritsRow", label: "Merits, Specialties & Intimacies" },
+  { id: "merits", label: "Merits" },
+  { id: "specialties", label: "Specialties" },
+  { id: "intimacies", label: "Intimacies" },
   { id: "lunarForms", label: "Shapeshifting — Spirit & Heart's Blood Forms", splat: "lunar" },
   { id: "resplendentDestinies", label: "Resplendent Destinies", splat: "sidereal" },
   { id: "devilBody", label: "Devil-Body Apotheosis", splat: "infernal" },
@@ -190,19 +192,26 @@ export function isSectionVisibleForCharacter(sectionId, character) {
 export function normalizeSectionOrder(rawOrder) {
   const out = [];
   const seen = new Set();
+  const pushUnique = (id) => {
+    if (VALID_SECTION_IDS.has(id) && !seen.has(id)) {
+      out.push(id);
+      seen.add(id);
+    }
+  };
   if (Array.isArray(rawOrder)) {
     for (const id of rawOrder) {
-      if (VALID_SECTION_IDS.has(id) && !seen.has(id)) {
-        out.push(id);
-        seen.add(id);
+      if (id === "meritsRow") {
+        // Migrate legacy combined 3-in-1 block into its 3 separate blocks in place
+        pushUnique("merits");
+        pushUnique("specialties");
+        pushUnique("intimacies");
+      } else {
+        pushUnique(id);
       }
     }
   }
   for (const id of DEFAULT_SECTION_ORDER) {
-    if (!seen.has(id)) {
-      out.push(id);
-      seen.add(id);
-    }
+    pushUnique(id);
   }
   return out;
 }
@@ -649,21 +658,25 @@ export function computeDevilBodySummary(character) {
 }
 
 export const DEFAULT_LIST_PAGE_SIZES = {
-  merits: 10,
-  specialties: 10,
+  merits: 15,
+  specialties: 15,
   intimacies: 10,
 };
 
 export function normalizeListPageSizes(raw) {
-  const clamp = (v, fallback = 10) => {
+  const clamp = (v, fallback) => {
     const n = Math.floor(Number(v));
     if (!Number.isFinite(n) || n < 1) return fallback;
     return Math.min(100, n);
   };
+  const isV2 = Number(raw?._v) >= 2;
+  const meritsRaw = !isV2 && Number(raw?.merits) === 10 ? DEFAULT_LIST_PAGE_SIZES.merits : raw?.merits;
+  const specsRaw = !isV2 && Number(raw?.specialties) === 10 ? DEFAULT_LIST_PAGE_SIZES.specialties : raw?.specialties;
   return {
-    merits: clamp(raw?.merits, DEFAULT_LIST_PAGE_SIZES.merits),
-    specialties: clamp(raw?.specialties, DEFAULT_LIST_PAGE_SIZES.specialties),
+    merits: clamp(meritsRaw, DEFAULT_LIST_PAGE_SIZES.merits),
+    specialties: clamp(specsRaw, DEFAULT_LIST_PAGE_SIZES.specialties),
     intimacies: clamp(raw?.intimacies, DEFAULT_LIST_PAGE_SIZES.intimacies),
+    _v: 2,
   };
 }
 
@@ -722,7 +735,7 @@ export function createBlankCharacter(splatSource = null, splatData = null) {
     backstory: "",
     themeOverrides: {}, // Optional per-character CSS hex overrides
     sectionOrder: [...DEFAULT_SECTION_ORDER],
-    listPageSizes: { ...DEFAULT_LIST_PAGE_SIZES },
+    listPageSizes: { ...DEFAULT_LIST_PAGE_SIZES, _v: 2 },
     xpLog: [],           // [{ id, date, kind: "earn"|"spend", pool: "regular"|"splat", amount, note }]
     combat: {
       personalSpent: 0,
@@ -766,6 +779,7 @@ export function normalizeCharacter(raw) {
       ? raw.specialties.map((s) => ({
           id: s.id || makeId("spec"),
           ability: s.ability || "Melee",
+          subAbilityLabel: typeof s.subAbilityLabel === "string" ? s.subAbilityLabel : "",
           name: s.name || "",
           isFavorite: Boolean(s.isFavorite),
         }))

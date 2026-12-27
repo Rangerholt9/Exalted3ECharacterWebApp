@@ -482,43 +482,45 @@ export class SheetController {
         </div>
       `,
 
-      meritsRow: `
-        <div class="sheet-three-col">
-          <div class="card sheet-section msi-card" data-msi-card="merits">
-            <div class="card-title-row">
-              <h2>Merits (<span data-msi-count="merits">${c.merits.length}</span>)</h2>
-              <button id="btn-add-merit" class="btn btn-secondary btn-sm">+ Add Merit</button>
-            </div>
-            <div data-msi-toolbar="merits">${this.renderMsiToolbar("merits")}</div>
-            <div id="merits-list" class="mini-list">
-              ${this.renderMeritsList()}
-            </div>
-            <div data-msi-pager="merits">${this.renderMsiPager("merits")}</div>
+      merits: `
+        <div class="card sheet-section msi-card" data-msi-card="merits">
+          <div class="card-title-row">
+            <h2>Merits (<span data-msi-count="merits">${c.merits.length}</span>)</h2>
+            <button id="btn-add-merit" class="btn btn-secondary btn-sm">+ Add Merit</button>
           </div>
+          <div data-msi-toolbar="merits">${this.renderMsiToolbar("merits")}</div>
+          <div id="merits-list" class="msi-grid msi-grid-3">
+            ${this.renderMeritsList()}
+          </div>
+          <div data-msi-pager="merits">${this.renderMsiPager("merits")}</div>
+        </div>
+      `,
 
-          <div class="card sheet-section msi-card" data-msi-card="specialties">
-            <div class="card-title-row">
-              <h2>Specialties (<span data-msi-count="specialties">${c.specialties.length}</span>)</h2>
-              <button id="btn-add-specialty" class="btn btn-secondary btn-sm">+ Add Specialty</button>
-            </div>
-            <div data-msi-toolbar="specialties">${this.renderMsiToolbar("specialties")}</div>
-            <div id="specialties-list" class="mini-list">
-              ${this.renderSpecialtiesList()}
-            </div>
-            <div data-msi-pager="specialties">${this.renderMsiPager("specialties")}</div>
+      specialties: `
+        <div class="card sheet-section msi-card" data-msi-card="specialties">
+          <div class="card-title-row">
+            <h2>Specialties (<span data-msi-count="specialties">${c.specialties.length}</span>)</h2>
+            <button id="btn-add-specialty" class="btn btn-secondary btn-sm">+ Add Specialty</button>
           </div>
+          <div data-msi-toolbar="specialties">${this.renderMsiToolbar("specialties")}</div>
+          <div id="specialties-list" class="msi-grid msi-grid-3">
+            ${this.renderSpecialtiesList()}
+          </div>
+          <div data-msi-pager="specialties">${this.renderMsiPager("specialties")}</div>
+        </div>
+      `,
 
-          <div class="card sheet-section msi-card" data-msi-card="intimacies">
-            <div class="card-title-row">
-              <h2>Intimacies (<span data-msi-count="intimacies">${c.intimacies.length}</span>)</h2>
-              <button id="btn-add-intimacy" class="btn btn-secondary btn-sm">+ Add Intimacy</button>
-            </div>
-            <div data-msi-toolbar="intimacies">${this.renderMsiToolbar("intimacies")}</div>
-            <div id="intimacies-list" class="mini-list">
-              ${this.renderIntimaciesList()}
-            </div>
-            <div data-msi-pager="intimacies">${this.renderMsiPager("intimacies")}</div>
+      intimacies: `
+        <div class="card sheet-section msi-card" data-msi-card="intimacies">
+          <div class="card-title-row">
+            <h2>Intimacies (<span data-msi-count="intimacies">${c.intimacies.length}</span>)</h2>
+            <button id="btn-add-intimacy" class="btn btn-secondary btn-sm">+ Add Intimacy</button>
           </div>
+          <div data-msi-toolbar="intimacies">${this.renderMsiToolbar("intimacies")}</div>
+          <div id="intimacies-list" class="msi-grid msi-grid-2">
+            ${this.renderIntimaciesList()}
+          </div>
+          <div data-msi-pager="intimacies">${this.renderMsiPager("intimacies")}</div>
         </div>
       `,
 
@@ -857,21 +859,63 @@ export class SheetController {
       .join("");
   }
 
-  getMsiState(kind) {
+  getSubAbilityOptions() {
+    const raw = this.character?.customAbilities;
+    if (!Array.isArray(raw)) return [];
+    return raw.map((ca, idx) => ({
+      value: `sub:${ca.id || idx}`,
+      id: ca.id || String(idx),
+      name: (ca.name || "").trim() || "Unnamed Sub-Ability",
+    }));
+  }
+
+  resolveSpecialtyAbilityLabel(sp) {
+    const raw = String(sp?.ability || "Melee");
+    if (raw.startsWith("sub:")) {
+      const sub = this.getSubAbilityOptions().find((x) => x.value === raw);
+      if (sub) return sub.name;
+      return (sp?.subAbilityLabel || "").trim() || "Sub-Ability";
+    }
+    return raw;
+  }
+
+  getSortedMsiItems(kind) {
     const rawList = this.character?.[kind] || [];
-    const sorted = [
+    if (kind === "specialties") {
+      return rawList
+        .map((item, idx) => ({
+          item,
+          idx,
+          fav: item.isFavorite ? 0 : 1,
+          abilityLabel: this.resolveSpecialtyAbilityLabel(item),
+        }))
+        .sort((a, b) => {
+          if (a.fav !== b.fav) return a.fav - b.fav;
+          const cmp = a.abilityLabel.localeCompare(b.abilityLabel, undefined, { sensitivity: "base" });
+          if (cmp !== 0) return cmp;
+          return a.idx - b.idx;
+        })
+        .map((x) => x.item);
+    }
+    return [
       ...rawList.filter((x) => Boolean(x.isFavorite)),
       ...rawList.filter((x) => !x.isFavorite),
     ];
+  }
+
+  getMsiState(kind) {
+    const sorted = this.getSortedMsiItems(kind);
     const total = sorted.length;
+    const defaultSize = DEFAULT_LIST_PAGE_SIZES[kind] || 10;
     const rawSize = Number(this.character?.listPageSizes?.[kind]);
-    const pageSize = Number.isFinite(rawSize) && rawSize >= 1 ? Math.min(100, Math.floor(rawSize)) : 10;
+    const pageSize = Number.isFinite(rawSize) && rawSize >= 1 ? Math.min(100, Math.floor(rawSize)) : defaultSize;
     const totalPages = Math.max(1, Math.ceil(total / pageSize));
     const page = Math.max(1, Math.min(totalPages, Number(this.msiPage?.[kind]) || 1));
     this.msiPage[kind] = page;
     const startIdx = (page - 1) * pageSize;
     const endIdx = Math.min(total, startIdx + pageSize);
     return {
+      sorted,
       total,
       pageSize,
       totalPages,
@@ -882,10 +926,22 @@ export class SheetController {
     };
   }
 
+  jumpMsiToItem(kind, itemId) {
+    const st = this.getMsiState(kind);
+    const idx = st.sorted.findIndex((x) => x.id === itemId);
+    if (idx >= 0) {
+      this.msiPage[kind] = Math.floor(idx / st.pageSize) + 1;
+    }
+  }
+
   renderMsiToolbar(kind) {
     const st = this.getMsiState(kind);
     const labelMap = { merits: "Merits", specialties: "Specialties", intimacies: "Intimacies" };
-    const rangeText = st.total > 0 ? `${st.startIdx + 1}–${st.endIdx} of ${st.total}` : "0 items";
+    const rangeBase = st.total > 0 ? `${st.startIdx + 1}–${st.endIdx} of ${st.total}` : "0 items";
+    const rangeText =
+      kind === "specialties"
+        ? `${rangeBase} · Grouped by Ability · ★ Pinned first`
+        : `${rangeBase} · ★ Pinned first`;
     return `
       <div class="msi-toolbar">
         <span class="muted small msi-range-text" data-msi-range="${kind}">${rangeText}</span>
@@ -936,7 +992,13 @@ export class SheetController {
 
     if (keepPageSizeInput) {
       const rangeEl = this.root.querySelector(`[data-msi-range="${kind}"]`);
-      if (rangeEl) rangeEl.textContent = st.total > 0 ? `${st.startIdx + 1}–${st.endIdx} of ${st.total}` : "0 items";
+      if (rangeEl) {
+        const rangeBase = st.total > 0 ? `${st.startIdx + 1}–${st.endIdx} of ${st.total}` : "0 items";
+        rangeEl.textContent =
+          kind === "specialties"
+            ? `${rangeBase} · Grouped by Ability · ★ Pinned first`
+            : `${rangeBase} · ★ Pinned first`;
+      }
       const miniPagerEl = this.root.querySelector(`[data-msi-mini-pager="${kind}"]`);
       if (miniPagerEl) {
         const labelMap = { merits: "Merits", specialties: "Specialties", intimacies: "Intimacies" };
@@ -981,7 +1043,7 @@ export class SheetController {
 
   renderMeritsList() {
     const st = this.getMsiState("merits");
-    if (!st.total) return `<div class="muted small">No Merits added yet.</div>`;
+    if (!st.total) return `<div class="muted small msi-empty">No Merits added yet.</div>`;
     return st.pageItems
       .map((m) => {
         const dots = [1, 2, 3, 4, 5]
@@ -991,7 +1053,7 @@ export class SheetController {
           )
           .join("");
         return `
-          <div class="mini-row mini-row-stack ${m.isFavorite ? "is-favorited" : ""}">
+          <div class="mini-row mini-row-stack msi-item-card ${m.isFavorite ? "is-favorited" : ""}">
             <div class="mini-row-top">
               <button type="button" class="btn btn-sm fav-btn mini-icon-btn ${m.isFavorite ? "is-fav" : ""}" data-msi-fav="merits" data-item-id="${escapeHtml(m.id)}" title="${m.isFavorite ? "Unstar (remove from top)" : "Star to show first"}" aria-pressed="${m.isFavorite ? "true" : "false"}">${m.isFavorite ? "★" : "☆"}</button>
               <input type="text" class="input input-sm" data-merit-name="${escapeHtml(m.id)}" value="${escapeHtml(m.name)}" placeholder="Merit name (e.g., Artifact)" />
@@ -1007,19 +1069,57 @@ export class SheetController {
 
   renderSpecialtiesList() {
     const st = this.getMsiState("specialties");
-    if (!st.total) return `<div class="muted small">No Specialties added yet.</div>`;
+    if (!st.total) return `<div class="muted small msi-empty">No Specialties added yet.</div>`;
+    const subAbilities = this.getSubAbilityOptions();
+    const subValues = new Set(subAbilities.map((x) => x.value));
+    const stdSet = new Set(STANDARD_ABILITIES);
+
+    const buildAbilityOptions = (sp) => {
+      const curVal = String(sp.ability || "Melee");
+      const missingCustom =
+        !stdSet.has(curVal) && !subValues.has(curVal)
+          ? `<option value="${escapeHtml(curVal)}" selected>${escapeHtml(this.resolveSpecialtyAbilityLabel(sp))}</option>`
+          : "";
+
+      if (subAbilities.length) {
+        return `
+          ${missingCustom}
+          <optgroup label="Standard Abilities">
+            ${STANDARD_ABILITIES.map(
+              (ab) => `<option value="${escapeHtml(ab)}" ${ab === curVal ? "selected" : ""}>${escapeHtml(ab)}</option>`
+            ).join("")}
+          </optgroup>
+          <optgroup label="Sub-Abilities">
+            ${subAbilities
+              .map(
+                (sub) =>
+                  `<option value="${escapeHtml(sub.value)}" ${sub.value === curVal ? "selected" : ""}>${escapeHtml(sub.name)}</option>`
+              )
+              .join("")}
+          </optgroup>
+        `;
+      }
+
+      return `
+        ${missingCustom}
+        ${STANDARD_ABILITIES.map(
+          (ab) => `<option value="${escapeHtml(ab)}" ${ab === curVal ? "selected" : ""}>${escapeHtml(ab)}</option>`
+        ).join("")}
+      `;
+    };
+
     return st.pageItems
       .map(
         (sp) => `
-        <div class="mini-row specialty-row ${sp.isFavorite ? "is-favorited" : ""}">
-          <button type="button" class="btn btn-sm fav-btn mini-icon-btn ${sp.isFavorite ? "is-fav" : ""}" data-msi-fav="specialties" data-item-id="${escapeHtml(sp.id)}" title="${sp.isFavorite ? "Unstar (remove from top)" : "Star to show first"}" aria-pressed="${sp.isFavorite ? "true" : "false"}">${sp.isFavorite ? "★" : "☆"}</button>
-          <select class="select input-sm specialty-ability-sel" data-spec-ability="${escapeHtml(sp.id)}">
-            ${STANDARD_ABILITIES.map(
-              (ab) => `<option value="${escapeHtml(ab)}" ${ab === sp.ability ? "selected" : ""}>${escapeHtml(ab)}</option>`
-            ).join("")}
-          </select>
-          <input type="text" class="input input-sm" data-spec-name="${escapeHtml(sp.id)}" value="${escapeHtml(sp.name)}" placeholder="Specialty (e.g., Daiklaves)" />
-          <button type="button" class="btn btn-danger btn-sm mini-icon-btn" data-spec-del="${escapeHtml(sp.id)}" aria-label="Remove specialty">✕</button>
+        <div class="mini-row mini-row-stack msi-item-card specialty-card ${sp.isFavorite ? "is-favorited" : ""}">
+          <div class="mini-row-top">
+            <button type="button" class="btn btn-sm fav-btn mini-icon-btn ${sp.isFavorite ? "is-fav" : ""}" data-msi-fav="specialties" data-item-id="${escapeHtml(sp.id)}" title="${sp.isFavorite ? "Unstar (remove from top)" : "Star to show first"}" aria-pressed="${sp.isFavorite ? "true" : "false"}">${sp.isFavorite ? "★" : "☆"}</button>
+            <select class="select input-sm specialty-ability-sel" data-spec-ability="${escapeHtml(sp.id)}" aria-label="Specialty Ability or Sub-Ability">
+              ${buildAbilityOptions(sp)}
+            </select>
+            <button type="button" class="btn btn-danger btn-sm mini-icon-btn" data-spec-del="${escapeHtml(sp.id)}" aria-label="Remove specialty">✕</button>
+          </div>
+          <input type="text" class="input input-sm" data-spec-name="${escapeHtml(sp.id)}" value="${escapeHtml(sp.name)}" placeholder="Specialty (e.g., Daiklaves, Weaponsmithing)" />
         </div>
       `
       )
@@ -1028,26 +1128,26 @@ export class SheetController {
 
   renderIntimaciesList() {
     const st = this.getMsiState("intimacies");
-    if (!st.total) return `<div class="muted small">No Intimacies added yet.</div>`;
+    if (!st.total) return `<div class="muted small msi-empty">No Intimacies added yet.</div>`;
     return st.pageItems
       .map(
         (it) => `
-        <div class="mini-row mini-row-stack ${it.isFavorite ? "is-favorited" : ""}">
+        <div class="mini-row mini-row-stack msi-item-card intimacy-card ${it.isFavorite ? "is-favorited" : ""}">
           <div class="mini-row-top">
             <button type="button" class="btn btn-sm fav-btn mini-icon-btn ${it.isFavorite ? "is-fav" : ""}" data-msi-fav="intimacies" data-item-id="${escapeHtml(it.id)}" title="${it.isFavorite ? "Unstar (remove from top)" : "Star to show first"}" aria-pressed="${it.isFavorite ? "true" : "false"}">${it.isFavorite ? "★" : "☆"}</button>
-            <select class="select input-sm" data-int-intensity="${escapeHtml(it.id)}">
+            <select class="select input-sm" data-int-intensity="${escapeHtml(it.id)}" aria-label="Intimacy intensity">
               ${["Defining", "Major", "Minor"]
                 .map((lvl) => `<option value="${lvl}" ${lvl === it.intensity ? "selected" : ""}>${lvl}</option>`)
                 .join("")}
             </select>
-            <select class="select input-sm" data-int-type="${escapeHtml(it.id)}">
+            <select class="select input-sm" data-int-type="${escapeHtml(it.id)}" aria-label="Intimacy type">
               ${["Tie", "Principle"]
                 .map((t) => `<option value="${t}" ${t === it.type ? "selected" : ""}>${t}</option>`)
                 .join("")}
             </select>
             <button type="button" class="btn btn-danger btn-sm mini-icon-btn" data-int-del="${escapeHtml(it.id)}" aria-label="Remove intimacy">✕</button>
           </div>
-          <input type="text" class="input input-sm" data-int-text="${escapeHtml(it.id)}" value="${escapeHtml(it.text)}" placeholder="e.g., My Circle (Fierce Loyalty)" />
+          <textarea class="input input-sm intimacy-textarea" rows="2" data-int-text="${escapeHtml(it.id)}" placeholder="e.g., My Circle (Fierce Loyalty) — full phrasing or context...">${escapeHtml(it.text)}</textarea>
         </div>
       `
       )
@@ -1760,9 +1860,18 @@ export class SheetController {
         const item = this.character.customAbilities.find((x) => x.id === el.dataset.caName);
         if (item) {
           item.name = el.value;
+          const subKey = `sub:${item.id}`;
+          for (const sp of this.character.specialties || []) {
+            if (sp.ability === subKey) {
+              sp.subAbilityLabel = (el.value || "").trim();
+            }
+          }
           this.updateLiveCounters();
           this.scheduleSave();
         }
+      });
+      el.addEventListener("change", () => {
+        this.refreshMsiCard("specialties");
       });
     });
     this.root.querySelectorAll("[data-ca-dot]").forEach((btn) => {
@@ -1800,17 +1909,15 @@ export class SheetController {
     this.root.querySelector("#btn-add-merit")?.addEventListener("click", () => {
       const m = { id: makeId("merit"), name: "", rating: 1, notes: "", isFavorite: false };
       this.character.merits.push(m);
-      const pageSize = this.character.listPageSizes?.merits || 10;
-      this.msiPage.merits = Math.max(1, Math.ceil(this.character.merits.length / pageSize));
+      this.jumpMsiToItem("merits", m.id);
       this.scheduleSave();
       this.refreshMsiCard("merits", { focusItemId: m.id });
       this.updateLiveCounters();
     });
     this.root.querySelector("#btn-add-specialty")?.addEventListener("click", () => {
-      const s = { id: makeId("spec"), ability: "Melee", name: "", isFavorite: false };
+      const s = { id: makeId("spec"), ability: "Melee", subAbilityLabel: "", name: "", isFavorite: false };
       this.character.specialties.push(s);
-      const pageSize = this.character.listPageSizes?.specialties || 10;
-      this.msiPage.specialties = Math.max(1, Math.ceil(this.character.specialties.length / pageSize));
+      this.jumpMsiToItem("specialties", s.id);
       this.scheduleSave();
       this.refreshMsiCard("specialties", { focusItemId: s.id });
       this.updateLiveCounters();
@@ -1818,8 +1925,7 @@ export class SheetController {
     this.root.querySelector("#btn-add-intimacy")?.addEventListener("click", () => {
       const it = { id: makeId("int"), intensity: "Major", type: "Tie", text: "", isFavorite: false };
       this.character.intimacies.push(it);
-      const pageSize = this.character.listPageSizes?.intimacies || 10;
-      this.msiPage.intimacies = Math.max(1, Math.ceil(this.character.intimacies.length / pageSize));
+      this.jumpMsiToItem("intimacies", it.id);
       this.scheduleSave();
       this.refreshMsiCard("intimacies", { focusItemId: it.id });
     });
@@ -2131,8 +2237,9 @@ export class SheetController {
           this.refreshMsiCard(kind, { keepPageSizeInput: true });
         });
         sizeInput.addEventListener("change", () => {
+          const fallback = DEFAULT_LIST_PAGE_SIZES[kind] || 10;
           const parsed = Math.floor(Number(sizeInput.value));
-          const clamped = !Number.isFinite(parsed) || parsed < 1 ? 10 : Math.min(100, parsed);
+          const clamped = !Number.isFinite(parsed) || parsed < 1 ? fallback : Math.min(100, parsed);
           sizeInput.value = String(clamped);
           this.character.listPageSizes = normalizeListPageSizes({
             ...(this.character.listPageSizes || DEFAULT_LIST_PAGE_SIZES),
@@ -2207,7 +2314,17 @@ export class SheetController {
       card.querySelectorAll("[data-spec-ability]").forEach((el) => {
         el.addEventListener("change", () => {
           const s = this.character.specialties.find((x) => x.id === el.dataset.specAbility);
-          if (s) { s.ability = el.value; this.scheduleSave(); }
+          if (!s) return;
+          s.ability = el.value;
+          if (el.value.startsWith("sub:")) {
+            const sub = this.getSubAbilityOptions().find((x) => x.value === el.value);
+            s.subAbilityLabel = sub ? sub.name : "";
+          } else {
+            s.subAbilityLabel = "";
+          }
+          this.jumpMsiToItem("specialties", s.id);
+          this.scheduleSave();
+          this.refreshMsiCard("specialties");
         });
       });
       card.querySelectorAll("[data-spec-name]").forEach((el) => {

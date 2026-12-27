@@ -3552,3 +3552,77 @@ body.is-dragging-section {
     color: #111111 !important;
   }
 }
+
+
+/* =========================================================
+   Split Merits (3-Col), Specialties (3-Col) & Intimacies (2-Col)
+   ========================================================= */
+
+.msi-grid {
+  display: grid;
+  gap: 0.6rem;
+  align-items: start;
+}
+
+.msi-grid-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.msi-grid-2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.msi-empty {
+  grid-column: 1 / -1;
+}
+
+.msi-item-card {
+  min-width: 0;
+  max-width: 100%;
+  height: 100%;
+}
+
+.specialty-card .specialty-ability-sel {
+  max-width: none;
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.intimacy-textarea {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  min-height: 2.75rem;
+  line-height: 1.38;
+  resize: vertical;
+  font-family: inherit;
+}
+
+@media (max-width: 1020px) {
+  .msi-grid-3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 720px) {
+  .msi-grid-3,
+  .msi-grid-2 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .intimacy-textarea {
+    font-size: 16px;
+  }
+}
+
+@media print {
+  .msi-grid-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .msi-grid-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
