@@ -31,6 +31,17 @@ import {
   normalizeSectionOrder,
   DEFAULT_LIST_PAGE_SIZES,
   normalizeListPageSizes,
+  isSectionVisibleForCharacter,
+  getVisibleSectionOrder,
+  LUNAR_FORM_CATEGORIES,
+  SIDEREAL_CONSTELLATIONS,
+  DESTINY_STATUSES,
+  DEVIL_BODY_VECTORS,
+  getDevilBodyVectorExtraDot,
+  DEVIL_BODY_POWERS_CATALOG,
+  createBlankDevilBody,
+  normalizeDevilBody,
+  computeDevilBodySummary,
 } from "./sheet-logic.js";
 import { saveCharacter, getAllCharacters, deleteCharacter } from "./db.js";
 import { CATEGORY_LABELS } from "./data-manager.js";
@@ -63,6 +74,10 @@ export class SheetController {
     this.compactReorderMode = false;
     this.msiPage = { merits: 1, specialties: 1, intimacies: 1 };
     this._activeDragCleanup = null;
+
+    // Exalt-specific collapsible card state
+    this.expandedLunarForms = new Set();
+    this.expandedDestinies = new Set();
 
     // Sheet Charms collapse & pagination state
     this.expandedCharms = new Set(); // uid -> expanded (charms start collapsed by default)
@@ -152,6 +167,8 @@ export class SheetController {
     this.charmPage = 1;
     this.msiPage = { merits: 1, specialties: 1, intimacies: 1 };
     this.compactReorderMode = false;
+    this.expandedLunarForms.clear();
+    this.expandedDestinies.clear();
     await saveCharacter(char);
     this.characters = [char, ...this.characters.filter((c) => c.id !== char.id)];
     this.render();
@@ -170,6 +187,8 @@ export class SheetController {
     this.charmPage = 1;
     this.msiPage = { merits: 1, specialties: 1, intimacies: 1 };
     this.compactReorderMode = false;
+    this.expandedLunarForms.clear();
+    this.expandedDestinies.clear();
     this.syncCharmsWithSplatData();
     this.render();
     this.onCharacterChange(this.character, this.splatData);
@@ -247,7 +266,8 @@ export class SheetController {
 
     const budget = computeChargenBudget(c, this.splatData);
     const derived = computeDerivedStats(c, this.splatData);
-    const hasCustomOrder = !c.sectionOrder.every((id, idx) => id === DEFAULT_SECTION_ORDER[idx]);
+    const visibleOrder = getVisibleSectionOrder(c);
+    const hasCustomOrder = this.hasCustomVisibleSectionOrder();
     const sectionLabels = Object.fromEntries(SHEET_SECTIONS.map((s) => [s.id, s.label]));
 
     const sectionHtmlMap = {
@@ -502,6 +522,24 @@ export class SheetController {
         </div>
       `,
 
+      lunarForms: `
+        <div class="card sheet-section" id="sheet-lunar-forms-section">
+          ${this.renderLunarFormsSectionInner()}
+        </div>
+      `,
+
+      resplendentDestinies: `
+        <div class="card sheet-section" id="sheet-destinies-section">
+          ${this.renderDestiniesSectionInner()}
+        </div>
+      `,
+
+      devilBody: `
+        <div class="card sheet-section" id="sheet-devil-body-section">
+          ${this.renderDevilBodySectionInner()}
+        </div>
+      `,
+
       charms: `
         <div class="card sheet-section" id="sheet-charms-section">
           <div class="card-title-row">
@@ -601,7 +639,7 @@ export class SheetController {
       `,
     };
 
-    const orderedSectionsHtml = c.sectionOrder
+    const orderedSectionsHtml = visibleOrder
       .map((secId, idx) => {
         const bodyHtml = sectionHtmlMap[secId] || "";
         const label = sectionLabels[secId] || secId;
@@ -620,7 +658,7 @@ export class SheetController {
               </button>
               <div class="section-move-btns">
                 <button type="button" class="btn btn-secondary btn-sm section-move-btn" data-section-move="${escapeHtml(secId)}" data-dir="-1" ${idx === 0 ? "disabled" : ""} title="Move section up" aria-label="Move ${escapeHtml(label)} up">↑</button>
-                <button type="button" class="btn btn-secondary btn-sm section-move-btn" data-section-move="${escapeHtml(secId)}" data-dir="1" ${idx === c.sectionOrder.length - 1 ? "disabled" : ""} title="Move section down" aria-label="Move ${escapeHtml(label)} down">↓</button>
+                <button type="button" class="btn btn-secondary btn-sm section-move-btn" data-section-move="${escapeHtml(secId)}" data-dir="1" ${idx === visibleOrder.length - 1 ? "disabled" : ""} title="Move section down" aria-label="Move ${escapeHtml(label)} down">↓</button>
               </div>
             </div>
             <div class="section-shell-body">
@@ -1790,6 +1828,11 @@ export class SheetController {
     this.bindMsiCardEvents("specialties");
     this.bindMsiCardEvents("intimacies");
 
+    // Exalt-Type-Specific Sections (Lunars, Sidereals, Infernals)
+    this.bindLunarFormsEvents();
+    this.bindDestiniesEvents();
+    this.bindDevilBodyEvents();
+
     // Charm & Key/Alternate Form handlers
     this.bindCharmListEvents();
 
@@ -2210,28 +2253,44 @@ export class SheetController {
     }
   }
 
+  hasCustomVisibleSectionOrder() {
+    const visible = getVisibleSectionOrder(this.character);
+    const defaultVisible = DEFAULT_SECTION_ORDER.filter((id) =>
+      isSectionVisibleForCharacter(id, this.character)
+    );
+    return !visible.every((id, idx) => id === defaultVisible[idx]);
+  }
+
+  updateVisibleSectionOrder(nextVisibleOrder) {
+    const full = normalizeSectionOrder(this.character.sectionOrder);
+    const visSet = new Set(nextVisibleOrder);
+    let vIdx = 0;
+    const merged = full.map((id) => (visSet.has(id) ? nextVisibleOrder[vIdx++] : id));
+    this.character.sectionOrder = normalizeSectionOrder(merged);
+  }
+
   applySectionOrderToDom({ highlightId = null, scrollToId = null } = {}) {
     const container = this.root.querySelector("#sheet-sections-container");
     if (!container || !this.character) return;
-    const order = normalizeSectionOrder(this.character.sectionOrder);
-    this.character.sectionOrder = order;
+    this.character.sectionOrder = normalizeSectionOrder(this.character.sectionOrder);
+    const visibleOrder = getVisibleSectionOrder(this.character);
 
     const shellsById = new Map();
     container.querySelectorAll(":scope > .sheet-section-shell").forEach((el) => {
       shellsById.set(el.dataset.sectionId, el);
     });
 
-    order.forEach((secId, idx) => {
+    visibleOrder.forEach((secId, idx) => {
       const shell = shellsById.get(secId);
       if (!shell) return;
       container.appendChild(shell);
       const upBtn = shell.querySelector('[data-section-move][data-dir="-1"]');
       const downBtn = shell.querySelector('[data-section-move][data-dir="1"]');
       if (upBtn) upBtn.disabled = idx === 0;
-      if (downBtn) downBtn.disabled = idx === order.length - 1;
+      if (downBtn) downBtn.disabled = idx === visibleOrder.length - 1;
     });
 
-    const hasCustomOrder = !order.every((id, idx) => id === DEFAULT_SECTION_ORDER[idx]);
+    const hasCustomOrder = this.hasCustomVisibleSectionOrder();
     const resetBtn = this.root.querySelector("#btn-reset-layout");
     if (resetBtn) {
       resetBtn.classList.toggle("hidden", !hasCustomOrder && !this.compactReorderMode);
@@ -2254,12 +2313,12 @@ export class SheetController {
   }
 
   moveSection(secId, delta) {
-    const order = normalizeSectionOrder(this.character.sectionOrder);
-    const idx = order.indexOf(secId);
+    const visibleOrder = getVisibleSectionOrder(this.character);
+    const idx = visibleOrder.indexOf(secId);
     const nextIdx = idx + delta;
-    if (idx < 0 || nextIdx < 0 || nextIdx >= order.length) return;
-    [order[idx], order[nextIdx]] = [order[nextIdx], order[idx]];
-    this.character.sectionOrder = order;
+    if (idx < 0 || nextIdx < 0 || nextIdx >= visibleOrder.length) return;
+    [visibleOrder[idx], visibleOrder[nextIdx]] = [visibleOrder[nextIdx], visibleOrder[idx]];
+    this.updateVisibleSectionOrder(visibleOrder);
     this.applySectionOrderToDom({ highlightId: secId, scrollToId: secId });
     this.scheduleSave();
   }
@@ -2278,8 +2337,7 @@ export class SheetController {
       toggleBtn.textContent = this.compactReorderMode ? "✓ Done Rearranging" : "↕ Rearrange";
     }
     if (resetBtn) {
-      const order = normalizeSectionOrder(this.character?.sectionOrder);
-      const hasCustomOrder = !order.every((id, idx) => id === DEFAULT_SECTION_ORDER[idx]);
+      const hasCustomOrder = this.hasCustomVisibleSectionOrder();
       resetBtn.classList.toggle("hidden", !hasCustomOrder && !this.compactReorderMode);
     }
   }
@@ -2408,16 +2466,16 @@ export class SheetController {
           cleanup();
           if (targetIdx < 0) return;
 
-          const order = normalizeSectionOrder(this.character.sectionOrder);
-          const fromIdx = order.indexOf(secId);
+          const visibleOrder = getVisibleSectionOrder(this.character);
+          const fromIdx = visibleOrder.indexOf(secId);
           if (fromIdx < 0) return;
 
           const adjustedTarget = fromIdx < targetIdx ? targetIdx - 1 : targetIdx;
           if (adjustedTarget === fromIdx) return;
 
-          order.splice(fromIdx, 1);
-          order.splice(adjustedTarget, 0, secId);
-          this.character.sectionOrder = order;
+          visibleOrder.splice(fromIdx, 1);
+          visibleOrder.splice(adjustedTarget, 0, secId);
+          this.updateVisibleSectionOrder(visibleOrder);
           this.applySectionOrderToDom({ highlightId: secId });
           this.scheduleSave();
         };
@@ -2432,6 +2490,1010 @@ export class SheetController {
         window.addEventListener("pointerup", onUp);
         window.addEventListener("pointercancel", onCancel);
         window.addEventListener("keydown", onKey);
+      });
+    });
+  }
+
+  /* =========================================================
+     Lunars — Shapeshifting Forms Tracker
+     ========================================================= */
+
+  renderLunarFormsSectionInner() {
+    const forms = this.character?.lunarForms || [];
+    const allExpanded = forms.length > 0 && forms.every((f) => this.expandedLunarForms.has(f.id));
+    const activeForm = forms.find((f) => f.isActive);
+
+    const cardsHtml = !forms.length
+      ? `<div class="empty-state">No shapeshifting forms recorded yet. Click <strong>+ Add Form</strong> to record your Spirit Shape or Heart's Blood animal/human forms using corebook stat blocks.</div>`
+      : forms
+          .map((f) => {
+            const isExpanded = this.expandedLunarForms.has(f.id);
+            const actions = f.actions || [];
+            const attacks = f.attacks || [];
+
+            const actionsHtml = !actions.length
+              ? `<div class="muted small">No actions added yet (e.g., Senses, Stealth, Swim, Feats of Strength).</div>`
+              : actions
+                  .map(
+                    (ac) => `
+                  <div class="exalt-sub-row exalt-action-row">
+                    <input type="text" class="input input-sm" data-lf-act-name="${escapeHtml(f.id)}" data-act-id="${escapeHtml(ac.id)}" value="${escapeHtml(ac.name)}" placeholder="Action (e.g., Senses, Stealth)" aria-label="Action name" />
+                    <input type="text" class="input input-sm" data-lf-act-pool="${escapeHtml(f.id)}" data-act-id="${escapeHtml(ac.id)}" value="${escapeHtml(ac.pool)}" placeholder="Pool / note (e.g., 6 dice)" aria-label="Action pool" />
+                    <button type="button" class="btn btn-danger btn-sm mini-icon-btn" data-lf-act-del="${escapeHtml(f.id)}" data-act-id="${escapeHtml(ac.id)}" aria-label="Remove action">✕</button>
+                  </div>
+                `
+                  )
+                  .join("");
+
+            const attacksHtml = !attacks.length
+              ? `<div class="muted small">No combat attacks added yet (e.g., Bite, Claw, Grapple).</div>`
+              : attacks
+                  .map(
+                    (at) => `
+                  <div class="exalt-sub-row exalt-attack-row">
+                    <input type="text" class="input input-sm" data-lf-atk-name="${escapeHtml(f.id)}" data-atk-id="${escapeHtml(at.id)}" value="${escapeHtml(at.name)}" placeholder="Attack (e.g., Bite, Grapple)" aria-label="Attack name" />
+                    <input type="text" class="input input-sm" data-lf-atk-pool="${escapeHtml(f.id)}" data-atk-id="${escapeHtml(at.id)}" value="${escapeHtml(at.pool)}" placeholder="Pool (e.g., 6 dice)" aria-label="Attack dice pool" />
+                    <input type="text" class="input input-sm" data-lf-atk-details="${escapeHtml(f.id)}" data-atk-id="${escapeHtml(at.id)}" value="${escapeHtml(at.details)}" placeholder="Damage / Control (e.g., Damage 14, 5d control)" aria-label="Attack damage or control details" />
+                    <button type="button" class="btn btn-danger btn-sm mini-icon-btn" data-lf-atk-del="${escapeHtml(f.id)}" data-atk-id="${escapeHtml(at.id)}" aria-label="Remove attack">✕</button>
+                  </div>
+                `
+                  )
+                  .join("");
+
+            return `
+              <article class="entry-card exalt-card ${f.isActive ? "is-primary-highlight" : ""} ${isExpanded ? "is-expanded" : "is-collapsed"}" data-lf-card="${escapeHtml(f.id)}">
+                <div class="exalt-card-summary" data-lf-summary="${escapeHtml(f.id)}">
+                  <div class="entry-head">
+                    <div class="charm-head-left">
+                      <button type="button" class="charm-toggle-btn" data-lf-toggle="${escapeHtml(f.id)}" aria-expanded="${isExpanded ? "true" : "false"}">
+                        <span class="charm-chevron" aria-hidden="true">${isExpanded ? "▾" : "▸"}</span>
+                        <h3 class="entry-title">${escapeHtml(f.name || "Unnamed Form")}</h3>
+                      </button>
+                      <span class="entry-group-pill">${escapeHtml(f.category || "Animal")}</span>
+                      ${f.isActive ? `<span class="keyword-pill">★ Active Form</span>` : ""}
+                    </div>
+                    <div class="charm-head-actions">
+                      <button type="button" class="btn btn-sm fav-btn ${f.isActive ? "is-fav" : ""}" data-lf-active="${escapeHtml(f.id)}" title="${f.isActive ? "Revert to True Form" : "Mark as Active Shape"}">${f.isActive ? "★ Active" : "☆ Assume"}</button>
+                      <button type="button" class="btn btn-danger btn-sm" data-lf-del="${escapeHtml(f.id)}">Remove</button>
+                    </div>
+                  </div>
+                  <div class="entry-meta">
+                    <span><strong>WP:</strong> ${f.willpower}</span>
+                    <span><strong>JB:</strong> ${f.joinBattle}d</span>
+                    <span><strong>E/P:</strong> ${f.evasion}/${f.parry}</span>
+                    <span><strong>Soak/Hard:</strong> ${f.soak}/${f.hardness}</span>
+                    ${f.combatMovement ? `<span><strong>Move:</strong> ${escapeHtml(f.combatMovement)}</span>` : ""}
+                    ${f.healthLevels ? `<span><strong>HL:</strong> ${escapeHtml(f.healthLevels)}</span>` : ""}
+                  </div>
+                </div>
+
+                <div class="exalt-card-body">
+                  <div class="exalt-grid-2">
+                    <div class="field">
+                      <label>Form Name</label>
+                      <input type="text" class="input input-sm" data-lf-str="${escapeHtml(f.id)}" data-prop="name" value="${escapeHtml(f.name)}" placeholder="e.g., Angler-Lizard, Armored Terror, Tyrant Lizard" />
+                    </div>
+                    <div class="field">
+                      <label>Form Category</label>
+                      <select class="select input-sm" data-lf-str="${escapeHtml(f.id)}" data-prop="category">
+                        ${LUNAR_FORM_CATEGORIES.map(
+                          (cat) => `<option value="${escapeHtml(cat)}" ${cat === f.category ? "selected" : ""}>${escapeHtml(cat)}</option>`
+                        ).join("")}
+                      </select>
+                    </div>
+                  </div>
+
+                  <div class="exalt-stat-grid-5">
+                    <label class="equip-stat-field"><span>Willpower</span><input type="number" inputmode="numeric" min="0" class="input input-sm" data-lf-num="${escapeHtml(f.id)}" data-prop="willpower" value="${f.willpower}" /></label>
+                    <label class="equip-stat-field"><span>Join Battle</span><input type="number" inputmode="numeric" min="0" class="input input-sm" data-lf-num="${escapeHtml(f.id)}" data-prop="joinBattle" value="${f.joinBattle}" /></label>
+                    <label class="equip-stat-field"><span>Essence</span><input type="number" inputmode="numeric" min="1" class="input input-sm" data-lf-num="${escapeHtml(f.id)}" data-prop="essence" value="${f.essence}" /></label>
+                    <label class="equip-stat-field"><span>Resolve</span><input type="number" inputmode="numeric" min="0" class="input input-sm" data-lf-num="${escapeHtml(f.id)}" data-prop="resolve" value="${f.resolve}" /></label>
+                    <label class="equip-stat-field"><span>Guile</span><input type="number" inputmode="numeric" min="0" class="input input-sm" data-lf-num="${escapeHtml(f.id)}" data-prop="guile" value="${f.guile}" /></label>
+                  </div>
+
+                  <div class="field">
+                    <label>Health Levels</label>
+                    <input type="text" class="input input-sm" data-lf-str="${escapeHtml(f.id)}" data-prop="healthLevels" value="${escapeHtml(f.healthLevels || "")}" placeholder="e.g., -0/-1x2/-2x2/-4/Incap." />
+                  </div>
+
+                  <!-- Actions -->
+                  <div class="exalt-subbox">
+                    <div class="card-title-row">
+                      <h4>Actions</h4>
+                      <button type="button" class="btn btn-secondary btn-sm" data-lf-add-act="${escapeHtml(f.id)}">+ Add Action</button>
+                    </div>
+                    <div class="exalt-sub-list">${actionsHtml}</div>
+                  </div>
+
+                  <!-- Combat -->
+                  <div class="exalt-subbox">
+                    <div class="card-title-row">
+                      <h4>Combat</h4>
+                      <button type="button" class="btn btn-secondary btn-sm" data-lf-add-atk="${escapeHtml(f.id)}">+ Add Attack</button>
+                    </div>
+                    <div class="exalt-sub-list" style="margin-bottom:0.55rem;">${attacksHtml}</div>
+                    <div class="exalt-stat-grid-5">
+                      <label class="equip-stat-field"><span>Combat Move</span><input type="text" class="input input-sm" data-lf-str="${escapeHtml(f.id)}" data-prop="combatMovement" value="${escapeHtml(f.combatMovement || "")}" placeholder="e.g., 4 dice" /></label>
+                      <label class="equip-stat-field"><span>Evasion</span><input type="number" inputmode="numeric" class="input input-sm" data-lf-num="${escapeHtml(f.id)}" data-prop="evasion" value="${f.evasion}" /></label>
+                      <label class="equip-stat-field"><span>Parry</span><input type="number" inputmode="numeric" class="input input-sm" data-lf-num="${escapeHtml(f.id)}" data-prop="parry" value="${f.parry}" /></label>
+                      <label class="equip-stat-field"><span>Soak</span><input type="number" inputmode="numeric" class="input input-sm" data-lf-num="${escapeHtml(f.id)}" data-prop="soak" value="${f.soak}" /></label>
+                      <label class="equip-stat-field"><span>Hardness</span><input type="number" inputmode="numeric" min="0" class="input input-sm" data-lf-num="${escapeHtml(f.id)}" data-prop="hardness" value="${f.hardness}" /></label>
+                    </div>
+                  </div>
+
+                  <!-- Special Attacks & Merits/Notes -->
+                  <div class="exalt-grid-2">
+                    <div class="field">
+                      <label>Special Attacks</label>
+                      <textarea class="input notes-area" rows="3" data-lf-str="${escapeHtml(f.id)}" data-prop="specialAttacks" placeholder="e.g., Lunging Bite (short range bite/grapple), Tail Decoy...">${escapeHtml(f.specialAttacks || "")}</textarea>
+                    </div>
+                    <div class="field">
+                      <label>Merits &amp; Special Notes</label>
+                      <textarea class="input notes-area" rows="3" data-lf-str="${escapeHtml(f.id)}" data-prop="meritsAndNotes" placeholder="e.g., Aquatic Vision (+3 dice underwater), Legendary Size, instincts, tells...">${escapeHtml(f.meritsAndNotes || "")}</textarea>
+                    </div>
+                  </div>
+                </div>
+              </article>
+            `;
+          })
+          .join("");
+
+    return `
+      <div class="card-title-row">
+        <div style="display:flex; align-items:center; gap:0.5rem; flex-wrap:wrap;">
+          <h2>Shapeshifting — Forms (${forms.length})</h2>
+          ${activeForm ? `<span class="keyword-pill">Active: ${escapeHtml(activeForm.name || "Unnamed Form")}</span>` : `<span class="entry-group-pill">True Form</span>`}
+        </div>
+        <div style="display:flex; gap:0.4rem; flex-wrap:wrap;">
+          ${
+            forms.length > 0
+              ? `<button type="button" id="btn-lf-toggle-all" class="btn btn-secondary btn-sm">${allExpanded ? "Collapse All" : "Expand All"}</button>`
+              : ""
+          }
+          <button type="button" id="btn-add-lunar-form" class="btn btn-primary btn-sm">+ Add Form</button>
+        </div>
+      </div>
+      <div class="muted small" style="margin-bottom:0.65rem;">
+        Track Spirit Shape and Heart's Blood forms using corebook antagonist stat blocks. Tap any form header to expand or collapse.
+      </div>
+      <div class="entry-list">
+        ${cardsHtml}
+      </div>
+    `;
+  }
+
+  refreshLunarFormsSection({ focusFormId = null } = {}) {
+    const sec = this.root.querySelector("#sheet-lunar-forms-section");
+    if (!sec) return;
+    sec.innerHTML = this.renderLunarFormsSectionInner();
+    this.bindLunarFormsEvents();
+    if (focusFormId) {
+      const inp = sec.querySelector(`[data-lf-str="${focusFormId}"][data-prop="name"]`);
+      if (inp) {
+        inp.focus();
+        inp.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
+    }
+  }
+
+  bindLunarFormsEvents() {
+    const sec = this.root.querySelector("#sheet-lunar-forms-section");
+    if (!sec || !this.character) return;
+    if (!Array.isArray(this.character.lunarForms)) this.character.lunarForms = [];
+
+    sec.querySelector("#btn-add-lunar-form")?.addEventListener("click", () => {
+      const isFirst = this.character.lunarForms.length === 0;
+      const form = {
+        id: makeId("form"),
+        name: "",
+        category: isFirst ? "Spirit Shape" : "Animal",
+        isActive: false,
+        essence: 1,
+        willpower: 3,
+        joinBattle: 3,
+        resolve: 1,
+        guile: 1,
+        healthLevels: "-0/-1x2/-2x2/-4/Incap.",
+        actions: [{ id: makeId("act"), name: "Senses", pool: "4 dice" }],
+        attacks: [{ id: makeId("atk"), name: "Bite", pool: "6 dice", details: "Damage 14" }],
+        combatMovement: "4 dice",
+        evasion: 3,
+        parry: 2,
+        soak: 3,
+        hardness: 0,
+        specialAttacks: "",
+        meritsAndNotes: "",
+      };
+      this.character.lunarForms.push(form);
+      this.expandedLunarForms.add(form.id);
+      this.scheduleSave();
+      this.refreshLunarFormsSection({ focusFormId: form.id });
+    });
+
+    sec.querySelector("#btn-lf-toggle-all")?.addEventListener("click", () => {
+      const forms = this.character.lunarForms;
+      const allExpanded = forms.every((f) => this.expandedLunarForms.has(f.id));
+      if (allExpanded) this.expandedLunarForms.clear();
+      else forms.forEach((f) => this.expandedLunarForms.add(f.id));
+      this.refreshLunarFormsSection();
+    });
+
+    // Collapse / Expand individual form
+    sec.querySelectorAll("[data-lf-summary]").forEach((summaryEl) => {
+      summaryEl.addEventListener("click", (e) => {
+        if (e.target.closest(".charm-head-actions")) return;
+        const id = summaryEl.dataset.lfSummary;
+        if (this.expandedLunarForms.has(id)) this.expandedLunarForms.delete(id);
+        else this.expandedLunarForms.add(id);
+        const card = summaryEl.closest("[data-lf-card]");
+        const expanded = this.expandedLunarForms.has(id);
+        if (card) {
+          card.classList.toggle("is-expanded", expanded);
+          card.classList.toggle("is-collapsed", !expanded);
+          const btn = card.querySelector(`[data-lf-toggle="${id}"]`);
+          if (btn) {
+            btn.setAttribute("aria-expanded", String(expanded));
+            const chev = btn.querySelector(".charm-chevron");
+            if (chev) chev.textContent = expanded ? "▾" : "▸";
+          }
+        }
+        const toggleAllBtn = sec.querySelector("#btn-lf-toggle-all");
+        if (toggleAllBtn) {
+          const allExp = this.character.lunarForms.every((f) => this.expandedLunarForms.has(f.id));
+          toggleAllBtn.textContent = allExp ? "Collapse All" : "Expand All";
+        }
+      });
+    });
+
+    // Mark Active Shape (only one active at a time)
+    sec.querySelectorAll("[data-lf-active]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const id = btn.dataset.lfActive;
+        const target = this.character.lunarForms.find((f) => f.id === id);
+        if (!target) return;
+        const next = !target.isActive;
+        this.character.lunarForms.forEach((f) => {
+          f.isActive = f.id === id ? next : false;
+        });
+        this.scheduleSave();
+        this.refreshLunarFormsSection();
+      });
+    });
+
+    // Delete form
+    sec.querySelectorAll("[data-lf-del]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const id = btn.dataset.lfDel;
+        this.character.lunarForms = this.character.lunarForms.filter((f) => f.id !== id);
+        this.expandedLunarForms.delete(id);
+        this.scheduleSave();
+        this.refreshLunarFormsSection();
+      });
+    });
+
+    // Helper to live-update collapsed summary bar without re-rendering
+    const syncFormSummary = (f) => {
+      const card = sec.querySelector(`[data-lf-card="${f.id}"]`);
+      if (!card) return;
+      const titleEl = card.querySelector(".entry-title");
+      if (titleEl) titleEl.textContent = f.name || "Unnamed Form";
+      const pillEl = card.querySelector(".entry-group-pill");
+      if (pillEl) pillEl.textContent = f.category || "Animal";
+      const metaEl = card.querySelector(".entry-meta");
+      if (metaEl) {
+        metaEl.innerHTML = `
+          <span><strong>WP:</strong> ${f.willpower}</span>
+          <span><strong>JB:</strong> ${f.joinBattle}d</span>
+          <span><strong>E/P:</strong> ${f.evasion}/${f.parry}</span>
+          <span><strong>Soak/Hard:</strong> ${f.soak}/${f.hardness}</span>
+          ${f.combatMovement ? `<span><strong>Move:</strong> ${escapeHtml(f.combatMovement)}</span>` : ""}
+          ${f.healthLevels ? `<span><strong>HL:</strong> ${escapeHtml(f.healthLevels)}</span>` : ""}
+        `;
+      }
+    };
+
+    // String/select fields
+    sec.querySelectorAll("[data-lf-str]").forEach((el) => {
+      const evt = el.tagName === "SELECT" ? "change" : "input";
+      el.addEventListener(evt, () => {
+        const f = this.character.lunarForms.find((x) => x.id === el.dataset.lfStr);
+        if (!f) return;
+        f[el.dataset.prop] = el.value;
+        syncFormSummary(f);
+        this.scheduleSave();
+      });
+    });
+
+    // Numeric fields
+    sec.querySelectorAll("[data-lf-num]").forEach((el) => {
+      el.addEventListener("input", () => {
+        const f = this.character.lunarForms.find((x) => x.id === el.dataset.lfNum);
+        if (!f) return;
+        f[el.dataset.prop] = Number(el.value) || 0;
+        syncFormSummary(f);
+        this.scheduleSave();
+      });
+    });
+
+    // Actions add / edit / remove
+    sec.querySelectorAll("[data-lf-add-act]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const f = this.character.lunarForms.find((x) => x.id === btn.dataset.lfAddAct);
+        if (!f) return;
+        if (!Array.isArray(f.actions)) f.actions = [];
+        f.actions.push({ id: makeId("act"), name: "", pool: "" });
+        this.expandedLunarForms.add(f.id);
+        this.scheduleSave();
+        this.refreshLunarFormsSection();
+      });
+    });
+    sec.querySelectorAll("[data-lf-act-name]").forEach((el) => {
+      el.addEventListener("input", () => {
+        const f = this.character.lunarForms.find((x) => x.id === el.dataset.lfActName);
+        const ac = f?.actions?.find((a) => a.id === el.dataset.actId);
+        if (ac) { ac.name = el.value; this.scheduleSave(); }
+      });
+    });
+    sec.querySelectorAll("[data-lf-act-pool]").forEach((el) => {
+      el.addEventListener("input", () => {
+        const f = this.character.lunarForms.find((x) => x.id === el.dataset.lfActPool);
+        const ac = f?.actions?.find((a) => a.id === el.dataset.actId);
+        if (ac) { ac.pool = el.value; this.scheduleSave(); }
+      });
+    });
+    sec.querySelectorAll("[data-lf-act-del]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const f = this.character.lunarForms.find((x) => x.id === btn.dataset.lfActDel);
+        if (!f) return;
+        f.actions = (f.actions || []).filter((a) => a.id !== btn.dataset.actId);
+        this.scheduleSave();
+        this.refreshLunarFormsSection();
+      });
+    });
+
+    // Attacks add / edit / remove
+    sec.querySelectorAll("[data-lf-add-atk]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const f = this.character.lunarForms.find((x) => x.id === btn.dataset.lfAddAtk);
+        if (!f) return;
+        if (!Array.isArray(f.attacks)) f.attacks = [];
+        f.attacks.push({ id: makeId("atk"), name: "", pool: "", details: "" });
+        this.expandedLunarForms.add(f.id);
+        this.scheduleSave();
+        this.refreshLunarFormsSection();
+      });
+    });
+    sec.querySelectorAll("[data-lf-atk-name]").forEach((el) => {
+      el.addEventListener("input", () => {
+        const f = this.character.lunarForms.find((x) => x.id === el.dataset.lfAtkName);
+        const at = f?.attacks?.find((a) => a.id === el.dataset.atkId);
+        if (at) { at.name = el.value; this.scheduleSave(); }
+      });
+    });
+    sec.querySelectorAll("[data-lf-atk-pool]").forEach((el) => {
+      el.addEventListener("input", () => {
+        const f = this.character.lunarForms.find((x) => x.id === el.dataset.lfAtkPool);
+        const at = f?.attacks?.find((a) => a.id === el.dataset.atkId);
+        if (at) { at.pool = el.value; this.scheduleSave(); }
+      });
+    });
+    sec.querySelectorAll("[data-lf-atk-details]").forEach((el) => {
+      el.addEventListener("input", () => {
+        const f = this.character.lunarForms.find((x) => x.id === el.dataset.lfAtkDetails);
+        const at = f?.attacks?.find((a) => a.id === el.dataset.atkId);
+        if (at) { at.details = el.value; this.scheduleSave(); }
+      });
+    });
+    sec.querySelectorAll("[data-lf-atk-del]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const f = this.character.lunarForms.find((x) => x.id === btn.dataset.lfAtkDel);
+        if (!f) return;
+        f.attacks = (f.attacks || []).filter((a) => a.id !== btn.dataset.atkId);
+        this.scheduleSave();
+        this.refreshLunarFormsSection();
+      });
+    });
+  }
+
+  /* =========================================================
+     Sidereals — Resplendent Destinies Tracker
+     ========================================================= */
+
+  renderDestiniesSectionInner() {
+    const c = this.character;
+    const list = c?.resplendentDestinies || [];
+    const ess = Math.max(1, Number(c?.essence) || 1);
+    const maxDestinies = ess + 3;
+    const coverCheckDice = Math.min(7, ess + 2);
+    const nonLostCount = list.filter((d) => d.status !== "Lost").length;
+    const overCap = nonLostCount > maxDestinies;
+    const worn = list.find((d) => d.isActive && d.status !== "Lost");
+    const allExpanded = list.length > 0 && list.every((d) => this.expandedDestinies.has(d.id));
+
+    const constellationOptionsHtml = SIDEREAL_CONSTELLATIONS.flatMap((grp) =>
+      grp.constellations.map((con) => `<option value="${escapeHtml(con)} (${escapeHtml(grp.maiden)})"></option>`)
+    ).join("");
+
+    const cardsHtml = !list.length
+      ? `<div class="empty-state">No Resplendent Destinies woven yet. Click <strong>+ Add Destiny</strong> to craft a cover identity (1 scene, 1 WP).</div>`
+      : list
+          .map((d) => {
+            const isExpanded = this.expandedDestinies.has(d.id);
+            const statusCls =
+              d.status === "Lost" ? "status-lost" : d.status === "Frayed" ? "status-frayed" : "status-intact";
+            const isWearing = Boolean(d.isActive && d.status !== "Lost");
+
+            return `
+              <article class="entry-card exalt-card ${isWearing ? "is-primary-highlight" : ""} ${d.status === "Lost" ? "is-dimmed-card" : ""} ${isExpanded ? "is-expanded" : "is-collapsed"}" data-dest-card="${escapeHtml(d.id)}">
+                <div class="exalt-card-summary" data-dest-summary="${escapeHtml(d.id)}">
+                  <div class="entry-head">
+                    <div class="charm-head-left">
+                      <button type="button" class="charm-toggle-btn" data-dest-toggle="${escapeHtml(d.id)}" aria-expanded="${isExpanded ? "true" : "false"}">
+                        <span class="charm-chevron" aria-hidden="true">${isExpanded ? "▾" : "▸"}</span>
+                        <h3 class="entry-title">${escapeHtml(d.name || "Unnamed Identity")}</h3>
+                      </button>
+                      ${d.constellation ? `<span class="entry-group-pill">${escapeHtml(d.constellation)}</span>` : ""}
+                      <span class="destiny-status-pill ${statusCls}" data-dest-status-badge="${escapeHtml(d.id)}">${escapeHtml(d.status)}</span>
+                      ${isWearing ? `<span class="keyword-pill">★ Wearing</span>` : ""}
+                    </div>
+                    <div class="charm-head-actions">
+                      <button type="button" class="btn btn-sm fav-btn ${isWearing ? "is-fav" : ""}" data-dest-wear="${escapeHtml(d.id)}" ${d.status === "Lost" ? "disabled" : ""} title="${isWearing ? "Slough off destiny reflexively" : "Don this destiny (misc. action, 1/scene)"}">
+                        ${isWearing ? "★ Wearing" : "☆ Wear"}
+                      </button>
+                      <button type="button" class="btn btn-danger btn-sm" data-dest-del="${escapeHtml(d.id)}">Discard</button>
+                    </div>
+                  </div>
+                  ${
+                    d.trappings
+                      ? `<div class="entry-meta"><span><strong>Trappings / Disguise:</strong> ${escapeHtml(d.trappings)}</span></div>`
+                      : ""
+                  }
+                </div>
+
+                <div class="exalt-card-body">
+                  <div class="exalt-grid-3">
+                    <div class="field">
+                      <label>Role / Identity</label>
+                      <input type="text" class="input input-sm" data-dest-str="${escapeHtml(d.id)}" data-prop="name" value="${escapeHtml(d.name)}" placeholder="e.g., Wandering Fisherman, Imperial Tax Collector" />
+                    </div>
+                    <div class="field">
+                      <label>Constellation (optional)</label>
+                      <input type="text" list="sidereal-constellation-list" class="input input-sm" data-dest-str="${escapeHtml(d.id)}" data-prop="constellation" value="${escapeHtml(d.constellation)}" placeholder="Unspecified or choose constellation..." />
+                    </div>
+                    <div class="field">
+                      <label>Cover Status</label>
+                      <select class="select input-sm" data-dest-status="${escapeHtml(d.id)}">
+                        ${DESTINY_STATUSES.map(
+                          (st) => `<option value="${st}" ${st === d.status ? "selected" : ""}>${st}</option>`
+                        ).join("")}
+                      </select>
+                    </div>
+                  </div>
+
+                  <div class="field">
+                    <label>Trappings &amp; Concealment Details</label>
+                    <input type="text" class="input input-sm" data-dest-str="${escapeHtml(d.id)}" data-prop="trappings" value="${escapeHtml(d.trappings || "")}" placeholder="e.g., Scarf, eyepatch, haircut, guild seal (-3 opposing disguises matching role)" />
+                  </div>
+
+                  <div class="field">
+                    <label>Established Details, Contacts &amp; Protected Merits</label>
+                    <textarea class="input notes-area" rows="3" data-dest-str="${escapeHtml(d.id)}" data-prop="notes" placeholder="Allies/Mentors/Retainers tied to this cover, quirks, cover check history, places visited...">${escapeHtml(d.notes || "")}</textarea>
+                  </div>
+                </div>
+              </article>
+            `;
+          })
+          .join("");
+
+    return `
+      <div class="card-title-row">
+        <div style="display:flex; align-items:center; gap:0.5rem; flex-wrap:wrap;">
+          <h2>Resplendent Destinies</h2>
+          <span class="min-badge ${overCap ? "unmet" : "met"}">${nonLostCount} / ${maxDestinies} Active Slots (Ess + 3)</span>
+          <span class="entry-group-pill">Cover Check: ${coverCheckDice}d (unmodifiable)</span>
+          ${worn ? `<span class="keyword-pill">Wearing: ${escapeHtml(worn.name || "Unnamed")}</span>` : `<span class="entry-group-pill">Unmasked (Arcane Fate Active)</span>`}
+        </div>
+        <div style="display:flex; gap:0.4rem; flex-wrap:wrap;">
+          ${
+            list.length > 0
+              ? `<button type="button" id="btn-dest-toggle-all" class="btn btn-secondary btn-sm">${allExpanded ? "Collapse All" : "Expand All"}</button>`
+              : ""
+          }
+          <button type="button" id="btn-add-destiny" class="btn btn-primary btn-sm">+ Add Destiny</button>
+        </div>
+      </div>
+
+      <details class="exalt-rules-ref">
+        <summary>Resplendent Destiny &amp; Cover Check Quick Reference</summary>
+        <div class="exalt-rules-grid muted small">
+          <div><strong>Weaving &amp; Wearing:</strong> 1 scene + 1 WP to create. Don as misc. action (1/scene); slough off reflexively. Only 1 active at a time. Recedes at Bonfire anima.</div>
+          <div><strong>Benefits:</strong> Shields memories &amp; records from Arcane Fate. Rudimentary disguise prevents recognition across covers. Opposing disguise rolls matching role suffer <strong>-3</strong>.</div>
+          <div><strong>Cover Checks (${coverCheckDice}d, unmodified):</strong> Fail → <em>Frayed</em> (rest of story). Fail while Frayed → <em>Lost</em> (role blocked rest of story).</div>
+          <div><strong>Difficulties:</strong> Out of Character (1 self / 2 observed / 3 expert; +1 major) · Bonfire Anima (1 few / 2 crowd / 3 village / 4 city) · Recognized across covers (2 suspect / 4 believe).</div>
+        </div>
+      </details>
+
+      <datalist id="sidereal-constellation-list">${constellationOptionsHtml}</datalist>
+
+      <div class="entry-list">
+        ${cardsHtml}
+      </div>
+    `;
+  }
+
+  refreshDestiniesSection({ focusDestId = null } = {}) {
+    const sec = this.root.querySelector("#sheet-destinies-section");
+    if (!sec) return;
+    sec.innerHTML = this.renderDestiniesSectionInner();
+    this.bindDestiniesEvents();
+    if (focusDestId) {
+      const inp = sec.querySelector(`[data-dest-str="${focusDestId}"][data-prop="name"]`);
+      if (inp) {
+        inp.focus();
+        inp.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
+    }
+  }
+
+  bindDestiniesEvents() {
+    const sec = this.root.querySelector("#sheet-destinies-section");
+    if (!sec || !this.character) return;
+    if (!Array.isArray(this.character.resplendentDestinies)) this.character.resplendentDestinies = [];
+
+    sec.querySelector("#btn-add-destiny")?.addEventListener("click", () => {
+      const dest = {
+        id: makeId("dest"),
+        name: "",
+        constellation: "",
+        status: "Intact",
+        isActive: false,
+        trappings: "",
+        notes: "",
+      };
+      this.character.resplendentDestinies.push(dest);
+      this.expandedDestinies.add(dest.id);
+      this.scheduleSave();
+      this.refreshDestiniesSection({ focusDestId: dest.id });
+    });
+
+    sec.querySelector("#btn-dest-toggle-all")?.addEventListener("click", () => {
+      const list = this.character.resplendentDestinies;
+      const allExpanded = list.every((d) => this.expandedDestinies.has(d.id));
+      if (allExpanded) this.expandedDestinies.clear();
+      else list.forEach((d) => this.expandedDestinies.add(d.id));
+      this.refreshDestiniesSection();
+    });
+
+    // Collapse / Expand individual destiny
+    sec.querySelectorAll("[data-dest-summary]").forEach((summaryEl) => {
+      summaryEl.addEventListener("click", (e) => {
+        if (e.target.closest(".charm-head-actions")) return;
+        const id = summaryEl.dataset.destSummary;
+        if (this.expandedDestinies.has(id)) this.expandedDestinies.delete(id);
+        else this.expandedDestinies.add(id);
+        const card = summaryEl.closest("[data-dest-card]");
+        const expanded = this.expandedDestinies.has(id);
+        if (card) {
+          card.classList.toggle("is-expanded", expanded);
+          card.classList.toggle("is-collapsed", !expanded);
+          const btn = card.querySelector(`[data-dest-toggle="${id}"]`);
+          if (btn) {
+            btn.setAttribute("aria-expanded", String(expanded));
+            const chev = btn.querySelector(".charm-chevron");
+            if (chev) chev.textContent = expanded ? "▾" : "▸";
+          }
+        }
+        const toggleAllBtn = sec.querySelector("#btn-dest-toggle-all");
+        if (toggleAllBtn) {
+          const allExp = this.character.resplendentDestinies.every((d) => this.expandedDestinies.has(d.id));
+          toggleAllBtn.textContent = allExp ? "Collapse All" : "Expand All";
+        }
+      });
+    });
+
+    // Wear / Slough off (only 1 worn at a time)
+    sec.querySelectorAll("[data-dest-wear]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        if (btn.disabled) return;
+        const id = btn.dataset.destWear;
+        const target = this.character.resplendentDestinies.find((d) => d.id === id);
+        if (!target || target.status === "Lost") return;
+        const next = !target.isActive;
+        this.character.resplendentDestinies.forEach((d) => {
+          d.isActive = d.id === id ? next : false;
+        });
+        this.scheduleSave();
+        this.refreshDestiniesSection();
+      });
+    });
+
+    // Status change
+    sec.querySelectorAll("[data-dest-status]").forEach((sel) => {
+      sel.addEventListener("change", () => {
+        const d = this.character.resplendentDestinies.find((x) => x.id === sel.dataset.destStatus);
+        if (!d) return;
+        d.status = sel.value;
+        if (d.status === "Lost") d.isActive = false;
+        this.scheduleSave();
+        this.refreshDestiniesSection();
+      });
+    });
+
+    // Discard destiny
+    sec.querySelectorAll("[data-dest-del]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const id = btn.dataset.destDel;
+        this.character.resplendentDestinies = this.character.resplendentDestinies.filter((d) => d.id !== id);
+        this.expandedDestinies.delete(id);
+        this.scheduleSave();
+        this.refreshDestiniesSection();
+      });
+    });
+
+    // String fields
+    sec.querySelectorAll("[data-dest-str]").forEach((el) => {
+      el.addEventListener("input", () => {
+        const d = this.character.resplendentDestinies.find((x) => x.id === el.dataset.destStr);
+        if (!d) return;
+        d[el.dataset.prop] = el.value;
+        const card = sec.querySelector(`[data-dest-card="${d.id}"]`);
+        if (card && el.dataset.prop === "name") {
+          const titleEl = card.querySelector(".entry-title");
+          if (titleEl) titleEl.textContent = d.name || "Unnamed Identity";
+        }
+        this.scheduleSave();
+      });
+    });
+  }
+
+  /* =========================================================
+     Infernals — Devil-Body Apotheosis Builder & Tracker
+     ========================================================= */
+
+  renderDevilBodySectionInner() {
+    const c = this.character;
+    c.devilBody = normalizeDevilBody(c.devilBody);
+    const db = c.devilBody;
+    const sum = computeDevilBodySummary(c);
+
+    // Ensure healthDamage array matches total boxes
+    const totalBoxes = sum.zeroHealthCount + sum.minusTwoHealthCount;
+    const dmg = Array.isArray(db.healthDamage) ? db.healthDamage : [];
+    const renderHealthCells = (startIdx, count) => {
+      const cells = [];
+      for (let i = 0; i < count; i++) {
+        const idx = startIdx + i;
+        const st = dmg[idx] || "";
+        const sym = st === "B" ? "/" : st === "L" ? "X" : st === "A" ? "✱" : "";
+        cells.push(
+          `<button type="button" class="health-cell ${st ? `dmg-${st}` : ""}" data-db-hl="${idx}" title="Click to cycle: Empty → / (B) → X (L) → ✱ (A)">
+            <span class="health-mark">${sym}</span>
+          </button>`
+        );
+      }
+      return cells.join("");
+    };
+    const filledBoxes = dmg.slice(0, totalBoxes).filter(Boolean).length;
+
+    const powersHtml = !db.powers.length
+      ? `<div class="muted small">No Devil-Body Powers selected yet. Pick from the catalog above or add a custom power (5 dots total).</div>`
+      : db.powers
+          .map((p) => {
+            const extraDot = p.isTorment ? getDevilBodyVectorExtraDot(p.vector) : 0;
+            const totalDots = (Number(p.dots) || 0) + extraDot;
+            return `
+              <div class="db-item-card">
+                <div class="db-item-top">
+                  <input type="text" class="input input-sm db-item-name" data-db-pwr-str="${escapeHtml(p.id)}" data-prop="name" value="${escapeHtml(p.name)}" placeholder="Power name" aria-label="Power name" />
+                  <label class="db-inline-field muted small">
+                    <span>Dots:</span>
+                    <input type="number" min="0" max="10" inputmode="numeric" class="input input-sm db-dots-input" data-db-pwr-num="${escapeHtml(p.id)}" data-prop="dots" value="${p.dots}" aria-label="Power base dots" />
+                  </label>
+                  <label class="db-inline-check small">
+                    <input type="checkbox" data-db-pwr-torment="${escapeHtml(p.id)}" ${p.isTorment ? "checked" : ""} />
+                    <span>Torment</span>
+                  </label>
+                  <span class="keyword-pill">${totalDots}•</span>
+                  <button type="button" class="btn btn-danger btn-sm mini-icon-btn" data-db-pwr-del="${escapeHtml(p.id)}" aria-label="Remove power">✕</button>
+                </div>
+                <div class="exalt-grid-2">
+                  ${
+                    p.isTorment
+                      ? `<div class="field">
+                          <label>Torment Vector</label>
+                          <select class="select input-sm" data-db-pwr-vector="${escapeHtml(p.id)}">
+                            ${DEVIL_BODY_VECTORS.map(
+                              (v) => `<option value="${escapeHtml(v.id)}" ${v.id === p.vector ? "selected" : ""}>${escapeHtml(v.label)}</option>`
+                            ).join("")}
+                          </select>
+                        </div>`
+                      : ""
+                  }
+                  <div class="field">
+                    <label>Chosen Pool / Weapon / Scope (if applicable)</label>
+                    <input type="text" class="input input-sm" data-db-pwr-str="${escapeHtml(p.id)}" data-prop="pool" value="${escapeHtml(p.pool || "")}" placeholder="e.g., Strength + Brawl, Intel + Lore, Artifact Goremaul..." />
+                  </div>
+                </div>
+                <textarea class="input notes-area" rows="2" data-db-pwr-str="${escapeHtml(p.id)}" data-prop="description" placeholder="Mechanics, chosen variants, and special rules...">${escapeHtml(p.description || "")}</textarea>
+              </div>
+            `;
+          })
+          .join("");
+
+    const mutationsHtml = !db.mutations.length
+      ? `<div class="muted small">No Devil-Body Mutations added yet (5 dots default; 11 with Extreme Transformation).</div>`
+      : db.mutations
+          .map(
+            (m) => `
+            <div class="db-item-card">
+              <div class="db-item-top">
+                <input type="text" class="input input-sm db-item-name" data-db-mut-str="${escapeHtml(m.id)}" data-prop="name" value="${escapeHtml(m.name)}" placeholder="Mutation (e.g., Unusual Hide, Carapace, Inhuman Visage)" aria-label="Mutation name" />
+                <label class="db-inline-field muted small">
+                  <span>Dots:</span>
+                  <input type="number" min="0" max="10" inputmode="numeric" class="input input-sm db-dots-input" data-db-mut-num="${escapeHtml(m.id)}" data-prop="dots" value="${m.dots}" aria-label="Mutation dots" />
+                </label>
+                <span class="entry-group-pill">${m.dots}•</span>
+                <button type="button" class="btn btn-danger btn-sm mini-icon-btn" data-db-mut-del="${escapeHtml(m.id)}" aria-label="Remove mutation">✕</button>
+              </div>
+              <input type="text" class="input input-sm" data-db-mut-str="${escapeHtml(m.id)}" data-prop="description" value="${escapeHtml(m.description || "")}" placeholder="Effect / mechanical notes (optional)" />
+            </div>
+          `
+          )
+          .join("");
+
+    return `
+      <div class="card-title-row">
+        <div style="display:flex; align-items:center; gap:0.5rem; flex-wrap:wrap;">
+          <h2>Devil-Body Apotheosis</h2>
+          <span class="min-badge ${sum.powerDotsSpent > sum.powerDotsMax ? "unmet" : "met"}">Powers: ${sum.powerDotsSpent} / ${sum.powerDotsMax}•</span>
+          <span class="min-badge ${sum.mutationDotsSpent > sum.mutationDotsMax ? "unmet" : "met"}">Mutations: ${sum.mutationDotsSpent} / ${sum.mutationDotsMax}•</span>
+        </div>
+        <div style="display:flex; align-items:center; gap:0.5rem; flex-wrap:wrap;">
+          <label class="db-story-toggle small">
+            <input type="checkbox" id="db-used-story" ${db.usedThisStory ? "checked" : ""} />
+            <span>Used This Story (1/story)</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="muted small" style="margin-bottom:0.75rem;">
+        Reflexive on taking damage to a <strong>-4</strong> health level (or Caste trigger) · Duration: <strong>1 scene</strong> · Incompatible gear vanishes Elsewhere · Zero damage carryover on revert.
+      </div>
+
+      <!-- Name, Trigger & Vibe -->
+      <div class="exalt-grid-2" style="margin-bottom:0.75rem;">
+        <div class="field">
+          <label for="db-name">Devil-Body Name</label>
+          <input type="text" id="db-name" class="input input-sm" data-db-field="name" value="${escapeHtml(db.name)}" placeholder="e.g., Cloud-Wreathed Colossus, Demon Emperor Apotheosis" />
+        </div>
+        <div class="field">
+          <label for="db-trigger">Caste Activation Trigger</label>
+          <input type="text" id="db-trigger" class="input input-sm" data-db-field="casteTrigger" value="${escapeHtml(db.casteTrigger)}" placeholder="e.g., Suffering -4 damage, or Caste-specific condition..." />
+        </div>
+      </div>
+
+      <div class="exalt-grid-2" style="margin-bottom:0.85rem;">
+        <div class="field">
+          <label for="db-vibe">Vibe, Imagery &amp; Appearance</label>
+          <textarea id="db-vibe" class="input notes-area" rows="3" data-db-field="vibe" placeholder="Describe your monstrous demon form — silhouette, sound, aura, and mythic presence...">${escapeHtml(db.vibe)}</textarea>
+        </div>
+        <div class="field">
+          <label for="db-exemption">Torment Exemption / Weakness &amp; Notes</label>
+          <textarea id="db-exemption" class="input notes-area" rows="3" data-db-field="exemption" placeholder="Circumstance exempting foes from Torment vector (grants Role Bonus if exploited), extra mechanics...">${escapeHtml(db.exemption)}</textarea>
+        </div>
+      </div>
+
+      <!-- Alternative Devil-Body Health Track -->
+      <div class="exalt-subbox" style="margin-bottom:0.85rem;">
+        <div class="card-title-row">
+          <h4>Devil-Body Health Track (${filledBoxes} / ${totalBoxes} filled — replaces normal track)</h4>
+          <button type="button" id="btn-db-heal-all" class="btn btn-secondary btn-sm">Reset Track</button>
+        </div>
+        <div class="health-tiers">
+          <div class="health-tier-row">
+            <span class="health-tier-label">-0</span>
+            <div class="health-tier-boxes">${renderHealthCells(0, sum.zeroHealthCount)}</div>
+          </div>
+          ${
+            sum.minusTwoHealthCount > 0
+              ? `<div class="health-tier-row">
+                  <span class="health-tier-label">-2</span>
+                  <div class="health-tier-boxes">${renderHealthCells(sum.zeroHealthCount, sum.minusTwoHealthCount)}</div>
+                </div>`
+              : ""
+          }
+        </div>
+      </div>
+
+      <!-- Devil-Body Powers -->
+      <div class="exalt-subbox" style="margin-bottom:0.85rem;">
+        <div class="card-title-row">
+          <h4>Devil-Body Powers (${sum.powerDotsSpent} / ${sum.powerDotsMax}•)</h4>
+          <div class="db-power-adder">
+            <select id="db-power-catalog-select" class="select input-sm" aria-label="Choose Devil-Body Power">
+              <option value="">Add Official Power…</option>
+              ${DEVIL_BODY_POWERS_CATALOG.map(
+                (p) =>
+                  `<option value="${escapeHtml(p.key)}">${escapeHtml(p.name)} (${p.dots}•${p.isTorment ? ", Torment" : ""})</option>`
+              ).join("")}
+            </select>
+            <button type="button" id="btn-db-add-custom-power" class="btn btn-secondary btn-sm">+ Custom Power</button>
+          </div>
+        </div>
+        <div class="exalt-sub-list">${powersHtml}</div>
+      </div>
+
+      <!-- Devil-Body Mutations -->
+      <div class="exalt-subbox">
+        <div class="card-title-row">
+          <h4>Mutations (${sum.mutationDotsSpent} / ${sum.mutationDotsMax}•${sum.hasExtremeTransformation ? " incl. +6 Extreme" : ""})</h4>
+          <button type="button" id="btn-db-add-mutation" class="btn btn-secondary btn-sm">+ Add Mutation</button>
+        </div>
+        <div class="exalt-sub-list">${mutationsHtml}</div>
+      </div>
+    `;
+  }
+
+  refreshDevilBodySection() {
+    const sec = this.root.querySelector("#sheet-devil-body-section");
+    if (!sec) return;
+    sec.innerHTML = this.renderDevilBodySectionInner();
+    this.bindDevilBodyEvents();
+  }
+
+  bindDevilBodyEvents() {
+    const sec = this.root.querySelector("#sheet-devil-body-section");
+    if (!sec || !this.character) return;
+    this.character.devilBody = normalizeDevilBody(this.character.devilBody);
+    const db = this.character.devilBody;
+
+    // Top-level fields (name, trigger, vibe, exemption)
+    sec.querySelectorAll("[data-db-field]").forEach((el) => {
+      el.addEventListener("input", () => {
+        db[el.dataset.dbField] = el.value;
+        this.scheduleSave();
+      });
+    });
+
+    sec.querySelector("#db-used-story")?.addEventListener("change", (e) => {
+      db.usedThisStory = e.target.checked;
+      this.scheduleSave();
+    });
+
+    // Alternative Health Track click-to-cycle
+    sec.querySelectorAll("[data-db-hl]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const idx = Number(btn.dataset.dbHl);
+        const cycle = ["", "B", "L", "A"];
+        const cur = db.healthDamage[idx] || "";
+        const next = cycle[(cycle.indexOf(cur) + 1) % cycle.length];
+        while (db.healthDamage.length <= idx) db.healthDamage.push("");
+        db.healthDamage[idx] = next;
+        this.scheduleSave();
+        this.refreshDevilBodySection();
+      });
+    });
+
+    sec.querySelector("#btn-db-heal-all")?.addEventListener("click", () => {
+      db.healthDamage = [];
+      this.scheduleSave();
+      this.refreshDevilBodySection();
+    });
+
+    // Quick-add from official powers catalog
+    sec.querySelector("#db-power-catalog-select")?.addEventListener("change", (e) => {
+      const item = DEVIL_BODY_POWERS_CATALOG.find((p) => p.key === e.target.value);
+      if (!item) return;
+      db.powers.push({
+        id: makeId("dbp"),
+        name: item.name,
+        dots: item.dots,
+        isTorment: Boolean(item.isTorment),
+        vector: item.isTorment ? "hellish_touch" : "",
+        pool: "",
+        description: item.description,
+      });
+      this.scheduleSave();
+      this.refreshDevilBodySection();
+    });
+
+    // Custom power
+    sec.querySelector("#btn-db-add-custom-power")?.addEventListener("click", () => {
+      db.powers.push({
+        id: makeId("dbp"),
+        name: "",
+        dots: 1,
+        isTorment: false,
+        vector: "",
+        pool: "",
+        description: "",
+      });
+      this.scheduleSave();
+      this.refreshDevilBodySection();
+    });
+
+    // Edit powers
+    sec.querySelectorAll("[data-db-pwr-str]").forEach((el) => {
+      el.addEventListener("input", () => {
+        const p = db.powers.find((x) => x.id === el.dataset.dbPwrStr);
+        if (!p) return;
+        const prevExtreme = String(p.name || "").toLowerCase().includes("extreme transformation");
+        p[el.dataset.prop] = el.value;
+        const nowExtreme = String(p.name || "").toLowerCase().includes("extreme transformation");
+        this.scheduleSave();
+        if (el.dataset.prop === "name" && prevExtreme !== nowExtreme) {
+          this.refreshDevilBodySection();
+        }
+      });
+    });
+    sec.querySelectorAll("[data-db-pwr-num]").forEach((el) => {
+      el.addEventListener("change", () => {
+        const p = db.powers.find((x) => x.id === el.dataset.dbPwrNum);
+        if (!p) return;
+        p[el.dataset.prop] = Math.max(0, Math.min(10, Number(el.value) || 0));
+        this.scheduleSave();
+        this.refreshDevilBodySection();
+      });
+    });
+    sec.querySelectorAll("[data-db-pwr-torment]").forEach((cb) => {
+      cb.addEventListener("change", () => {
+        const p = db.powers.find((x) => x.id === cb.dataset.dbPwrTorment);
+        if (!p) return;
+        p.isTorment = cb.checked;
+        if (p.isTorment && !p.vector) p.vector = "hellish_touch";
+        if (!p.isTorment) p.vector = "";
+        this.scheduleSave();
+        this.refreshDevilBodySection();
+      });
+    });
+    sec.querySelectorAll("[data-db-pwr-vector]").forEach((sel) => {
+      sel.addEventListener("change", () => {
+        const p = db.powers.find((x) => x.id === sel.dataset.dbPwrVector);
+        if (!p) return;
+        p.vector = sel.value;
+        this.scheduleSave();
+        this.refreshDevilBodySection();
+      });
+    });
+    sec.querySelectorAll("[data-db-pwr-del]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        db.powers = db.powers.filter((p) => p.id !== btn.dataset.dbPwrDel);
+        this.scheduleSave();
+        this.refreshDevilBodySection();
+      });
+    });
+
+    // Add / edit / delete mutations
+    sec.querySelector("#btn-db-add-mutation")?.addEventListener("click", () => {
+      db.mutations.push({
+        id: makeId("dbm"),
+        name: "",
+        dots: 1,
+        description: "",
+      });
+      this.scheduleSave();
+      this.refreshDevilBodySection();
+    });
+    sec.querySelectorAll("[data-db-mut-str]").forEach((el) => {
+      el.addEventListener("input", () => {
+        const m = db.mutations.find((x) => x.id === el.dataset.dbMutStr);
+        if (m) { m[el.dataset.prop] = el.value; this.scheduleSave(); }
+      });
+    });
+    sec.querySelectorAll("[data-db-mut-num]").forEach((el) => {
+      el.addEventListener("change", () => {
+        const m = db.mutations.find((x) => x.id === el.dataset.dbMutNum);
+        if (!m) return;
+        m[el.dataset.prop] = Math.max(0, Math.min(10, Number(el.value) || 0));
+        this.scheduleSave();
+        this.refreshDevilBodySection();
+      });
+    });
+    sec.querySelectorAll("[data-db-mut-del]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        db.mutations = db.mutations.filter((m) => m.id !== btn.dataset.dbMutDel);
+        this.scheduleSave();
+        this.refreshDevilBodySection();
       });
     });
   }

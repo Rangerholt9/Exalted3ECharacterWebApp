@@ -152,6 +152,9 @@ export const SHEET_SECTIONS = [
   { id: "attributes", label: "Attributes" },
   { id: "abilities", label: "Abilities & Sub-Abilities" },
   { id: "meritsRow", label: "Merits, Specialties & Intimacies" },
+  { id: "lunarForms", label: "Shapeshifting — Spirit & Heart's Blood Forms", splat: "lunar" },
+  { id: "resplendentDestinies", label: "Resplendent Destinies", splat: "sidereal" },
+  { id: "devilBody", label: "Devil-Body Apotheosis", splat: "infernal" },
   { id: "charms", label: "Charms, Spells & Evocations" },
   { id: "xp", label: "Experience & Advancement" },
   { id: "equipment", label: "Equipment — Weapons & Armor" },
@@ -160,6 +163,29 @@ export const SHEET_SECTIONS = [
 
 export const DEFAULT_SECTION_ORDER = SHEET_SECTIONS.map((s) => s.id);
 const VALID_SECTION_IDS = new Set(DEFAULT_SECTION_ORDER);
+const SECTION_BY_ID = Object.fromEntries(SHEET_SECTIONS.map((s) => [s.id, s]));
+
+export function resolveSplatKey(character) {
+  const id = String(character?.splatId || "").toLowerCase();
+  const name = String(character?.splatName || "").toLowerCase();
+  const key = String(character?.splatKey || "").toLowerCase();
+  const combined = `${id} ${name} ${key}`;
+  if (combined.includes("solar")) return "solar";
+  if (combined.includes("lunar")) return "lunar";
+  if (combined.includes("infernal")) return "infernal";
+  if (combined.includes("abyssal")) return "abyssal";
+  if (combined.includes("liminal")) return "liminal";
+  if (combined.includes("dragon")) return "dragonblooded";
+  if (combined.includes("sidereal")) return "sidereal";
+  return null;
+}
+
+export function isSectionVisibleForCharacter(sectionId, character) {
+  const meta = SECTION_BY_ID[sectionId];
+  if (!meta) return false;
+  if (!meta.splat) return true;
+  return resolveSplatKey(character) === meta.splat;
+}
 
 export function normalizeSectionOrder(rawOrder) {
   const out = [];
@@ -179,6 +205,447 @@ export function normalizeSectionOrder(rawOrder) {
     }
   }
   return out;
+}
+
+export function getVisibleSectionOrder(character) {
+  return normalizeSectionOrder(character?.sectionOrder).filter((id) =>
+    isSectionVisibleForCharacter(id, character)
+  );
+}
+
+/* =========================================================
+   Exalt-Specific Mechanics Data & Helpers
+   (Lunars Shapeshifting, Sidereals Resplendent Destinies,
+    Infernals Devil-Body Apotheosis)
+   ========================================================= */
+
+export const LUNAR_FORM_CATEGORIES = [
+  "Spirit Shape",
+  "Animal",
+  "Human",
+  "Legendary / Exotic",
+  "Other",
+];
+
+export const SIDEREAL_CONSTELLATIONS = [
+  {
+    maiden: "Journeys (Mercury)",
+    constellations: ["The Captain", "The Gull", "The Mast", "The Messenger", "The Ship's Wheel"],
+  },
+  {
+    maiden: "Serenity (Venus)",
+    constellations: ["The Ewer", "The Lovers", "The Musician", "The Peacock", "The Pillar"],
+  },
+  {
+    maiden: "Battles (Mars)",
+    constellations: ["The Banner", "The Gauntlet", "The Quiver", "The Shield", "The Spear"],
+  },
+  {
+    maiden: "Secrets (Jupiter)",
+    constellations: ["The Guardians", "The Key", "The Mask", "The Sorcerer", "The Treasure Trove"],
+  },
+  {
+    maiden: "Endings (Saturn)",
+    constellations: ["The Corpse", "The Crow", "The Haywain", "The Rising Smoke", "The Sword"],
+  },
+];
+
+export const DESTINY_STATUSES = ["Intact", "Frayed", "Lost"];
+
+export const DEVIL_BODY_VECTORS = [
+  { id: "", label: "None / Standard Power", extraDot: 0 },
+  { id: "devil_aura", label: "Devil Aura — Short range (+1•)", extraDot: 1 },
+  { id: "hellish_touch", label: "Hellish Touch — On hit, touch, or grapple", extraDot: 0 },
+  { id: "hellish_touch_retaliatory", label: "Hellish Touch — +Retaliatory on close hit (+1•)", extraDot: 1 },
+  { id: "profane_words", label: "Profane Words — Beat Resolve w/ influence", extraDot: 0 },
+  { id: "profane_words_aura", label: "Profane Words — Anyone hearing in Short (+1•)", extraDot: 1 },
+  { id: "terrible_gaze", label: "Terrible Gaze — Reflexive Short vs Guile", extraDot: 0 },
+  { id: "terrible_gaze_long", label: "Terrible Gaze — Long range (+1•)", extraDot: 1 },
+  { id: "other", label: "Other Custom Vector", extraDot: 0 },
+  { id: "other_plus", label: "Other Custom Vector (+1•)", extraDot: 1 },
+];
+
+export function getDevilBodyVectorExtraDot(vectorId) {
+  const found = DEVIL_BODY_VECTORS.find((v) => v.id === vectorId);
+  return found ? found.extraDot : 0;
+}
+
+export const DEVIL_BODY_POWERS_CATALOG = [
+  {
+    key: "adaptive_defense",
+    name: "Adaptive Defense",
+    dots: 1,
+    isTorment: false,
+    description:
+      "After taking damage from an enemy, gain +(Essence + 5) soak & -1 Overwhelming (min 1) vs their withering attacks, and Hardness (Essence + 12) & -1 damage success vs their decisive attacks. Resets if crashed.",
+  },
+  {
+    key: "area_attack",
+    name: "Area Attack",
+    dots: 1,
+    isTorment: false,
+    description:
+      "Attack all enemies within close range of a target point using a natural or Enhanced Attack. Withering uses highest damage roll for Initiative; decisive/gambits divide Initiative evenly (round up). Incompatible with Simple Charms.",
+  },
+  {
+    key: "area_attack_full",
+    name: "Area Attack (Full Initiative, 1/scene)",
+    dots: 1,
+    isTorment: false,
+    description:
+      "Once per scene, roll full Initiative against each enemy hit by a decisive attack or gambit, or gain Initiative from all enemies hit by a withering Area Attack.",
+  },
+  {
+    key: "axiomatic_mind",
+    name: "Axiomatic Mind",
+    dots: 1,
+    isTorment: false,
+    description:
+      "Immune to emotion-based social influence. Major and Defining Intimacies cannot be weakened or altered, nor can new Intimacies be raised to Major or Defining.",
+  },
+  {
+    key: "barrier_defense_1",
+    name: "Barrier Defense",
+    dots: 1,
+    isTorment: false,
+    description:
+      "Ranged attacks suffer -2 penalty. Unrolled take cover action grants light cover vs close attacks and heavy cover vs others until moving.",
+  },
+  {
+    key: "barrier_defense_2",
+    name: "Barrier Defense (Expansive)",
+    dots: 2,
+    isTorment: false,
+    description:
+      "Attacks from medium+ range suffer -(higher of Essence or 3) penalty. Allies within close range can take cover behind you to share these cover benefits.",
+  },
+  {
+    key: "body_warping_blight",
+    name: "Body-Warping Blight",
+    dots: 2,
+    isTorment: true,
+    description:
+      "Torment (Shaping): Roll chosen (Attribute + Ability) vs Resolve. Trivial targets warp immediately; nontrivial targets suffer -3 penalty on relevant pools until completed via special gambit (diff target's Essence, or +3 if fatal/incapacitating).",
+  },
+  {
+    key: "dematerialized_form",
+    name: "Dematerialized Form",
+    dots: 3,
+    isTorment: false,
+    description:
+      "Naturally dematerialized. Must partially waive intangibility until end of next turn to affect the material world (semi-corporeal, -3 to non-magical attack/Awareness rolls against you).",
+  },
+  {
+    key: "dispersed_form",
+    name: "Dispersed Form",
+    dots: 2,
+    isTorment: false,
+    description:
+      "Gain Area Attack free. Halve withering min damage (round down) and -1 decisive damage level (except Flame/Siege/AoE). Immune to non-magical grapples & prone; smaller foes suffer -3 on rush/disengage rolls.",
+  },
+  {
+    key: "displacement",
+    name: "Displacement",
+    dots: 1,
+    isTorment: false,
+    description:
+      "Reflexive move actions teleport past obstacles/hazards. Miscellaneous action teleports to medium range (uses movement action). +2 non-Charm successes on opposed movement rolls.",
+  },
+  {
+    key: "divided_focus_1",
+    name: "Divided Focus (+1 Track)",
+    dots: 1,
+    isTorment: false,
+    description:
+      "Roll 1 extra Initiative track (choose which to use each round; may split gained Initiative evenly, round up). Flurry 2 actions with no penalty. Lost if a track is crashed.",
+  },
+  {
+    key: "divided_focus_2",
+    name: "Divided Focus (+2 Tracks)",
+    dots: 2,
+    isTorment: false,
+    description:
+      "Roll 2 extra Initiative tracks and flurry 3 actions with no penalty. Downgrades to 1-dot version if one track is crashed; lost if two are crashed.",
+  },
+  {
+    key: "enhanced_attack",
+    name: "Enhanced Attack",
+    dots: 1,
+    isTorment: false,
+    description:
+      "Choose an (Attribute + Ability) pool and artifact weapon traits. Non-combat Abilities use Excellency + one chosen compatible combat Ability's Charms. Compatible with matching Martial Arts.",
+  },
+  {
+    key: "evolved_sense",
+    name: "Evolved Sense",
+    dots: 1,
+    isTorment: false,
+    description:
+      "Add (Perception/2, round up) dice with chosen sense (non-Charm if you have Enhanced Sense mutation). Auto-succeed unopposed Perception rolls diff <= (Perception + 2) and Perception rolls vs trivial targets.",
+  },
+  {
+    key: "exotic_sense",
+    name: "Exotic Sense",
+    dots: 1,
+    isTorment: false,
+    description:
+      "Detect a non-conventional phenomenon (thoughts, emotions, souls, Essence). Add (higher of Essence or 3) dice on Perception rolls in that specialty and ignore penalties.",
+  },
+  {
+    key: "expansive_form",
+    name: "Expansive Form",
+    dots: 3,
+    isTorment: false,
+    description:
+      "Gain Dispersed Form & Area Attack free. Displace terrain in short range on transform; short range is difficult terrain for foes; count as 1 band closer/farther as advantageous. (Immobile variant: long range, 3 bands closer).",
+  },
+  {
+    key: "extreme_transformation",
+    name: "Extreme Transformation",
+    dots: 1,
+    isTorment: false,
+    description:
+      "Gain +6 additional mutation dots (11 total) and +(Essence + 3) additional -2 Devil-Body health levels.",
+  },
+  {
+    key: "fate_suborning_doom",
+    name: "Fate-Suborning Doom",
+    dots: 2,
+    isTorment: true,
+    description:
+      "Torment (Shaping): Tangle threads of fate into a specific curse using a chosen (Attribute + Ability) pool; functions like Body-Warping Blight.",
+  },
+  {
+    key: "flight",
+    name: "Flight",
+    dots: 1,
+    isTorment: false,
+    description:
+      "Capable of flight with movement actions. On entering Devil-Body, reflexively ascend 1 range band and move up to 1 band horizontally.",
+  },
+  {
+    key: "fluid_form_1",
+    name: "Fluid Form",
+    dots: 1,
+    isTorment: false,
+    description:
+      "Slip through tiny gaps and effortlessly escape physical restraints. If Legendary Size, may compress to normal size when advantageous.",
+  },
+  {
+    key: "fluid_form_2",
+    name: "Fluid Form (Tiny Creature)",
+    dots: 2,
+    isTorment: false,
+    description:
+      "Includes 1-dot Fluid Form. Reflexively compress to gain Tiny Creature Merit (+2 non-Charm Evasion vs larger foes, -2 successes to their Awareness; costs 1i in response to an attack).",
+  },
+  {
+    key: "impassable_domain",
+    name: "Impassable Domain",
+    dots: 1,
+    isTorment: true,
+    description:
+      "Torment: Exposed foes suffer difficult terrain until end of next turn (stunt to shape terrain). With Area vector or Expansive Form, entering/starting in difficult terrain loses 1 Initiative.",
+  },
+  {
+    key: "inscrutable_form",
+    name: "Inscrutable Form",
+    dots: 1,
+    isTorment: false,
+    description:
+      "Effectively infinite Guile — read intentions and rolls vs Guile automatically fail. Effects calculated from Guile treat it as (Guile + Essence).",
+  },
+  {
+    key: "legendary_size",
+    name: "Legendary Size",
+    dots: 2,
+    isTorment: false,
+    description:
+      "Gain Legendary Size: ignore onslaught from smaller foes, cannot drop below 1i unless 10+ post-soak dmg, decisive cap (Str + 3) + magic, immune to non-magical grapple/knockback by smaller foes.",
+  },
+  {
+    key: "mind_corrupting_puissance",
+    name: "Mind-Corrupting Puissance",
+    dots: 2,
+    isTorment: true,
+    description:
+      "Torment (Psyche): Inflict a specific mind-warping curse using a chosen (Attribute + Ability) pool; functions like Body-Warping Blight.",
+  },
+  {
+    key: "overwhelming_passion",
+    name: "Overwhelming Passion",
+    dots: 1,
+    isTorment: true,
+    description:
+      "Torment (Psyche): Make an inspire roll with chosen (Attribute + Ability) pool for a chosen emotion. Affected foes suffer -3 on non-aligned rolls (still lasts until end of next turn even if resisted with WP; no reset needed).",
+  },
+  {
+    key: "paramount_body",
+    name: "Paramount Body",
+    dots: 1,
+    isTorment: false,
+    description:
+      "While uncrashed, immune to crippling, body-Shaping, poison, disease, and deprivation (ignores ongoing effects). While crashed, halve penalties and add (higher of Essence or 3) to static values / auto-successes.",
+  },
+  {
+    key: "paramount_mind",
+    name: "Paramount Mind",
+    dots: 1,
+    isTorment: false,
+    description:
+      "While uncrashed, immune to Derangements, Psyche, and mind-Shaping (ignores pre-existing even while crashed). Waive WP cost on first social resistance in the scene. While crashed, +(higher of Essence or 3) vs new effects.",
+  },
+  {
+    key: "perilous_domain",
+    name: "Perilous Domain",
+    dots: 1,
+    isTorment: true,
+    description:
+      "Torment: Environmental hazard — choose Difficulty 5, Damage 4L/round OR Difficulty 4, Damage 4A/round.",
+  },
+  {
+    key: "pestilent_apotheosis_1",
+    name: "Pestilent Apotheosis (Mundane)",
+    dots: 1,
+    isTorment: true,
+    description: "Torment: Spreads a mundane disease of your choice to exposed targets.",
+  },
+  {
+    key: "pestilent_apotheosis_2",
+    name: "Pestilent Apotheosis (Magical)",
+    dots: 2,
+    isTorment: true,
+    description: "Torment: Spreads a magical disease of your choice to exposed targets.",
+  },
+  {
+    key: "power_overwhelming",
+    name: "Power Overwhelming",
+    dots: 1,
+    isTorment: false,
+    description:
+      "Choose an (Attribute + Ability) pool and specialty-scope action. On transform, roll pool + (Essence) bonus dice to gain peripheral motes (may exceed max). Gain +1m at end of rounds where you succeed in that scope (uncrashed).",
+  },
+  {
+    key: "siphoning_attack_1",
+    name: "Siphoning Attack (Single)",
+    dots: 1,
+    isTorment: false,
+    description:
+      "Choose Essence (steal 1m per 2 decisive dmg, max target Ess, or diff Ess gambit), Health (heal 1 non-agg per 3 decisive dmg, max Ess/3), or Willpower (steal 1 WP per 4 decisive dmg, max Ess/3, or diff 3 gambit).",
+  },
+  {
+    key: "siphoning_attack_2",
+    name: "Siphoning Attack (All Three)",
+    dots: 2,
+    isTorment: false,
+    description:
+      "May drain Essence, Health, or Willpower (1-dot rules for all three), choosing one to siphon per attack.",
+  },
+  {
+    key: "thousand_armed_titan",
+    name: "Thousand-Armed Titan",
+    dots: 1,
+    isTorment: false,
+    description:
+      "Close attacks reach short range; foes in short must disengage to leave. +(Essence + Str) non-Charm dice on feats of Strength & +(WP) effective Strength; feats of destruction take a miscellaneous action. Free Area Attack if Legendary Size.",
+  },
+  {
+    key: "toxic_apotheosis_1",
+    name: "Toxic Apotheosis (1-Dot Poison)",
+    dots: 1,
+    isTorment: true,
+    description:
+      "Torment: Inflicts poison — choose 3i/round, 5 rounds, -2 penalty OR 2i/round, 3 rounds, -3 penalty.",
+  },
+  {
+    key: "toxic_apotheosis_2",
+    name: "Toxic Apotheosis (2-Dot Poison)",
+    dots: 2,
+    isTorment: true,
+    description:
+      "Torment: Inflicts lethal poison — 1L/minute, Duration 10 minutes, -5 penalty.",
+  },
+  {
+    key: "unquestionable_imperative",
+    name: "Unquestionable Imperative",
+    dots: 2,
+    isTorment: true,
+    description:
+      "Torment (Psyche): Like Overwhelming Passion, but compels a specific action via persuade or threaten. Trivial targets and First Circle demons automatically succumb.",
+  },
+];
+
+export function createBlankDevilBody() {
+  return {
+    name: "",
+    casteTrigger: "",
+    vibe: "",
+    exemption: "",
+    usedThisStory: false,
+    healthDamage: [],
+    powers: [],
+    mutations: [],
+    notes: "",
+  };
+}
+
+export function normalizeDevilBody(raw) {
+  const base = createBlankDevilBody();
+  if (!raw || typeof raw !== "object") return base;
+  return {
+    name: typeof raw.name === "string" ? raw.name : "",
+    casteTrigger: typeof raw.casteTrigger === "string" ? raw.casteTrigger : "",
+    vibe: typeof raw.vibe === "string" ? raw.vibe : "",
+    exemption: typeof raw.exemption === "string" ? raw.exemption : "",
+    usedThisStory: Boolean(raw.usedThisStory),
+    healthDamage: Array.isArray(raw.healthDamage) ? raw.healthDamage.map((v) => (["B", "L", "A"].includes(v) ? v : "")) : [],
+    powers: Array.isArray(raw.powers)
+      ? raw.powers.map((p) => ({
+          id: p.id || makeId("dbp"),
+          name: p.name || "",
+          dots: Math.max(0, Math.min(10, Number(p.dots) || 0)),
+          isTorment: Boolean(p.isTorment),
+          vector: typeof p.vector === "string" ? p.vector : "",
+          pool: typeof p.pool === "string" ? p.pool : "",
+          description: typeof p.description === "string" ? p.description : "",
+        }))
+      : [],
+    mutations: Array.isArray(raw.mutations)
+      ? raw.mutations.map((m) => ({
+          id: m.id || makeId("dbm"),
+          name: m.name || "",
+          dots: Math.max(0, Math.min(10, Number(m.dots) || 0)),
+          description: typeof m.description === "string" ? m.description : "",
+        }))
+      : [],
+    notes: typeof raw.notes === "string" ? raw.notes : "",
+  };
+}
+
+export function computeDevilBodySummary(character) {
+  const db = character?.devilBody || createBlankDevilBody();
+  const ess = Math.max(1, Number(character?.essence) || 1);
+  const powers = Array.isArray(db.powers) ? db.powers : [];
+  const mutations = Array.isArray(db.mutations) ? db.mutations : [];
+
+  const hasExtremeTransformation = powers.some((p) =>
+    String(p.name || "").toLowerCase().includes("extreme transformation")
+  );
+  const powerDotsSpent = powers.reduce(
+    (sum, p) => sum + (Number(p.dots) || 0) + (p.isTorment ? getDevilBodyVectorExtraDot(p.vector) : 0),
+    0
+  );
+  const mutationDotsSpent = mutations.reduce((sum, m) => sum + (Number(m.dots) || 0), 0);
+
+  return {
+    powerDotsSpent,
+    powerDotsMax: 5,
+    mutationDotsSpent,
+    mutationDotsMax: hasExtremeTransformation ? 11 : 5,
+    hasExtremeTransformation,
+    zeroHealthCount: ess + 7,
+    minusTwoHealthCount: hasExtremeTransformation ? ess + 3 : 0,
+  };
 }
 
 export const DEFAULT_LIST_PAGE_SIZES = {
@@ -244,6 +711,9 @@ export function createBlankCharacter(splatSource = null, splatData = null) {
     charms: [],          // [{ uid, id, name, group, sourceName, category, cost, type, keywords, duration, mins, prerequisites, page, description, formsOrAlternates, isExcellency }]
     weapons: [],         // [{ id, name, ability, accuracy, damage, defense, overwhelming, tags, isPrimary }]
     armors: [],          // [{ id, name, soak, hardness, mobility, tags, isPrimary }]
+    lunarForms: [],            // Lunars: Shapeshifting forms (corebook antagonist-style stat blocks)
+    resplendentDestinies: [],  // Sidereals: Resplendent Destinies cover identities
+    devilBody: createBlankDevilBody(), // Infernals: Devil-Body Apotheosis
     equipmentNotes: "",
     animaPower: "",
     limitTrigger: "",
@@ -351,6 +821,54 @@ export function normalizeCharacter(raw) {
           isPrimary: Boolean(a.isPrimary),
         }))
       : [],
+    lunarForms: Array.isArray(raw.lunarForms)
+      ? raw.lunarForms.map((f) => ({
+          id: f.id || makeId("form"),
+          name: f.name || "",
+          category: f.category || "Animal",
+          isActive: Boolean(f.isActive),
+          essence: Math.max(1, Number(f.essence) || 1),
+          willpower: Math.max(0, Number(f.willpower) || 0),
+          joinBattle: Math.max(0, Number(f.joinBattle) || 0),
+          resolve: Math.max(0, Number(f.resolve) || 0),
+          guile: Math.max(0, Number(f.guile) || 0),
+          healthLevels: typeof f.healthLevels === "string" ? f.healthLevels : "-0/-1x2/-2x2/-4/Incap.",
+          actions: Array.isArray(f.actions)
+            ? f.actions.map((ac) => ({
+                id: ac.id || makeId("act"),
+                name: ac.name || "",
+                pool: ac.pool || "",
+              }))
+            : [],
+          attacks: Array.isArray(f.attacks)
+            ? f.attacks.map((at) => ({
+                id: at.id || makeId("atk"),
+                name: at.name || "",
+                pool: at.pool || "",
+                details: at.details || "",
+              }))
+            : [],
+          combatMovement: typeof f.combatMovement === "string" ? f.combatMovement : String(f.combatMovement ?? "4 dice"),
+          evasion: Number(f.evasion) || 0,
+          parry: Number(f.parry) || 0,
+          soak: Number(f.soak) || 0,
+          hardness: Number(f.hardness) || 0,
+          specialAttacks: typeof f.specialAttacks === "string" ? f.specialAttacks : "",
+          meritsAndNotes: typeof f.meritsAndNotes === "string" ? f.meritsAndNotes : "",
+        }))
+      : [],
+    resplendentDestinies: Array.isArray(raw.resplendentDestinies)
+      ? raw.resplendentDestinies.map((d) => ({
+          id: d.id || makeId("dest"),
+          name: d.name || "",
+          constellation: d.constellation || "",
+          status: DESTINY_STATUSES.includes(d.status) ? d.status : "Intact",
+          isActive: Boolean(d.isActive),
+          trappings: typeof d.trappings === "string" ? d.trappings : "",
+          notes: typeof d.notes === "string" ? d.notes : "",
+        }))
+      : [],
+    devilBody: normalizeDevilBody(raw.devilBody),
     equipmentNotes: typeof raw.equipmentNotes === "string" ? raw.equipmentNotes : "",
     animaPower: typeof raw.animaPower === "string" ? raw.animaPower : "",
     limitTrigger: typeof raw.limitTrigger === "string" ? raw.limitTrigger : "",
@@ -1122,17 +1640,7 @@ export function getContrastText(hex) {
 }
 
 function resolveSplatThemeKey(character) {
-  const id = String(character?.splatId || "").toLowerCase();
-  const name = String(character?.splatName || "").toLowerCase();
-  const combined = `${id} ${name}`;
-  if (combined.includes("solar")) return "solar";
-  if (combined.includes("lunar")) return "lunar";
-  if (combined.includes("infernal")) return "infernal";
-  if (combined.includes("abyssal")) return "abyssal";
-  if (combined.includes("liminal")) return "liminal";
-  if (combined.includes("dragon")) return "dragonblooded";
-  if (combined.includes("sidereal")) return "sidereal";
-  return null;
+  return resolveSplatKey(character);
 }
 
 export function getResolvedTheme(character) {
