@@ -4073,3 +4073,67 @@ body.is-dragging-section {
     border: 1px solid #bbbbbb !important;
   }
 }
+
+
+/* =========================================================
+   Inherited Caste/Favored Indicators & Sub-Ability Parent Link
+   ========================================================= */
+
+.cf-btn.inherited-caste {
+  background: rgba(var(--accent-rgb), 0.22);
+  border: 1px dashed var(--gold);
+  color: var(--gold);
+}
+
+.cf-btn.inherited-favored {
+  background: rgba(95, 168, 232, 0.2);
+  border: 1px dashed var(--accent-blue);
+  color: var(--accent-blue);
+}
+
+.notebook-locked #sheet-sections-container .cf-btn.inherited-caste:disabled,
+.notebook-locked #sheet-sections-container .cf-btn.inherited-favored:disabled {
+  opacity: 0.92;
+}
+
+.sub-ability-row {
+  flex-wrap: nowrap;
+}
+
+.ca-parent-select {
+  flex: 0 0 130px;
+  max-width: 145px;
+}
+
+.ca-name-input {
+  flex: 1 1 160px;
+  min-width: 0;
+}
+
+@media (max-width: 640px) {
+  .sub-ability-row {
+    flex-wrap: wrap;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 0.45rem 0.5rem;
+  }
+
+  .sub-ability-row .ca-parent-select {
+    flex: 1 1 120px;
+    max-width: none;
+  }
+
+  .sub-ability-row .ca-name-input {
+    flex: 1 1 100%;
+  }
+}
+
+@media print {
+  .cf-btn.inherited-caste,
+  .cf-btn.inherited-favored {
+    background: #eaeaea !important;
+    color: #111111 !important;
+    border: 1px dashed #333333 !important;
+  }
+}

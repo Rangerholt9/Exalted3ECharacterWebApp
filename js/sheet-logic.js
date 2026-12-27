@@ -840,7 +840,7 @@ export function createBlankCharacter(splatSource = null, splatData = null) {
     attributeTags: {}, // { Strength: "caste" | "favored" }
     abilities,
     abilityTags: {},   // { Melee: "caste" | "favored" }
-    customAbilities: [], // [{ id, name, rating, tag }]
+    customAbilities: [], // [{ id, name, rating, tag, parent }]
     specialties: [],     // [{ id, ability, name }]
     merits: [],          // [{ id, name, rating, notes }]
     intimacies: [],      // [{ id, intensity, type, text }]
@@ -899,7 +899,23 @@ export function normalizeCharacter(raw) {
     abilities: { ...base.abilities, ...(raw.abilities || {}) },
     attributeTags: { ...(raw.attributeTags || {}) },
     abilityTags: { ...(raw.abilityTags || {}) },
-    customAbilities: Array.isArray(raw.customAbilities) ? raw.customAbilities : [],
+    customAbilities: Array.isArray(raw.customAbilities)
+      ? raw.customAbilities.map((ca) => {
+          const name = typeof ca?.name === "string" ? ca.name : "";
+          const explicitParent =
+            typeof ca?.parent === "string" &&
+            (ca.parent === "" || STANDARD_ABILITIES.includes(ca.parent))
+              ? ca.parent
+              : null;
+          return {
+            id: ca?.id || makeId("ca"),
+            name,
+            rating: Math.max(0, Math.min(5, Number(ca?.rating) || 0)),
+            tag: ca?.tag === "caste" || ca?.tag === "favored" ? ca.tag : "",
+            parent: explicitParent !== null ? explicitParent : inferSubAbilityParent(name),
+          };
+        })
+      : [],
     specialties: Array.isArray(raw.specialties)
       ? raw.specialties.map((s) => ({
           id: s.id || makeId("spec"),
@@ -1031,6 +1047,208 @@ export function normalizeCharacter(raw) {
 }
 
 /**
+ * Infers a parent Standard Ability (e.g., "Martial Arts" or "Craft") from a Sub-Ability name
+ * for legacy/imported characters or while typing a new Sub-Ability.
+ */
+export function inferSubAbilityParent(rawName) {
+  const norm = normalizeTraitText(rawName);
+  if (!norm) return "";
+  const stdByLower = Object.fromEntries(STANDARD_ABILITIES.map((ab) => [ab.toLowerCase(), ab]));
+  const parsed = parseAbilityName(norm);
+  if (parsed.parentPrefix) {
+    const matched = stdByLower[parsed.parentPrefix.toLowerCase()];
+    if (matched) return matched;
+  }
+  if (/\bstyle\b/.test(norm) || /\b(martial arts?|sidereal ma|sma)\b/.test(norm)) {
+    return "Martial Arts";
+  }
+  if (/\bcraft\b/.test(norm)) {
+    return "Craft";
+  }
+  return "";
+}
+
+/**
+ * Resolves a custom Sub-Ability's linked parent Standard Ability (or "" if Standalone).
+ */
+export function getSubAbilityParent(ca) {
+  if (!ca) return "";
+  if (typeof ca.parent === "string") {
+    return STANDARD_ABILITIES.includes(ca.parent) ? ca.parent : "";
+  }
+  return inferSubAbilityParent(ca.name || "");
+}
+
+/**
+ * Resolves effective Caste/Favored tags (including inheritance) and deduplicated
+ * Caste/Favored slot counts across Standard Abilities and Custom Sub-Abilities.
+ *
+ * Rules:
+ * - Standard Ability P and all Sub-Abilities linked to parent P share one Caste/Favored slot.
+ * - When Brawl is Caste or Favored, Martial Arts and all Martial Arts Sub-Abilities inherit
+ *   that status and share Brawl's single Caste/Favored slot (never double-counted).
+ * - If a shared family contains both Caste and Favored marks, Caste takes precedence.
+ */
+export function computeAbilityTagState(character, splatData) {
+  const info = splatData?.exaltTypeInfo || {};
+  const isAttrSplat = info.charmType === "attribute";
+  const abTags = character?.abilityTags || {};
+  const customAbilities = character?.customAbilities || [];
+
+  const standardEffective = {};
+  const customEffective = {};
+
+  if (isAttrSplat) {
+    let casteCount = 0;
+    let favoredCount = 0;
+    for (const tag of Object.values(character?.attributeTags || {})) {
+      if (tag === "caste") casteCount++;
+      else if (tag === "favored") favoredCount++;
+    }
+    for (const ab of STANDARD_ABILITIES) {
+      standardEffective[ab] = { tag: "", ownTag: "", inheritedFrom: "" };
+    }
+    for (const ca of customAbilities) {
+      customEffective[ca.id] = {
+        tag: "",
+        ownTag: "",
+        inheritedFrom: "",
+        parent: getSubAbilityParent(ca),
+      };
+    }
+    return { isAttrSplat, casteCount, favoredCount, standardEffective, customEffective };
+  }
+
+  const pickHigherTag = (a, b) => {
+    if (a === "caste" || b === "caste") return "caste";
+    if (a === "favored" || b === "favored") return "favored";
+    return "";
+  };
+
+  const normTag = (t) => (t === "caste" || t === "favored" ? t : "");
+  const brawlOwnTag = normTag(abTags.Brawl);
+
+  // When Brawl is Caste/Favored, Martial Arts (and its Sub-Abilities) share Brawl's slot.
+  const getSlotKey = (stdAbility) => {
+    if (brawlOwnTag && stdAbility === "Martial Arts") return "std:Brawl";
+    return `std:${stdAbility}`;
+  };
+
+  const familySlots = new Map(); // slotKey -> "caste" | "favored"
+  const addSlotTag = (key, tag) => {
+    if (!tag) return;
+    familySlots.set(key, pickHigherTag(familySlots.get(key) || "", tag));
+  };
+
+  const parentGroupTag = new Map(); // stdAbility -> highest explicit tag on stdAbility or its children
+  for (const ab of STANDARD_ABILITIES) {
+    const own = normTag(abTags[ab]);
+    if (own) {
+      addSlotTag(getSlotKey(ab), own);
+      parentGroupTag.set(ab, pickHigherTag(parentGroupTag.get(ab) || "", own));
+    }
+  }
+
+  for (const ca of customAbilities) {
+    const own = normTag(ca.tag);
+    const parent = getSubAbilityParent(ca);
+    if (own) {
+      if (parent) {
+        addSlotTag(getSlotKey(parent), own);
+        parentGroupTag.set(parent, pickHigherTag(parentGroupTag.get(parent) || "", own));
+      } else {
+        addSlotTag(`custom:${ca.id}`, own);
+      }
+    }
+  }
+
+  let casteCount = 0;
+  let favoredCount = 0;
+  for (const tag of familySlots.values()) {
+    if (tag === "caste") casteCount++;
+    else if (tag === "favored") favoredCount++;
+  }
+
+  for (const ab of STANDARD_ABILITIES) {
+    const ownTag = normTag(abTags[ab]);
+    let effectiveTag = ownTag;
+    let inheritedFrom = "";
+
+    if (ab === "Martial Arts") {
+      if (brawlOwnTag) {
+        const merged = pickHigherTag(effectiveTag, brawlOwnTag);
+        if (!ownTag || (brawlOwnTag === "caste" && ownTag !== "caste")) {
+          effectiveTag = merged;
+          inheritedFrom = "Brawl";
+        }
+      }
+      const maGroup = parentGroupTag.get("Martial Arts") || "";
+      if (maGroup) {
+        const merged = pickHigherTag(effectiveTag, maGroup);
+        if (merged !== effectiveTag) {
+          effectiveTag = merged;
+          if (!inheritedFrom) inheritedFrom = "Martial Arts Sub-Ability";
+        }
+      }
+    } else {
+      const childTag = parentGroupTag.get(ab) || "";
+      if (childTag) {
+        const merged = pickHigherTag(effectiveTag, childTag);
+        if (merged !== effectiveTag) {
+          effectiveTag = merged;
+          inheritedFrom = `${ab} Sub-Ability`;
+        }
+      }
+    }
+
+    standardEffective[ab] = { tag: effectiveTag, ownTag, inheritedFrom };
+  }
+
+  for (const ca of customAbilities) {
+    const ownTag = normTag(ca.tag);
+    const parent = getSubAbilityParent(ca);
+    let effectiveTag = ownTag;
+    let inheritedFrom = "";
+
+    if (parent) {
+      const parentOwn = normTag(abTags[parent]);
+      const parentGroup = parentGroupTag.get(parent) || "";
+
+      if (parent === "Martial Arts" && brawlOwnTag) {
+        const merged = pickHigherTag(effectiveTag, brawlOwnTag);
+        if (!ownTag || (brawlOwnTag === "caste" && ownTag !== "caste")) {
+          effectiveTag = merged;
+          inheritedFrom = "Brawl";
+        }
+      }
+
+      if (parentOwn) {
+        const merged = pickHigherTag(effectiveTag, parentOwn);
+        if (!ownTag && !inheritedFrom) {
+          effectiveTag = merged;
+          inheritedFrom = parent;
+        } else if (parentOwn === "caste" && effectiveTag !== "caste") {
+          effectiveTag = "caste";
+          inheritedFrom = parent;
+        }
+      } else if (parentGroup) {
+        if (!ownTag && !inheritedFrom) {
+          effectiveTag = parentGroup;
+          inheritedFrom = parent;
+        } else if (parentGroup === "caste" && effectiveTag !== "caste") {
+          effectiveTag = "caste";
+          inheritedFrom = parent;
+        }
+      }
+    }
+
+    customEffective[ca.id] = { tag: effectiveTag, ownTag, inheritedFrom, parent };
+  }
+
+  return { isAttrSplat, casteCount, favoredCount, standardEffective, customEffective };
+}
+
+/**
  * Calculates freeform Chargen Budget usage vs. selected Splat Preset.
  */
 export function computeChargenBudget(character, splatData) {
@@ -1057,7 +1275,8 @@ export function computeChargenBudget(character, splatData) {
 
   const pts = preset.points || {};
   const bpCosts = info.bonusPointCosts || {};
-  const isAttrSplat = info.charmType === "attribute";
+  const tagState = computeAbilityTagState(character, splatData);
+  const { isAttrSplat, casteCount, favoredCount, standardEffective, customEffective } = tagState;
 
   // 1. Attribute dots spent above base 1 per group
   const attrGroupSpends = Object.entries(ATTRIBUTE_GROUPS).map(([groupName, attrs]) => {
@@ -1080,33 +1299,6 @@ export function computeChargenBudget(character, splatData) {
 
   // 2. Abilities dots:
   // Dots 1–3 count toward normal Ability points; dots 4–5 can ONLY be purchased with Bonus Points.
-  const abTags = character.abilityTags || {};
-  const stdAbilityByLower = Object.fromEntries(
-    STANDARD_ABILITIES.map((ab) => [ab.toLowerCase(), ab])
-  );
-
-  const isStandardAbilityFavored = (ab) => {
-    if (isAttrSplat) return false;
-    const tag = abTags[ab];
-    if (tag === "caste" || tag === "favored") return true;
-    // Per Exalted 3e, Caste/Favored Brawl also treats Martial Arts as Caste/Favored
-    if (ab === "Martial Arts" && (abTags.Brawl === "caste" || abTags.Brawl === "favored")) {
-      return true;
-    }
-    return false;
-  };
-
-  const isCustomAbilityFavored = (ca) => {
-    if (isAttrSplat) return false;
-    if (ca.tag === "caste" || ca.tag === "favored") return true;
-    const parsed = parseAbilityName(ca.name || "");
-    if (parsed.parentPrefix) {
-      const parentStd = stdAbilityByLower[parsed.parentPrefix.toLowerCase()];
-      if (parentStd && isStandardAbilityFavored(parentStd)) return true;
-    }
-    return false;
-  };
-
   let baseAbilityDots = 0;
   let favBaseDots = 0;
   let nonFavBaseDots = 0;
@@ -1130,40 +1322,22 @@ export function computeChargenBudget(character, splatData) {
   };
 
   for (const [ab, val] of Object.entries(character.abilities || {})) {
-    tallyAbility(val, isStandardAbilityFavored(ab));
+    const effTag = standardEffective[ab]?.tag || "";
+    tallyAbility(val, effTag === "caste" || effTag === "favored");
   }
   for (const ca of character.customAbilities || []) {
-    tallyAbility(ca.rating, isCustomAbilityFavored(ca));
+    const effTag = customEffective[ca.id]?.tag || "";
+    tallyAbility(ca.rating, effTag === "caste" || effTag === "favored");
   }
 
   const totalAbilityDots = baseAbilityDots + aboveThreeDots;
   const abilityTarget = pts.abilities ?? 28;
 
-  // 3. Caste & Favored counts (Attribute-based for Lunars, Ability-based for others)
-  let casteCount = 0;
-  let favoredCount = 0;
-
-  if (isAttrSplat) {
-    for (const tag of Object.values(character.attributeTags || {})) {
-      if (tag === "caste") casteCount++;
-      else if (tag === "favored") favoredCount++;
-    }
-  } else {
-    for (const tag of Object.values(abTags)) {
-      if (tag === "caste") casteCount++;
-      else if (tag === "favored") favoredCount++;
-    }
-    for (const ca of character.customAbilities || []) {
-      if (ca.tag === "caste") casteCount++;
-      else if (ca.tag === "favored") favoredCount++;
-    }
-  }
-
-  // 4. Merits & Specialties
+  // 3. Merits & Specialties
   const meritDots = (character.merits || []).reduce((s, m) => s + (Number(m.rating) || 0), 0);
   const specialtyCount = (character.specialties || []).length;
 
-  // 5. Charms, Excellencies, and Purchased Sub-Charms (each Sub-Charm counts as 1 Charm purchase in chargen)
+  // 4. Charms, Excellencies, and Purchased Sub-Charms (each Sub-Charm counts as 1 Charm purchase in chargen)
   let charmCount = 0;
   let excellencyCount = 0;
   for (const c of character.charms || []) {
@@ -1175,7 +1349,7 @@ export function computeChargenBudget(character, splatData) {
     charmCount += (c.purchasedAlternates || []).length;
   }
 
-  // 6. Estimated Bonus Point (BP) spend & overflow
+  // 5. Estimated Bonus Point (BP) spend & overflow
   const bpPriSec = bpCosts.primaryOrSecondaryAttribute ?? 4;
   const bpTer = bpCosts.tertiaryAttribute ?? 3;
   const bpAttr =
@@ -1488,6 +1662,8 @@ export function findMatchingSubAbility(targetGroup, customAbilities, isMartialAr
   let best = null;
   for (const ca of customAbilities || []) {
     if (!ca || !ca.name || !ca.name.trim()) continue;
+    const linkedParent = getSubAbilityParent(ca);
+    if (isMartialArt && linkedParent && linkedParent !== "Martial Arts") continue;
     const score = scoreSubAbilityMatch(ca.name, targetGroup, isMartialArt);
     if (score <= 0) continue;
     const rating = Number(ca.rating) || 0;
@@ -1512,13 +1688,16 @@ function findParentSubAbilityMatch(parentAbility, customAbilities) {
   let best = null;
   for (const ca of customAbilities || []) {
     if (!ca || !ca.name || !ca.name.trim()) continue;
+    const linkedParent = getSubAbilityParent(ca);
+    const linkedMatch =
+      linkedParent && normalizeParentPrefix(normalizeTraitText(linkedParent)) === targetNorm;
     const parsed = parseAbilityName(ca.name);
     const exactMatch = parsed.raw === targetNorm || parsed.full === targetFull;
     const childMatch = parsed.parentPrefix === targetNorm;
-    if (!exactMatch && !childMatch) continue;
+    if (!linkedMatch && !exactMatch && !childMatch) continue;
     const rating = Number(ca.rating) || 0;
     if (!best || rating > (Number(best.item.rating) || 0)) {
-      best = { item: ca, score: exactMatch ? 100 : 85 };
+      best = { item: ca, score: exactMatch ? 100 : linkedMatch ? 90 : 85 };
     }
   }
   return best;
@@ -1656,27 +1835,20 @@ export function computeFreeExcellencies(character, splatData) {
   if (!info.autoExcellencies) return [];
 
   const granted = new Set();
-  const abTags = character?.abilityTags || {};
   const abRatings = character?.abilities || {};
+  const { standardEffective, customEffective } = computeAbilityTagState(character, splatData);
 
-  // 1. Caste or Favored Abilities with at least 1 dot
-  for (const [ab, tag] of Object.entries(abTags)) {
-    if ((tag === "caste" || tag === "favored") && (Number(abRatings[ab]) || 0) >= 1) {
+  // 1. Caste or Favored Abilities (including Brawl -> Martial Arts & Parent -> Sub-Ability inheritance) with 1+ dot
+  for (const [ab, eff] of Object.entries(standardEffective)) {
+    if ((eff.tag === "caste" || eff.tag === "favored") && (Number(abRatings[ab]) || 0) >= 1) {
       granted.add(ab);
     }
   }
   for (const ca of character?.customAbilities || []) {
-    if ((ca.tag === "caste" || ca.tag === "favored") && (Number(ca.rating) || 0) >= 1 && ca.name?.trim()) {
+    const eff = customEffective[ca.id];
+    if (eff && (eff.tag === "caste" || eff.tag === "favored") && (Number(ca.rating) || 0) >= 1 && ca.name?.trim()) {
       granted.add(ca.name.trim());
     }
-  }
-
-  // 2. Brawl Caste/Favored also treats Martial Arts as Caste/Favored
-  if (
-    (abTags.Brawl === "caste" || abTags.Brawl === "favored") &&
-    (Number(abRatings["Martial Arts"]) || 0) >= 1
-  ) {
-    granted.add("Martial Arts");
   }
 
   // 3. Any other Ability in which the character knows at least 1 Charm

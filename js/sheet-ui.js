@@ -18,6 +18,9 @@ import {
   createBlankCharacter,
   normalizeCharacter,
   computeChargenBudget,
+  computeAbilityTagState,
+  inferSubAbilityParent,
+  getSubAbilityParent,
   computeDerivedStats,
   checkCharmMinimums,
   computeXpSummary,
@@ -80,6 +83,7 @@ export class SheetController {
     this.compactReorderMode = false;
     this.msiPage = { merits: 1, specialties: 1, intimacies: 1 };
     this._activeDragCleanup = null;
+    this._caParentTouched = new Set();
 
     // Exalt-specific collapsible card state
     this.expandedLunarForms = new Set();
@@ -177,6 +181,7 @@ export class SheetController {
     this.compactReorderMode = false;
     this.expandedLunarForms.clear();
     this.expandedDestinies.clear();
+    this._caParentTouched.clear();
     await saveCharacter(char);
     this.characters = [char, ...this.characters.filter((c) => c.id !== char.id)];
     this.render();
@@ -198,6 +203,7 @@ export class SheetController {
     this.compactReorderMode = false;
     this.expandedLunarForms.clear();
     this.expandedDestinies.clear();
+    this._caParentTouched.clear();
     this.syncCharmsWithSplatData();
     this.render();
     this.onCharacterChange(this.character, this.splatData);
@@ -368,6 +374,7 @@ export class SheetController {
     const resolvedTheme = getResolvedTheme(c);
 
     const budget = computeChargenBudget(c, this.splatData);
+    const abilityTagState = computeAbilityTagState(c, this.splatData);
     const derived = computeDerivedStats(c, this.splatData);
     const availableSections = getAvailableSectionsForCharacter(c);
     const visibleOrder = this.getActivePageVisibleSections();
@@ -539,7 +546,8 @@ export class SheetController {
                 0,
                 5,
                 isCasteOption,
-                isSupernal
+                isSupernal,
+                abilityTagState.standardEffective[ab] || null
               );
             }).join("")}
           </div>
@@ -551,7 +559,7 @@ export class SheetController {
               <button id="btn-add-custom-ability" class="btn btn-secondary btn-sm edit-only">+ Add Sub-Ability</button>
             </div>
             <div id="custom-abilities-list" class="mini-list">
-              ${this.renderCustomAbilitiesList()}
+              ${this.renderCustomAbilitiesList(abilityTagState)}
             </div>
           </div>
         </div>
@@ -1047,7 +1055,18 @@ export class SheetController {
     `;
   }
 
-  renderTraitRow(kind, name, rating, tag, showCF, minDots, maxDots, isCasteHint = false, isSupernal = false) {
+  renderTraitRow(
+    kind,
+    name,
+    rating,
+    tag,
+    showCF,
+    minDots,
+    maxDots,
+    isCasteHint = false,
+    isSupernal = false,
+    effectiveTagInfo = null
+  ) {
     const dotsHtml = [];
     for (let i = 1; i <= maxDots; i++) {
       const filled = i <= rating;
@@ -1056,10 +1075,22 @@ export class SheetController {
       );
     }
 
+    const effTag = effectiveTagInfo?.tag || tag;
+    const inheritedFrom = effectiveTagInfo?.inheritedFrom || "";
+    const inheritedCaste = Boolean(inheritedFrom && effTag === "caste" && tag !== "caste");
+    const inheritedFavored = Boolean(inheritedFrom && effTag === "favored" && tag !== "favored");
+
+    const casteTitle = inheritedCaste
+      ? `Inherited Caste from ${inheritedFrom} (shared slot — click to mark explicitly)`
+      : "Toggle Caste";
+    const favoredTitle = inheritedFavored
+      ? `Inherited Favored from ${inheritedFrom} (shared slot — click to mark explicitly)`
+      : "Toggle Favored";
+
     const cfHtml = showCF
       ? `<div class="cf-group">
-          <button type="button" class="cf-btn ${tag === "caste" ? "active-caste" : ""} ${isCasteHint && tag !== "caste" ? "hint-caste" : ""}" data-tag-kind="${kind}" data-tag-name="${escapeHtml(name)}" data-tag-val="caste" title="Toggle Caste">C</button>
-          <button type="button" class="cf-btn ${tag === "favored" ? "active-favored" : ""}" data-tag-kind="${kind}" data-tag-name="${escapeHtml(name)}" data-tag-val="favored" title="Toggle Favored">F</button>
+          <button type="button" class="cf-btn ${tag === "caste" ? "active-caste" : ""} ${inheritedCaste ? "inherited-caste" : ""} ${isCasteHint && tag !== "caste" && !inheritedCaste ? "hint-caste" : ""}" data-tag-kind="${kind}" data-tag-name="${escapeHtml(name)}" data-tag-val="caste" title="${escapeHtml(casteTitle)}">C</button>
+          <button type="button" class="cf-btn ${tag === "favored" ? "active-favored" : ""} ${inheritedFavored ? "inherited-favored" : ""}" data-tag-kind="${kind}" data-tag-name="${escapeHtml(name)}" data-tag-val="favored" title="${escapeHtml(favoredTitle)}">F</button>
         </div>`
       : "";
 
@@ -1067,7 +1098,7 @@ export class SheetController {
       <div class="trait-row ${isSupernal ? "is-supernal" : ""}">
         <div class="trait-label">
           ${cfHtml}
-          <span class="trait-name">${escapeHtml(name)}${isSupernal ? ' <span class="supernal-star" title="${escapeHtml(this.splatData?.exaltTypeInfo?.supernalLabel || "Supernal Ability")}">★</span>' : ""}</span>
+          <span class="trait-name">${escapeHtml(name)}${isSupernal ? ` <span class="supernal-star" title="${escapeHtml(this.splatData?.exaltTypeInfo?.supernalLabel || "Supernal Ability")}">★</span>` : ""}</span>
         </div>
         <div class="dot-track" data-min="${minDots}">
           ${dotsHtml.join("")}
@@ -1076,26 +1107,62 @@ export class SheetController {
     `;
   }
 
-  renderCustomAbilitiesList() {
+  renderCustomAbilitiesList(abilityTagState = null) {
     const list = this.character.customAbilities || [];
     if (!list.length) {
       return `<div class="muted small">None added (use for Craft disciplines, specific Martial Arts styles, etc.).</div>`;
     }
+    const tagState = abilityTagState || computeAbilityTagState(this.character, this.splatData);
+    const showCF = !tagState.isAttrSplat;
+    const otherParents = STANDARD_ABILITIES.filter((ab) => ab !== "Martial Arts" && ab !== "Craft");
+
     return list
       .map((ca) => {
+        const parent = getSubAbilityParent(ca);
+        const eff = tagState.customEffective[ca.id] || { tag: ca.tag || "", ownTag: ca.tag || "", inheritedFrom: "" };
+        const inheritedCaste = Boolean(eff.inheritedFrom && eff.tag === "caste" && ca.tag !== "caste");
+        const inheritedFavored = Boolean(eff.inheritedFrom && eff.tag === "favored" && ca.tag !== "favored");
+        const casteTitle = inheritedCaste
+          ? `Inherited Caste from ${eff.inheritedFrom} (shared slot — click to mark explicitly)`
+          : parent
+          ? `Toggle Caste (shares slot with ${parent}${parent === "Martial Arts" ? " / Brawl" : ""})`
+          : "Toggle Caste";
+        const favoredTitle = inheritedFavored
+          ? `Inherited Favored from ${eff.inheritedFrom} (shared slot — click to mark explicitly)`
+          : parent
+          ? `Toggle Favored (shares slot with ${parent}${parent === "Martial Arts" ? " / Brawl" : ""})`
+          : "Toggle Favored";
+
         const dots = [1, 2, 3, 4, 5]
           .map(
             (i) =>
               `<button type="button" class="dot-btn ${i <= ca.rating ? "filled" : ""}" data-ca-dot="${escapeHtml(ca.id)}" data-val="${i}"></button>`
           )
           .join("");
+
+        const cfHtml = showCF
+          ? `<div class="cf-group">
+              <button type="button" class="cf-btn ${ca.tag === "caste" ? "active-caste" : ""} ${inheritedCaste ? "inherited-caste" : ""}" data-ca-tag="${escapeHtml(ca.id)}" data-val="caste" title="${escapeHtml(casteTitle)}">C</button>
+              <button type="button" class="cf-btn ${ca.tag === "favored" ? "active-favored" : ""} ${inheritedFavored ? "inherited-favored" : ""}" data-ca-tag="${escapeHtml(ca.id)}" data-val="favored" title="${escapeHtml(favoredTitle)}">F</button>
+            </div>`
+          : "";
+
         return `
-          <div class="mini-row">
-            <div class="cf-group">
-              <button type="button" class="cf-btn ${ca.tag === "caste" ? "active-caste" : ""}" data-ca-tag="${escapeHtml(ca.id)}" data-val="caste">C</button>
-              <button type="button" class="cf-btn ${ca.tag === "favored" ? "active-favored" : ""}" data-ca-tag="${escapeHtml(ca.id)}" data-val="favored">F</button>
-            </div>
-            <input type="text" class="input input-sm" data-ca-name="${escapeHtml(ca.id)}" value="${escapeHtml(ca.name)}" placeholder="e.g., Craft (Weaponsmithing)" />
+          <div class="mini-row sub-ability-row" data-ca-row="${escapeHtml(ca.id)}">
+            ${cfHtml}
+            <select class="select input-sm ca-parent-select" data-ca-parent="${escapeHtml(ca.id)}" aria-label="Parent Ability" title="Linked Parent Ability (shares Caste/Favored slot; Martial Arts inherits from Brawl)">
+              <option value="" ${parent === "" ? "selected" : ""}>Standalone</option>
+              <option value="Martial Arts" ${parent === "Martial Arts" ? "selected" : ""}>Martial Arts</option>
+              <option value="Craft" ${parent === "Craft" ? "selected" : ""}>Craft</option>
+              <optgroup label="Other Abilities">
+                ${otherParents
+                  .map(
+                    (ab) => `<option value="${escapeHtml(ab)}" ${parent === ab ? "selected" : ""}>${escapeHtml(ab)}</option>`
+                  )
+                  .join("")}
+              </optgroup>
+            </select>
+            <input type="text" class="input input-sm ca-name-input" data-ca-name="${escapeHtml(ca.id)}" value="${escapeHtml(ca.name)}" placeholder="e.g., Single Point Style, Weaponsmithing" />
             <div class="dot-track">${dots}</div>
             <button type="button" class="btn btn-danger btn-sm edit-only" data-ca-del="${escapeHtml(ca.id)}">✕</button>
           </div>
@@ -2116,15 +2183,50 @@ export class SheetController {
 
     // Sub-abilities
     this.root.querySelector("#btn-add-custom-ability")?.addEventListener("click", () => {
-      this.character.customAbilities.push({ id: makeId("ca"), name: "", rating: 1, tag: "" });
+      this.character.customAbilities.push({ id: makeId("ca"), name: "", rating: 1, tag: "", parent: "" });
       this.scheduleSave();
       this.render();
+    });
+    this.root.querySelectorAll("[data-ca-parent]").forEach((el) => {
+      el.addEventListener("change", () => {
+        const item = this.character.customAbilities.find((x) => x.id === el.dataset.caParent);
+        if (!item) return;
+        item.parent = el.value;
+        this._caParentTouched.add(item.id);
+        this.scheduleSave();
+        this.render();
+      });
     });
     this.root.querySelectorAll("[data-ca-name]").forEach((el) => {
       el.addEventListener("input", () => {
         const item = this.character.customAbilities.find((x) => x.id === el.dataset.caName);
         if (item) {
           item.name = el.value;
+          if (!this._caParentTouched.has(item.id) && !item.parent) {
+            const inferred = inferSubAbilityParent(el.value);
+            if (inferred) {
+              item.parent = inferred;
+              const parentSel = this.root.querySelector(`[data-ca-parent="${item.id}"]`);
+              if (parentSel) parentSel.value = inferred;
+              const tagState = computeAbilityTagState(this.character, this.splatData);
+              const eff = tagState.customEffective[item.id];
+              const row = el.closest("[data-ca-row]");
+              if (row && eff) {
+                const cBtn = row.querySelector('[data-ca-tag][data-val="caste"]');
+                const fBtn = row.querySelector('[data-ca-tag][data-val="favored"]');
+                if (cBtn) {
+                  const inhC = Boolean(eff.inheritedFrom && eff.tag === "caste" && item.tag !== "caste");
+                  cBtn.classList.toggle("inherited-caste", inhC);
+                  if (inhC) cBtn.title = `Inherited Caste from ${eff.inheritedFrom} (shared slot — click to mark explicitly)`;
+                }
+                if (fBtn) {
+                  const inhF = Boolean(eff.inheritedFrom && eff.tag === "favored" && item.tag !== "favored");
+                  fBtn.classList.toggle("inherited-favored", inhF);
+                  if (inhF) fBtn.title = `Inherited Favored from ${eff.inheritedFrom} (shared slot — click to mark explicitly)`;
+                }
+              }
+            }
+          }
           const subKey = `sub:${item.id}`;
           for (const sp of this.character.specialties || []) {
             if (sp.ability === subKey) {
