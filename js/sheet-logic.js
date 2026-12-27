@@ -1057,6 +1057,7 @@ export function computeChargenBudget(character, splatData) {
 
   const pts = preset.points || {};
   const bpCosts = info.bonusPointCosts || {};
+  const isAttrSplat = info.charmType === "attribute";
 
   // 1. Attribute dots spent above base 1 per group
   const attrGroupSpends = Object.entries(ATTRIBUTE_GROUPS).map(([groupName, attrs]) => {
@@ -1077,17 +1078,68 @@ export function computeChargenBudget(character, splatData) {
     over: Math.max(0, g.spent - attrTargets[idx]),
   }));
 
-  // 2. Abilities total dots
-  const stdAbilityDots = Object.values(character.abilities).reduce((s, v) => s + (Number(v) || 0), 0);
-  const customAbilityDots = (character.customAbilities || []).reduce(
-    (s, ca) => s + (Number(ca.rating) || 0),
-    0
+  // 2. Abilities dots:
+  // Dots 1–3 count toward normal Ability points; dots 4–5 can ONLY be purchased with Bonus Points.
+  const abTags = character.abilityTags || {};
+  const stdAbilityByLower = Object.fromEntries(
+    STANDARD_ABILITIES.map((ab) => [ab.toLowerCase(), ab])
   );
-  const totalAbilityDots = stdAbilityDots + customAbilityDots;
+
+  const isStandardAbilityFavored = (ab) => {
+    if (isAttrSplat) return false;
+    const tag = abTags[ab];
+    if (tag === "caste" || tag === "favored") return true;
+    // Per Exalted 3e, Caste/Favored Brawl also treats Martial Arts as Caste/Favored
+    if (ab === "Martial Arts" && (abTags.Brawl === "caste" || abTags.Brawl === "favored")) {
+      return true;
+    }
+    return false;
+  };
+
+  const isCustomAbilityFavored = (ca) => {
+    if (isAttrSplat) return false;
+    if (ca.tag === "caste" || ca.tag === "favored") return true;
+    const parsed = parseAbilityName(ca.name || "");
+    if (parsed.parentPrefix) {
+      const parentStd = stdAbilityByLower[parsed.parentPrefix.toLowerCase()];
+      if (parentStd && isStandardAbilityFavored(parentStd)) return true;
+    }
+    return false;
+  };
+
+  let baseAbilityDots = 0;
+  let favBaseDots = 0;
+  let nonFavBaseDots = 0;
+  let aboveThreeDots = 0;
+  let favAboveThreeDots = 0;
+  let nonFavAboveThreeDots = 0;
+
+  const tallyAbility = (rawRating, isFavored) => {
+    const rating = Math.max(0, Number(rawRating) || 0);
+    const base = Math.min(rating, 3);
+    const above = Math.max(0, rating - 3);
+    baseAbilityDots += base;
+    aboveThreeDots += above;
+    if (isFavored) {
+      favBaseDots += base;
+      favAboveThreeDots += above;
+    } else {
+      nonFavBaseDots += base;
+      nonFavAboveThreeDots += above;
+    }
+  };
+
+  for (const [ab, val] of Object.entries(character.abilities || {})) {
+    tallyAbility(val, isStandardAbilityFavored(ab));
+  }
+  for (const ca of character.customAbilities || []) {
+    tallyAbility(ca.rating, isCustomAbilityFavored(ca));
+  }
+
+  const totalAbilityDots = baseAbilityDots + aboveThreeDots;
   const abilityTarget = pts.abilities ?? 28;
 
   // 3. Caste & Favored counts (Attribute-based for Lunars, Ability-based for others)
-  const isAttrSplat = info.charmType === "attribute";
   let casteCount = 0;
   let favoredCount = 0;
 
@@ -1097,7 +1149,7 @@ export function computeChargenBudget(character, splatData) {
       else if (tag === "favored") favoredCount++;
     }
   } else {
-    for (const tag of Object.values(character.abilityTags || {})) {
+    for (const tag of Object.values(abTags)) {
       if (tag === "caste") casteCount++;
       else if (tag === "favored") favoredCount++;
     }
@@ -1123,7 +1175,7 @@ export function computeChargenBudget(character, splatData) {
     charmCount += (c.purchasedAlternates || []).length;
   }
 
-  // 6. Estimated Bonus Point (BP) overflow
+  // 6. Estimated Bonus Point (BP) spend & overflow
   const bpPriSec = bpCosts.primaryOrSecondaryAttribute ?? 4;
   const bpTer = bpCosts.tertiaryAttribute ?? 3;
   const bpAttr =
@@ -1131,19 +1183,47 @@ export function computeChargenBudget(character, splatData) {
     attrBreakdown[1].over * bpPriSec +
     attrBreakdown[2].over * bpTer;
 
-  const bpAbilOver = Math.max(0, totalAbilityDots - abilityTarget) * (bpCosts.favoredAbility ?? 1);
+  const favAbilBpCost = bpCosts.favoredAbility ?? 1;
+  const nonFavAbilBpCost = bpCosts.nonFavoredAbility ?? 2;
+
+  // Dots 4 and 5 ALWAYS cost Bonus Points (never normal Ability points)
+  const bpAbilAboveThree =
+    favAboveThreeDots * favAbilBpCost + nonFavAboveThreeDots * nonFavAbilBpCost;
+
+  // If base dots (1–3) exceed the normal Ability pool, charge overflow at cheapest available BP rate
+  const overflowBaseDots = Math.max(0, baseAbilityDots - abilityTarget);
+  let bpAbilOverflow = 0;
+  if (overflowBaseDots > 0) {
+    if (favAbilBpCost <= nonFavAbilBpCost) {
+      const favOverflow = Math.min(overflowBaseDots, favBaseDots);
+      const nonFavOverflow = overflowBaseDots - favOverflow;
+      bpAbilOverflow = favOverflow * favAbilBpCost + nonFavOverflow * nonFavAbilBpCost;
+    } else {
+      const nonFavOverflow = Math.min(overflowBaseDots, nonFavBaseDots);
+      const favOverflow = overflowBaseDots - nonFavOverflow;
+      bpAbilOverflow = nonFavOverflow * nonFavAbilBpCost + favOverflow * favAbilBpCost;
+    }
+  }
+
+  const bpAbil = bpAbilAboveThree + bpAbilOverflow;
   const bpMerits = Math.max(0, meritDots - (pts.merits ?? 10)) * (bpCosts.merits ?? 1);
   const bpSpecs = Math.max(0, specialtyCount - (pts.specialties ?? 4)) * (bpCosts.specialties ?? 1);
   const bpCharms = Math.max(0, charmCount - (pts.charms ?? 15)) * (bpCosts.favoredCharm ?? 4);
   const bpWillpower = Math.max(0, (character.willpower || 5) - 5) * (bpCosts.willpower ?? 2);
 
-  const estimatedBP = bpAttr + bpAbilOver + bpMerits + bpSpecs + bpCharms + bpWillpower;
+  const estimatedBP = bpAttr + bpAbil + bpMerits + bpSpecs + bpCharms + bpWillpower;
 
   return {
     presetName: preset.name,
     isAttrSplat,
     attributes: attrBreakdown,
-    abilities: { spent: totalAbilityDots, target: abilityTarget },
+    abilities: {
+      spent: baseAbilityDots,
+      target: abilityTarget,
+      aboveThreeDots,
+      totalDots: totalAbilityDots,
+      bpCost: bpAbil,
+    },
     caste: { spent: casteCount, target: pts.caste ?? 5 },
     favored: { spent: favoredCount, target: pts.favored ?? 5 },
     merits: { spent: meritDots, target: pts.merits ?? 10 },

@@ -1017,7 +1017,12 @@ export class SheetController {
           <span class="bp-label">Attributes (P/S/T)</span>
           <span class="bp-val">${attrText}</span>
         </div>
-        ${pill("Abilities", b.abilities.spent, b.abilities.target)}
+        ${pill(
+          "Abilities",
+          b.abilities.spent,
+          b.abilities.target,
+          b.abilities.aboveThreeDots > 0 ? ` (+${b.abilities.aboveThreeDots} >3)` : ""
+        )}
         ${pill(b.isAttrSplat ? "Caste Attr" : "Caste", b.caste.spent, b.caste.target)}
         ${pill(b.isAttrSplat ? "Fav Attr" : "Favored", b.favored.spent, b.favored.target)}
         ${pill("Merits", b.merits.spent, b.merits.target)}
