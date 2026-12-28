@@ -830,6 +830,8 @@ export function createBlankCharacter(splatSource = null, splatData = null) {
     name: "New Exalt",
     player: "",
     concept: "",
+    portrait: "",
+    portraitPosition: "center",
     splatKey: splatSource?.sourceKey || "",
     splatId: splatData?.id || splatSource?.id || "solar",
     splatName: splatData?.name || splatSource?.name || "Solar",
@@ -1052,6 +1054,13 @@ export function normalizeCharacter(raw) {
     limitTrigger: typeof raw.limitTrigger === "string" ? raw.limitTrigger : "",
     appearance: typeof raw.appearance === "string" ? raw.appearance : "",
     backstory: typeof raw.backstory === "string" ? raw.backstory : "",
+    portrait:
+      typeof raw.portrait === "string" && raw.portrait.startsWith("data:image/")
+        ? raw.portrait
+        : "",
+    portraitPosition: ["top", "center", "bottom"].includes(raw.portraitPosition)
+      ? raw.portraitPosition
+      : "center",
     themeOverrides: raw.themeOverrides && typeof raw.themeOverrides === "object" ? { ...raw.themeOverrides } : {},
     sectionOrder: normalizeSectionOrder(raw.sectionOrder),
     pages: normalizeNotebookPages(raw.pages, raw.sectionOrder),

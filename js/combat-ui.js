@@ -27,6 +27,11 @@ export class CombatController {
     this.splatData = null;
     this.charmFilter = "";
     this.root = document.getElementById("tab-combat");
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        this.root?.querySelector("#combat-portrait-modal")?.classList.add("hidden");
+      }
+    });
   }
 
   setCharacter(character, splatData) {
@@ -310,10 +315,19 @@ export class CombatController {
     this.root.innerHTML = `
       <!-- Combat Top Bar -->
       <div class="combat-topbar card">
-        <div>
-          <h2 style="margin:0;">${escapeHtml(c.name || "Unnamed")}</h2>
-          <div class="muted small">
-            ${escapeHtml(c.splatName || c.splatId)}${c.caste ? ` · ${escapeHtml(c.caste)}` : ""} · Essence ${c.essence}
+        <div class="combat-identity-row">
+          ${
+            c.portrait
+              ? `<button type="button" id="btn-combat-portrait" class="combat-portrait-frame" title="View full portrait" aria-label="View full portrait of ${escapeHtml(c.name || "character")}">
+                  <img src="${escapeHtml(c.portrait)}" alt="${escapeHtml(c.name || "Character")} portrait" class="portrait-img" style="object-position: center ${escapeHtml(c.portraitPosition || "center")};" />
+                </button>`
+              : ""
+          }
+          <div>
+            <h2 style="margin:0;">${escapeHtml(c.name || "Unnamed")}</h2>
+            <div class="muted small">
+              ${escapeHtml(c.splatName || c.splatId)}${c.caste ? ` · ${escapeHtml(c.caste)}` : ""} · Essence ${c.essence}
+            </div>
           </div>
         </div>
         <div class="combat-quick-actions">
@@ -722,6 +736,26 @@ export class CombatController {
           <textarea id="combat-notes" class="input notes-area" rows="10" placeholder="Active scene buffs, environmental hazards, enemy Initiative notes, Stunt reminders...">${escapeHtml(cb.combatNotes || "")}</textarea>
         </div>
       </div>
+
+      ${
+        c.portrait
+          ? `<div id="combat-portrait-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="combat-portrait-modal-title">
+              <div class="modal-backdrop" data-close-combat-portrait></div>
+              <div class="modal-dialog portrait-modal-dialog card">
+                <div class="card-title-row">
+                  <div>
+                    <h2 id="combat-portrait-modal-title">${escapeHtml(c.name || "Character Portrait")}</h2>
+                    <div class="muted small">${escapeHtml(c.splatName || c.splatId)}${c.caste ? ` · ${escapeHtml(c.caste)}` : ""} · Essence ${c.essence}</div>
+                  </div>
+                  <button type="button" class="btn btn-secondary btn-sm" data-close-combat-portrait>Close ✕</button>
+                </div>
+                <div class="portrait-lightbox-wrap">
+                  <img src="${escapeHtml(c.portrait)}" alt="${escapeHtml(c.name || "Character")} portrait" class="portrait-lightbox-img" />
+                </div>
+              </div>
+            </div>`
+          : ""
+      }
     `;
 
     this.bindEvents();
@@ -730,6 +764,16 @@ export class CombatController {
   bindEvents() {
     const cb = this.character.combat;
     const wpMax = Number(this.character.willpower) || 5;
+
+    // Combat Portrait Lightbox
+    this.root.querySelector("#btn-combat-portrait")?.addEventListener("click", () => {
+      this.root.querySelector("#combat-portrait-modal")?.classList.remove("hidden");
+    });
+    this.root.querySelectorAll("[data-close-combat-portrait]").forEach((el) => {
+      el.addEventListener("click", () => {
+        this.root.querySelector("#combat-portrait-modal")?.classList.add("hidden");
+      });
+    });
 
     // Quick scene actions
     this.root.querySelector("#btn-scene-respire")?.addEventListener("click", () => {

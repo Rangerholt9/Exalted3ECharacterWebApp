@@ -118,6 +118,7 @@ export class SheetController {
       if (e.key === "Escape") {
         this.root.querySelector("#picker-modal")?.classList.add("hidden");
         this.root.querySelector("#theme-modal")?.classList.add("hidden");
+        this.root.querySelector("#portrait-modal")?.classList.add("hidden");
       }
     });
   }
@@ -391,7 +392,51 @@ export class SheetController {
     const sectionHtmlMap = {
       identity: `
         <div class="card sheet-section">
-          <div class="identity-grid">
+          <div class="identity-layout ${c.portrait ? "has-portrait" : "no-portrait"}">
+            <div class="portrait-column ${c.portrait ? "" : "edit-only"}">
+              <div class="portrait-frame ${c.portrait ? "has-image" : "is-empty"}" ${
+                c.portrait
+                  ? `id="btn-portrait-preview" role="button" tabindex="0" title="Click to view full portrait"`
+                  : `id="btn-portrait-placeholder" role="button" tabindex="0" title="Upload character portrait"`
+              }>
+                ${
+                  c.portrait
+                    ? `<img src="${escapeHtml(c.portrait)}" alt="${escapeHtml(c.name || "Character")} portrait" class="portrait-img" style="object-position: center ${escapeHtml(c.portraitPosition || "center")};" />`
+                    : `<div class="portrait-empty-inner">
+                        <span class="portrait-empty-icon" aria-hidden="true">🖼</span>
+                        <span class="muted small">Upload Portrait</span>
+                      </div>`
+                }
+              </div>
+              <input type="file" id="sheet-portrait-input" accept="image/*" hidden />
+              <div class="portrait-controls edit-only">
+                <div class="portrait-btn-row">
+                  <button type="button" id="btn-portrait-upload" class="btn btn-secondary btn-sm">${c.portrait ? "Replace" : "Upload"}</button>
+                  ${
+                    c.portrait
+                      ? `<button type="button" id="btn-portrait-remove" class="btn btn-danger btn-sm" title="Remove portrait" aria-label="Remove portrait">✕</button>`
+                      : ""
+                  }
+                </div>
+                ${
+                  c.portrait
+                    ? `<div class="portrait-pos-row" role="group" aria-label="Portrait crop alignment">
+                        ${[
+                          ["top", "Top"],
+                          ["center", "Mid"],
+                          ["bottom", "Bot"],
+                        ]
+                          .map(
+                            ([pos, lbl]) =>
+                              `<button type="button" class="btn btn-sm portrait-pos-btn ${(c.portraitPosition || "center") === pos ? "btn-primary" : "btn-secondary"}" data-portrait-pos="${pos}" title="Align portrait crop to ${lbl.toLowerCase()}">${lbl}</button>`
+                          )
+                          .join("")}
+                      </div>`
+                    : ""
+                }
+              </div>
+            </div>
+            <div class="identity-grid">
             <div class="field">
               <label>Character Name</label>
               <input type="text" class="input" data-field="name" value="${escapeHtml(c.name)}" />
@@ -489,6 +534,8 @@ export class SheetController {
                 <button class="btn btn-sm" data-step="willpower" data-delta="1">+</button>
               </div>
             </div>
+          </div>
+
           </div>
 
           <!-- Quick Derived Readout -->
@@ -974,6 +1021,27 @@ export class SheetController {
           </div>
         </div>
       </div>
+
+      <!-- Portrait Preview Lightbox Modal -->
+      ${
+        c.portrait
+          ? `<div id="portrait-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="portrait-modal-title">
+              <div class="modal-backdrop" data-close-portrait-modal></div>
+              <div class="modal-dialog portrait-modal-dialog card">
+                <div class="card-title-row">
+                  <div>
+                    <h2 id="portrait-modal-title">${escapeHtml(c.name || "Character Portrait")}</h2>
+                    <div class="muted small">${escapeHtml(c.splatName || c.splatId)}${c.caste ? ` · ${escapeHtml(c.caste)}` : ""}${c.concept ? ` · ${escapeHtml(c.concept)}` : ""}</div>
+                  </div>
+                  <button type="button" class="btn btn-secondary btn-sm" data-close-portrait-modal>Close ✕</button>
+                </div>
+                <div class="portrait-lightbox-wrap">
+                  <img src="${escapeHtml(c.portrait)}" alt="${escapeHtml(c.name || "Character")} portrait" class="portrait-lightbox-img" />
+                </div>
+              </div>
+            </div>`
+          : ""
+      }
 
       <!-- Charm Picker Modal -->
       <div id="picker-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="picker-title">
@@ -2005,6 +2073,66 @@ export class SheetController {
     });
   }
 
+  /**
+   * Resizes & compresses an uploaded image file to a lightweight Data URL (WebP with JPEG fallback)
+   * so it stores cleanly in IndexedDB and exports inside self-contained character JSONs.
+   */
+  compressPortraitImage(file, maxDim = 512) {
+    return new Promise((resolve, reject) => {
+      if (!file || (!file.type.startsWith("image/") && !/\.(png|jpe?g|webp|gif|bmp|avif)$/i.test(file.name || ""))) {
+        reject(new Error("Please choose a valid image file (PNG, JPG, WebP, or GIF)."));
+        return;
+      }
+      const reader = new FileReader();
+      reader.onerror = () => reject(new Error("Could not read image file."));
+      reader.onload = () => {
+        const img = new Image();
+        img.onerror = () => reject(new Error("Could not decode image file."));
+        img.onload = () => {
+          const srcW = img.naturalWidth || img.width;
+          const srcH = img.naturalHeight || img.height;
+          if (!srcW || !srcH) {
+            reject(new Error("Image has invalid dimensions."));
+            return;
+          }
+          const scale = Math.min(1, maxDim / Math.max(srcW, srcH));
+          const targetW = Math.max(1, Math.round(srcW * scale));
+          const targetH = Math.max(1, Math.round(srcH * scale));
+
+          const canvas = document.createElement("canvas");
+          canvas.width = targetW;
+          canvas.height = targetH;
+          const ctx = canvas.getContext("2d");
+          if (!ctx) {
+            reject(new Error("Canvas not supported in this browser."));
+            return;
+          }
+
+          // Try WebP first (keeps transparency & best compression)
+          ctx.clearRect(0, 0, targetW, targetH);
+          ctx.drawImage(img, 0, 0, targetW, targetH);
+          let dataUrl = "";
+          try {
+            dataUrl = canvas.toDataURL("image/webp", 0.84);
+          } catch {
+            dataUrl = "";
+          }
+
+          if (!dataUrl || !dataUrl.startsWith("data:image/webp")) {
+            // JPEG fallback: fill dark surface behind any transparent regions
+            ctx.fillStyle = "#14171f";
+            ctx.fillRect(0, 0, targetW, targetH);
+            ctx.drawImage(img, 0, 0, targetW, targetH);
+            dataUrl = canvas.toDataURL("image/jpeg", 0.85);
+          }
+          resolve(dataUrl);
+        };
+        img.src = reader.result;
+      };
+      reader.readAsDataURL(file);
+    });
+  }
+
   // ---- Event Wiring ----
   bindEvents() {
     const c = this.character;
@@ -2077,6 +2205,80 @@ export class SheetController {
         await this.createNewCharacter();
       }
       this.showToast("Character deleted.");
+    });
+
+    // Character Portrait (Upload, Compress, Crop Alignment, Remove & Lightbox)
+    const portraitInput = this.root.querySelector("#sheet-portrait-input");
+    const triggerPortraitUpload = () => {
+      if (!this.editMode) return;
+      portraitInput?.click();
+    };
+    this.root.querySelector("#btn-portrait-upload")?.addEventListener("click", triggerPortraitUpload);
+    const portraitPlaceholder = this.root.querySelector("#btn-portrait-placeholder");
+    portraitPlaceholder?.addEventListener("click", triggerPortraitUpload);
+    portraitPlaceholder?.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        triggerPortraitUpload();
+      }
+    });
+    portraitInput?.addEventListener("change", async () => {
+      const file = portraitInput.files?.[0];
+      portraitInput.value = "";
+      if (!file) return;
+      try {
+        const dataUrl = await this.compressPortraitImage(file, 512);
+        this.character.portrait = dataUrl;
+        if (!["top", "center", "bottom"].includes(this.character.portraitPosition)) {
+          this.character.portraitPosition = "center";
+        }
+        this.scheduleSave();
+        this.render();
+        const kb = Math.max(1, Math.round((dataUrl.length * 3) / 4 / 1024));
+        this.showToast(`Portrait updated (~${kb} KB).`);
+      } catch (err) {
+        this.showToast(`Portrait upload failed: ${err.message}`, true);
+      }
+    });
+    this.root.querySelector("#btn-portrait-remove")?.addEventListener("click", () => {
+      if (!this.editMode) return;
+      this.character.portrait = "";
+      this.character.portraitPosition = "center";
+      this.scheduleSave();
+      this.render();
+      this.showToast("Portrait removed.");
+    });
+    this.root.querySelectorAll("[data-portrait-pos]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        if (!this.editMode) return;
+        const pos = btn.dataset.portraitPos;
+        if (!["top", "center", "bottom"].includes(pos)) return;
+        this.character.portraitPosition = pos;
+        const img = this.root.querySelector(".portrait-frame .portrait-img");
+        if (img) img.style.objectPosition = `center ${pos}`;
+        this.root.querySelectorAll("[data-portrait-pos]").forEach((b) => {
+          const active = b.dataset.portraitPos === pos;
+          b.classList.toggle("btn-primary", active);
+          b.classList.toggle("btn-secondary", !active);
+        });
+        this.scheduleSave();
+      });
+    });
+    const portraitPreview = this.root.querySelector("#btn-portrait-preview");
+    const openPortraitModal = () => {
+      this.root.querySelector("#portrait-modal")?.classList.remove("hidden");
+    };
+    portraitPreview?.addEventListener("click", openPortraitModal);
+    portraitPreview?.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        openPortraitModal();
+      }
+    });
+    this.root.querySelectorAll("[data-close-portrait-modal]").forEach((el) => {
+      el.addEventListener("click", () => {
+        this.root.querySelector("#portrait-modal")?.classList.add("hidden");
+      });
     });
 
     // Identity fields
