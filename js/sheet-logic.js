@@ -2189,7 +2189,7 @@ export const THEME_PRESETS = {
     accentBlue: "#00bbf9",
   },
   rat: {
-    label: "RAT MODE (Eye-Assaulting Clash)",
+    label: "RAT MODE (super secret)",
     group: "special",
     bg: "#00ff00",
     bgElev: "#ff00ff",
