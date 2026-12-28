@@ -12,6 +12,8 @@
   --gold-dim: #b58c38;
   --gold-contrast: #141414;
   --accent-rgb: 224, 179, 84;
+  --bg-rgb: 15, 17, 22;
+  --bg-elev-rgb: 23, 26, 34;
   --accent-blue: #5fa8e8;
   --danger: #e05a5a;
   --success: #4cc38a;
@@ -246,8 +248,8 @@ code {
 }
 
 .btn:hover {
-  background: #313849;
-  border-color: #4a5368;
+  background: var(--bg-hover);
+  border-color: var(--border-accent);
 }
 
 .btn-primary {
@@ -493,7 +495,7 @@ code {
   margin: 0.6rem 0 0;
   font-size: 0.9rem;
   white-space: pre-line;
-  color: #d7dce6;
+  color: var(--text);
 }
 
 .entry-alternates {
@@ -688,7 +690,7 @@ code {
   position: sticky;
   top: 4.15rem;
   z-index: 40;
-  background: rgba(23, 26, 34, 0.96);
+  background: rgba(var(--bg-elev-rgb), 0.96);
   backdrop-filter: blur(6px);
   border: 1px solid var(--border-accent);
   border-radius: var(--radius);
@@ -1121,7 +1123,7 @@ code {
 
 .picker-desc {
   font-size: 0.83rem;
-  color: #cdd3df;
+  color: var(--text);
   margin-top: 0.25rem;
 }
 
@@ -1201,7 +1203,7 @@ code {
 .artifact-body {
   padding: 0.75rem 1rem 0.95rem;
   border-top: 1px solid var(--border);
-  background: rgba(15, 17, 22, 0.55);
+  background: rgba(var(--bg-rgb), 0.65);
   display: flex;
   flex-direction: column;
   gap: 0.55rem;
@@ -1218,7 +1220,7 @@ code {
 
 .alt-item-desc {
   font-size: 0.84rem;
-  color: #cdd3df;
+  color: var(--text);
   margin-top: 0.2rem;
   white-space: pre-line;
 }
@@ -1712,7 +1714,7 @@ code {
   display: flex;
   align-items: center;
   gap: 0.65rem;
-  background: rgba(15, 17, 22, 0.45);
+  background: rgba(var(--bg-rgb), 0.55);
   border: 1px solid var(--border);
   border-radius: 6px;
   padding: 0.4rem 0.6rem;
@@ -2080,7 +2082,7 @@ code {
 }
 
 .equip-panel {
-  background: rgba(15, 17, 22, 0.35);
+  background: rgba(var(--bg-rgb), 0.45);
   border: 1px solid var(--border);
   border-radius: 6px;
   padding: 0.75rem 0.85rem;
@@ -3319,7 +3321,7 @@ body.is-dragging-section {
 }
 
 .exalt-subbox {
-  background: rgba(15, 17, 22, 0.35);
+  background: rgba(var(--bg-rgb), 0.45);
   border: 1px solid var(--border);
   border-radius: 6px;
   padding: 0.65rem 0.75rem;
@@ -3692,8 +3694,8 @@ body.is-dragging-section {
 .notebook-locked #sheet-sections-container textarea.is-locked-field {
   opacity: 1;
   color: var(--text);
-  background: rgba(15, 17, 22, 0.42);
-  border-color: rgba(255, 255, 255, 0.08);
+  background: rgba(var(--bg-rgb), 0.55);
+  border-color: var(--border);
   cursor: default;
 }
 
@@ -4449,4 +4451,320 @@ body.is-dragging-section {
   padding: 0.24rem 0.42rem;
   min-width: 24px;
   line-height: 1.15;
+}
+
+
+/* =========================================================
+   Theme Preset Selector & Special Mode Styling
+   (Light Mode, Darker Mode, Clown Mode, RAT MODE)
+   ========================================================= */
+
+.theme-preset-row {
+  margin-top: 0.6rem;
+  padding-bottom: 0.65rem;
+  border-bottom: 1px solid var(--border);
+}
+
+/* ---- Light Mode (White & Gold) ---- */
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+:root[data-theme="light"] code,
+:root[data-theme="light"] .entry-group-pill,
+:root[data-theme="light"] .nb-page-count,
+:root[data-theme="light"] .chip-meta,
+:root[data-theme="light"] .mode-status-pill.is-locked {
+  background: rgba(184, 130, 20, 0.1);
+  color: var(--text-muted);
+}
+
+:root[data-theme="light"] .card,
+:root[data-theme="light"] .entry-card {
+  box-shadow: 0 2px 10px rgba(138, 102, 24, 0.07);
+}
+
+:root[data-theme="light"] .btn-danger {
+  background: rgba(200, 50, 50, 0.1);
+  color: #a62424;
+  border-color: rgba(200, 50, 50, 0.35);
+}
+
+:root[data-theme="light"] .btn-danger:hover {
+  background: rgba(200, 50, 50, 0.18);
+}
+
+:root[data-theme="light"] .budget-pill.ok {
+  background: rgba(34, 140, 86, 0.1);
+  border-color: rgba(34, 140, 86, 0.45);
+}
+
+:root[data-theme="light"] .budget-pill.ok .bp-val,
+:root[data-theme="light"] .min-badge.met,
+:root[data-theme="light"] .destiny-status-pill.status-intact {
+  color: #166e40;
+}
+
+:root[data-theme="light"] .budget-pill.over,
+:root[data-theme="light"] .min-badge.unmet,
+:root[data-theme="light"] .destiny-status-pill.status-frayed {
+  background: rgba(204, 128, 16, 0.14);
+  color: #8f5600;
+}
+
+:root[data-theme="light"] .budget-pill.over .bp-val {
+  color: #8f5600;
+}
+
+:root[data-theme="light"] .notebook-locked #sheet-sections-container .input:disabled,
+:root[data-theme="light"] .notebook-locked #sheet-sections-container .select:disabled,
+:root[data-theme="light"] .notebook-locked #sheet-sections-container textarea.is-locked-field {
+  background: #fbf8f1;
+  border-color: #eadec6;
+}
+
+:root[data-theme="light"] .notebook-locked #sheet-sections-container .input::placeholder,
+:root[data-theme="light"] .notebook-locked #sheet-sections-container textarea.is-locked-field::placeholder {
+  color: rgba(80, 66, 40, 0.38);
+}
+
+/* ---- Darker Mode (Pure Pitch Black — Everything Blends Into #000000) ---- */
+:root[data-theme="darker"] body,
+:root[data-theme="darker"] .app-header,
+:root[data-theme="darker"] .card,
+:root[data-theme="darker"] .entry-card,
+:root[data-theme="darker"] .attr-group-box,
+:root[data-theme="darker"] .derived-item,
+:root[data-theme="darker"] .mini-row-stack,
+:root[data-theme="darker"] .equip-panel,
+:root[data-theme="darker"] .equip-card,
+:root[data-theme="darker"] .exalt-subbox,
+:root[data-theme="darker"] .db-item-card,
+:root[data-theme="darker"] .health-tier-row,
+:root[data-theme="darker"] .status-box,
+:root[data-theme="darker"] .budget-bar,
+:root[data-theme="darker"] .budget-pill,
+:root[data-theme="darker"] .msi-toolbar,
+:root[data-theme="darker"] .charm-list-toolbar,
+:root[data-theme="darker"] .input,
+:root[data-theme="darker"] .select,
+:root[data-theme="darker"] .btn,
+:root[data-theme="darker"] .btn-secondary,
+:root[data-theme="darker"] .notebook-page-btn,
+:root[data-theme="darker"] .section-move-bar,
+:root[data-theme="darker"] .page-sections-editor,
+:root[data-theme="darker"] .entry-group-pill,
+:root[data-theme="darker"] .keyword-pill,
+:root[data-theme="darker"] .nb-page-count,
+:root[data-theme="darker"] .mode-status-pill,
+:root[data-theme="darker"] .xp-costs-strip,
+:root[data-theme="darker"] .xp-log-row,
+:root[data-theme="darker"] .artifact-card,
+:root[data-theme="darker"] .artifact-body,
+:root[data-theme="darker"] .alt-sheet-row,
+:root[data-theme="darker"] .picker-item,
+:root[data-theme="darker"] .combat-charm-item,
+:root[data-theme="darker"] .attack-summary,
+:root[data-theme="darker"] .commit-row,
+:root[data-theme="darker"] .portrait-frame,
+:root[data-theme="darker"] .combat-portrait-frame,
+:root[data-theme="darker"] .notebook-locked #sheet-sections-container .input:disabled,
+:root[data-theme="darker"] .notebook-locked #sheet-sections-container .select:disabled,
+:root[data-theme="darker"] .notebook-locked #sheet-sections-container textarea.is-locked-field {
+  background: #000000 !important;
+  border-color: #000000 !important;
+  box-shadow: none !important;
+}
+
+:root[data-theme="darker"] .btn-primary,
+:root[data-theme="darker"] .nav-tab.active,
+:root[data-theme="darker"] .notebook-page-btn.is-active,
+:root[data-theme="darker"] .section-toggle-chip.is-included {
+  background: #000000 !important;
+  color: var(--text) !important;
+  border-color: #000000 !important;
+}
+
+:root[data-theme="darker"] .dot-btn {
+  border-color: #2c2c2c;
+}
+
+:root[data-theme="darker"] .dot-btn.filled {
+  background: #8c8c8c;
+  border-color: #8c8c8c;
+}
+
+:root[data-theme="darker"] .cf-btn {
+  background: #000000;
+  border-color: #000000;
+  color: #555555;
+}
+
+:root[data-theme="darker"] .cf-btn.active-caste,
+:root[data-theme="darker"] .cf-btn.active-favored {
+  background: #000000;
+  border-color: #000000;
+  color: #e0e0e0;
+}
+
+/* ---- Clown Mode (Bright Cohesive Rainbow) ---- */
+:root[data-theme="clown"] {
+  color-scheme: light;
+}
+
+:root[data-theme="clown"] body {
+  background: linear-gradient(135deg, #fff1f2 0%, #fff7ed 22%, #fefce8 44%, #f0fdf4 66%, #eff6ff 84%, #faf5ff 100%);
+  background-attachment: fixed;
+}
+
+:root[data-theme="clown"] .app-header {
+  background: #ffffff;
+  border-bottom: 3px solid transparent;
+  border-image: linear-gradient(90deg, #ff595e, #ff924c, #ffca3a, #8ac926, #1982c4, #6a4c93) 1;
+}
+
+:root[data-theme="clown"] .card {
+  border-color: #f3c4e2;
+  box-shadow: 0 3px 12px rgba(106, 76, 147, 0.1);
+}
+
+:root[data-theme="clown"] .card.sheet-section {
+  border-top: 3px solid transparent;
+  border-image: linear-gradient(90deg, #ff595e, #ff924c, #ffca3a, #8ac926, #1982c4, #6a4c93) 1;
+}
+
+:root[data-theme="clown"] .btn-primary {
+  background: linear-gradient(90deg, #ff595e, #ff924c, #ffca3a, #8ac926, #1982c4, #6a4c93);
+  border-color: #ff595e;
+  color: #ffffff;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+}
+
+:root[data-theme="clown"] .nav-tab.active,
+:root[data-theme="clown"] .notebook-page-btn.is-active,
+:root[data-theme="clown"] .section-toggle-chip.is-included {
+  background: linear-gradient(90deg, rgba(255, 89, 94, 0.16), rgba(255, 202, 58, 0.18), rgba(25, 130, 196, 0.16));
+  border-color: #ff595e;
+  color: #c81d4e;
+}
+
+:root[data-theme="clown"] .derived-item:nth-child(6n+1) { border-color: #ff595e; }
+:root[data-theme="clown"] .derived-item:nth-child(6n+2) { border-color: #ff924c; }
+:root[data-theme="clown"] .derived-item:nth-child(6n+3) { border-color: #eab308; }
+:root[data-theme="clown"] .derived-item:nth-child(6n+4) { border-color: #22c55e; }
+:root[data-theme="clown"] .derived-item:nth-child(6n+5) { border-color: #1982c4; }
+:root[data-theme="clown"] .derived-item:nth-child(6n+6) { border-color: #8b5cf6; }
+
+:root[data-theme="clown"] .entry-group-pill,
+:root[data-theme="clown"] .nb-page-count,
+:root[data-theme="clown"] .chip-meta,
+:root[data-theme="clown"] .mode-status-pill.is-locked {
+  background: rgba(106, 76, 147, 0.12);
+  color: #5b3a88;
+}
+
+:root[data-theme="clown"] .btn-danger {
+  background: rgba(255, 89, 94, 0.14);
+  color: #b91c1c;
+  border-color: rgba(255, 89, 94, 0.45);
+}
+
+:root[data-theme="clown"] .budget-pill.ok .bp-val,
+:root[data-theme="clown"] .min-badge.met,
+:root[data-theme="clown"] .destiny-status-pill.status-intact {
+  color: #15803d;
+}
+
+:root[data-theme="clown"] .budget-pill.over .bp-val,
+:root[data-theme="clown"] .min-badge.unmet,
+:root[data-theme="clown"] .destiny-status-pill.status-frayed {
+  color: #b45309;
+}
+
+:root[data-theme="clown"] .notebook-locked #sheet-sections-container .input:disabled,
+:root[data-theme="clown"] .notebook-locked #sheet-sections-container .select:disabled,
+:root[data-theme="clown"] .notebook-locked #sheet-sections-container textarea.is-locked-field {
+  background: #fff9fd;
+  border-color: #f3c4e2;
+}
+
+/* ---- RAT MODE (Maximum Eye-Assaulting Clash) ---- */
+:root[data-theme="rat"] body {
+  background: repeating-linear-gradient(
+    45deg,
+    #00ff00,
+    #00ff00 28px,
+    #ff00ff 28px,
+    #ff00ff 56px
+  );
+  background-attachment: fixed;
+}
+
+:root[data-theme="rat"] .app-header {
+  background: #ff00ff;
+  border-bottom: 4px dashed #00ff00;
+  box-shadow: 0 4px 0 #ffff00;
+}
+
+:root[data-theme="rat"] .card {
+  border: 3px solid #00ffff;
+  box-shadow: 5px 5px 0 #ff0055, -3px -3px 0 #0000ff;
+}
+
+:root[data-theme="rat"] .input,
+:root[data-theme="rat"] .select {
+  background: #00ffff;
+  color: #ff0000;
+  border: 2px solid #ff00ff;
+  font-weight: 700;
+}
+
+:root[data-theme="rat"] .btn,
+:root[data-theme="rat"] .btn-secondary {
+  background: #ff6600;
+  color: #00ff00;
+  border: 2px solid #0000ff;
+  font-weight: 700;
+}
+
+:root[data-theme="rat"] .btn-primary {
+  background: #00ffaa;
+  color: #ff0000;
+  border: 2px solid #ff00ff;
+  text-shadow: 1px 1px 0 #ffff00;
+}
+
+:root[data-theme="rat"] .derived-item,
+:root[data-theme="rat"] .attr-group-box,
+:root[data-theme="rat"] .mini-row-stack,
+:root[data-theme="rat"] .equip-card,
+:root[data-theme="rat"] .budget-pill,
+:root[data-theme="rat"] .notebook-page-btn {
+  background: #ff00aa;
+  color: #00ff00;
+  border: 2px solid #00ffff;
+}
+
+:root[data-theme="rat"] .derived-item span,
+:root[data-theme="rat"] .field label {
+  color: #0000ff;
+  font-weight: 800;
+}
+
+:root[data-theme="rat"] .dot-btn {
+  border: 2px solid #ff0000;
+  background: #00ffff;
+}
+
+:root[data-theme="rat"] .dot-btn.filled {
+  background: #ff00ff;
+  border-color: #00ff00;
+}
+
+:root[data-theme="rat"] .notebook-locked #sheet-sections-container .input:disabled,
+:root[data-theme="rat"] .notebook-locked #sheet-sections-container .select:disabled,
+:root[data-theme="rat"] .notebook-locked #sheet-sections-container textarea.is-locked-field {
+  background: #00ffff;
+  color: #ff0000;
+  border-color: #ff00ff;
 }

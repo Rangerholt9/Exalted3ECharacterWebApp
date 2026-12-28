@@ -861,6 +861,7 @@ export function createBlankCharacter(splatSource = null, splatData = null) {
     appearance: "",
     notes: "",
     backstory: "",
+    themePreset: "",    // "" = Auto (match splat), or key in THEME_PRESETS
     themeOverrides: {}, // Optional per-character CSS hex overrides
     sectionOrder: [...DEFAULT_SECTION_ORDER],
     pages: createDefaultPages(),
@@ -1061,6 +1062,7 @@ export function normalizeCharacter(raw) {
     portraitPosition: ["top", "center", "bottom"].includes(raw.portraitPosition)
       ? raw.portraitPosition
       : "center",
+    themePreset: typeof raw.themePreset === "string" && Object.prototype.hasOwnProperty.call(THEME_PRESETS, raw.themePreset) ? raw.themePreset : "",
     themeOverrides: raw.themeOverrides && typeof raw.themeOverrides === "object" ? { ...raw.themeOverrides } : {},
     sectionOrder: normalizeSectionOrder(raw.sectionOrder),
     pages: normalizeNotebookPages(raw.pages, raw.sectionOrder),
@@ -1965,9 +1967,33 @@ export const DEFAULT_THEME = {
   accentBlue: "#5fa8e8",
 };
 
+export const DRAGON_BLOODED_ASPECT_ACCENTS = {
+  fire: { gold: "#e0533c", goldDim: "#a33322", borderAccent: "#b53f2c", goldContrast: "#1f0805", accentBlue: "#f29c46" },
+  water: { gold: "#4da3e0", goldDim: "#2d6f9e", borderAccent: "#367fb3", goldContrast: "#06141f", accentBlue: "#7fd1e8" },
+  earth: { gold: "#c9a259", goldDim: "#917034", borderAccent: "#9e7c3d", goldContrast: "#1c1406", accentBlue: "#d9c391" },
+  air: { gold: "#85c7e8", goldDim: "#528ead", borderAccent: "#62a3c4", goldContrast: "#07171f", accentBlue: "#d6eefc" },
+  wood: { gold: "#63b868", goldDim: "#3e8543", borderAccent: "#4c9951", goldContrast: "#081a09", accentBlue: "#a3d977" },
+};
+
+const DB_BASE_THEME = {
+  bg: "#17120e",
+  bgElev: "#211a14",
+  bgCard: "#2b221a",
+  bgHover: "#382c22",
+  border: "#4f3f31",
+  borderAccent: "#8f6f4f",
+  text: "#f2ece4",
+  textMuted: "#b8a99a",
+  gold: "#c49a6c",
+  goldDim: "#8f6f4f",
+  goldContrast: "#1c130a",
+  accentBlue: "#7da87b",
+};
+
 export const THEME_PRESETS = {
   solar: {
     label: "Solar (Gold & White)",
+    group: "splat",
     bg: "#171612",
     bgElev: "#211f18",
     bgCard: "#29261d",
@@ -1983,6 +2009,7 @@ export const THEME_PRESETS = {
   },
   lunar: {
     label: "Lunar (Silver & Black)",
+    group: "splat",
     bg: "#08090c",
     bgElev: "#101218",
     bgCard: "#161922",
@@ -1998,6 +2025,7 @@ export const THEME_PRESETS = {
   },
   infernal: {
     label: "Infernal (Green & Dark Red)",
+    group: "splat",
     bg: "#0d0607",
     bgElev: "#180b0d",
     bgCard: "#210f12",
@@ -2013,6 +2041,7 @@ export const THEME_PRESETS = {
   },
   abyssal: {
     label: "Abyssal (Purple & Black)",
+    group: "splat",
     bg: "#07050a",
     bgElev: "#100b17",
     bgCard: "#171021",
@@ -2028,6 +2057,7 @@ export const THEME_PRESETS = {
   },
   liminal: {
     label: "Liminal (Sickly Green & Bruise)",
+    group: "splat",
     bg: "#120e17",
     bgElev: "#1b1422",
     bgCard: "#241b2c",
@@ -2041,23 +2071,9 @@ export const THEME_PRESETS = {
     goldContrast: "#121707",
     accentBlue: "#8f629e",
   },
-  dragonblooded: {
-    label: "Dragon-Blooded (Earth + Aspect)",
-    bg: "#17120e",
-    bgElev: "#211a14",
-    bgCard: "#2b221a",
-    bgHover: "#382c22",
-    border: "#4f3f31",
-    borderAccent: "#8f6f4f",
-    text: "#f2ece4",
-    textMuted: "#b8a99a",
-    gold: "#c49a6c",
-    goldDim: "#8f6f4f",
-    goldContrast: "#1c130a",
-    accentBlue: "#7da87b",
-  },
   sidereal: {
     label: "Sidereal (Purple & Gold)",
+    group: "splat",
     bg: "#120d1c",
     bgElev: "#1b132b",
     bgCard: "#241938",
@@ -2071,15 +2087,147 @@ export const THEME_PRESETS = {
     goldContrast: "#1a1305",
     accentBlue: "#b388ff",
   },
+  dragonblooded: {
+    label: "Dragon-Blooded (Earth + Aspect)",
+    group: "splat",
+    ...DB_BASE_THEME,
+  },
+  "dragonblooded-fire": {
+    label: "Dragon-Blooded (Fire Aspect)",
+    group: "splat",
+    ...DB_BASE_THEME,
+    ...DRAGON_BLOODED_ASPECT_ACCENTS.fire,
+  },
+  "dragonblooded-water": {
+    label: "Dragon-Blooded (Water Aspect)",
+    group: "splat",
+    ...DB_BASE_THEME,
+    ...DRAGON_BLOODED_ASPECT_ACCENTS.water,
+  },
+  "dragonblooded-earth": {
+    label: "Dragon-Blooded (Earth Aspect)",
+    group: "splat",
+    ...DB_BASE_THEME,
+    ...DRAGON_BLOODED_ASPECT_ACCENTS.earth,
+  },
+  "dragonblooded-air": {
+    label: "Dragon-Blooded (Air Aspect)",
+    group: "splat",
+    ...DB_BASE_THEME,
+    ...DRAGON_BLOODED_ASPECT_ACCENTS.air,
+  },
+  "dragonblooded-wood": {
+    label: "Dragon-Blooded (Wood Aspect)",
+    group: "splat",
+    ...DB_BASE_THEME,
+    ...DRAGON_BLOODED_ASPECT_ACCENTS.wood,
+  },
+
+  // Special Modes
+  light: {
+    label: "Light Mode (White & Gold)",
+    group: "special",
+    bg: "#faf6ee",
+    bgElev: "#ffffff",
+    bgCard: "#ffffff",
+    bgHover: "#f4ecdc",
+    border: "#e2d3b3",
+    borderAccent: "#c89526",
+    text: "#1f190f",
+    textMuted: "#6d5e43",
+    gold: "#b88214",
+    goldDim: "#8f630c",
+    goldContrast: "#ffffff",
+    accentBlue: "#c99a2e",
+  },
+  dark: {
+    label: "Dark Mode (Gray & Black)",
+    group: "special",
+    bg: "#101113",
+    bgElev: "#181a1d",
+    bgCard: "#202227",
+    bgHover: "#2b2e35",
+    border: "#363a42",
+    borderAccent: "#767d8a",
+    text: "#e6e8ec",
+    textMuted: "#949aa6",
+    gold: "#c6cbd4",
+    goldDim: "#8b919e",
+    goldContrast: "#111214",
+    accentBlue: "#9da4b2",
+  },
+  darker: {
+    label: "Darker Mode (Pure Black)",
+    group: "special",
+    bg: "#000000",
+    bgElev: "#000000",
+    bgCard: "#000000",
+    bgHover: "#000000",
+    border: "#000000",
+    borderAccent: "#000000",
+    text: "#d6d6d6",
+    textMuted: "#6e6e6e",
+    gold: "#a8a8a8",
+    goldDim: "#5c5c5c",
+    goldContrast: "#000000",
+    accentBlue: "#858585",
+  },
+  clown: {
+    label: "Clown Mode (Rainbow)",
+    group: "special",
+    bg: "#fff8f0",
+    bgElev: "#fff0f8",
+    bgCard: "#ffffff",
+    bgHover: "#fff2bd",
+    border: "#ff99c8",
+    borderAccent: "#ff595e",
+    text: "#22184a",
+    textMuted: "#6a4c93",
+    gold: "#ff3366",
+    goldDim: "#ff9f1c",
+    goldContrast: "#ffffff",
+    accentBlue: "#00bbf9",
+  },
+  rat: {
+    label: "RAT MODE (Eye-Assaulting Clash)",
+    group: "special",
+    bg: "#00ff00",
+    bgElev: "#ff00ff",
+    bgCard: "#ffff00",
+    bgHover: "#ff3300",
+    border: "#00ffff",
+    borderAccent: "#ff0055",
+    text: "#ff00cc",
+    textMuted: "#0033ff",
+    gold: "#00ffaa",
+    goldDim: "#ff6600",
+    goldContrast: "#ff0000",
+    accentBlue: "#ff0000",
+  },
 };
 
-export const DRAGON_BLOODED_ASPECT_ACCENTS = {
-  fire: { gold: "#e0533c", goldDim: "#a33322", borderAccent: "#b53f2c", goldContrast: "#1f0805", accentBlue: "#f29c46" },
-  water: { gold: "#4da3e0", goldDim: "#2d6f9e", borderAccent: "#367fb3", goldContrast: "#06141f", accentBlue: "#7fd1e8" },
-  earth: { gold: "#c9a259", goldDim: "#917034", borderAccent: "#9e7c3d", goldContrast: "#1c1406", accentBlue: "#d9c391" },
-  air: { gold: "#85c7e8", goldDim: "#528ead", borderAccent: "#62a3c4", goldContrast: "#07171f", accentBlue: "#d6eefc" },
-  wood: { gold: "#63b868", goldDim: "#3e8543", borderAccent: "#4c9951", goldContrast: "#081a09", accentBlue: "#a3d977" },
-};
+export const THEME_PRESET_GROUPS = [
+  {
+    label: "Exalt Splat Themes",
+    keys: [
+      "solar",
+      "lunar",
+      "infernal",
+      "abyssal",
+      "liminal",
+      "sidereal",
+      "dragonblooded-fire",
+      "dragonblooded-water",
+      "dragonblooded-earth",
+      "dragonblooded-air",
+      "dragonblooded-wood",
+    ],
+  },
+  {
+    label: "Special Modes",
+    keys: ["light", "dark", "darker", "clown", "rat"],
+  },
+];
 
 export function isValidHex(hex) {
   return typeof hex === "string" && /^#[0-9a-fA-F]{6}$/.test(hex.trim());
@@ -2108,12 +2256,38 @@ function resolveSplatThemeKey(character) {
   return resolveSplatKey(character);
 }
 
-export function getResolvedTheme(character) {
+export function getAutoSplatThemeLabel(character) {
   const key = resolveSplatThemeKey(character);
-  const base = key ? { ...DEFAULT_THEME, ...THEME_PRESETS[key] } : { ...DEFAULT_THEME };
-  let themeLabel = key ? THEME_PRESETS[key].label : "Default (Custom / Other)";
-
+  if (!key || !THEME_PRESETS[key]) return "Default";
   if (key === "dragonblooded" && character?.caste) {
+    const casteLower = String(character.caste).toLowerCase();
+    for (const aspect of Object.keys(DRAGON_BLOODED_ASPECT_ACCENTS)) {
+      if (casteLower.includes(aspect)) {
+        return `Dragon-Blooded (${character.caste})`;
+      }
+    }
+  }
+  return THEME_PRESETS[key].label;
+}
+
+export function getResolvedTheme(character) {
+  const explicitPreset =
+    typeof character?.themePreset === "string" &&
+    Object.prototype.hasOwnProperty.call(THEME_PRESETS, character.themePreset)
+      ? character.themePreset
+      : "";
+
+  let resolvedKey = explicitPreset || resolveSplatThemeKey(character) || "default";
+  let base =
+    resolvedKey !== "default" && THEME_PRESETS[resolvedKey]
+      ? { ...DEFAULT_THEME, ...THEME_PRESETS[resolvedKey] }
+      : { ...DEFAULT_THEME };
+  let themeLabel =
+    resolvedKey !== "default" && THEME_PRESETS[resolvedKey]
+      ? THEME_PRESETS[resolvedKey].label
+      : "Default (Custom / Other)";
+
+  if (!explicitPreset && resolvedKey === "dragonblooded" && character?.caste) {
     const casteLower = String(character.caste).toLowerCase();
     for (const [aspect, overrides] of Object.entries(DRAGON_BLOODED_ASPECT_ACCENTS)) {
       if (casteLower.includes(aspect)) {
@@ -2138,13 +2312,21 @@ export function getResolvedTheme(character) {
     }
   }
 
-  return { theme: base, splatKey: key || "default", themeLabel, hasOverrides };
+  return {
+    theme: base,
+    splatKey: resolvedKey,
+    presetKey: explicitPreset,
+    isCustomPreset: Boolean(explicitPreset),
+    themeLabel,
+    hasOverrides,
+  };
 }
 
 export function applyCharacterTheme(character) {
   if (typeof document === "undefined") return;
-  const { theme } = getResolvedTheme(character);
+  const { theme, splatKey } = getResolvedTheme(character);
   const root = document.documentElement;
+  root.dataset.theme = splatKey || "default";
   root.style.setProperty("--bg", theme.bg);
   root.style.setProperty("--bg-elev", theme.bgElev);
   root.style.setProperty("--bg-card", theme.bgCard);
@@ -2158,4 +2340,6 @@ export function applyCharacterTheme(character) {
   root.style.setProperty("--gold-contrast", theme.goldContrast || getContrastText(theme.gold));
   root.style.setProperty("--accent-blue", theme.accentBlue);
   root.style.setProperty("--accent-rgb", hexToRgbString(theme.gold));
+  root.style.setProperty("--bg-rgb", hexToRgbString(theme.bg));
+  root.style.setProperty("--bg-elev-rgb", hexToRgbString(theme.bgElev));
 }

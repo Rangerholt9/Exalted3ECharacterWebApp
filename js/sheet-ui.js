@@ -26,6 +26,9 @@ import {
   computeXpSummary,
   computeFreeExcellencies,
   THEME_FIELDS,
+  THEME_PRESETS,
+  THEME_PRESET_GROUPS,
+  getAutoSplatThemeLabel,
   getResolvedTheme,
   applyCharacterTheme,
   isValidHex,
@@ -940,7 +943,7 @@ export class SheetController {
             <button type="button" id="btn-open-theme-modal" class="btn btn-secondary btn-sm nb-theme-btn" title="Customize character theme colors">
               <span class="nb-theme-dot" style="background:${escapeHtml(resolvedTheme.theme.gold || "#e0b354")};"></span>
               <span>🎨 Theme &amp; Colors</span>
-              ${resolvedTheme.hasOverrides ? `<span class="nb-theme-badge">Custom</span>` : ""}
+              ${resolvedTheme.hasOverrides || resolvedTheme.isCustomPreset ? `<span class="nb-theme-badge">Custom</span>` : ""}
             </button>
             <div class="nb-edit-footer-btns edit-only">
               <button id="btn-toggle-reorder-mode" type="button" class="btn ${this.compactReorderMode ? "btn-primary" : "btn-secondary"} btn-sm" title="Collapse sections to compact bars for quick drag-and-drop rearranging">
@@ -999,11 +1002,29 @@ export class SheetController {
             <div style="display:flex; align-items:center; gap:0.5rem; flex-wrap:wrap;">
               <h2 id="theme-modal-title">🎨 Theme &amp; Colors</h2>
               <span class="entry-group-pill">${escapeHtml(resolvedTheme.themeLabel)}</span>
-              ${resolvedTheme.hasOverrides ? `<span class="keyword-pill">Custom Override Active</span>` : ""}
+              ${resolvedTheme.hasOverrides ? `<span class="keyword-pill">Custom Colors</span>` : ""}
             </div>
             <button type="button" class="btn btn-secondary btn-sm" data-close-theme-modal>Close ✕</button>
           </div>
-          <div class="theme-grid" style="margin-top:0.5rem;">
+          <div class="field theme-preset-row">
+            <label for="sheet-theme-preset">Theme Preset</label>
+            <select id="sheet-theme-preset" class="select">
+              <option value="" ${!resolvedTheme.presetKey ? "selected" : ""}>Auto — Match Character Splat (${escapeHtml(getAutoSplatThemeLabel(c))})</option>
+              ${THEME_PRESET_GROUPS.map(
+                (grp) => `
+                <optgroup label="${escapeHtml(grp.label)}">
+                  ${grp.keys
+                    .filter((k) => Boolean(THEME_PRESETS[k]))
+                    .map(
+                      (k) =>
+                        `<option value="${escapeHtml(k)}" ${resolvedTheme.presetKey === k ? "selected" : ""}>${escapeHtml(THEME_PRESETS[k].label)}</option>`
+                    )
+                    .join("")}
+                </optgroup>`
+              ).join("")}
+            </select>
+          </div>
+          <div class="theme-grid" style="margin-top:0.65rem;">
             ${THEME_FIELDS.map(({ key, label }) => {
               const val = resolvedTheme.theme[key] || "#000000";
               return `
@@ -2801,7 +2822,17 @@ export class SheetController {
       });
     });
 
-    // Theme & Color Overrides
+    // Theme Preset & Color Overrides
+    this.root.querySelector("#sheet-theme-preset")?.addEventListener("change", (e) => {
+      this.character.themePreset = e.target.value || "";
+      this.character.themeOverrides = {};
+      applyCharacterTheme(this.character);
+      this.scheduleSave();
+      this.render();
+      this.root.querySelector("#theme-modal")?.classList.remove("hidden");
+      const { themeLabel } = getResolvedTheme(this.character);
+      this.showToast(`Theme set to ${themeLabel}.`);
+    });
     this.root.querySelectorAll("[data-theme-color]").forEach((picker) => {
       picker.addEventListener("input", () => {
         const key = picker.dataset.themeColor;
@@ -2840,12 +2871,13 @@ export class SheetController {
       });
     });
     this.root.querySelector("#btn-reset-theme")?.addEventListener("click", () => {
+      this.character.themePreset = "";
       this.character.themeOverrides = {};
       applyCharacterTheme(this.character);
       this.scheduleSave();
       this.render();
       this.root.querySelector("#theme-modal")?.classList.remove("hidden");
-      this.showToast("Reset colors to splat theme.");
+      this.showToast("Reset theme to character splat default.");
     });
 
     // Picker Modal
