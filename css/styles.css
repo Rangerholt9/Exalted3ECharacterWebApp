@@ -817,10 +817,11 @@ code {
   background: var(--bg);
   border: 1px solid var(--border);
   border-radius: 6px;
-  padding: 0.4rem 0.65rem;
+  padding: 0.4rem 0.45rem;
   display: flex;
   flex-direction: column;
   align-items: center;
+  justify-content: center;
 }
 
 .derived-item span {
@@ -828,6 +829,8 @@ code {
   color: var(--text-muted);
   text-transform: uppercase;
   letter-spacing: 0.04em;
+  white-space: nowrap;
+  text-align: center;
 }
 
 .derived-item strong {
@@ -4410,4 +4413,40 @@ body.is-dragging-section {
   #combat-portrait-modal {
     display: none !important;
   }
+}
+
+
+/* Paired Ess & WP compact cell inside Identity grid */
+.identity-stepper-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.45rem;
+  align-items: end;
+  min-width: 0;
+}
+
+.identity-stepper-pair .field-compact {
+  max-width: none;
+  min-width: 0;
+  align-items: center;
+}
+
+.identity-stepper-pair .field-compact label {
+  text-align: center;
+}
+
+.identity-stepper-pair .stepper {
+  gap: 0.25rem;
+  justify-content: center;
+}
+
+.identity-stepper-pair .stepper-val {
+  min-width: 1.25rem;
+  font-size: 0.98rem;
+}
+
+.identity-stepper-pair [data-step] {
+  padding: 0.24rem 0.42rem;
+  min-width: 24px;
+  line-height: 1.15;
 }

@@ -518,20 +518,22 @@ export class SheetController {
                   })()
                 : ""
             }
-            <div class="field field-compact">
-              <label>Essence</label>
-              <div class="stepper">
-                <button class="btn btn-sm" data-step="essence" data-delta="-1">−</button>
-                <span class="stepper-val" id="val-essence">${c.essence}</span>
-                <button class="btn btn-sm" data-step="essence" data-delta="1">+</button>
+            <div class="identity-stepper-pair">
+              <div class="field field-compact">
+                <label title="Essence">Ess</label>
+                <div class="stepper">
+                  <button type="button" class="btn btn-sm" data-step="essence" data-delta="-1" aria-label="Decrease Essence">−</button>
+                  <span class="stepper-val" id="val-essence">${c.essence}</span>
+                  <button type="button" class="btn btn-sm" data-step="essence" data-delta="1" aria-label="Increase Essence">+</button>
+                </div>
               </div>
-            </div>
-            <div class="field field-compact">
-              <label>Willpower</label>
-              <div class="stepper">
-                <button class="btn btn-sm" data-step="willpower" data-delta="-1">−</button>
-                <span class="stepper-val" id="val-willpower">${c.willpower}</span>
-                <button class="btn btn-sm" data-step="willpower" data-delta="1">+</button>
+              <div class="field field-compact">
+                <label title="Willpower">WP</label>
+                <div class="stepper">
+                  <button type="button" class="btn btn-sm" data-step="willpower" data-delta="-1" aria-label="Decrease Willpower">−</button>
+                  <span class="stepper-val" id="val-willpower">${c.willpower}</span>
+                  <button type="button" class="btn btn-sm" data-step="willpower" data-delta="1" aria-label="Increase Willpower">+</button>
+                </div>
               </div>
             </div>
           </div>
@@ -1125,7 +1127,7 @@ export class SheetController {
   renderDerivedStripInner(d) {
     return `
       <div class="derived-item"><span>Personal Motes</span><strong>${d.personalMax}</strong></div>
-      <div class="derived-item"><span>Peripheral Motes</span><strong>${d.peripheralMax}</strong></div>
+      <div class="derived-item"><span title="Peripheral Motes">Periph. Motes</span><strong>${d.peripheralMax}</strong></div>
       <div class="derived-item"><span>Parry</span><strong>${d.parry}</strong></div>
       <div class="derived-item"><span>Evasion</span><strong>${d.evasion}</strong></div>
       <div class="derived-item"><span>Resolve</span><strong>${d.resolve}</strong></div>
