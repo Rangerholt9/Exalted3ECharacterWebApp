@@ -2204,7 +2204,7 @@ export const THEME_PRESETS = {
     label: "Clown Mode (Rainbow)",
     group: "special",
     bg: "#fff8f0",
-    bgElev: "#fff0f8",
+    bgElev: "#ffffff",
     bgCard: "#ffffff",
     bgHover: "#fff2bd",
     border: "#ff99c8",
@@ -2215,6 +2215,70 @@ export const THEME_PRESETS = {
     goldDim: "#ff9f1c",
     goldContrast: "#ffffff",
     accentBlue: "#00bbf9",
+  },
+  maturity: {
+    label: "Maturity Mode (Most Mature)",
+    group: "special",
+    bg: "#070405",
+    bgElev: "#120608",
+    bgCard: "#16070a",
+    bgHover: "#260b10",
+    border: "#520e18",
+    borderAccent: "#e50914",
+    text: "#f5ecee",
+    textMuted: "#b8828a",
+    gold: "#ff1a2e",
+    goldDim: "#b30012",
+    goldContrast: "#ffffff",
+    accentBlue: "#ff4d5a",
+  },
+  razer: {
+    label: "Razer Synapse Mode (For Less Lag)",
+    group: "special",
+    bg: "#0a0b0c",
+    bgElev: "#111315",
+    bgCard: "#16191b",
+    bgHover: "#1f2521",
+    border: "#253626",
+    borderAccent: "#44d62c",
+    text: "#eaf2eb",
+    textMuted: "#8ca18e",
+    gold: "#44d62c",
+    goldDim: "#2ea01c",
+    goldContrast: "#061205",
+    accentBlue: "#66ff4d",
+  },
+  papyrus: {
+    label: "Papyrus Mode (Least Mature)",
+    group: "special",
+    bg: "#e6d6b5",
+    bgElev: "#f3ead6",
+    bgCard: "#faf5e8",
+    bgHover: "#ede0c4",
+    border: "#c4ac82",
+    borderAccent: "#8a5220",
+    text: "#2b1e12",
+    textMuted: "#6e543b",
+    gold: "#8a5220",
+    goldDim: "#6b3e16",
+    goldContrast: "#fdf9f0",
+    accentBlue: "#a66a38",
+  },
+  sans: {
+    label: "Sans Mode (not comic)",
+    group: "special",
+    bg: "#05070c",
+    bgElev: "#090d16",
+    bgCard: "#0c111d",
+    bgHover: "#141e33",
+    border: "#1f3c61",
+    borderAccent: "#00d4ff",
+    text: "#f5f9ff",
+    textMuted: "#8bb5d9",
+    gold: "#00d4ff",
+    goldDim: "#0088cc",
+    goldContrast: "#04101a",
+    accentBlue: "#47b8ff",
   },
   rat: {
     label: "RAT MODE (super secret)",
@@ -2253,7 +2317,7 @@ export const THEME_PRESET_GROUPS = [
   },
   {
     label: "Special Modes",
-    keys: ["light", "dark", "darker", "clown", "rat"],
+    keys: ["light", "dark", "darker", "clown", "maturity", "razer", "papyrus", "sans", "rat"],
   },
 ];
 
@@ -2353,8 +2417,27 @@ export function getResolvedTheme(character) {
 export function applyCharacterTheme(character) {
   if (typeof document === "undefined") return;
   const { theme, splatKey } = getResolvedTheme(character);
+  const overrides = character?.themeOverrides || {};
   const root = document.documentElement;
   root.dataset.theme = splatKey || "default";
+
+  // Track active per-field overrides so themed gradients/patterns yield to user-picked colors
+  const overrideFlagMap = [
+    ["bg", "ovBg"],
+    ["bgElev", "ovBgElev"],
+    ["bgCard", "ovBgCard"],
+    ["border", "ovBorder"],
+    ["gold", "ovGold"],
+    ["text", "ovText"],
+  ];
+  for (const [fieldKey, dataKey] of overrideFlagMap) {
+    if (isValidHex(overrides[fieldKey])) {
+      root.dataset[dataKey] = "1";
+    } else {
+      delete root.dataset[dataKey];
+    }
+  }
+
   root.style.setProperty("--bg", theme.bg);
   root.style.setProperty("--bg-elev", theme.bgElev);
   root.style.setProperty("--bg-card", theme.bgCard);

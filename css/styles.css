@@ -4456,7 +4456,7 @@ body.is-dragging-section {
 
 /* =========================================================
    Theme Preset Selector & Special Mode Styling
-   (Light Mode, Darker Mode, Clown Mode, RAT MODE)
+   (Light, Darker, Clown, Maturity, Razer Synapse, Papyrus, Sans, RAT)
    ========================================================= */
 
 .theme-preset-row {
@@ -4519,8 +4519,8 @@ body.is-dragging-section {
 :root[data-theme="light"] .notebook-locked #sheet-sections-container .input:disabled,
 :root[data-theme="light"] .notebook-locked #sheet-sections-container .select:disabled,
 :root[data-theme="light"] .notebook-locked #sheet-sections-container textarea.is-locked-field {
-  background: #fbf8f1;
-  border-color: #eadec6;
+  background: rgba(var(--bg-rgb), 0.72);
+  border-color: var(--border);
 }
 
 :root[data-theme="light"] .notebook-locked #sheet-sections-container .input::placeholder,
@@ -4529,7 +4529,10 @@ body.is-dragging-section {
 }
 
 /* ---- Darker Mode (Pure Pitch Black — Everything Blends Into #000000) ---- */
-:root[data-theme="darker"] body,
+:root[data-theme="darker"]:not([data-ov-bg="1"]) body {
+  background: #000000 !important;
+}
+
 :root[data-theme="darker"] .app-header,
 :root[data-theme="darker"] .card,
 :root[data-theme="darker"] .entry-card,
@@ -4571,8 +4574,8 @@ body.is-dragging-section {
 :root[data-theme="darker"] .notebook-locked #sheet-sections-container .input:disabled,
 :root[data-theme="darker"] .notebook-locked #sheet-sections-container .select:disabled,
 :root[data-theme="darker"] .notebook-locked #sheet-sections-container textarea.is-locked-field {
-  background: #000000 !important;
-  border-color: #000000 !important;
+  background: var(--bg-card) !important;
+  border-color: var(--border) !important;
   box-shadow: none !important;
 }
 
@@ -4580,9 +4583,9 @@ body.is-dragging-section {
 :root[data-theme="darker"] .nav-tab.active,
 :root[data-theme="darker"] .notebook-page-btn.is-active,
 :root[data-theme="darker"] .section-toggle-chip.is-included {
-  background: #000000 !important;
+  background: var(--bg-card) !important;
   color: var(--text) !important;
-  border-color: #000000 !important;
+  border-color: var(--border) !important;
 }
 
 :root[data-theme="darker"] .dot-btn {
@@ -4590,21 +4593,21 @@ body.is-dragging-section {
 }
 
 :root[data-theme="darker"] .dot-btn.filled {
-  background: #8c8c8c;
-  border-color: #8c8c8c;
+  background: var(--gold);
+  border-color: var(--gold);
 }
 
 :root[data-theme="darker"] .cf-btn {
-  background: #000000;
-  border-color: #000000;
+  background: var(--bg-card);
+  border-color: var(--border);
   color: #555555;
 }
 
 :root[data-theme="darker"] .cf-btn.active-caste,
 :root[data-theme="darker"] .cf-btn.active-favored {
-  background: #000000;
-  border-color: #000000;
-  color: #e0e0e0;
+  background: var(--bg-card);
+  border-color: var(--border);
+  color: var(--text);
 }
 
 /* ---- Clown Mode (Bright Cohesive Rainbow) ---- */
@@ -4612,55 +4615,54 @@ body.is-dragging-section {
   color-scheme: light;
 }
 
-:root[data-theme="clown"] body {
+:root[data-theme="clown"]:not([data-ov-bg="1"]) body {
   background: linear-gradient(135deg, #fff1f2 0%, #fff7ed 22%, #fefce8 44%, #f0fdf4 66%, #eff6ff 84%, #faf5ff 100%);
   background-attachment: fixed;
 }
 
 :root[data-theme="clown"] .app-header {
-  background: #ffffff;
+  background: var(--bg-elev);
   border-bottom: 3px solid transparent;
   border-image: linear-gradient(90deg, #ff595e, #ff924c, #ffca3a, #8ac926, #1982c4, #6a4c93) 1;
 }
 
 :root[data-theme="clown"] .card {
-  border-color: #f3c4e2;
   box-shadow: 0 3px 12px rgba(106, 76, 147, 0.1);
 }
 
-:root[data-theme="clown"] .card.sheet-section {
+:root[data-theme="clown"]:not([data-ov-border="1"]) .card.sheet-section {
   border-top: 3px solid transparent;
   border-image: linear-gradient(90deg, #ff595e, #ff924c, #ffca3a, #8ac926, #1982c4, #6a4c93) 1;
 }
 
-:root[data-theme="clown"] .btn-primary {
+:root[data-theme="clown"]:not([data-ov-gold="1"]) .btn-primary {
   background: linear-gradient(90deg, #ff595e, #ff924c, #ffca3a, #8ac926, #1982c4, #6a4c93);
   border-color: #ff595e;
   color: #ffffff;
   text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
 }
 
-:root[data-theme="clown"] .nav-tab.active,
-:root[data-theme="clown"] .notebook-page-btn.is-active,
-:root[data-theme="clown"] .section-toggle-chip.is-included {
+:root[data-theme="clown"]:not([data-ov-gold="1"]) .nav-tab.active,
+:root[data-theme="clown"]:not([data-ov-gold="1"]) .notebook-page-btn.is-active,
+:root[data-theme="clown"]:not([data-ov-gold="1"]) .section-toggle-chip.is-included {
   background: linear-gradient(90deg, rgba(255, 89, 94, 0.16), rgba(255, 202, 58, 0.18), rgba(25, 130, 196, 0.16));
   border-color: #ff595e;
   color: #c81d4e;
 }
 
-:root[data-theme="clown"] .derived-item:nth-child(6n+1) { border-color: #ff595e; }
-:root[data-theme="clown"] .derived-item:nth-child(6n+2) { border-color: #ff924c; }
-:root[data-theme="clown"] .derived-item:nth-child(6n+3) { border-color: #eab308; }
-:root[data-theme="clown"] .derived-item:nth-child(6n+4) { border-color: #22c55e; }
-:root[data-theme="clown"] .derived-item:nth-child(6n+5) { border-color: #1982c4; }
-:root[data-theme="clown"] .derived-item:nth-child(6n+6) { border-color: #8b5cf6; }
+:root[data-theme="clown"]:not([data-ov-border="1"]) .derived-item:nth-child(6n+1) { border-color: #ff595e; }
+:root[data-theme="clown"]:not([data-ov-border="1"]) .derived-item:nth-child(6n+2) { border-color: #ff924c; }
+:root[data-theme="clown"]:not([data-ov-border="1"]) .derived-item:nth-child(6n+3) { border-color: #eab308; }
+:root[data-theme="clown"]:not([data-ov-border="1"]) .derived-item:nth-child(6n+4) { border-color: #22c55e; }
+:root[data-theme="clown"]:not([data-ov-border="1"]) .derived-item:nth-child(6n+5) { border-color: #1982c4; }
+:root[data-theme="clown"]:not([data-ov-border="1"]) .derived-item:nth-child(6n+6) { border-color: #8b5cf6; }
 
 :root[data-theme="clown"] .entry-group-pill,
 :root[data-theme="clown"] .nb-page-count,
 :root[data-theme="clown"] .chip-meta,
 :root[data-theme="clown"] .mode-status-pill.is-locked {
   background: rgba(106, 76, 147, 0.12);
-  color: #5b3a88;
+  color: var(--text-muted);
 }
 
 :root[data-theme="clown"] .btn-danger {
@@ -4684,12 +4686,175 @@ body.is-dragging-section {
 :root[data-theme="clown"] .notebook-locked #sheet-sections-container .input:disabled,
 :root[data-theme="clown"] .notebook-locked #sheet-sections-container .select:disabled,
 :root[data-theme="clown"] .notebook-locked #sheet-sections-container textarea.is-locked-field {
-  background: #fff9fd;
-  border-color: #f3c4e2;
+  background: rgba(var(--bg-rgb), 0.72);
+  border-color: var(--border);
+}
+
+/* ---- Maturity Mode (Most Mature — Edgy Black & Crimson) ---- */
+:root[data-theme="maturity"]:not([data-ov-bg="1"]) body {
+  background: radial-gradient(circle at top, #1f0509 0%, #070405 62%, #030102 100%);
+  background-attachment: fixed;
+}
+
+:root[data-theme="maturity"] .app-header {
+  border-bottom: 2px solid var(--gold);
+  box-shadow: 0 2px 16px rgba(var(--accent-rgb), 0.28);
+}
+
+:root[data-theme="maturity"] .card.sheet-section {
+  border-top: 2px solid var(--gold);
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.55), 0 0 10px rgba(var(--accent-rgb), 0.1);
+}
+
+:root[data-theme="maturity"] .btn-primary {
+  box-shadow: 0 0 10px rgba(var(--accent-rgb), 0.42);
+  font-weight: 700;
+}
+
+:root[data-theme="maturity"] .dot-btn.filled {
+  box-shadow: 0 0 6px rgba(var(--accent-rgb), 0.65);
+}
+
+:root[data-theme="maturity"] .nav-tab.active,
+:root[data-theme="maturity"] .notebook-page-btn.is-active {
+  box-shadow: inset 0 0 0 1px rgba(var(--accent-rgb), 0.45), 0 0 10px rgba(var(--accent-rgb), 0.22);
+}
+
+/* ---- Razer Synapse Mode (For Less Lag — Matte Black & Razer Neon Green) ---- */
+:root[data-theme="razer"] .app-header {
+  border-bottom: 2px solid var(--gold);
+  box-shadow: 0 2px 14px rgba(var(--accent-rgb), 0.25);
+}
+
+:root[data-theme="razer"] .card {
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.45);
+}
+
+:root[data-theme="razer"] .card.sheet-section:hover {
+  border-color: rgba(var(--accent-rgb), 0.55);
+  box-shadow: 0 0 14px rgba(var(--accent-rgb), 0.16);
+}
+
+:root[data-theme="razer"] .btn-primary {
+  box-shadow: 0 0 12px rgba(var(--accent-rgb), 0.4);
+  font-weight: 700;
+}
+
+:root[data-theme="razer"] .dot-btn.filled {
+  box-shadow: 0 0 7px rgba(var(--accent-rgb), 0.7);
+}
+
+:root[data-theme="razer"] .nav-tab.active,
+:root[data-theme="razer"] .notebook-page-btn.is-active {
+  box-shadow: 0 0 10px rgba(var(--accent-rgb), 0.22);
+}
+
+/* ---- Papyrus Mode (Least Mature — Aged Paper & Archaeological Ink) ---- */
+:root[data-theme="papyrus"] {
+  color-scheme: light;
+}
+
+:root[data-theme="papyrus"]:not([data-ov-bg="1"]) body {
+  background: radial-gradient(ellipse at top, #efe3c8 0%, #e6d6b5 58%, #d7c299 100%);
+  background-attachment: fixed;
+}
+
+:root[data-theme="papyrus"] .app-header {
+  border-bottom: 2px solid var(--border-accent);
+  box-shadow: 0 2px 10px rgba(92, 62, 28, 0.12);
+}
+
+:root[data-theme="papyrus"] h1,
+:root[data-theme="papyrus"] h2,
+:root[data-theme="papyrus"] h3,
+:root[data-theme="papyrus"] .entry-title {
+  font-family: Georgia, "Palatino Linotype", "Book Antiqua", Palatino, serif;
+}
+
+:root[data-theme="papyrus"] .card,
+:root[data-theme="papyrus"] .entry-card {
+  box-shadow: 0 2px 10px rgba(92, 62, 28, 0.1);
+}
+
+:root[data-theme="papyrus"] code,
+:root[data-theme="papyrus"] .entry-group-pill,
+:root[data-theme="papyrus"] .nb-page-count,
+:root[data-theme="papyrus"] .chip-meta,
+:root[data-theme="papyrus"] .mode-status-pill.is-locked {
+  background: rgba(138, 82, 32, 0.12);
+  color: var(--text-muted);
+}
+
+:root[data-theme="papyrus"] .btn-danger {
+  background: rgba(168, 46, 36, 0.11);
+  color: #8f2219;
+  border-color: rgba(168, 46, 36, 0.38);
+}
+
+:root[data-theme="papyrus"] .btn-danger:hover {
+  background: rgba(168, 46, 36, 0.2);
+}
+
+:root[data-theme="papyrus"] .budget-pill.ok {
+  background: rgba(38, 122, 68, 0.11);
+  border-color: rgba(38, 122, 68, 0.45);
+}
+
+:root[data-theme="papyrus"] .budget-pill.ok .bp-val,
+:root[data-theme="papyrus"] .min-badge.met,
+:root[data-theme="papyrus"] .destiny-status-pill.status-intact {
+  color: #1f6638;
+}
+
+:root[data-theme="papyrus"] .budget-pill.over,
+:root[data-theme="papyrus"] .min-badge.unmet,
+:root[data-theme="papyrus"] .destiny-status-pill.status-frayed {
+  background: rgba(176, 102, 18, 0.15);
+  color: #7d4506;
+}
+
+:root[data-theme="papyrus"] .budget-pill.over .bp-val {
+  color: #7d4506;
+}
+
+:root[data-theme="papyrus"] .notebook-locked #sheet-sections-container .input:disabled,
+:root[data-theme="papyrus"] .notebook-locked #sheet-sections-container .select:disabled,
+:root[data-theme="papyrus"] .notebook-locked #sheet-sections-container textarea.is-locked-field {
+  background: rgba(var(--bg-rgb), 0.55);
+  border-color: var(--border);
+}
+
+:root[data-theme="papyrus"] .notebook-locked #sheet-sections-container .input::placeholder,
+:root[data-theme="papyrus"] .notebook-locked #sheet-sections-container textarea.is-locked-field::placeholder {
+  color: rgba(84, 58, 34, 0.42);
+}
+
+/* ---- Sans Mode (not comic — Black, Bone White & Neon Cyan-Blue) ---- */
+:root[data-theme="sans"] .app-header {
+  border-bottom: 2px solid var(--gold);
+  box-shadow: 0 2px 16px rgba(var(--accent-rgb), 0.3);
+}
+
+:root[data-theme="sans"] .card {
+  box-shadow: 0 0 0 1px rgba(var(--accent-rgb), 0.12), 0 4px 16px rgba(0, 0, 0, 0.65);
+}
+
+:root[data-theme="sans"] .btn-primary {
+  box-shadow: 0 0 12px rgba(var(--accent-rgb), 0.45);
+  font-weight: 700;
+}
+
+:root[data-theme="sans"] .dot-btn.filled {
+  box-shadow: 0 0 8px rgba(var(--accent-rgb), 0.8);
+}
+
+:root[data-theme="sans"] .nav-tab.active,
+:root[data-theme="sans"] .notebook-page-btn.is-active {
+  box-shadow: 0 0 12px rgba(var(--accent-rgb), 0.28);
 }
 
 /* ---- RAT MODE (Maximum Eye-Assaulting Clash) ---- */
-:root[data-theme="rat"] body {
+:root[data-theme="rat"]:not([data-ov-bg="1"]) body {
   background: repeating-linear-gradient(
     45deg,
     #00ff00,
@@ -4700,14 +4865,14 @@ body.is-dragging-section {
   background-attachment: fixed;
 }
 
-:root[data-theme="rat"] .app-header {
+:root[data-theme="rat"]:not([data-ov-bg-elev="1"]) .app-header {
   background: #ff00ff;
   border-bottom: 4px dashed #00ff00;
   box-shadow: 0 4px 0 #ffff00;
 }
 
 :root[data-theme="rat"] .card {
-  border: 3px solid #00ffff;
+  border: 3px solid var(--border);
   box-shadow: 5px 5px 0 #ff0055, -3px -3px 0 #0000ff;
 }
 
@@ -4727,7 +4892,7 @@ body.is-dragging-section {
   font-weight: 700;
 }
 
-:root[data-theme="rat"] .btn-primary {
+:root[data-theme="rat"]:not([data-ov-gold="1"]) .btn-primary {
   background: #00ffaa;
   color: #ff0000;
   border: 2px solid #ff00ff;
