@@ -4172,3 +4172,44 @@ body.is-dragging-section {
     grid-template-rows: repeat(var(--abil-rows-3, 9), auto) !important;
   }
 }
+
+
+/* =========================================================
+   NPC / Other Character Intimacies Section
+   ========================================================= */
+
+.npc-search-input {
+  max-width: 240px;
+  flex: 1 1 170px;
+}
+
+.npc-notes-area {
+  min-height: 115px;
+}
+
+.notebook-locked #sheet-sections-container [data-play-interactive="1"] .input::placeholder,
+.notebook-locked #sheet-sections-container [data-play-interactive="1"] textarea::placeholder {
+  color: var(--text-muted);
+  opacity: 0.72;
+}
+
+@media (max-width: 640px) {
+  .npc-search-input {
+    max-width: none;
+    width: 100%;
+    flex: 1 1 100%;
+    font-size: 16px;
+  }
+
+  .npc-notes-area {
+    font-size: 16px;
+  }
+}
+
+@media print {
+  .npc-search-input,
+  #btn-npc-toggle-all,
+  #btn-add-npc {
+    display: none !important;
+  }
+}

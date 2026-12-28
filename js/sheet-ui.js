@@ -85,9 +85,11 @@ export class SheetController {
     this._activeDragCleanup = null;
     this._caParentTouched = new Set();
 
-    // Exalt-specific collapsible card state
+    // Exalt-specific & NPC collapsible card state
     this.expandedLunarForms = new Set();
     this.expandedDestinies = new Set();
+    this.expandedNpcs = new Set();
+    this.npcFilter = "";
 
     // Sheet Charms collapse & pagination state
     this.expandedCharms = new Set(); // uid -> expanded (charms start collapsed by default)
@@ -181,6 +183,8 @@ export class SheetController {
     this.compactReorderMode = false;
     this.expandedLunarForms.clear();
     this.expandedDestinies.clear();
+    this.expandedNpcs.clear();
+    this.npcFilter = "";
     this._caParentTouched.clear();
     await saveCharacter(char);
     this.characters = [char, ...this.characters.filter((c) => c.id !== char.id)];
@@ -203,6 +207,8 @@ export class SheetController {
     this.compactReorderMode = false;
     this.expandedLunarForms.clear();
     this.expandedDestinies.clear();
+    this.expandedNpcs.clear();
+    this.npcFilter = "";
     this._caParentTouched.clear();
     this.syncCharmsWithSplatData();
     this.render();
@@ -604,6 +610,12 @@ export class SheetController {
             ${this.renderIntimaciesList()}
           </div>
           <div data-msi-pager="intimacies">${this.renderMsiPager("intimacies")}</div>
+        </div>
+      `,
+
+      npcIntimacies: `
+        <div class="card sheet-section" id="sheet-npc-intimacies-section" data-play-interactive="1">
+          ${this.renderNpcIntimaciesSectionInner()}
         </div>
       `,
 
@@ -2355,6 +2367,9 @@ export class SheetController {
     this.bindMsiCardEvents("specialties");
     this.bindMsiCardEvents("intimacies");
 
+    // NPC / Other Character Intimacies Section (always editable in Play Mode)
+    this.bindNpcIntimaciesEvents();
+
     // Exalt-Type-Specific Sections (Lunars, Sidereals, Infernals)
     this.bindLunarFormsEvents();
     this.bindDestiniesEvents();
@@ -3145,6 +3160,456 @@ export class SheetController {
         window.addEventListener("keydown", onKey);
       });
     });
+  }
+
+  /* =========================================================
+     NPC / Other Character Intimacies Tracker (Always Play-Mode Editable)
+     ========================================================= */
+
+  getFilteredNpcList() {
+    const raw = Array.isArray(this.character?.npcIntimacies) ? this.character.npcIntimacies : [];
+    const sorted = [
+      ...raw.filter((x) => Boolean(x.isFavorite)),
+      ...raw.filter((x) => !x.isFavorite),
+    ];
+    const q = (this.npcFilter || "").trim().toLowerCase();
+    if (!q) return sorted;
+    return sorted.filter((npc) => {
+      const hay = [
+        npc.name,
+        npc.relationship,
+        npc.occupation,
+        npc.location,
+        npc.notes,
+        ...(npc.intimacies || []).map((it) => `${it.intensity} ${it.type} ${it.text}`),
+      ]
+        .join(" ")
+        .toLowerCase();
+      return hay.includes(q);
+    });
+  }
+
+  renderNpcSummaryMetaHtml(npc) {
+    const bits = [];
+    if (npc.occupation && npc.occupation.trim()) {
+      bits.push(`<span><strong>Occupation:</strong> ${escapeHtml(npc.occupation)}</span>`);
+    }
+    if (npc.location && npc.location.trim()) {
+      bits.push(`<span><strong>Location:</strong> ${escapeHtml(npc.location)}</span>`);
+    }
+    return bits.join("");
+  }
+
+  renderNpcIntimacyCardsHtml(npc) {
+    const raw = Array.isArray(npc.intimacies) ? npc.intimacies : [];
+    if (!raw.length) {
+      return `<div class="muted small msi-empty">No Intimacies recorded for this character yet. Click <strong>+ Add Intimacy</strong> to add one.</div>`;
+    }
+    const sorted = [
+      ...raw.filter((x) => Boolean(x.isFavorite)),
+      ...raw.filter((x) => !x.isFavorite),
+    ];
+    return sorted
+      .map(
+        (it) => `
+        <div class="mini-row mini-row-stack msi-item-card intimacy-card ${it.isFavorite ? "is-favorited" : ""}">
+          <div class="mini-row-top">
+            <button type="button" class="btn btn-sm fav-btn mini-icon-btn ${it.isFavorite ? "is-fav" : ""}" data-npc-int-fav="${escapeHtml(npc.id)}" data-int-id="${escapeHtml(it.id)}" title="${it.isFavorite ? "Unstar (remove from top)" : "Star to show first"}" aria-pressed="${it.isFavorite ? "true" : "false"}">${it.isFavorite ? "★" : "☆"}</button>
+            <select class="select input-sm" data-npc-int-intensity="${escapeHtml(npc.id)}" data-int-id="${escapeHtml(it.id)}" aria-label="Intimacy intensity">
+              ${["Defining", "Major", "Minor"]
+                .map((lvl) => `<option value="${lvl}" ${lvl === it.intensity ? "selected" : ""}>${lvl}</option>`)
+                .join("")}
+            </select>
+            <select class="select input-sm" data-npc-int-type="${escapeHtml(npc.id)}" data-int-id="${escapeHtml(it.id)}" aria-label="Intimacy type">
+              ${["Tie", "Principle"]
+                .map((t) => `<option value="${t}" ${t === it.type ? "selected" : ""}>${t}</option>`)
+                .join("")}
+            </select>
+            <button type="button" class="btn btn-danger btn-sm mini-icon-btn" data-npc-int-del="${escapeHtml(npc.id)}" data-int-id="${escapeHtml(it.id)}" aria-label="Remove intimacy">✕</button>
+          </div>
+          <textarea class="input input-sm intimacy-textarea" rows="2" data-npc-int-text="${escapeHtml(npc.id)}" data-int-id="${escapeHtml(it.id)}" placeholder="e.g., Family (Fierce Devotion) — extra context, leverage, or scene notes...">${escapeHtml(it.text || "")}</textarea>
+        </div>
+      `
+      )
+      .join("");
+  }
+
+  renderNpcCardsListHtml() {
+    const allNpcs = Array.isArray(this.character?.npcIntimacies) ? this.character.npcIntimacies : [];
+    if (!allNpcs.length) {
+      return `<div class="empty-state">No NPCs or other characters tracked yet. Click <strong>+ Add Character</strong> to start tracking their details and Intimacies.</div>`;
+    }
+    const visible = this.getFilteredNpcList();
+    if (!visible.length) {
+      return `<div class="empty-state">No tracked characters match "${escapeHtml(this.npcFilter)}".</div>`;
+    }
+
+    return visible
+      .map((npc) => {
+        const isExpanded = this.expandedNpcs.has(npc.id);
+        const intCount = (npc.intimacies || []).length;
+        const metaHtml = this.renderNpcSummaryMetaHtml(npc);
+
+        return `
+          <article class="entry-card exalt-card npc-card ${npc.isFavorite ? "is-primary-highlight" : ""} ${isExpanded ? "is-expanded" : "is-collapsed"}" data-npc-card="${escapeHtml(npc.id)}">
+            <div class="exalt-card-summary" data-npc-summary="${escapeHtml(npc.id)}">
+              <div class="entry-head">
+                <div class="charm-head-left">
+                  <button type="button" class="charm-toggle-btn" data-npc-toggle="${escapeHtml(npc.id)}" aria-expanded="${isExpanded ? "true" : "false"}">
+                    <span class="charm-chevron" aria-hidden="true">${isExpanded ? "▾" : "▸"}</span>
+                    <h3 class="entry-title">${escapeHtml(npc.name || "Unnamed Character")}</h3>
+                  </button>
+                  <span class="entry-group-pill ${npc.relationship && npc.relationship.trim() ? "" : "hidden"}" data-npc-rel-pill="${escapeHtml(npc.id)}">${escapeHtml(npc.relationship || "")}</span>
+                  <span class="keyword-pill" data-npc-int-pill="${escapeHtml(npc.id)}">${intCount} Intimac${intCount === 1 ? "y" : "ies"}</span>
+                </div>
+                <div class="charm-head-actions">
+                  <button type="button" class="btn btn-sm fav-btn ${npc.isFavorite ? "is-fav" : ""}" data-npc-fav="${escapeHtml(npc.id)}" title="${npc.isFavorite ? "Unstar character" : "Star to pin character to top"}" aria-pressed="${npc.isFavorite ? "true" : "false"}">${npc.isFavorite ? "★" : "☆"}</button>
+                  <button type="button" class="btn btn-danger btn-sm" data-npc-del="${escapeHtml(npc.id)}" title="Remove character">Remove</button>
+                </div>
+              </div>
+              <div class="entry-meta ${metaHtml ? "" : "hidden"}" data-npc-meta="${escapeHtml(npc.id)}">${metaHtml}</div>
+            </div>
+
+            <div class="exalt-card-body">
+              <div class="exalt-grid-2">
+                <div class="field">
+                  <label>Name</label>
+                  <input type="text" class="input input-sm" data-npc-str="${escapeHtml(npc.id)}" data-prop="name" value="${escapeHtml(npc.name || "")}" placeholder="Character / NPC name" />
+                </div>
+                <div class="field">
+                  <label>Relationship to PC</label>
+                  <input type="text" class="input input-sm" data-npc-str="${escapeHtml(npc.id)}" data-prop="relationship" value="${escapeHtml(npc.relationship || "")}" placeholder="e.g., Ally, Rival, Mentor, Circle Mate..." />
+                </div>
+                <div class="field">
+                  <label>Occupation</label>
+                  <input type="text" class="input input-sm" data-npc-str="${escapeHtml(npc.id)}" data-prop="occupation" value="${escapeHtml(npc.occupation || "")}" placeholder="e.g., Guild Factor, Magistrate, Mercenary..." />
+                </div>
+                <div class="field">
+                  <label>Location</label>
+                  <input type="text" class="input input-sm" data-npc-str="${escapeHtml(npc.id)}" data-prop="location" value="${escapeHtml(npc.location || "")}" placeholder="e.g., Nexus, Imperial City, Lookshy..." />
+                </div>
+              </div>
+
+              <div class="field">
+                <label>Notes</label>
+                <textarea class="input notes-area npc-notes-area" rows="5" data-npc-str="${escapeHtml(npc.id)}" data-prop="notes" placeholder="Appearance, demeanor, Resolve/Guile, secrets, schemes, and session notes...">${escapeHtml(npc.notes || "")}</textarea>
+              </div>
+
+              <div class="exalt-subbox">
+                <div class="card-title-row">
+                  <h4>Intimacies (<span data-npc-int-count="${escapeHtml(npc.id)}">${intCount}</span>)</h4>
+                  <button type="button" class="btn btn-secondary btn-sm" data-npc-add-int="${escapeHtml(npc.id)}">+ Add Intimacy</button>
+                </div>
+                <div class="msi-grid msi-grid-2" style="margin-top:0.45rem;" data-npc-int-list="${escapeHtml(npc.id)}">
+                  ${this.renderNpcIntimacyCardsHtml(npc)}
+                </div>
+              </div>
+            </div>
+          </article>
+        `;
+      })
+      .join("");
+  }
+
+  renderNpcIntimaciesSectionInner() {
+    const npcs = Array.isArray(this.character?.npcIntimacies) ? this.character.npcIntimacies : [];
+    const allExpanded = npcs.length > 0 && npcs.every((n) => this.expandedNpcs.has(n.id));
+
+    return `
+      <div class="card-title-row">
+        <div style="display:flex; align-items:center; gap:0.5rem; flex-wrap:wrap;">
+          <h2>NPC / Other Character Intimacies (<span id="npc-intimacies-count">${npcs.length}</span>)</h2>
+          <span class="muted small">(always editable)</span>
+        </div>
+        <div style="display:flex; gap:0.4rem; flex-wrap:wrap; align-items:center;">
+          ${
+            npcs.length > 0
+              ? `<input type="search" id="npc-intimacies-search" class="input input-sm npc-search-input" value="${escapeHtml(this.npcFilter)}" placeholder="Filter characters or intimacies..." aria-label="Filter tracked NPCs" />
+                 <button type="button" id="btn-npc-toggle-all" class="btn btn-secondary btn-sm">${allExpanded ? "Collapse All" : "Expand All"}</button>`
+              : ""
+          }
+          <button type="button" id="btn-add-npc" class="btn btn-primary btn-sm">+ Add Character</button>
+        </div>
+      </div>
+      <div class="muted small" style="margin-bottom:0.65rem;">
+        Track NPCs and other characters' details, notes, and known Intimacies. Tap any character header to expand or collapse.
+      </div>
+      <div id="npc-intimacies-list" class="entry-list">
+        ${this.renderNpcCardsListHtml()}
+      </div>
+    `;
+  }
+
+  refreshNpcIntimaciesSection({ scrollToNpcId = null, focusIntimacyKey = null } = {}) {
+    const sec = this.root.querySelector("#sheet-npc-intimacies-section");
+    if (!sec) return;
+    sec.innerHTML = this.renderNpcIntimaciesSectionInner();
+    this.bindNpcIntimaciesEvents();
+    if (!this.editMode) this.applyLockState();
+
+    if (focusIntimacyKey) {
+      const [npcId, intId] = focusIntimacyKey;
+      const ta = sec.querySelector(`[data-npc-int-text="${npcId}"][data-int-id="${intId}"]`);
+      if (ta) {
+        ta.focus();
+        ta.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
+    } else if (scrollToNpcId) {
+      const card = sec.querySelector(`[data-npc-card="${scrollToNpcId}"]`);
+      card?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+  }
+
+  refreshNpcIntimaciesListOnly() {
+    const sec = this.root.querySelector("#sheet-npc-intimacies-section");
+    if (!sec) return;
+    const listEl = sec.querySelector("#npc-intimacies-list");
+    if (!listEl) return;
+    listEl.innerHTML = this.renderNpcCardsListHtml();
+    this.bindNpcCardEvents(sec);
+  }
+
+  refreshSingleNpcIntimacies(npcId, { focusIntId = null } = {}) {
+    const sec = this.root.querySelector("#sheet-npc-intimacies-section");
+    if (!sec) return;
+    const npc = (this.character?.npcIntimacies || []).find((x) => x.id === npcId);
+    if (!npc) return;
+
+    const listEl = sec.querySelector(`[data-npc-int-list="${npcId}"]`);
+    if (listEl) {
+      listEl.innerHTML = this.renderNpcIntimacyCardsHtml(npc);
+      this.bindNpcIntimacyItemEvents(listEl, npc);
+    }
+
+    const intCount = (npc.intimacies || []).length;
+    const pillEl = sec.querySelector(`[data-npc-int-pill="${npcId}"]`);
+    if (pillEl) pillEl.textContent = `${intCount} Intimac${intCount === 1 ? "y" : "ies"}`;
+    const countEl = sec.querySelector(`[data-npc-int-count="${npcId}"]`);
+    if (countEl) countEl.textContent = String(intCount);
+
+    if (focusIntId) {
+      const ta = sec.querySelector(`[data-npc-int-text="${npcId}"][data-int-id="${focusIntId}"]`);
+      if (ta) {
+        ta.focus();
+        ta.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
+    }
+  }
+
+  bindNpcIntimacyItemEvents(container, npc) {
+    if (!container || !npc) return;
+
+    container.querySelectorAll(`[data-npc-int-fav="${npc.id}"]`).forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const it = (npc.intimacies || []).find((x) => x.id === btn.dataset.intId);
+        if (!it) return;
+        it.isFavorite = !it.isFavorite;
+        this.scheduleSave();
+        this.refreshSingleNpcIntimacies(npc.id);
+      });
+    });
+
+    container.querySelectorAll(`[data-npc-int-intensity="${npc.id}"]`).forEach((el) => {
+      el.addEventListener("change", () => {
+        const it = (npc.intimacies || []).find((x) => x.id === el.dataset.intId);
+        if (it) {
+          it.intensity = el.value;
+          this.scheduleSave();
+        }
+      });
+    });
+
+    container.querySelectorAll(`[data-npc-int-type="${npc.id}"]`).forEach((el) => {
+      el.addEventListener("change", () => {
+        const it = (npc.intimacies || []).find((x) => x.id === el.dataset.intId);
+        if (it) {
+          it.type = el.value;
+          this.scheduleSave();
+        }
+      });
+    });
+
+    container.querySelectorAll(`[data-npc-int-text="${npc.id}"]`).forEach((el) => {
+      el.addEventListener("input", () => {
+        const it = (npc.intimacies || []).find((x) => x.id === el.dataset.intId);
+        if (it) {
+          it.text = el.value;
+          this.scheduleSave();
+        }
+      });
+    });
+
+    container.querySelectorAll(`[data-npc-int-del="${npc.id}"]`).forEach((btn) => {
+      btn.addEventListener("click", () => {
+        npc.intimacies = (npc.intimacies || []).filter((x) => x.id !== btn.dataset.intId);
+        this.scheduleSave();
+        this.refreshSingleNpcIntimacies(npc.id);
+      });
+    });
+  }
+
+  bindNpcCardEvents(sec) {
+    if (!sec || !this.character) return;
+    if (!Array.isArray(this.character.npcIntimacies)) this.character.npcIntimacies = [];
+
+    // Expand / collapse individual character
+    sec.querySelectorAll("[data-npc-summary]").forEach((summaryEl) => {
+      summaryEl.addEventListener("click", (e) => {
+        if (e.target.closest(".charm-head-actions")) return;
+        const id = summaryEl.dataset.npcSummary;
+        if (this.expandedNpcs.has(id)) this.expandedNpcs.delete(id);
+        else this.expandedNpcs.add(id);
+        const card = summaryEl.closest("[data-npc-card]");
+        const expanded = this.expandedNpcs.has(id);
+        if (card) {
+          card.classList.toggle("is-expanded", expanded);
+          card.classList.toggle("is-collapsed", !expanded);
+          const btn = card.querySelector(`[data-npc-toggle="${id}"]`);
+          if (btn) {
+            btn.setAttribute("aria-expanded", String(expanded));
+            const chev = btn.querySelector(".charm-chevron");
+            if (chev) chev.textContent = expanded ? "▾" : "▸";
+          }
+        }
+        const toggleAllBtn = sec.querySelector("#btn-npc-toggle-all");
+        if (toggleAllBtn) {
+          const allExp =
+            this.character.npcIntimacies.length > 0 &&
+            this.character.npcIntimacies.every((n) => this.expandedNpcs.has(n.id));
+          toggleAllBtn.textContent = allExp ? "Collapse All" : "Expand All";
+        }
+      });
+    });
+
+    // Star / Pin character
+    sec.querySelectorAll("[data-npc-fav]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const npc = this.character.npcIntimacies.find((x) => x.id === btn.dataset.npcFav);
+        if (!npc) return;
+        npc.isFavorite = !npc.isFavorite;
+        this.scheduleSave();
+        this.refreshNpcIntimaciesListOnly();
+      });
+    });
+
+    // Remove character
+    sec.querySelectorAll("[data-npc-del]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const id = btn.dataset.npcDel;
+        const npc = this.character.npcIntimacies.find((x) => x.id === id);
+        if (!npc) return;
+        const label = (npc.name || "").trim() || "this character";
+        if (!confirm(`Remove "${label}" and all of their tracked Intimacies?`)) return;
+        this.character.npcIntimacies = this.character.npcIntimacies.filter((x) => x.id !== id);
+        this.expandedNpcs.delete(id);
+        this.scheduleSave();
+        this.refreshNpcIntimaciesSection();
+      });
+    });
+
+    // Live-sync character profile fields + summary header
+    const syncNpcSummary = (npc) => {
+      const card = sec.querySelector(`[data-npc-card="${npc.id}"]`);
+      if (!card) return;
+      const titleEl = card.querySelector(".entry-title");
+      if (titleEl) titleEl.textContent = (npc.name || "").trim() || "Unnamed Character";
+      const relPill = card.querySelector(`[data-npc-rel-pill="${npc.id}"]`);
+      if (relPill) {
+        const rel = (npc.relationship || "").trim();
+        relPill.textContent = rel;
+        relPill.classList.toggle("hidden", !rel);
+      }
+      const metaEl = card.querySelector(`[data-npc-meta="${npc.id}"]`);
+      if (metaEl) {
+        const html = this.renderNpcSummaryMetaHtml(npc);
+        metaEl.innerHTML = html;
+        metaEl.classList.toggle("hidden", !html);
+      }
+    };
+
+    sec.querySelectorAll("[data-npc-str]").forEach((el) => {
+      el.addEventListener("input", () => {
+        const npc = this.character.npcIntimacies.find((x) => x.id === el.dataset.npcStr);
+        if (!npc) return;
+        npc[el.dataset.prop] = el.value;
+        syncNpcSummary(npc);
+        this.scheduleSave();
+      });
+    });
+
+    // Add intimacy to character
+    sec.querySelectorAll("[data-npc-add-int]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const npc = this.character.npcIntimacies.find((x) => x.id === btn.dataset.npcAddInt);
+        if (!npc) return;
+        if (!Array.isArray(npc.intimacies)) npc.intimacies = [];
+        const it = {
+          id: makeId("npcint"),
+          intensity: "Major",
+          type: "Tie",
+          text: "",
+          isFavorite: false,
+        };
+        npc.intimacies.push(it);
+        this.expandedNpcs.add(npc.id);
+        this.scheduleSave();
+        this.refreshSingleNpcIntimacies(npc.id, { focusIntId: it.id });
+      });
+    });
+
+    // Bind intimacy item controls inside each rendered character card
+    for (const npc of this.character.npcIntimacies) {
+      const listEl = sec.querySelector(`[data-npc-int-list="${npc.id}"]`);
+      if (listEl) this.bindNpcIntimacyItemEvents(listEl, npc);
+    }
+  }
+
+  bindNpcIntimaciesEvents() {
+    const sec = this.root.querySelector("#sheet-npc-intimacies-section");
+    if (!sec || !this.character) return;
+    if (!Array.isArray(this.character.npcIntimacies)) this.character.npcIntimacies = [];
+
+    // Add Character (prompt for name ONLY; all other fields optional)
+    sec.querySelector("#btn-add-npc")?.addEventListener("click", () => {
+      const rawName = prompt("Character / NPC name:");
+      if (rawName === null) return;
+      const name = rawName.trim() || "Unnamed Character";
+      const npc = {
+        id: makeId("npc"),
+        name,
+        relationship: "",
+        occupation: "",
+        location: "",
+        notes: "",
+        isFavorite: false,
+        intimacies: [],
+      };
+      this.character.npcIntimacies.push(npc);
+      this.expandedNpcs.add(npc.id);
+      if (this.npcFilter && !name.toLowerCase().includes(this.npcFilter.trim().toLowerCase())) {
+        this.npcFilter = "";
+      }
+      this.scheduleSave();
+      this.refreshNpcIntimaciesSection({ scrollToNpcId: npc.id });
+      this.showToast(`Added "${name}".`);
+    });
+
+    // Expand / Collapse All
+    sec.querySelector("#btn-npc-toggle-all")?.addEventListener("click", () => {
+      const npcs = this.character.npcIntimacies;
+      const allExpanded = npcs.length > 0 && npcs.every((n) => this.expandedNpcs.has(n.id));
+      if (allExpanded) this.expandedNpcs.clear();
+      else npcs.forEach((n) => this.expandedNpcs.add(n.id));
+      this.refreshNpcIntimaciesSection();
+    });
+
+    // Live filter (updates list container only so input retains focus)
+    sec.querySelector("#npc-intimacies-search")?.addEventListener("input", (e) => {
+      this.npcFilter = e.target.value;
+      this.refreshNpcIntimaciesListOnly();
+    });
+
+    this.bindNpcCardEvents(sec);
   }
 
   /* =========================================================

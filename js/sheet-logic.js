@@ -153,6 +153,7 @@ export const SHEET_SECTIONS = [
   { id: "merits", label: "Merits", shortLabel: "Merits" },
   { id: "specialties", label: "Specialties", shortLabel: "Specialties" },
   { id: "intimacies", label: "Intimacies", shortLabel: "Intimacies" },
+  { id: "npcIntimacies", label: "NPC / Other Character Intimacies", shortLabel: "NPC Intimacies" },
   { id: "lunarForms", label: "Shapeshifting — Forms", shortLabel: "Shapeshifting", splat: "lunar" },
   { id: "resplendentDestinies", label: "Resplendent Destinies", shortLabel: "Destinies", splat: "sidereal" },
   { id: "devilBody", label: "Devil-Body Apotheosis", shortLabel: "Devil-Body", splat: "infernal" },
@@ -306,6 +307,7 @@ export function hasNonIdentityChanges(character) {
   if ((character.merits || []).length > 0) return true;
   if ((character.specialties || []).length > 0) return true;
   if ((character.intimacies || []).length > 0) return true;
+  if ((character.npcIntimacies || []).length > 0) return true;
   if ((character.charms || []).length > 0) return true;
   if ((character.weapons || []).length > 0) return true;
   if ((character.armors || []).length > 0) return true;
@@ -823,7 +825,7 @@ export function createBlankCharacter(splatSource = null, splatData = null) {
 
   return {
     id: makeId("char"),
-    schemaVersion: 1,
+    schemaVersion: 2,
     updatedAt: new Date().toISOString(),
     name: "New Exalt",
     player: "",
@@ -844,6 +846,7 @@ export function createBlankCharacter(splatSource = null, splatData = null) {
     specialties: [],     // [{ id, ability, name }]
     merits: [],          // [{ id, name, rating, notes }]
     intimacies: [],      // [{ id, intensity, type, text }]
+    npcIntimacies: [],   // [{ id, name, relationship, occupation, location, notes, isFavorite, intimacies: [{ id, intensity, type, text, isFavorite }] }]
     charms: [],          // [{ uid, id, name, group, sourceName, category, cost, type, keywords, duration, mins, prerequisites, page, description, formsOrAlternates, isExcellency }]
     weapons: [],         // [{ id, name, ability, accuracy, damage, defense, overwhelming, tags, isPrimary }]
     armors: [],          // [{ id, name, soak, hardness, mobility, tags, isPrimary }]
@@ -943,6 +946,26 @@ export function normalizeCharacter(raw) {
           isFavorite: Boolean(it.isFavorite),
         }))
       : [],
+    npcIntimacies: Array.isArray(raw.npcIntimacies)
+      ? raw.npcIntimacies.map((npc) => ({
+          id: npc?.id || makeId("npc"),
+          name: typeof npc?.name === "string" ? npc.name : "",
+          relationship: typeof npc?.relationship === "string" ? npc.relationship : "",
+          occupation: typeof npc?.occupation === "string" ? npc.occupation : "",
+          location: typeof npc?.location === "string" ? npc.location : "",
+          notes: typeof npc?.notes === "string" ? npc.notes : "",
+          isFavorite: Boolean(npc?.isFavorite),
+          intimacies: Array.isArray(npc?.intimacies)
+            ? npc.intimacies.map((it) => ({
+                id: it?.id || makeId("npcint"),
+                intensity: it?.intensity || "Major",
+                type: it?.type || "Tie",
+                text: typeof it?.text === "string" ? it.text : "",
+                isFavorite: Boolean(it?.isFavorite),
+              }))
+            : [],
+        }))
+      : [],
     weapons: Array.isArray(raw.weapons)
       ? raw.weapons.map((w) => {
           const ability = w.ability || "Melee";
@@ -1039,6 +1062,18 @@ export function normalizeCharacter(raw) {
     combat: { ...base.combat, ...(raw.combat || {}) },
   };
   if (!merged.id) merged.id = makeId("char");
+  // One-time migration for pre-v2 characters: place npcIntimacies right after intimacies (if not already present)
+  if (Number(raw?.schemaVersion || 1) < 2) {
+    const hasNpcSec = merged.pages.some((p) => p.sections.includes("npcIntimacies"));
+    if (!hasNpcSec && merged.pages.length > 0) {
+      const targetPage =
+        merged.pages.find((p) => p.sections.includes("intimacies")) || merged.pages[0];
+      const intIdx = targetPage.sections.indexOf("intimacies");
+      if (intIdx >= 0) targetPage.sections.splice(intIdx + 1, 0, "npcIntimacies");
+      else targetPage.sections.push("npcIntimacies");
+    }
+    merged.schemaVersion = 2;
+  }
   const rawActiveId = typeof raw.activePageId === "string" ? raw.activePageId : "";
   merged.activePageId = merged.pages.some((p) => p.id === rawActiveId)
     ? rawActiveId
