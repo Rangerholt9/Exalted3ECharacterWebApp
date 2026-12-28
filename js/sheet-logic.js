@@ -1783,16 +1783,37 @@ export function checkCharmMinimums(entry, character, splatData) {
   const group = entry.group || "";
   const info = splatData?.exaltTypeInfo || {};
 
-  // Check Supernal / Primordial Ability override
-  // Per Infernals manuscript (p. 85), Primordial Ability does not apply to sorcery, necromancy, or Sidereal Martial Arts.
-  const isPrimordial = info.supernalLabel === "Primordial Ability";
+  // Check Supernal / Apocalyptic / Primordial Ability override
+  // Does not apply to Sidereal Martial Arts, Sorcery/Necromancy spell packs, or Artifact Evocations.
+  const category = entry.category || "";
   const isExcludedFromOverride =
-    isPrimordial && (entry.category === "spellPack" || entry.category === "sma");
-  const isSupernal =
-    !isExcludedFromOverride &&
-    Boolean(info.supernalType) &&
-    character.supernalAbility &&
-    character.supernalAbility.toLowerCase() === group.toLowerCase();
+    category === "sma" || category === "spellPack" || category === "artifact";
+
+  const supernalLower = (character.supernalAbility || "").trim().toLowerCase();
+  const groupLower = group.trim().toLowerCase();
+  const parsedGroup = parseAbilityName(group);
+  const sourceLower = (entry.sourceName || "").toLowerCase();
+  const isLegacyMaEntry =
+    (!category || category === "custom") &&
+    sourceLower.includes("martial art") &&
+    !sourceLower.includes("sidereal");
+
+  let isSupernal = false;
+  if (!isExcludedFromOverride && Boolean(info.supernalType) && supernalLower) {
+    if (groupLower === supernalLower) {
+      isSupernal = true;
+    } else if (supernalLower === "martial arts" && (category === "martialArt" || isLegacyMaEntry)) {
+      // Martial Arts style charms store the style name in `group`, not "Martial Arts"
+      isSupernal = true;
+    } else if (parsedGroup.parentPrefix && parsedGroup.parentPrefix.toLowerCase() === supernalLower) {
+      isSupernal = true;
+    } else if (supernalLower === "martial arts" && (!category || category === "custom")) {
+      const subMatch = findMatchingSubAbility(group, character.customAbilities, true);
+      if (subMatch && getSubAbilityParent(subMatch.item) === "Martial Arts") {
+        isSupernal = true;
+      }
+    }
+  }
 
   const effectiveEssence = isSupernal ? 5 : Number(character.essence) || 1;
 
@@ -1804,7 +1825,7 @@ export function checkCharmMinimums(entry, character, splatData) {
   let matchedAbility = null;
   if (traitMin && traitMin > 0) {
     let charRating = null;
-    const isMartialArt = entry.category === "martialArt" || entry.category === "sma";
+    const isMartialArt = category === "martialArt" || category === "sma" || isLegacyMaEntry;
 
     if (Object.prototype.hasOwnProperty.call(character.attributes || {}, group)) {
       charRating = Number(character.attributes[group]) || 0;
@@ -1831,11 +1852,18 @@ export function checkCharmMinimums(entry, character, splatData) {
     }
   }
 
+  const supernalShort =
+    (info.supernalLabel || "Supernal").replace(/\s+Ability$/i, "").trim() || "Supernal";
+
   return {
     met: missing.length === 0,
     isSupernal,
     matchedAbility,
-    reason: missing.length ? `Needs ${missing.join(", ")}` : isSupernal ? (isPrimordial ? "Primordial" : (info.supernalLabel || "Supernal")) : "Meets Mins",
+    reason: missing.length
+      ? `Needs ${missing.join(", ")}`
+      : isSupernal
+      ? supernalShort
+      : "Meets Mins",
   };
 }
 

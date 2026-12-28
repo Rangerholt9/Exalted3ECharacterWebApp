@@ -498,13 +498,13 @@ export class SheetController {
                 ? (() => {
                     const supLabel = info.supernalLabel || "Supernal Ability";
                     const supShort = supLabel === "Primordial Ability" ? "Primordial" : supLabel.replace(/\s+Ability$/i, "");
-                    const isAzimuthPrim = supLabel === "Primordial Ability" && c.caste === "Azimuth";
                     const casteOpts = c.caste && Array.isArray(castes[c.caste]) ? castes[c.caste] : [];
-                    const supList = isAzimuthPrim && !casteOpts.includes("Martial Arts")
+                    const hasBrawlCaste = casteOpts.includes("Brawl");
+                    const supList = hasBrawlCaste && !casteOpts.includes("Martial Arts")
                       ? [...casteOpts, "Martial Arts"]
                       : casteOpts;
-                    const supHint = isAzimuthPrim
-                      ? "Azimuth Caste Abilities (+ Martial Arts)"
+                    const supHint = hasBrawlCaste && !casteOpts.includes("Martial Arts")
+                      ? `${c.caste} Caste Abilities (+ Martial Arts)`
                       : supList.length
                       ? `${c.caste} Caste Abilities`
                       : supLabel;
