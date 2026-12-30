@@ -4933,3 +4933,96 @@ body.is-dragging-section {
   color: #ff0000;
   border-color: #ff00ff;
 }
+
+
+/* =========================================================
+   Free Merits Toggle & Arbitrary Dot Rating Support
+   ========================================================= */
+
+.merit-rating-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+}
+
+.merit-dots-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-width: 0;
+}
+
+.merit-free-rating-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2rem;
+}
+
+.merit-rating-num {
+  width: 52px;
+  flex: 0 0 auto;
+  padding: 0.16rem 0.3rem;
+  text-align: center;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.merit-free-btn {
+  padding: 0.16rem 0.5rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  background: var(--bg-card);
+  color: var(--text-muted);
+  border-color: var(--border);
+  line-height: 1.25;
+}
+
+.merit-free-btn:hover:not(:disabled) {
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+.merit-free-btn.is-free {
+  background: rgba(var(--accent-rgb), 0.18);
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+.notebook-locked .merit-free-btn:not(.is-free) {
+  display: none !important;
+}
+
+.notebook-locked #sheet-sections-container .merit-free-btn.is-free:disabled {
+  opacity: 1;
+  cursor: default;
+}
+
+@media (max-width: 640px) {
+  .merit-rating-num {
+    font-size: 16px;
+    width: 60px;
+    min-height: 32px;
+  }
+
+  .merit-free-btn {
+    min-height: 30px;
+    padding: 0.22rem 0.6rem;
+  }
+}
+
+@media print {
+  .merit-free-btn:not(.is-free) {
+    display: none !important;
+  }
+
+  .merit-free-btn.is-free {
+    display: inline-flex !important;
+    background: #eeeeee !important;
+    color: #111111 !important;
+    border: 1px solid #666666 !important;
+  }
+}

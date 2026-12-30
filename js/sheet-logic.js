@@ -846,7 +846,7 @@ export function createBlankCharacter(splatSource = null, splatData = null) {
     abilityTags: {},   // { Melee: "caste" | "favored" }
     customAbilities: [], // [{ id, name, rating, tag, parent }]
     specialties: [],     // [{ id, ability, name }]
-    merits: [],          // [{ id, name, rating, notes }]
+    merits: [],          // [{ id, name, rating, notes, isFavorite, isFree }]
     intimacies: [],      // [{ id, intensity, type, text }]
     npcIntimacies: [],   // [{ id, name, relationship, occupation, location, notes, isFavorite, intimacies: [{ id, intensity, type, text, isFavorite }] }]
     charms: [],          // [{ uid, id, name, group, sourceName, category, cost, type, keywords, duration, mins, prerequisites, page, description, formsOrAlternates, isExcellency }]
@@ -932,13 +932,23 @@ export function normalizeCharacter(raw) {
         }))
       : [],
     merits: Array.isArray(raw.merits)
-      ? raw.merits.map((m) => ({
-          id: m.id || makeId("merit"),
-          name: m.name || "",
-          rating: Math.max(1, Math.min(5, Number(m.rating) || 1)),
-          notes: m.notes || "",
-          isFavorite: Boolean(m.isFavorite),
-        }))
+      ? raw.merits.map((m) => {
+          const isFree = Boolean(m?.isFree);
+          const rawVal = m?.rating;
+          const parsed = Number(rawVal);
+          const hasNum = rawVal !== "" && rawVal !== null && rawVal !== undefined && Number.isFinite(parsed);
+          const rating = isFree
+            ? hasNum ? Math.max(0, Math.floor(parsed)) : 0
+            : Math.max(1, Math.min(5, hasNum ? Math.floor(parsed) : 1));
+          return {
+            id: m?.id || makeId("merit"),
+            name: m?.name || "",
+            rating,
+            notes: m?.notes || "",
+            isFavorite: Boolean(m?.isFavorite),
+            isFree,
+          };
+        })
       : [],
     intimacies: Array.isArray(raw.intimacies)
       ? raw.intimacies.map((it) => ({
@@ -1403,8 +1413,12 @@ export function computeChargenBudget(character, splatData) {
   const totalAbilityDots = baseAbilityDots + aboveThreeDots;
   const abilityTarget = pts.abilities ?? 28;
 
-  // 3. Merits & Specialties
-  const meritDots = (character.merits || []).reduce((s, m) => s + (Number(m.rating) || 0), 0);
+  // 3. Merits & Specialties (free merits do not count against chargen merit dots or BP)
+  const meritDots = (character.merits || []).reduce(
+    (s, m) => s + (m.isFree ? 0 : Math.max(0, Number(m.rating) || 0)),
+    0
+  );
+  const freeMeritCount = (character.merits || []).filter((m) => Boolean(m.isFree)).length;
   const specialtyCount = (character.specialties || []).length;
 
   // 4. Charms, Excellencies, and Purchased Sub-Charms (each Sub-Charm counts as 1 Charm purchase in chargen)
@@ -1470,7 +1484,7 @@ export function computeChargenBudget(character, splatData) {
     },
     caste: { spent: casteCount, target: pts.caste ?? 5 },
     favored: { spent: favoredCount, target: pts.favored ?? 5 },
-    merits: { spent: meritDots, target: pts.merits ?? 10 },
+    merits: { spent: meritDots, target: pts.merits ?? 10, freeCount: freeMeritCount },
     specialties: { spent: specialtyCount, target: pts.specialties ?? 4 },
     charms: { spent: charmCount, target: pts.charms ?? 15 },
     excellencies: { spent: excellencyCount, target: pts.excellencies ?? 0 },

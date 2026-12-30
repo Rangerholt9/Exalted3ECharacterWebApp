@@ -315,7 +315,7 @@ export class SheetController {
     if (!sectionsRoot) return;
 
     sectionsRoot
-      .querySelectorAll("input, select, textarea, button.dot-btn, button.cf-btn, button[data-step]")
+      .querySelectorAll("input, select, textarea, button.dot-btn, button.cf-btn, button.merit-free-btn, button[data-step]")
       .forEach((el) => {
         if (el.closest('[data-play-interactive="1"]') || el.dataset.playInteractive === "1") {
           return;
@@ -1136,7 +1136,12 @@ export class SheetController {
         )}
         ${pill(b.isAttrSplat ? "Caste Attr" : "Caste", b.caste.spent, b.caste.target)}
         ${pill(b.isAttrSplat ? "Fav Attr" : "Favored", b.favored.spent, b.favored.target)}
-        ${pill("Merits", b.merits.spent, b.merits.target)}
+        ${pill(
+          "Merits",
+          b.merits.spent,
+          b.merits.target,
+          b.merits.freeCount > 0 ? ` (+${b.merits.freeCount} free)` : ""
+        )}
         ${pill("Specialties", b.specialties.spent, b.specialties.target)}
         ${pill("Charms", b.charms.spent, b.charms.target)}
         ${b.excellencies.target > 0 ? pill("Excellencies", b.excellencies.spent, b.excellencies.target) : ""}
@@ -1473,19 +1478,36 @@ export class SheetController {
     if (!st.total) return `<div class="muted small msi-empty">No Merits added yet.</div>`;
     return st.pageItems
       .map((m) => {
+        const isFree = Boolean(m.isFree);
+        const rating = isFree
+          ? Math.max(0, Math.floor(Number(m.rating) || 0))
+          : Math.max(1, Math.min(5, Math.floor(Number(m.rating) || 1)));
         const dots = [1, 2, 3, 4, 5]
           .map(
             (i) =>
-              `<button type="button" class="dot-btn ${i <= m.rating ? "filled" : ""}" data-merit-dot="${escapeHtml(m.id)}" data-val="${i}"></button>`
+              `<button type="button" class="dot-btn ${i <= rating ? "filled" : ""}" data-merit-dot="${escapeHtml(m.id)}" data-val="${i}" title="${isFree ? `Set ${escapeHtml(m.name || "merit")} to ${i} (click active dot 1 to set 0)` : `Set ${escapeHtml(m.name || "merit")} to ${i}`}" aria-label="${escapeHtml(m.name || "Merit")} ${i} dots"></button>`
           )
           .join("");
         return `
-          <div class="mini-row mini-row-stack msi-item-card ${m.isFavorite ? "is-favorited" : ""}">
+          <div class="mini-row mini-row-stack msi-item-card merit-card ${m.isFavorite ? "is-favorited" : ""} ${isFree ? "is-free-merit" : ""}">
             <div class="mini-row-top">
               <button type="button" class="btn btn-sm fav-btn mini-icon-btn ${m.isFavorite ? "is-fav" : ""}" data-play-interactive="1" data-msi-fav="merits" data-item-id="${escapeHtml(m.id)}" title="${m.isFavorite ? "Unstar (remove from top)" : "Star to show first"}" aria-pressed="${m.isFavorite ? "true" : "false"}">${m.isFavorite ? "★" : "☆"}</button>
-              <input type="text" class="input input-sm" data-merit-name="${escapeHtml(m.id)}" value="${escapeHtml(m.name)}" placeholder="Merit name (e.g., Artifact)" />
-              <div class="dot-track">${dots}</div>
+              <input type="text" class="input input-sm" data-merit-name="${escapeHtml(m.id)}" value="${escapeHtml(m.name)}" placeholder="Merit name (e.g., Artifact, Hideous)" />
               <button type="button" class="btn btn-danger btn-sm mini-icon-btn edit-only" data-merit-del="${escapeHtml(m.id)}" aria-label="Remove merit">✕</button>
+            </div>
+            <div class="merit-rating-row">
+              <div class="merit-dots-wrap">
+                <div class="dot-track" data-min="${isFree ? 0 : 1}">${dots}</div>
+                ${
+                  isFree
+                    ? `<label class="merit-free-rating-wrap" title="Exact dot rating for free merit (0 or any number)">
+                        <input type="number" min="0" step="1" inputmode="numeric" class="input input-sm merit-rating-num" data-merit-rating-num="${escapeHtml(m.id)}" value="${rating}" aria-label="Free merit dot rating" />
+                        <span class="muted small">•</span>
+                      </label>`
+                    : ""
+                }
+              </div>
+              <button type="button" class="btn btn-sm merit-free-btn ${isFree ? "is-free" : ""}" data-merit-free="${escapeHtml(m.id)}" aria-pressed="${isFree ? "true" : "false"}" title="${isFree ? "Free Merit (0 chargen/BP cost; click to make paid)" : "Mark as Free Merit (0 chargen/BP cost; allows 0 or any number of dots)"}">Free</button>
             </div>
             <input type="text" class="input input-sm" data-merit-notes="${escapeHtml(m.id)}" value="${escapeHtml(m.notes || "")}" placeholder="Details / notes (optional)" />
           </div>
@@ -2564,7 +2586,7 @@ export class SheetController {
 
     // Merits, Specialties & Intimacies (Add buttons + Pagination + Star pinning + Field edits)
     this.root.querySelector("#btn-add-merit")?.addEventListener("click", () => {
-      const m = { id: makeId("merit"), name: "", rating: 1, notes: "", isFavorite: false };
+      const m = { id: makeId("merit"), name: "", rating: 1, notes: "", isFavorite: false, isFree: false };
       this.character.merits.push(m);
       this.jumpMsiToItem("merits", m.id);
       this.scheduleSave();
@@ -2974,13 +2996,50 @@ export class SheetController {
           const m = this.character.merits.find((x) => x.id === btn.dataset.meritDot);
           if (!m) return;
           const val = Number(btn.dataset.val);
-          m.rating = m.rating === val ? Math.max(1, val - 1) : val;
+          const min = m.isFree ? 0 : 1;
+          m.rating = m.rating === val ? Math.max(min, val - 1) : val;
           const track = btn.closest(".dot-track");
           track?.querySelectorAll(".dot-btn").forEach((d) => {
             d.classList.toggle("filled", Number(d.dataset.val) <= m.rating);
           });
+          const numInput = card.querySelector(`[data-merit-rating-num="${m.id}"]`);
+          if (numInput) numInput.value = String(m.rating);
           this.updateLiveCounters();
           this.scheduleSave();
+        });
+      });
+      card.querySelectorAll("[data-merit-rating-num]").forEach((el) => {
+        const syncNum = (finalize) => {
+          const m = this.character.merits.find((x) => x.id === el.dataset.meritRatingNum);
+          if (!m) return;
+          const raw = el.value.trim();
+          if (raw === "" && !finalize) return;
+          const parsed = Number(raw);
+          const next = Number.isFinite(parsed) ? Math.max(0, Math.floor(parsed)) : 0;
+          m.rating = next;
+          if (finalize) el.value = String(next);
+          const row = el.closest(".merit-rating-row");
+          row?.querySelectorAll(".dot-btn").forEach((d) => {
+            d.classList.toggle("filled", Number(d.dataset.val) <= m.rating);
+          });
+          this.updateLiveCounters();
+          this.scheduleSave();
+        };
+        el.addEventListener("input", () => syncNum(false));
+        el.addEventListener("change", () => syncNum(true));
+      });
+      card.querySelectorAll("[data-merit-free]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          if (!this.editMode) return;
+          const m = this.character.merits.find((x) => x.id === btn.dataset.meritFree);
+          if (!m) return;
+          m.isFree = !m.isFree;
+          if (!m.isFree) {
+            m.rating = Math.max(1, Math.min(5, Math.floor(Number(m.rating) || 1)));
+          }
+          this.scheduleSave();
+          this.refreshMsiCard("merits");
+          this.updateLiveCounters();
         });
       });
       card.querySelectorAll("[data-merit-del]").forEach((btn) => {
