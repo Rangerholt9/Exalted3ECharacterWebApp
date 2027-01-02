@@ -5026,3 +5026,177 @@ body.is-dragging-section {
     border: 1px solid #666666 !important;
   }
 }
+
+
+/* =========================================================
+   Free Charms / Sub-Charms Toggle & Lunar Hybrid Form Styles
+   ========================================================= */
+
+.charm-free-btn {
+  padding: 0.22rem 0.55rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  background: var(--bg-card);
+  color: var(--text-muted);
+  border-color: var(--border);
+  line-height: 1.25;
+}
+
+.charm-free-btn:hover:not(:disabled) {
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+.charm-free-btn.is-free {
+  background: rgba(var(--accent-rgb), 0.18);
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+.notebook-locked .charm-free-btn:not(.is-free) {
+  display: none !important;
+}
+
+.notebook-locked #sheet-sections-container .charm-free-btn.is-free:disabled {
+  opacity: 1;
+  cursor: default;
+}
+
+/* Lunar Hybrid Form Toggle Bar & Switch Slider */
+.hybrid-toggle-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem 1rem;
+  padding: 0.55rem 0.8rem;
+  margin-bottom: 0.8rem;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+
+.toggle-switch-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  cursor: pointer;
+  user-select: none;
+  font-size: 0.9rem;
+  color: var(--text);
+}
+
+.toggle-switch-input {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+.toggle-switch-track {
+  position: relative;
+  display: inline-block;
+  width: 38px;
+  height: 21px;
+  border-radius: 999px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  transition: background 0.18s ease, border-color 0.18s ease;
+  flex-shrink: 0;
+}
+
+.toggle-switch-track::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: var(--text-muted);
+  transition: transform 0.18s ease, background 0.18s ease;
+}
+
+.toggle-switch-input:checked + .toggle-switch-track {
+  background: rgba(var(--accent-rgb), 0.28);
+  border-color: var(--gold);
+}
+
+.toggle-switch-input:checked + .toggle-switch-track::after {
+  transform: translateX(17px);
+  background: var(--gold);
+}
+
+.toggle-switch-input:focus-visible + .toggle-switch-track {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+.hybrid-count-control {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.hybrid-stepper {
+  gap: 0.3rem;
+}
+
+.hybrid-stepper .stepper-val {
+  min-width: 1.35rem;
+  font-size: 0.95rem;
+}
+
+.hybrid-forms-subsection {
+  margin-bottom: 1rem;
+  padding: 0.75rem 0.85rem;
+  background: rgba(var(--accent-rgb), 0.04);
+  border: 1px solid var(--border-accent);
+  border-radius: var(--radius);
+}
+
+.hybrid-forms-subsection h3 {
+  margin: 0;
+  color: var(--gold);
+}
+
+.hybrid-form-card {
+  border-left-color: var(--border-accent);
+}
+
+@media (max-width: 640px) {
+  .charm-free-btn {
+    min-height: 30px;
+    padding: 0.24rem 0.6rem;
+  }
+
+  .hybrid-toggle-bar {
+    padding: 0.55rem 0.65rem;
+  }
+
+  .hybrid-forms-subsection {
+    padding: 0.6rem;
+  }
+}
+
+@media print {
+  .charm-free-btn:not(.is-free),
+  .hybrid-toggle-bar {
+    display: none !important;
+  }
+
+  .charm-free-btn.is-free {
+    display: inline-flex !important;
+    background: #eeeeee !important;
+    color: #111111 !important;
+    border: 1px solid #666666 !important;
+  }
+
+  .hybrid-forms-subsection {
+    background: #ffffff !important;
+    border-color: #cccccc !important;
+  }
+}

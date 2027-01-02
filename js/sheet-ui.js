@@ -90,6 +90,7 @@ export class SheetController {
 
     // Exalt-specific & NPC collapsible card state
     this.expandedLunarForms = new Set();
+    this.expandedHybridForms = new Set();
     this.expandedDestinies = new Set();
     this.expandedNpcs = new Set();
     this.npcFilter = "";
@@ -186,6 +187,7 @@ export class SheetController {
     this.editMode = true;
     this.compactReorderMode = false;
     this.expandedLunarForms.clear();
+    this.expandedHybridForms.clear();
     this.expandedDestinies.clear();
     this.expandedNpcs.clear();
     this.npcFilter = "";
@@ -210,6 +212,7 @@ export class SheetController {
     this.editMode = false;
     this.compactReorderMode = false;
     this.expandedLunarForms.clear();
+    this.expandedHybridForms.clear();
     this.expandedDestinies.clear();
     this.expandedNpcs.clear();
     this.npcFilter = "";
@@ -315,7 +318,7 @@ export class SheetController {
     if (!sectionsRoot) return;
 
     sectionsRoot
-      .querySelectorAll("input, select, textarea, button.dot-btn, button.cf-btn, button.merit-free-btn, button[data-step]")
+      .querySelectorAll("input, select, textarea, button.dot-btn, button.cf-btn, button.merit-free-btn, button.charm-free-btn, button[data-step]")
       .forEach((el) => {
         if (el.closest('[data-play-interactive="1"]') || el.dataset.playInteractive === "1") {
           return;
@@ -1143,7 +1146,12 @@ export class SheetController {
           b.merits.freeCount > 0 ? ` (+${b.merits.freeCount} free)` : ""
         )}
         ${pill("Specialties", b.specialties.spent, b.specialties.target)}
-        ${pill("Charms", b.charms.spent, b.charms.target)}
+        ${pill(
+          "Charms",
+          b.charms.spent,
+          b.charms.target,
+          b.charms.freeCount > 0 ? ` (+${b.charms.freeCount} free)` : ""
+        )}
         ${b.excellencies.target > 0 ? pill("Excellencies", b.excellencies.spent, b.excellencies.target) : ""}
         ${pill("Est. BP", b.bonusPoints.spent, b.bonusPoints.target)}
       </div>
@@ -1954,11 +1962,12 @@ export class SheetController {
                   }
                   ${hasDesc ? `<div class="alt-item-desc">${escapeHtml(alt.description)}</div>` : ""}
                 </div>
-                <div class="alt-sheet-actions edit-only">
+                <div class="alt-sheet-actions">
                   ${
                     owned
-                      ? `<button type="button" class="btn btn-danger btn-sm" data-alt-remove-charm="${escapeHtml(ch.uid)}" data-alt-remove-uid="${escapeHtml(owned.uid)}" data-alt-reset-key="${escapeHtml(altKey)}">Remove</button>`
-                      : `<button type="button" class="btn btn-secondary btn-sm" data-alt-buy-charm="${escapeHtml(ch.uid)}" data-alt-buy-idx="${idx}" data-alt-reset-key="${escapeHtml(altKey)}">+ Buy ${escapeHtml(alt.label || altLabel)}</button>`
+                      ? `<button type="button" class="btn btn-sm charm-free-btn ${owned.isFree ? "is-free" : ""}" data-free-alt-charm="${escapeHtml(ch.uid)}" data-free-alt-uid="${escapeHtml(owned.uid)}" aria-pressed="${owned.isFree ? "true" : "false"}" title="${owned.isFree ? `Free ${escapeHtml(alt.label || altLabel)} (0 chargen/BP cost; click to make paid)` : `Mark ${escapeHtml(alt.label || altLabel)} as Free (0 chargen/BP cost)`}">Free</button>
+                         <button type="button" class="btn btn-danger btn-sm edit-only" data-alt-remove-charm="${escapeHtml(ch.uid)}" data-alt-remove-uid="${escapeHtml(owned.uid)}" data-alt-reset-key="${escapeHtml(altKey)}">Remove</button>`
+                      : `<button type="button" class="btn btn-secondary btn-sm edit-only" data-alt-buy-charm="${escapeHtml(ch.uid)}" data-alt-buy-idx="${idx}" data-alt-reset-key="${escapeHtml(altKey)}">+ Buy ${escapeHtml(alt.label || altLabel)}</button>`
                   }
                 </div>
               </div>
@@ -1995,8 +2004,9 @@ export class SheetController {
                   }
                   ${hasDesc ? `<div class="alt-item-desc">${escapeHtml(p.description)}</div>` : ""}
                 </div>
-                <div class="alt-sheet-actions edit-only">
-                  <button type="button" class="btn btn-danger btn-sm" data-alt-remove-charm="${escapeHtml(ch.uid)}" data-alt-remove-uid="${escapeHtml(p.uid)}" data-alt-reset-key="${escapeHtml(altKey)}">Remove</button>
+                <div class="alt-sheet-actions">
+                  <button type="button" class="btn btn-sm charm-free-btn ${p.isFree ? "is-free" : ""}" data-free-alt-charm="${escapeHtml(ch.uid)}" data-free-alt-uid="${escapeHtml(p.uid)}" aria-pressed="${p.isFree ? "true" : "false"}" title="${p.isFree ? `Free ${escapeHtml(p.label || altLabel)} (0 chargen/BP cost; click to make paid)` : `Mark ${escapeHtml(p.label || altLabel)} as Free (0 chargen/BP cost)`}">Free</button>
+                  <button type="button" class="btn btn-danger btn-sm edit-only" data-alt-remove-charm="${escapeHtml(ch.uid)}" data-alt-remove-uid="${escapeHtml(p.uid)}" data-alt-reset-key="${escapeHtml(altKey)}">Remove</button>
                 </div>
               </div>
             `;
@@ -2029,6 +2039,7 @@ export class SheetController {
                   ${!ownedCount && totalAvailAlts > 0 ? `<span class="entry-group-pill">${totalAvailAlts} ${escapeHtml(altLabel)}${totalAvailAlts === 1 ? "" : "s"}</span>` : ""}
                 </div>
                 <div class="charm-head-actions">
+                  <button type="button" class="btn btn-sm charm-free-btn ${ch.isFree ? "is-free" : ""}" data-free-charm="${escapeHtml(ch.uid)}" aria-pressed="${ch.isFree ? "true" : "false"}" title="${ch.isFree ? "Free Charm (0 chargen/BP cost; click to make paid)" : "Mark Charm as Free (0 chargen/BP cost)"}">Free</button>
                   <button type="button" class="btn btn-sm fav-btn ${ch.isFavorite ? "is-fav" : ""}" data-play-interactive="1" data-fav-charm="${escapeHtml(ch.uid)}" title="${ch.isFavorite ? "Remove from Combat Quick-Ref" : "Favorite for Combat Quick-Ref"}" aria-pressed="${ch.isFavorite ? "true" : "false"}">${ch.isFavorite ? "★ Favorited" : "☆ Favorite"}</button>
                   <button type="button" class="btn btn-secondary btn-sm edit-only" data-add-custom-alt="${escapeHtml(ch.uid)}">+ Custom ${escapeHtml(altLabel)}</button>
                   <button type="button" class="btn btn-danger btn-sm edit-only" data-remove-charm="${escapeHtml(ch.uid)}">Remove</button>
@@ -2650,6 +2661,7 @@ export class SheetController {
         formsOrAlternates: [],
         purchasedAlternates: [],
         isFavorite: false,
+        isFree: false,
         isExcellency: false,
       });
       this.charmPage = Math.max(1, Math.ceil(this.character.charms.length / this.charmPageSize));
@@ -3908,13 +3920,184 @@ export class SheetController {
   }
 
   /* =========================================================
-     Lunars — Shapeshifting Forms Tracker
+     Lunars — Shapeshifting Forms & Hybrid Form Tracker
      ========================================================= */
+
+  computeHybridMutationStats(hf) {
+    const list = Array.isArray(hf?.mutations) ? hf.mutations : [];
+    let paidDots = 0;
+    let freeCount = 0;
+    for (const m of list) {
+      if (m.isFree) freeCount++;
+      else paidDots += Math.max(0, Math.floor(Number(m.rating) || 0));
+    }
+    return { paidDots, freeCount, count: list.length };
+  }
+
+  formatHybridDotsSummary(stats) {
+    const base = `${stats.paidDots} Mutation Dot${stats.paidDots === 1 ? "" : "s"}`;
+    return stats.freeCount > 0 ? `${base} (+${stats.freeCount} free)` : base;
+  }
+
+  createBlankHybridForm(existingCount = 0) {
+    return {
+      id: makeId("hform"),
+      name: existingCount === 0 ? "Hybrid Form" : `Hybrid Form #${existingCount + 1}`,
+      baseConcept: "",
+      isActive: false,
+      notes: "",
+      mutations: [],
+    };
+  }
+
+  renderHybridMutationsHtml(hf) {
+    const list = Array.isArray(hf?.mutations) ? hf.mutations : [];
+    if (!list.length) {
+      return `<div class="muted small msi-empty">No mutations or merits added to this Hybrid Form yet. Click <strong>+ Add Mutation / Merit</strong> to add one.</div>`;
+    }
+    return list
+      .map((m) => {
+        const isFree = Boolean(m.isFree);
+        const rating = isFree
+          ? Math.max(0, Math.floor(Number(m.rating) || 0))
+          : Math.max(1, Math.min(5, Math.floor(Number(m.rating) || 1)));
+        const dots = [1, 2, 3, 4, 5]
+          .map(
+            (i) =>
+              `<button type="button" class="dot-btn ${i <= rating ? "filled" : ""}" data-hf-mut-dot="${escapeHtml(hf.id)}" data-mut-id="${escapeHtml(m.id)}" data-val="${i}" title="${isFree ? `Set ${escapeHtml(m.name || "mutation")} to ${i} (click active dot 1 to set 0)` : `Set ${escapeHtml(m.name || "mutation")} to ${i}`}" aria-label="${escapeHtml(m.name || "Mutation")} ${i} dots"></button>`
+          )
+          .join("");
+        return `
+          <div class="mini-row mini-row-stack msi-item-card merit-card ${isFree ? "is-free-merit" : ""}">
+            <div class="mini-row-top">
+              <input type="text" class="input input-sm" data-hf-mut-name="${escapeHtml(hf.id)}" data-mut-id="${escapeHtml(m.id)}" value="${escapeHtml(m.name || "")}" placeholder="Mutation / Merit (e.g., Claws, Unusual Hide, Legendary Size)" />
+              <button type="button" class="btn btn-danger btn-sm mini-icon-btn edit-only" data-hf-mut-del="${escapeHtml(hf.id)}" data-mut-id="${escapeHtml(m.id)}" aria-label="Remove mutation">✕</button>
+            </div>
+            <div class="merit-rating-row">
+              <div class="merit-dots-wrap">
+                <div class="dot-track" data-min="${isFree ? 0 : 1}">${dots}</div>
+                ${
+                  isFree
+                    ? `<label class="merit-free-rating-wrap" title="Exact dot rating for free mutation (0 or any number)">
+                        <input type="number" min="0" step="1" inputmode="numeric" class="input input-sm merit-rating-num" data-hf-mut-rating-num="${escapeHtml(hf.id)}" data-mut-id="${escapeHtml(m.id)}" value="${rating}" aria-label="Free mutation dot rating" />
+                        <span class="muted small">•</span>
+                      </label>`
+                    : ""
+                }
+              </div>
+              <button type="button" class="btn btn-sm merit-free-btn ${isFree ? "is-free" : ""}" data-hf-mut-free="${escapeHtml(hf.id)}" data-mut-id="${escapeHtml(m.id)}" aria-pressed="${isFree ? "true" : "false"}" title="${isFree ? "Free Mutation (0 dot cost; click to make paid)" : "Mark as Free Mutation (0 dot cost; allows 0 or any number of dots)"}">Free</button>
+            </div>
+            <input type="text" class="input input-sm" data-hf-mut-notes="${escapeHtml(hf.id)}" data-mut-id="${escapeHtml(m.id)}" value="${escapeHtml(m.notes || "")}" placeholder="Details / mechanical effects (optional)" />
+          </div>
+        `;
+      })
+      .join("");
+  }
+
+  renderHybridFormsBlockHtml() {
+    const hybridEnabled = Boolean(this.character?.lunarHybridEnabled);
+    if (!hybridEnabled) return "";
+    const hybridForms = Array.isArray(this.character?.lunarHybridForms) ? this.character.lunarHybridForms : [];
+
+    const cardsHtml = !hybridForms.length
+      ? `<div class="empty-state">No Hybrid Forms added yet. Use the counter above or click <strong>+ Add Hybrid Form</strong> to create one.</div>`
+      : hybridForms
+          .map((hf) => {
+            const isExpanded = this.expandedHybridForms.has(hf.id);
+            const stats = this.computeHybridMutationStats(hf);
+            const dotsSummary = this.formatHybridDotsSummary(stats);
+
+            return `
+              <article class="entry-card exalt-card hybrid-form-card ${hf.isActive ? "is-primary-highlight" : ""} ${isExpanded ? "is-expanded" : "is-collapsed"}" data-hf-card="${escapeHtml(hf.id)}">
+                <div class="exalt-card-summary" data-hf-summary="${escapeHtml(hf.id)}">
+                  <div class="entry-head">
+                    <div class="charm-head-left">
+                      <button type="button" class="charm-toggle-btn" data-hf-toggle="${escapeHtml(hf.id)}" aria-expanded="${isExpanded ? "true" : "false"}">
+                        <span class="charm-chevron" aria-hidden="true">${isExpanded ? "▾" : "▸"}</span>
+                        <h3 class="entry-title">${escapeHtml(hf.name || "Hybrid Form")}</h3>
+                      </button>
+                      <span class="keyword-pill">Hybrid Form</span>
+                      <span class="min-badge met" data-hf-dots-pill="${escapeHtml(hf.id)}">${escapeHtml(dotsSummary)}</span>
+                      ${hf.isActive ? `<span class="keyword-pill">★ Active Form</span>` : ""}
+                    </div>
+                    <div class="charm-head-actions">
+                      <button type="button" class="btn btn-sm fav-btn ${hf.isActive ? "is-fav" : ""}" data-play-interactive="1" data-hf-active="${escapeHtml(hf.id)}" title="${hf.isActive ? "Revert to True Form" : "Mark as Active Shape"}">${hf.isActive ? "★ Active" : "☆ Assume"}</button>
+                      <button type="button" class="btn btn-danger btn-sm edit-only" data-hf-del="${escapeHtml(hf.id)}">Remove</button>
+                    </div>
+                  </div>
+                  ${
+                    hf.baseConcept && hf.baseConcept.trim()
+                      ? `<div class="entry-meta" data-hf-meta="${escapeHtml(hf.id)}"><span><strong>Aspect / Concept:</strong> ${escapeHtml(hf.baseConcept)}</span></div>`
+                      : `<div class="entry-meta hidden" data-hf-meta="${escapeHtml(hf.id)}"></div>`
+                  }
+                </div>
+
+                <div class="exalt-card-body">
+                  <div class="exalt-grid-2">
+                    <div class="field">
+                      <label>Hybrid Form Name</label>
+                      <input type="text" class="input input-sm" data-hf-str="${escapeHtml(hf.id)}" data-prop="name" value="${escapeHtml(hf.name || "")}" placeholder="e.g., Hybrid Warform, Silver-Fanged Leviathan" />
+                    </div>
+                    <div class="field">
+                      <label>Base Animal / Concept (optional)</label>
+                      <input type="text" class="input input-sm" data-hf-str="${escapeHtml(hf.id)}" data-prop="baseConcept" value="${escapeHtml(hf.baseConcept || "")}" placeholder="e.g., Dire Wolf / Tyrant Lizard hybrid" />
+                    </div>
+                  </div>
+
+                  <div class="exalt-subbox">
+                    <div class="card-title-row">
+                      <div style="display:flex; align-items:center; gap:0.45rem; flex-wrap:wrap;">
+                        <h4>Mutations &amp; Merits (<span data-hf-mut-count="${escapeHtml(hf.id)}">${stats.count}</span>)</h4>
+                        <span class="min-badge met" data-hf-dots-sub="${escapeHtml(hf.id)}">Total: ${escapeHtml(dotsSummary)}</span>
+                      </div>
+                      <button type="button" class="btn btn-secondary btn-sm edit-only" data-hf-add-mut="${escapeHtml(hf.id)}">+ Add Mutation / Merit</button>
+                    </div>
+                    <div class="muted small" style="margin-top:0.2rem;">
+                      Tracked only within this Hybrid Form (does not affect main character Merits budget).
+                    </div>
+                    <div class="msi-grid msi-grid-2" style="margin-top:0.55rem;" data-hf-mut-list="${escapeHtml(hf.id)}">
+                      ${this.renderHybridMutationsHtml(hf)}
+                    </div>
+                  </div>
+
+                  <div class="field">
+                    <label>Hybrid Form Notes &amp; Appearance</label>
+                    <textarea class="input notes-area" rows="3" data-hf-str="${escapeHtml(hf.id)}" data-prop="notes" placeholder="Appearance, Deadly Beastman Transformation gifts, natural weapon details, or triggers...">${escapeHtml(hf.notes || "")}</textarea>
+                  </div>
+                </div>
+              </article>
+            `;
+          })
+          .join("");
+
+    return `
+      <div class="hybrid-forms-subsection">
+        <div class="card-title-row" style="margin-bottom:0.55rem;">
+          <div style="display:flex; align-items:center; gap:0.45rem; flex-wrap:wrap;">
+            <h3>Hybrid Forms (<span id="hf-total-count">${hybridForms.length}</span>)</h3>
+          </div>
+          <button type="button" id="btn-add-hybrid-form" class="btn btn-primary btn-sm edit-only">+ Add Hybrid Form</button>
+        </div>
+        <div class="entry-list">
+          ${cardsHtml}
+        </div>
+      </div>
+    `;
+  }
 
   renderLunarFormsSectionInner() {
     const forms = this.character?.lunarForms || [];
-    const allExpanded = forms.length > 0 && forms.every((f) => this.expandedLunarForms.has(f.id));
+    const hybridEnabled = Boolean(this.character?.lunarHybridEnabled);
+    const hybridForms = hybridEnabled && Array.isArray(this.character?.lunarHybridForms)
+      ? this.character.lunarHybridForms
+      : [];
+    const totalCount = forms.length + hybridForms.length;
+    const allExpanded =
+      totalCount > 0 &&
+      forms.every((f) => this.expandedLunarForms.has(f.id)) &&
+      hybridForms.every((hf) => this.expandedHybridForms.has(hf.id));
     const activeForm = forms.find((f) => f.isActive);
+    const activeHybrid = hybridForms.find((hf) => hf.isActive);
 
     const cardsHtml = !forms.length
       ? `<div class="empty-state">No shapeshifting forms recorded yet. Click <strong>+ Add Form</strong> to record your Spirit Shape or Heart's Blood animal/human forms using corebook stat blocks.</div>`
@@ -4051,21 +4234,50 @@ export class SheetController {
           })
           .join("");
 
+    const activePillHtml = activeHybrid
+      ? `<span class="keyword-pill">Active: ${escapeHtml(activeHybrid.name || "Hybrid Form")} (Hybrid)</span>`
+      : activeForm
+      ? `<span class="keyword-pill">Active: ${escapeHtml(activeForm.name || "Unnamed Form")}</span>`
+      : `<span class="entry-group-pill">True Form</span>`;
+
     return `
       <div class="card-title-row">
         <div style="display:flex; align-items:center; gap:0.5rem; flex-wrap:wrap;">
-          <h2>Shapeshifting — Forms (${forms.length})</h2>
-          ${activeForm ? `<span class="keyword-pill">Active: ${escapeHtml(activeForm.name || "Unnamed Form")}</span>` : `<span class="entry-group-pill">True Form</span>`}
+          <h2>Shapeshifting — Forms (${totalCount})</h2>
+          ${activePillHtml}
         </div>
-        <div style="display:flex; gap:0.4rem; flex-wrap:wrap;">
+        <div style="display:flex; gap:0.4rem; flex-wrap:wrap; align-items:center;">
           ${
-            forms.length > 0
+            totalCount > 0
               ? `<button type="button" id="btn-lf-toggle-all" class="btn btn-secondary btn-sm">${allExpanded ? "Collapse All" : "Expand All"}</button>`
               : ""
           }
           <button type="button" id="btn-add-lunar-form" class="btn btn-primary btn-sm edit-only">+ Add Form</button>
         </div>
       </div>
+
+      <div class="hybrid-toggle-bar edit-only">
+        <label class="toggle-switch-label" for="lf-hybrid-toggle">
+          <input type="checkbox" id="lf-hybrid-toggle" class="toggle-switch-input" ${hybridEnabled ? "checked" : ""} />
+          <span class="toggle-switch-track" aria-hidden="true"></span>
+          <span><strong>Hybrid Form</strong></span>
+        </label>
+        ${
+          hybridEnabled
+            ? `<div class="hybrid-count-control">
+                <span class="muted small">Hybrid Forms:</span>
+                <div class="stepper hybrid-stepper">
+                  <button type="button" class="btn btn-sm" id="btn-hf-dec" ${hybridForms.length === 0 ? "disabled" : ""} title="Remove last Hybrid Form" aria-label="Remove last Hybrid Form">−</button>
+                  <span class="stepper-val" id="val-hf-count">${hybridForms.length}</span>
+                  <button type="button" class="btn btn-sm" id="btn-hf-inc" title="Add another Hybrid Form" aria-label="Add another Hybrid Form">+</button>
+                </div>
+              </div>`
+            : `<span class="muted small">Toggle on to track Hybrid Form mutations &amp; merits separately from regular shapes.</span>`
+        }
+      </div>
+
+      ${this.renderHybridFormsBlockHtml()}
+
       <div class="muted small" style="margin-bottom:0.65rem;">
         Track Spirit Shape and Heart's Blood forms using corebook antagonist stat blocks. Tap any form header to expand or collapse.
       </div>
@@ -4075,13 +4287,26 @@ export class SheetController {
     `;
   }
 
-  refreshLunarFormsSection({ focusFormId = null } = {}) {
+  refreshLunarFormsSection({ focusFormId = null, focusHybridId = null, focusMutKey = null } = {}) {
     const sec = this.root.querySelector("#sheet-lunar-forms-section");
     if (!sec) return;
     sec.innerHTML = this.renderLunarFormsSectionInner();
     this.bindLunarFormsEvents();
     this.applyLockState(sec);
-    if (focusFormId) {
+    if (focusMutKey) {
+      const [hfId, mutId] = focusMutKey;
+      const inp = sec.querySelector(`[data-hf-mut-name="${hfId}"][data-mut-id="${mutId}"]`);
+      if (inp) {
+        inp.focus();
+        inp.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
+    } else if (focusHybridId) {
+      const inp = sec.querySelector(`[data-hf-str="${focusHybridId}"][data-prop="name"]`);
+      if (inp) {
+        inp.focus();
+        inp.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
+    } else if (focusFormId) {
       const inp = sec.querySelector(`[data-lf-str="${focusFormId}"][data-prop="name"]`);
       if (inp) {
         inp.focus();
@@ -4094,7 +4319,271 @@ export class SheetController {
     const sec = this.root.querySelector("#sheet-lunar-forms-section");
     if (!sec || !this.character) return;
     if (!Array.isArray(this.character.lunarForms)) this.character.lunarForms = [];
+    if (!Array.isArray(this.character.lunarHybridForms)) this.character.lunarHybridForms = [];
 
+    const syncToggleAllButton = () => {
+      const toggleAllBtn = sec.querySelector("#btn-lf-toggle-all");
+      if (!toggleAllBtn) return;
+      const forms = this.character.lunarForms || [];
+      const hForms = this.character.lunarHybridEnabled ? (this.character.lunarHybridForms || []) : [];
+      const allExp =
+        forms.every((f) => this.expandedLunarForms.has(f.id)) &&
+        hForms.every((hf) => this.expandedHybridForms.has(hf.id));
+      toggleAllBtn.textContent = allExp ? "Collapse All" : "Expand All";
+    };
+
+    const syncHybridDotsBadges = (hf) => {
+      const stats = this.computeHybridMutationStats(hf);
+      const summary = this.formatHybridDotsSummary(stats);
+      const pillEl = sec.querySelector(`[data-hf-dots-pill="${hf.id}"]`);
+      if (pillEl) pillEl.textContent = summary;
+      const subEl = sec.querySelector(`[data-hf-dots-sub="${hf.id}"]`);
+      if (subEl) subEl.textContent = `Total: ${summary}`;
+      const countEl = sec.querySelector(`[data-hf-mut-count="${hf.id}"]`);
+      if (countEl) countEl.textContent = String(stats.count);
+    };
+
+    // Hybrid Form toggle switch
+    sec.querySelector("#lf-hybrid-toggle")?.addEventListener("change", (e) => {
+      if (!this.editMode) return;
+      const enabled = e.target.checked;
+      this.character.lunarHybridEnabled = enabled;
+      if (enabled && this.character.lunarHybridForms.length === 0) {
+        const hf = this.createBlankHybridForm(0);
+        this.character.lunarHybridForms.push(hf);
+        this.expandedHybridForms.add(hf.id);
+        this.scheduleSave();
+        this.refreshLunarFormsSection({ focusHybridId: hf.id });
+        return;
+      }
+      if (!enabled) {
+        this.character.lunarHybridForms.forEach((hf) => {
+          hf.isActive = false;
+        });
+      }
+      this.scheduleSave();
+      this.refreshLunarFormsSection();
+    });
+
+    // Hybrid Form count stepper + / Add button
+    const addHybridForm = () => {
+      if (!this.editMode) return;
+      this.character.lunarHybridEnabled = true;
+      const hf = this.createBlankHybridForm(this.character.lunarHybridForms.length);
+      this.character.lunarHybridForms.push(hf);
+      this.expandedHybridForms.add(hf.id);
+      this.scheduleSave();
+      this.refreshLunarFormsSection({ focusHybridId: hf.id });
+    };
+    sec.querySelector("#btn-hf-inc")?.addEventListener("click", addHybridForm);
+    sec.querySelector("#btn-add-hybrid-form")?.addEventListener("click", addHybridForm);
+
+    // Hybrid Form count stepper −
+    sec.querySelector("#btn-hf-dec")?.addEventListener("click", () => {
+      if (!this.editMode) return;
+      const list = this.character.lunarHybridForms;
+      if (!list.length) return;
+      const last = list[list.length - 1];
+      const hasData = (last.mutations || []).length > 0 || (last.notes || "").trim().length > 0;
+      if (hasData && !confirm(`Remove "${(last.name || "").trim() || "Hybrid Form"}" and its mutations?`)) {
+        return;
+      }
+      list.pop();
+      this.expandedHybridForms.delete(last.id);
+      this.scheduleSave();
+      this.refreshLunarFormsSection();
+    });
+
+    // Collapse / Expand individual Hybrid Form
+    sec.querySelectorAll("[data-hf-summary]").forEach((summaryEl) => {
+      summaryEl.addEventListener("click", (e) => {
+        if (e.target.closest(".charm-head-actions")) return;
+        const id = summaryEl.dataset.hfSummary;
+        if (this.expandedHybridForms.has(id)) this.expandedHybridForms.delete(id);
+        else this.expandedHybridForms.add(id);
+        const card = summaryEl.closest("[data-hf-card]");
+        const expanded = this.expandedHybridForms.has(id);
+        if (card) {
+          card.classList.toggle("is-expanded", expanded);
+          card.classList.toggle("is-collapsed", !expanded);
+          const btn = card.querySelector(`[data-hf-toggle="${id}"]`);
+          if (btn) {
+            btn.setAttribute("aria-expanded", String(expanded));
+            const chev = btn.querySelector(".charm-chevron");
+            if (chev) chev.textContent = expanded ? "▾" : "▸";
+          }
+        }
+        syncToggleAllButton();
+      });
+    });
+
+    // Mark Active Hybrid Form (exclusive across all regular & hybrid forms)
+    sec.querySelectorAll("[data-hf-active]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const id = btn.dataset.hfActive;
+        const target = this.character.lunarHybridForms.find((hf) => hf.id === id);
+        if (!target) return;
+        const next = !target.isActive;
+        this.character.lunarForms.forEach((f) => {
+          f.isActive = false;
+        });
+        this.character.lunarHybridForms.forEach((hf) => {
+          hf.isActive = hf.id === id ? next : false;
+        });
+        this.scheduleSave();
+        this.refreshLunarFormsSection();
+      });
+    });
+
+    // Delete individual Hybrid Form
+    sec.querySelectorAll("[data-hf-del]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const id = btn.dataset.hfDel;
+        const hf = this.character.lunarHybridForms.find((x) => x.id === id);
+        if (!hf) return;
+        const hasData = (hf.mutations || []).length > 0 || (hf.notes || "").trim().length > 0;
+        if (hasData && !confirm(`Remove "${(hf.name || "").trim() || "Hybrid Form"}" and its mutations?`)) {
+          return;
+        }
+        this.character.lunarHybridForms = this.character.lunarHybridForms.filter((x) => x.id !== id);
+        this.expandedHybridForms.delete(id);
+        this.scheduleSave();
+        this.refreshLunarFormsSection();
+      });
+    });
+
+    // Hybrid Form string fields (name, baseConcept, notes)
+    sec.querySelectorAll("[data-hf-str]").forEach((el) => {
+      el.addEventListener("input", () => {
+        const hf = this.character.lunarHybridForms.find((x) => x.id === el.dataset.hfStr);
+        if (!hf) return;
+        hf[el.dataset.prop] = el.value;
+        const card = sec.querySelector(`[data-hf-card="${hf.id}"]`);
+        if (card) {
+          if (el.dataset.prop === "name") {
+            const titleEl = card.querySelector(".entry-title");
+            if (titleEl) titleEl.textContent = (hf.name || "").trim() || "Hybrid Form";
+          } else if (el.dataset.prop === "baseConcept") {
+            const metaEl = card.querySelector(`[data-hf-meta="${hf.id}"]`);
+            if (metaEl) {
+              const val = (hf.baseConcept || "").trim();
+              metaEl.innerHTML = val ? `<span><strong>Aspect / Concept:</strong> ${escapeHtml(val)}</span>` : "";
+              metaEl.classList.toggle("hidden", !val);
+            }
+          }
+        }
+        this.scheduleSave();
+      });
+    });
+
+    // Add Mutation / Merit inside a Hybrid Form
+    sec.querySelectorAll("[data-hf-add-mut]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        if (!this.editMode) return;
+        const hf = this.character.lunarHybridForms.find((x) => x.id === btn.dataset.hfAddMut);
+        if (!hf) return;
+        if (!Array.isArray(hf.mutations)) hf.mutations = [];
+        const mut = { id: makeId("hmut"), name: "", rating: 1, notes: "", isFree: false };
+        hf.mutations.push(mut);
+        this.expandedHybridForms.add(hf.id);
+        this.scheduleSave();
+        this.refreshLunarFormsSection({ focusMutKey: [hf.id, mut.id] });
+      });
+    });
+
+    // Edit Mutation / Merit name & notes
+    sec.querySelectorAll("[data-hf-mut-name]").forEach((el) => {
+      el.addEventListener("input", () => {
+        const hf = this.character.lunarHybridForms.find((x) => x.id === el.dataset.hfMutName);
+        const m = hf?.mutations?.find((x) => x.id === el.dataset.mutId);
+        if (m) {
+          m.name = el.value;
+          this.scheduleSave();
+        }
+      });
+    });
+    sec.querySelectorAll("[data-hf-mut-notes]").forEach((el) => {
+      el.addEventListener("input", () => {
+        const hf = this.character.lunarHybridForms.find((x) => x.id === el.dataset.hfMutNotes);
+        const m = hf?.mutations?.find((x) => x.id === el.dataset.mutId);
+        if (m) {
+          m.notes = el.value;
+          this.scheduleSave();
+        }
+      });
+    });
+
+    // Edit Mutation / Merit dots
+    sec.querySelectorAll("[data-hf-mut-dot]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const hf = this.character.lunarHybridForms.find((x) => x.id === btn.dataset.hfMutDot);
+        const m = hf?.mutations?.find((x) => x.id === btn.dataset.mutId);
+        if (!m) return;
+        const val = Number(btn.dataset.val);
+        const min = m.isFree ? 0 : 1;
+        m.rating = m.rating === val ? Math.max(min, val - 1) : val;
+        const track = btn.closest(".dot-track");
+        track?.querySelectorAll(".dot-btn").forEach((d) => {
+          d.classList.toggle("filled", Number(d.dataset.val) <= m.rating);
+        });
+        const numInput = sec.querySelector(`[data-hf-mut-rating-num="${hf.id}"][data-mut-id="${m.id}"]`);
+        if (numInput) numInput.value = String(m.rating);
+        syncHybridDotsBadges(hf);
+        this.scheduleSave();
+      });
+    });
+
+    // Edit Free Mutation / Merit exact dot number input
+    sec.querySelectorAll("[data-hf-mut-rating-num]").forEach((el) => {
+      const syncNum = (finalize) => {
+        const hf = this.character.lunarHybridForms.find((x) => x.id === el.dataset.hfMutRatingNum);
+        const m = hf?.mutations?.find((x) => x.id === el.dataset.mutId);
+        if (!m) return;
+        const raw = el.value.trim();
+        if (raw === "" && !finalize) return;
+        const parsed = Number(raw);
+        const next = Number.isFinite(parsed) ? Math.max(0, Math.floor(parsed)) : 0;
+        m.rating = next;
+        if (finalize) el.value = String(next);
+        const row = el.closest(".merit-rating-row");
+        row?.querySelectorAll(".dot-btn").forEach((d) => {
+          d.classList.toggle("filled", Number(d.dataset.val) <= m.rating);
+        });
+        syncHybridDotsBadges(hf);
+        this.scheduleSave();
+      };
+      el.addEventListener("input", () => syncNum(false));
+      el.addEventListener("change", () => syncNum(true));
+    });
+
+    // Toggle Free on Mutation / Merit
+    sec.querySelectorAll("[data-hf-mut-free]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        if (!this.editMode) return;
+        const hf = this.character.lunarHybridForms.find((x) => x.id === btn.dataset.hfMutFree);
+        const m = hf?.mutations?.find((x) => x.id === btn.dataset.mutId);
+        if (!m) return;
+        m.isFree = !m.isFree;
+        if (!m.isFree) {
+          m.rating = Math.max(1, Math.min(5, Math.floor(Number(m.rating) || 1)));
+        }
+        this.scheduleSave();
+        this.refreshLunarFormsSection();
+      });
+    });
+
+    // Delete Mutation / Merit
+    sec.querySelectorAll("[data-hf-mut-del]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const hf = this.character.lunarHybridForms.find((x) => x.id === btn.dataset.hfMutDel);
+        if (!hf) return;
+        hf.mutations = (hf.mutations || []).filter((x) => x.id !== btn.dataset.mutId);
+        this.scheduleSave();
+        this.refreshLunarFormsSection();
+      });
+    });
+
+    // Regular Lunar Form events
     sec.querySelector("#btn-add-lunar-form")?.addEventListener("click", () => {
       const isFirst = this.character.lunarForms.length === 0;
       const form = {
@@ -4125,10 +4614,18 @@ export class SheetController {
     });
 
     sec.querySelector("#btn-lf-toggle-all")?.addEventListener("click", () => {
-      const forms = this.character.lunarForms;
-      const allExpanded = forms.every((f) => this.expandedLunarForms.has(f.id));
-      if (allExpanded) this.expandedLunarForms.clear();
-      else forms.forEach((f) => this.expandedLunarForms.add(f.id));
+      const forms = this.character.lunarForms || [];
+      const hForms = this.character.lunarHybridEnabled ? (this.character.lunarHybridForms || []) : [];
+      const allExpanded =
+        forms.every((f) => this.expandedLunarForms.has(f.id)) &&
+        hForms.every((hf) => this.expandedHybridForms.has(hf.id));
+      if (allExpanded) {
+        this.expandedLunarForms.clear();
+        this.expandedHybridForms.clear();
+      } else {
+        forms.forEach((f) => this.expandedLunarForms.add(f.id));
+        hForms.forEach((hf) => this.expandedHybridForms.add(hf.id));
+      }
       this.refreshLunarFormsSection();
     });
 
@@ -4151,15 +4648,11 @@ export class SheetController {
             if (chev) chev.textContent = expanded ? "▾" : "▸";
           }
         }
-        const toggleAllBtn = sec.querySelector("#btn-lf-toggle-all");
-        if (toggleAllBtn) {
-          const allExp = this.character.lunarForms.every((f) => this.expandedLunarForms.has(f.id));
-          toggleAllBtn.textContent = allExp ? "Collapse All" : "Expand All";
-        }
+        syncToggleAllButton();
       });
     });
 
-    // Mark Active Shape (only one active at a time)
+    // Mark Active Shape (only one active at a time across regular & hybrid forms)
     sec.querySelectorAll("[data-lf-active]").forEach((btn) => {
       btn.addEventListener("click", () => {
         const id = btn.dataset.lfActive;
@@ -4168,6 +4661,9 @@ export class SheetController {
         const next = !target.isActive;
         this.character.lunarForms.forEach((f) => {
           f.isActive = f.id === id ? next : false;
+        });
+        this.character.lunarHybridForms.forEach((hf) => {
+          hf.isActive = false;
         });
         this.scheduleSave();
         this.refreshLunarFormsSection();
@@ -5132,6 +5628,32 @@ export class SheetController {
       });
     });
 
+    // Toggle Free on Base Charm
+    this.root.querySelectorAll("[data-free-charm]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        if (!this.editMode) return;
+        const ch = this.character.charms.find((x) => x.uid === btn.dataset.freeCharm);
+        if (!ch) return;
+        ch.isFree = !ch.isFree;
+        this.scheduleSave();
+        this.refreshCharmsSection();
+      });
+    });
+
+    // Toggle Free on Owned Sub-Charm / Key
+    this.root.querySelectorAll("[data-free-alt-charm]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        if (!this.editMode) return;
+        const ch = this.character.charms.find((x) => x.uid === btn.dataset.freeAltCharm);
+        if (!ch) return;
+        const alt = (ch.purchasedAlternates || []).find((a) => a.uid === btn.dataset.freeAltUid);
+        if (!alt) return;
+        alt.isFree = !alt.isFree;
+        this.scheduleSave();
+        this.refreshCharmsSection();
+      });
+    });
+
     // Toggle Favorite for Combat Quick-Ref
     this.root.querySelectorAll("[data-fav-charm]").forEach((btn) => {
       btn.addEventListener("click", () => {
@@ -5169,6 +5691,7 @@ export class SheetController {
           cost: alt.cost || "",
           prerequisites: alt.prerequisites || "",
           description: alt.description || "",
+          isFree: false,
         });
         if (btn.dataset.altResetKey) {
           this.toggledAltStates.delete(btn.dataset.altResetKey);
@@ -5214,6 +5737,7 @@ export class SheetController {
           cost: moteCost.trim(),
           prerequisites: "",
           description: desc.trim(),
+          isFree: false,
         });
         this.expandedCharms.add(ch.uid);
         this.scheduleSave();
@@ -5231,6 +5755,7 @@ export class SheetController {
       cost: alt.cost || "",
       prerequisites: alt.prerequisites || "",
       description: alt.description || "",
+      isFree: false,
     }));
 
     this.character.charms.push({
@@ -5239,6 +5764,7 @@ export class SheetController {
       formsOrAlternates: Array.isArray(item.formsOrAlternates) ? item.formsOrAlternates : [],
       purchasedAlternates,
       isFavorite: false,
+      isFree: false,
       isExcellency: (item.keywords || []).includes("Excellency"),
     });
     this.scheduleSave();

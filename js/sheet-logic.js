@@ -313,6 +313,7 @@ export function hasNonIdentityChanges(character) {
   if ((character.armors || []).length > 0) return true;
   if ((character.xpLog || []).length > 0) return true;
   if ((character.lunarForms || []).length > 0) return true;
+  if (character.lunarHybridEnabled || (character.lunarHybridForms || []).length > 0) return true;
   if ((character.resplendentDestinies || []).length > 0) return true;
 
   // Devil-Body details
@@ -853,6 +854,8 @@ export function createBlankCharacter(splatSource = null, splatData = null) {
     weapons: [],         // [{ id, name, ability, accuracy, damage, defense, overwhelming, tags, isPrimary }]
     armors: [],          // [{ id, name, soak, hardness, mobility, tags, isPrimary }]
     lunarForms: [],            // Lunars: Shapeshifting forms (corebook antagonist-style stat blocks)
+    lunarHybridEnabled: false, // Lunars: Toggle for Hybrid Form tracking
+    lunarHybridForms: [],      // Lunars: Hybrid Form entries with mutation/merit lists
     resplendentDestinies: [],  // Sidereals: Resplendent Destinies cover identities
     devilBody: createBlankDevilBody(), // Infernals: Devil-Body Apotheosis
     equipmentNotes: "",
@@ -1048,6 +1051,37 @@ export function normalizeCharacter(raw) {
           meritsAndNotes: typeof f.meritsAndNotes === "string" ? f.meritsAndNotes : "",
         }))
       : [],
+    lunarHybridEnabled: Boolean(raw.lunarHybridEnabled || (Array.isArray(raw.lunarHybridForms) && raw.lunarHybridForms.length > 0 && raw.lunarHybridEnabled !== false)),
+    lunarHybridForms: Array.isArray(raw.lunarHybridForms)
+      ? raw.lunarHybridForms.map((hf, idx) => ({
+          id: hf?.id || makeId("hform"),
+          name: typeof hf?.name === "string" ? hf.name : `Hybrid Form${idx > 0 ? ` #${idx + 1}` : ""}`,
+          baseConcept: typeof hf?.baseConcept === "string" ? hf.baseConcept : "",
+          isActive: Boolean(hf?.isActive),
+          notes: typeof hf?.notes === "string" ? hf.notes : "",
+          mutations: Array.isArray(hf?.mutations)
+            ? hf.mutations.map((m) => {
+                const isFree = Boolean(m?.isFree);
+                const rawVal = m?.rating;
+                const parsed = Number(rawVal);
+                const hasNum =
+                  rawVal !== "" && rawVal !== null && rawVal !== undefined && Number.isFinite(parsed);
+                const rating = isFree
+                  ? hasNum
+                    ? Math.max(0, Math.floor(parsed))
+                    : 0
+                  : Math.max(1, Math.min(5, hasNum ? Math.floor(parsed) : 1));
+                return {
+                  id: m?.id || makeId("hmut"),
+                  name: typeof m?.name === "string" ? m.name : "",
+                  rating,
+                  notes: typeof m?.notes === "string" ? m.notes : "",
+                  isFree,
+                };
+              })
+            : [],
+        }))
+      : [],
     resplendentDestinies: Array.isArray(raw.resplendentDestinies)
       ? raw.resplendentDestinies.map((d) => ({
           id: d.id || makeId("dest"),
@@ -1079,7 +1113,20 @@ export function normalizeCharacter(raw) {
     activePageId: "",
     listPageSizes: normalizeListPageSizes(raw.listPageSizes),
     xpLog: Array.isArray(raw.xpLog) ? raw.xpLog : [],
-    charms: Array.isArray(raw.charms) ? raw.charms.map((ch) => ({ ...ch, isFavorite: Boolean(ch.isFavorite), formsOrAlternates: Array.isArray(ch.formsOrAlternates) ? ch.formsOrAlternates : [], purchasedAlternates: Array.isArray(ch.purchasedAlternates) ? ch.purchasedAlternates : [] })) : [],
+    charms: Array.isArray(raw.charms)
+      ? raw.charms.map((ch) => ({
+          ...ch,
+          isFavorite: Boolean(ch.isFavorite),
+          isFree: Boolean(ch.isFree),
+          formsOrAlternates: Array.isArray(ch.formsOrAlternates) ? ch.formsOrAlternates : [],
+          purchasedAlternates: Array.isArray(ch.purchasedAlternates)
+            ? ch.purchasedAlternates.map((alt) => ({
+                ...alt,
+                isFree: Boolean(alt?.isFree),
+              }))
+            : [],
+        }))
+      : [],
     combat: { ...base.combat, ...(raw.combat || {}) },
   };
   if (!merged.id) merged.id = makeId("char");
@@ -1421,16 +1468,22 @@ export function computeChargenBudget(character, splatData) {
   const freeMeritCount = (character.merits || []).filter((m) => Boolean(m.isFree)).length;
   const specialtyCount = (character.specialties || []).length;
 
-  // 4. Charms, Excellencies, and Purchased Sub-Charms (each Sub-Charm counts as 1 Charm purchase in chargen)
+  // 4. Charms, Excellencies, and Purchased Sub-Charms (free charms/sub-charms do not count against chargen picks or BP)
   let charmCount = 0;
+  let freeCharmCount = 0;
   let excellencyCount = 0;
   for (const c of character.charms || []) {
     if (c.isExcellency || (c.keywords || []).includes("Excellency")) {
-      excellencyCount++;
+      if (c.isFree) freeCharmCount++;
+      else excellencyCount++;
     } else {
-      charmCount++;
+      if (c.isFree) freeCharmCount++;
+      else charmCount++;
     }
-    charmCount += (c.purchasedAlternates || []).length;
+    for (const alt of c.purchasedAlternates || []) {
+      if (alt?.isFree) freeCharmCount++;
+      else charmCount++;
+    }
   }
 
   // 5. Estimated Bonus Point (BP) spend & overflow
@@ -1486,7 +1539,7 @@ export function computeChargenBudget(character, splatData) {
     favored: { spent: favoredCount, target: pts.favored ?? 5 },
     merits: { spent: meritDots, target: pts.merits ?? 10, freeCount: freeMeritCount },
     specialties: { spent: specialtyCount, target: pts.specialties ?? 4 },
-    charms: { spent: charmCount, target: pts.charms ?? 15 },
+    charms: { spent: charmCount, target: pts.charms ?? 15, freeCount: freeCharmCount },
     excellencies: { spent: excellencyCount, target: pts.excellencies ?? 0 },
     bonusPoints: { spent: estimatedBP, target: pts.bonusPoints ?? 15 },
   };
